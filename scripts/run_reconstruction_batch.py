@@ -56,6 +56,8 @@ def process(root, candidate, folder, model, author_timeout, condition='audit', r
         limits = [author_timeout] if retry_timeout is None else [author_timeout, retry_timeout]
         receipt = submit(Path(export) / key, expected, commitment, folder, condition, model, limits)
         original = verify(frozen, submitted, safe_path(folder, 'verification'))
+        require(original.get('pdf_sha256') and (len(files) == 1 or original['clean_data_replay']),
+                'primary draft failed verification')
         target, control = folder, None
         packet = Path(export)/key
         if second_draft:
@@ -66,8 +68,6 @@ def process(root, candidate, folder, model, author_timeout, condition='audit', r
                 require(all((arm/'author/receipt.json').exists() for arm in required)
                         and (folder/'independent/author/receipt.json').exists(),
                         'grading already started before all comparison drafts were fixed')
-            require(original.get('pdf_sha256') and (len(files) == 1 or original['clean_data_replay']),
-                    'primary draft failed verification')
             independent = folder/'independent'
             independent.mkdir(exist_ok=True, mode=0o700)
             alternative = 'audit' if condition == 'coverage' else 'coverage'

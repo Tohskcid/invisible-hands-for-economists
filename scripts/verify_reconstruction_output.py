@@ -14,6 +14,13 @@ from curate_benchmarks import read_record, require, sha, verify_freeze
 from run_replication import run_replication
 
 
+def replay_deadline():
+    """CPU-only replay of a simulation can take minutes even without a model turn."""
+    seconds = int(os.environ.get('ECON_REPLAY_SECONDS', '1200'))
+    require(seconds > 0, 'ECON_REPLAY_SECONDS must be a positive integer')
+    return seconds
+
+
 def verify(frozen, submission, output):
     _, commitment, names = verify_freeze(frozen, frozen.name)
     return verify_inputs(frozen / 'public', names, commitment, submission, output)
@@ -38,10 +45,15 @@ def verify_inputs(public, names, commitment, submission, output):
             dest.parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(public / name, dest)
         if 'analysis.py' in receipt['output_sha256']:
+            seconds = replay_deadline()
             replay = run_replication(root, [['codex', 'sandbox', '-P', ':workspace', '--',
                                             sys.executable, '-I', 'analysis.py']],
-                                     names, ['results.json'], Path('results.json'), timeout=180)
-            checked = {'clean_data_replay': replay['reproducible'], 'replay_errors': replay['errors']}
+                                     names, ['results.json'], Path('results.json'), timeout=seconds)
+            checked = {'clean_data_replay': replay['clean_replay_verified'], 'replay_errors': replay['errors'],
+                       'replay_deadline_seconds': seconds,
+                       'replay_elapsed_seconds': replay['execution_duration_seconds'],
+                       'replay_timed_out': any(cmd['exit_code'] == -1 for cmd in replay['commands']),
+                       'regenerated_results_sha256': replay['generated_sha256'].get('results.json')}
         else:
             checked = {'clean_data_replay': None, 'replay_errors': []}
         env = {**os.environ, 'openin_any': 'p', 'openout_any': 'p'}

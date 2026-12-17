@@ -13,11 +13,32 @@ from read_benchmarks import page_turns
 from run_reconstruction_batch import run as run_batch
 from score_reconstruction import adjudicate, anonymize, rubric_rows
 from curate_benchmarks import sha
-from verify_reconstruction_output import verify
+from verify_reconstruction_output import verify, verify_inputs, replay_deadline
 from write_from_packet import check_ledger, research_checks, submit, write
 
 
 class ReconstructionTurns(unittest.TestCase):
+    def test_simulation_replay_has_an_independent_deadline_and_records_the_regenerated_digest(self):
+        with TemporaryDirectory() as tmp, patch.dict('os.environ', {'ECON_REPLAY_SECONDS':'750'}):
+            root = Path(tmp)
+            for name in ('analysis.py','manuscript.tex','results.json'):
+                (root/name).write_text('{}')
+            receipt = {'release_receipt_sha256':'commit','output_sha256':{p.name:sha(p) for p in root.iterdir()}}
+            (root/'receipt.json').write_text(json.dumps(receipt))
+            result = {'clean_replay_verified':True,'execution_duration_seconds':232.4,
+                      'commands':[{'exit_code':0}], 'errors':[],
+                      'generated_sha256':{'results.json':sha(root/'results.json')}}
+            with patch('verify_reconstruction_output.run_replication',return_value=result) as run, \
+                    patch('verify_reconstruction_output.engine_commands',return_value=[]):
+                checks = verify_inputs(root,[],'commit',root,root/'verification')
+            self.assertEqual(run.call_args.kwargs['timeout'],750)
+            self.assertEqual(checks['regenerated_results_sha256'],sha(root/'results.json'))
+            self.assertTrue(checks['clean_data_replay'])
+            self.assertFalse(checks['replay_timed_out'])
+        with patch.dict('os.environ', {'ECON_REPLAY_SECONDS':'0'}):
+            with self.assertRaisesRegex(ValueError,'positive integer'):
+                replay_deadline()
+
     def test_author_recovery_is_bounded_private_and_does_not_replace_a_submission(self):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)

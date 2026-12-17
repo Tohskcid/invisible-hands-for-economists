@@ -143,6 +143,8 @@ The batch default is `--rounds 2 --condition audit`. A signed initial draft is p
 
 Each `round1/` and `round2/` stores a referee report, request, original response, author receipt, manuscript and verification results. Treat them as private until reviewed for release. The paper must compile and data-backed results must replay before the next handoff. Interrupted revisions allow one bounded retry. A completed response with a malformed format, changed inputs or a failed build stops for inspection. Repeating the command checks stored evidence before reusing completed stages. Each batch status names the final submission. The reference judge runs only after final submission.
 
+An empirical program has a separate CPU replay deadline. The default is 1,200 seconds. Set `ECON_REPLAY_SECONDS` to a positive integer to change this limit without extending model calls. The verification record includes elapsed time, the deadline, timeout status and the regenerated results digest. A partial simulation output fails the same replay check as any other changed artifact. Keep the original receipt, inspect the failure and rerun the identical signed submission when only the local deadline was too short.
+
 Use `python3 scripts/run_research_team.py reconstruct MANIFEST RESULTS --compare-drafts` to run the same pipeline from the team entry point. The paired option also grades the initial submission after the second revision is fixed. It locks both quality reviews before historical grading and records item changes and the percentage-point difference in `status.json`. It requires two additional evaluation sessions for a fresh case. A benchmark never uses the original-research literature or writing agents.
 
 #### Comparing two independent drafts
