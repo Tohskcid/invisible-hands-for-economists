@@ -17,6 +17,28 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def exact_json(path: Path) -> dict:
+    """Compare objects unordered, arrays ordered, and numeric tokens without float coercion."""
+    def unique(pairs):
+        fields = dict(pairs)
+        if len(fields) != len(pairs):
+            raise ValueError("duplicate JSON key")
+        return fields
+
+    def invalid(token):
+        raise ValueError(f"non-finite number: {token}")
+
+    # A tagged tuple cannot collide with JSON strings, arrays, or booleans.
+    def number(token):
+        return ('number', token)
+
+    value = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique,
+                       parse_int=number, parse_float=number, parse_constant=invalid)
+    if not isinstance(value, dict):
+        raise ValueError("expected JSON object")
+    return value
+
+
 def run_command(command: list[str], cwd: Path, env: dict | None = None, timeout: int = 300) -> dict:
     started_at = time.time()
     try:
@@ -88,6 +110,8 @@ def run_replication(
     clean_before_run: bool = True,
     timeout: int = 300,
     generated: list[str] | None = None,
+    *,
+    exact_json_results: bool = False,
 ) -> dict:
     if generated_targets is None:
         generated_targets = generated or []
@@ -189,6 +213,7 @@ def run_replication(
         missing_outputs = []
         output_hashes: dict[str, str] = {}
         artifact_discrepancies = []
+        equivalent_json = []
         for gen, _ in generated_paths:
             target = replay_root / gen
             if not target.exists():
@@ -199,7 +224,16 @@ def run_replication(
                 if target.is_file():
                     output_hashes[gen] = sha256_file(target)
                     original = root / gen
-                    if original.is_file() and sha256_file(original) != output_hashes[gen]:
+                    if exact_json_results and expected_path and gen == expected_path[0]:
+                        try:
+                            same = exact_json(original) == exact_json(target)
+                        except (OSError, ValueError, RecursionError):
+                            same = False
+                        if not same:
+                            artifact_discrepancies.append(f"regenerated JSON contents differ or are invalid: {gen}")
+                        elif sha256_file(original) != output_hashes[gen]:
+                            equivalent_json.append(gen)
+                    elif original.is_file() and sha256_file(original) != output_hashes[gen]:
                         artifact_discrepancies.append(f"generated artifact differs from recorded output: {gen}")
 
         if missing_outputs:
@@ -240,6 +274,7 @@ def run_replication(
         "numeric_discrepancies": numeric_discrepancies,
         "artifact_discrepancies": artifact_discrepancies,
         "generated_sha256": output_hashes,
+        "equivalent_json_different_bytes": equivalent_json,
         "replay_isolated_copy": True,
         "errors": sorted(set(errors)),
         "disclaimer": (

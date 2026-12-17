@@ -48,12 +48,16 @@ def verify_inputs(public, names, commitment, submission, output):
             seconds = replay_deadline()
             replay = run_replication(root, [['codex', 'sandbox', '-P', ':workspace', '--',
                                             sys.executable, '-I', 'analysis.py']],
-                                     names, ['results.json'], Path('results.json'), timeout=seconds)
+                                     names, ['results.json'], Path('results.json'), timeout=seconds,
+                                     exact_json_results=True)
+            match = ('json-content' if 'results.json' in replay.get('equivalent_json_different_bytes', [])
+                     else 'byte-identical')
             checked = {'clean_data_replay': replay['clean_replay_verified'], 'replay_errors': replay['errors'],
+                       'replay_match': match if replay['clean_replay_verified'] else 'failed',
                        'replay_deadline_seconds': seconds,
-                       'replay_elapsed_seconds': replay['execution_duration_seconds'],
+                       'replay_elapsed_seconds': replay.get('execution_duration_seconds'),
                        'replay_timed_out': any(cmd['exit_code'] == -1 for cmd in replay['commands']),
-                       'regenerated_results_sha256': replay['generated_sha256'].get('results.json')}
+                       'regenerated_results_sha256': replay.get('generated_sha256', {}).get('results.json')}
         else:
             checked = {'clean_data_replay': None, 'replay_errors': []}
         env = {**os.environ, 'openin_any': 'p', 'openout_any': 'p'}

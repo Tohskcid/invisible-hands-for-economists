@@ -145,6 +145,8 @@ Each `round1/` and `round2/` stores a referee report, request, original response
 
 An empirical program has a separate CPU replay deadline. The default is 1,200 seconds. Set `ECON_REPLAY_SECONDS` to a positive integer to change this limit without extending model calls. The verification record includes elapsed time, the deadline, timeout status and the regenerated results digest. A partial simulation output fails the same replay check as any other changed artifact. Keep the original receipt, inspect the failure and rerun the identical signed submission when only the local deadline was too short.
 
+For reconstruction `results.json`, `replay_match` distinguishes byte identity from exact JSON content and failure. Object order, equivalent string escapes and whitespace can change the byte digest. The JSON comparison checks every nested field, literal numeric token, array position and type. Duplicate keys and nonfinite numbers fail. The original results stay signed and the regenerated file retains its own digest. Other artifacts and the generic replication runner retain the default byte comparison.
+
 Use `python3 scripts/run_research_team.py reconstruct MANIFEST RESULTS --compare-drafts` to run the same pipeline from the team entry point. The paired option also grades the initial submission after the second revision is fixed. It locks both quality reviews before historical grading and records item changes and the percentage-point difference in `status.json`. It requires two additional evaluation sessions for a fresh case. A benchmark never uses the original-research literature or writing agents.
 
 #### Comparing two independent drafts

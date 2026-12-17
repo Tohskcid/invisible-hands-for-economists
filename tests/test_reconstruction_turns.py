@@ -18,6 +18,28 @@ from write_from_packet import check_ledger, research_checks, submit, write
 
 
 class ReconstructionTurns(unittest.TestCase):
+    def test_json_replay_preserves_numeric_tokens_array_order_and_types(self):
+        from run_replication import run_replication
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root/'results.json'
+            path.write_text('{"a":1,"b":[1.0,true,{"z":0,"c":2}]}')
+            def replay(raw, semantic=True):
+                command = [sys.executable,'-c',f'open("results.json","w").write({raw!r})']
+                return run_replication(root,[command],[],['results.json'],Path('results.json'),
+                                       exact_json_results=semantic)
+            ordered = '{"b": [1.0,true,{"c":2,"z":0}],"a":1}'
+            result = replay(ordered)
+            self.assertTrue(result['clean_replay_verified'])
+            self.assertEqual(result['equivalent_json_different_bytes'],['results.json'])
+            self.assertNotEqual(result['generated_sha256']['results.json'],sha(path))
+            self.assertFalse(replay(ordered,False)['clean_replay_verified'])
+            for changed in ('1.00000000000000001,true','1,true','"1.0",true',
+                            '1.0,1','true,1.0','NaN,true'):
+                with self.subTest(changed=changed):
+                    self.assertFalse(replay(ordered.replace('1.0,true',changed))['clean_replay_verified'])
+            self.assertFalse(replay(ordered.replace('"a":1','"a":1,"a":1'))['clean_replay_verified'])
+
     def test_simulation_replay_has_an_independent_deadline_and_records_the_regenerated_digest(self):
         with TemporaryDirectory() as tmp, patch.dict('os.environ', {'ECON_REPLAY_SECONDS':'750'}):
             root = Path(tmp)
