@@ -12,9 +12,8 @@
     "grades": {}
   },
   "q0202": {
-    "completed_submissions": 1,
+    "completed_submissions": 2,
     "not_released": [
-      "independent",
       "round1",
       "round2",
       "comparison/round1",

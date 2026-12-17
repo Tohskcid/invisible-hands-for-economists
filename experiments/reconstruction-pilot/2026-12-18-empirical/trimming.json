@@ -1,0 +1,260 @@
+{
+  "population": 2675,
+  "trimming": [
+    0.1,
+    0.05,
+    0.01
+  ],
+  "baseline_ridge": [
+    {
+      "n": 268,
+      "treated": 114,
+      "entered": 0,
+      "exited": 0
+    },
+    {
+      "n": 461,
+      "treated": 157,
+      "entered": 0,
+      "exited": 0
+    },
+    {
+      "n": 888,
+      "treated": 183,
+      "entered": 0,
+      "exited": 0
+    }
+  ],
+  "unpenalized_intercept_ridge": [
+    {
+      "n": 242,
+      "treated": 105,
+      "entered": 0,
+      "exited": 26
+    },
+    {
+      "n": 391,
+      "treated": 149,
+      "entered": 0,
+      "exited": 70
+    },
+    {
+      "n": 737,
+      "treated": 182,
+      "entered": 0,
+      "exited": 151
+    }
+  ],
+  "unpenalized_logistic": [
+    {
+      "n": 226,
+      "treated": 98,
+      "entered": 5,
+      "exited": 47
+    },
+    {
+      "n": 365,
+      "treated": 145,
+      "entered": 0,
+      "exited": 96
+    },
+    {
+      "n": 673,
+      "treated": 182,
+      "entered": 0,
+      "exited": 215
+    }
+  ],
+  "cv_lasso": [
+    {
+      "seed": 0,
+      "penalty": 0.00042169650342858224,
+      "retained": [
+        {
+          "n": 237,
+          "treated": 106,
+          "entered": 4,
+          "exited": 35
+        },
+        {
+          "n": 390,
+          "treated": 151,
+          "entered": 4,
+          "exited": 75
+        },
+        {
+          "n": 718,
+          "treated": 182,
+          "entered": 1,
+          "exited": 171
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "penalty": 0.0005623413251903491,
+      "retained": [
+        {
+          "n": 241,
+          "treated": 106,
+          "entered": 3,
+          "exited": 30
+        },
+        {
+          "n": 395,
+          "treated": 151,
+          "entered": 4,
+          "exited": 70
+        },
+        {
+          "n": 731,
+          "treated": 182,
+          "entered": 1,
+          "exited": 158
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "penalty": 0.00042169650342858224,
+      "retained": [
+        {
+          "n": 237,
+          "treated": 106,
+          "entered": 4,
+          "exited": 35
+        },
+        {
+          "n": 390,
+          "treated": 151,
+          "entered": 4,
+          "exited": 75
+        },
+        {
+          "n": 718,
+          "treated": 182,
+          "entered": 1,
+          "exited": 171
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "penalty": 0.0005623413251903491,
+      "retained": [
+        {
+          "n": 241,
+          "treated": 106,
+          "entered": 3,
+          "exited": 30
+        },
+        {
+          "n": 395,
+          "treated": 151,
+          "entered": 4,
+          "exited": 70
+        },
+        {
+          "n": 731,
+          "treated": 182,
+          "entered": 1,
+          "exited": 158
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "penalty": 0.0007498942093324559,
+      "retained": [
+        {
+          "n": 246,
+          "treated": 107,
+          "entered": 2,
+          "exited": 24
+        },
+        {
+          "n": 400,
+          "treated": 152,
+          "entered": 4,
+          "exited": 65
+        },
+        {
+          "n": 750,
+          "treated": 182,
+          "entered": 3,
+          "exited": 141
+        }
+      ]
+    }
+  ],
+  "published_counts": [
+    245,
+    398,
+    740
+  ],
+  "employment": [
+    {
+      "trim": 0.1,
+      "baseline": {
+        "n": 268,
+        "treated": 114,
+        "raw": 0.15766689450899973,
+        "adjusted": 0.1197409222667765
+      },
+      "unpenalized_intercept": {
+        "n": 242,
+        "treated": 105,
+        "raw": 0.1576642335766424,
+        "adjusted": 0.12040376817420352
+      },
+      "intersection": {
+        "n": 242,
+        "treated": 105,
+        "raw": 0.1576642335766424,
+        "adjusted": 0.12040376817420352
+      }
+    },
+    {
+      "trim": 0.05,
+      "baseline": {
+        "n": 461,
+        "treated": 157,
+        "raw": 0.09635853167951736,
+        "adjusted": 0.13245474196149995
+      },
+      "unpenalized_intercept": {
+        "n": 391,
+        "treated": 149,
+        "raw": 0.11891951855344163,
+        "adjusted": 0.14397490568490093
+      },
+      "intersection": {
+        "n": 391,
+        "treated": 149,
+        "raw": 0.11891951855344163,
+        "adjusted": 0.14397490568490093
+      }
+    },
+    {
+      "trim": 0.01,
+      "baseline": {
+        "n": 888,
+        "treated": 183,
+        "raw": 0.019346587606092314,
+        "adjusted": 0.0760633999703281
+      },
+      "unpenalized_intercept": {
+        "n": 737,
+        "treated": 182,
+        "raw": 0.04103554103554108,
+        "adjusted": 0.10414041576963999
+      },
+      "intersection": {
+        "n": 737,
+        "treated": 182,
+        "raw": 0.04103554103554108,
+        "adjusted": 0.10414041576963999
+      }
+    }
+  ]
+}
