@@ -219,6 +219,27 @@ class EditorialTest(unittest.TestCase):
         with self.assertRaises(json.JSONDecodeError):
             json_events('{"text":"truncated')
 
+    def test_older_waiters_have_priority_and_stale_tickets_are_reclaimed(self):
+        import blind_agent_turn as agent
+        queue = self.root/f'econ-reconstruction-{agent.os.getuid()}-queue'
+        queue.mkdir(mode=0o700)
+        abandoned = queue/'000.general.wait'
+        abandoned.touch()
+        with patch('blind_agent_turn.tempfile.gettempdir',return_value=str(self.root)), \
+                patch('blind_agent_turn.time.sleep',side_effect=RuntimeError('queued')), \
+                patch.dict('os.environ', {'ECON_TEXT_REVIEW_LANE':'1'}):
+            with agent._waiting_ticket(queue,False):
+                with self.assertRaisesRegex(RuntimeError,'queued'), agent.model_slot():
+                    self.fail('new arrival passed a live waiter')
+                self.assertFalse(abandoned.exists())
+                with agent.model_slot(text_review=True):
+                    self.assertEqual(len(list(queue.glob('*.wait'))),1)
+            with agent._waiting_ticket(queue,True):
+                with self.assertRaisesRegex(RuntimeError,'queued'), agent.model_slot(text_review=True):
+                    self.fail('new review passed a waiting review')
+            with agent.model_slot(), agent.model_slot():
+                self.assertEqual(list(queue.iterdir()),[])
+
     def test_extra_slot_is_opt_in_and_for_text_reviews_only(self):
         import blind_agent_turn as agent
         with patch('blind_agent_turn.tempfile.gettempdir',return_value=str(self.root)), \

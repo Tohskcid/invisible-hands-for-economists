@@ -22,21 +22,66 @@ READER_DEADLINES = (600, 900)
 JUDGE_DEADLINES = (720, 1080)
 
 
+def _first_waiter(queue, ticket, *, text_only):
+    """An interrupted worker releases its lock even if it leaves a ticket behind."""
+    for path in sorted(queue.glob('*.wait')):
+        if path >= ticket:
+            break
+        if text_only and not path.name.endswith('.text.wait'):
+            continue
+        try:
+            with os.fdopen(os.open(path, os.O_RDWR | os.O_NOFOLLOW), 'r+') as previous:
+                fcntl.flock(previous, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                path.unlink(missing_ok=True)
+        except FileNotFoundError:
+            continue
+        except BlockingIOError:
+            return False
+    return True
+
+
+@contextmanager
+def _waiting_ticket(queue, text_lane):
+    # Publish only after acquiring the lock so a second worker cannot mistake
+    # a newly created ticket for a stale one.
+    with tempfile.NamedTemporaryFile(dir=queue, delete=False) as handle:
+        source = Path(handle.name)
+        kind = 'text' if text_lane else 'general'
+        ticket = queue/f'{time.monotonic_ns():022d}.{source.name}.{kind}.wait'
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX)
+            source.rename(ticket)
+            yield ticket
+        finally:
+            ticket.unlink(missing_ok=True)
+            source.unlink(missing_ok=True)
+
+
 @contextmanager
 def model_slot(*, text_review=False):
-    """Two shared slots, plus one opt-in lane for tool-free text referees and judges."""
-    slots = (2, 0, 1) if text_review and os.environ.get('ECON_TEXT_REVIEW_LANE') == '1' else (0, 1)
-    while True:
-        for number in slots:
-            path = Path(tempfile.gettempdir()) / f'econ-reconstruction-{os.getuid()}-{number}.lock'
-            with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600), 'w') as lock:
-                try:
-                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                except BlockingIOError:
+    """Offer two shared slots in arrival order, plus one opt-in text-only lane."""
+    text_lane = text_review and os.environ.get('ECON_TEXT_REVIEW_LANE') == '1'
+    root = Path(tempfile.gettempdir())
+    prefix = f'econ-reconstruction-{os.getuid()}'
+    queue = root/(prefix+'-queue')
+    queue.mkdir(mode=0o700, exist_ok=True)
+    if queue.is_symlink() or queue.stat().st_uid != os.getuid():
+        raise ValueError('unexpected model queue owner or path')
+    with _waiting_ticket(queue, text_lane) as ticket:
+        while True:
+            for number in ((2, 0, 1) if text_lane else (0, 1)):
+                if not _first_waiter(queue, ticket, text_only=number==2):
                     continue
-                yield
-                return
-        time.sleep(1)
+                path = root/f'{prefix}-{number}.lock'
+                with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600), 'w') as lock:
+                    try:
+                        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        continue
+                    ticket.unlink(missing_ok=True)
+                    yield
+                    return
+            time.sleep(1)
 
 
 class TurnTimeout(RuntimeError):
