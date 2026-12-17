@@ -1,0 +1,413 @@
+\documentclass[10pt]{article}
+% Recognition disclosure: I recognize the general fuzzy regression-discontinuity problem. I use no recollection of a target paper, estimates, or simulation results as evidence.
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\title{Learning a retirement effect from two discontinuities}
+\author{Independent working paper}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Eligibility supplies an instrument. Its outcome discontinuity per unit of retirement discontinuity measures a local complier effect under exclusion, continuity and monotonicity. A test of a linear combination of the two discontinuities can accommodate both sampling error and extrapolation across missing ages. Weak take-up creates a separate normal-approximation problem even for this test. I give a conservative procedure for that case. In 30,006 Italian survey observations the retirement share rises from .250 to .626 between the two nearest observed ages. Two local curvature calibrations both admit zero spending effect, whereas two global regressions exclude it. An independent simulation separates the influence of curvature, first-stage strength and score support only to the extent allowed by its design.
+\end{abstract}
+
+\paragraph{Research obligations and evidence.}
+The following inventory fixes the questions and the evidence needed to answer them. The only empirical inputs are the supplied individual file and its dictionary. The historical generator, draws and tuning rules are unavailable.
+\begin{center}\small
+\begin{tabular}{p{.29\linewidth}p{.62\linewidth}}
+\toprule
+Population or comparison & Outcome, evidence required and locator\\\midrule
+Threshold switchers, positive or negative jump & Causal interpretation from potential responses and continuity, Sec.~1.\\
+Missing scores, bounded propensities, boundary ratios & Exact feasibility from independent side extensions, Sec.~1.\\
+Fixed grid or continuous density, fixed and drifting laws & Bias and conditional CLT, sparse-stage counterexample and conservative alternative, Sec.~2.\\
+Fixed and candidate-dependent fits, singular samples & Window objective, transfer from oracle, acceptance geometry, Sec.~2.\\
+Growing variance on fixed grid & Row-specific normal limit, nonshrinking precision and limiting optimum, Sec.~3.\\
+Strong stage versus weak stage or gap & False-value inclusion via expansion on the local estimation scale, Sec.~3.\\
+Heteroskedasticity, ties and unequal windows & Slope-invariant covariance and leverage checks, Sec.~4.\\
+Derivative order including a kink, cutoff node & Polynomial moment constraints and exact error integral, Sec.~4.\\
+Italian individuals, local versus global fits & Cell counts and means, curvature-dependent sets and corrected ratio, Sec.~5.\\
+Noisy polynomial pilots versus true curvature & Population projections and 10,000 samples per cell, Sec.~6.\\
+Nine curve pairs, four laws & Fitted intercept differences, generator and interpretation, Sec.~7.\\
+Sixteen ordinary local variants & Coverage, actual windows, support repairs and common-grid inclusion, Sec.~7 and appendix.\\
+Optimized versus triangular weights & Worst-case risk, application sets and reduced coverage grid, Sec.~8 and appendix.\\\bottomrule
+\end{tabular}\end{center}
+
+\section{The parameter and its identified set}
+Observe i.i.d. triples $(Y,T,X)$ with real spending outcome, binary take-up and real score. Write $m_{Vs}(u)$ for the conditional mean of $V=Y,T$ at outward distance $u=|X|$ on side $s=-,+$. Throughout, zero belongs to the eligible side. Put $d_V=m_{V+}(0)-m_{V-}(0)$ and $\theta=d_Y/d_T$ with $d_T\ne0$. An isolated observed zero pins down the right intercept under the stipulated side extension. Let $T(z)$ denote potential take-up and $Y(t)$ potential spending. Suppose observations obey consistency, no interference and exclusion of a direct eligibility effect. Require matching threshold limits of the conditional means of $T(z)$ and $Y(T(z))$ across sides, and a common limiting distribution for the switcher contrasts used below. Integrability is necessary. Under $T(1)\ge T(0)$,
+\[
+ d_T=P_0(T(1)>T(0)),\quad d_Y=\E_0[(Y(1)-Y(0))(T(1)-T(0))].
+\]
+The ratio is the mean effect among people induced to retire at the threshold. Reverse monotonicity gives the corresponding effect for people induced to stop treatment. Without monotonicity the expression subtracts two switcher contributions and may lie outside their effect range. At zero denominator no such ratio is defined. Sorting, concurrent benefits or composition changes can invalidate the causal interpretation. In a gap these cutoff counterfactuals themselves require an extension.
+
+Here is a sharp membership test using only the primitives; it also specifies endpoints without assuming every supremum is attained. For each response and side find the interval $I_{Vs}$ of intercepts $a$ satisfying linear feasibility in $(a,l,k)$:
+\[
+ F(u)=a+lu+\int_0^u(u-r)k(r)\,dr,\qquad |k|\le B_V,
+ \quad F(u)=m_{Vs}(u)\quad P_{X|s}\text{-a.s.}
+\]
+Enforce $0\le F\le1$ throughout the specified propensity domain. For classical twice differentiability retain controls whose primitive $\int_0^u k$ is differentiable at required points with derivative bounded by $B_V$. Mere bounded measurable controls describe the larger absolutely-continuous-derivative convention. These are convex constraints. Necessity follows by integrating a Lipschitz first derivative, and sufficiency by differentiation and the almost-sure interpolation constraints. Thus, with interval differences $D_V=I_{V+}-I_{V-}$, the exact answer is
+\[
+ \mathcal I=\{c:\exists t\in D_T\setminus\{0\},\ ct\in D_Y\}.
+\]
+For implementation on an interval of length $L$ between consecutive scores, propagate value and slope by $l'=l+\int k$, $a'=a+Ll+\int_0^L(L-r)k(r)dr$, imposing the same range constraints between nodes and any required outer continuation. This handles every observed node, including non-nearest nodes. Preserve endpoint feasibility when taking interval differences. Sharpness uses freedom to choose the four extensions independently while leaving the observed joint law intact.
+
+For an unrestricted response on a finite grid the integral test can be reduced interval by interval. Write $e=l'-l$. Necessarily $|e|\le BL$ and
+\[
+ \left|a'-a-L(l+l')/2\right|\le (B^2L^2-e^2)/(4B)
+\]
+for $B>0$. With fixed integral $e$, moving positive acceleration to the beginning and negative acceleration to the end maximizes its first weighted moment: take $+B$ for $(L+e/B)/2$ and $-B$ thereafter. Reversing the order gives the lower extreme. Mixing the controls fills the interval for the absolutely continuous derivative class. Check classical differentiability at switches and joins before including extreme points. For a propensity the between-node box constraints still apply. Thus separate extrapolations from just the closest pairs can overstate the compatible range.
+
+Equivalently divide the numerator interval by each nonempty positive and negative part of the denominator interval and take their union. A finite endpoint belongs precisely when it passes the membership test. Zero requires a feasible zero numerator and a feasible nonzero denominator. If both intervals contain an open neighborhood of zero every finite ratio is possible. Testing only whether $0\in D_Y-cD_T$ can spuriously use the pair $(0,0)$. If $D_Y=\{0\}$ only zero is possible, and if $D_T=\{0\}$ the model with a nonzero jump is empty. A denominator approaching zero with numerator bounded above zero gives unbounded effects of the corresponding sign. A propensity intercept of zero requires nonnegative outward slope, and one requires nonpositive slope. Extending the domain to an entire ray can impose additional tail conditions (a globally bounded affine propensity must be constant there). On support accumulating at zero continuity pins the corresponding intercept. Across a gap of length $L$, even knowing value and outward slope at $L$ leaves $F(0)$ within $B L^2/2$ of $F(L)-LF'(L)$. Probability bounds and neighboring observations can tighten this inequality. With $B=0$ two distinct scores fix an affine intercept exactly. Large samples alone do not eliminate extrapolation error.
+
+\section{Inference by inversion}
+Conditional on the scores let $w_i(h)$ be the eligible local-linear intercept weights minus the ineligible weights. On a side these are the first row of $(P'KP)^{-1}P'K$, with $P_i=(1,X_i)$ and $K_{ii}=K(X_i/h)$, signed negatively on the left. Local fits require full rank at positive kernel weight, on both sides. Use a symmetric continuous unimodal compactly supported density and normalize its radius to one. Write $J_V=\sum w_iV_i$, $A(c)=J_Y-cJ_T$ and
+\[
+ s^2(c)=\sum_i w_i^2\Var(Y_i-cT_i\mid X_i),\quad
+ D=\sum_s\int_0^\infty\left|\sum_{i\in s}w_i(|X_i|-r)_+\right|dr,\quad b(c)=(B_Y+|c|B_T)D .
+\]
+Affine reproduction and integration give $|\E A(c)-(d_Y-cd_T)|\le b(c)$. For local lines $D=\sum_s|\sum_{i\in s}w_i X_i^2|/2$: unsigned intercept weights change sign at most once from positive to negative as distance increases, and their first distance moment vanishes. The integrated hinge kernel starts at zero and is nonpositive (its derivative is minus the outer sum of weights, which changes sign at most once); the left-side contrast reverses the sign. Propensity constraints can make this bound conservative.
+
+For a conventional confidence level take $0<\alpha<1/2$. Let $r(t)$ solve $\Phi(r-t)-\Phi(-r-t)=1-\alpha$ for $t\ge0$. Retain $c$ when
+\[
+ |A(c)|\le R(c)=s(c)r(b(c)/s(c)).
+ \tag{1}
+\]
+The zero-scale continuous limit is $b$. A shifted normal's two-sided acceptance probability decreases in the absolute shift, proving least-favorable calibration for a given error allowance. At a fixed law coverage can exceed nominal, even approach one when bias slack dominates noise. Honesty means $\liminf_n\inf_P P_P(\theta_P\in C_n)\ge1-\alpha$, which must hold along every admissible triangular sequence. It is coverage of each true parameter, not simultaneous inclusion of every compatible extension. Equality requires an attainable least-favorable sequence. Nonidentification imposes a precision limit: under one observational law two compatible values must each be included with the stated probability.
+
+For example, set $d_Y=0$, choose opposite constant side curvatures of magnitude $B_Y$ to attain the signed line bias, take independent Gaussian spending noise and two different constant interior propensities. At the true candidate zero the oracle coverage is exactly nominal conditional on a full-rank design. Thus where the normal argument is uniform, a least-favorable member can bring the infimum down to nominal even though affine spending curves with positive allowances give slack.
+
+An oracle minimizes $R_h(c)$ over a score-measurable compact collection of full-rank windows (or a finite grid), with leverage and variance checks as below. The criterion is the half-length for the transformed jump, not length in ratio units. Select the smallest minimizer on a finite grid. On a continuum restrict away from singular boundaries, ensure continuity, and use a measurable minimizer. An open search interval can have an unattained infimum. Feasible minimization substitutes a conditional variance estimator. Independent pilot selection conditional on pilot and inference scores avoids selection on inference disturbances. For same-sample selection require a separated oracle minimum or an explicit stable tie rule, stochastic equicontinuity of the standardized centered fits near the optimum, and relative scale consistency there. Relative bandwidth consistency suffices only with this stability (especially near barely admitted nodes). Then centering at the actual chosen fit changes the standardized noise by $o_P(1)$ and its actual design bias is bounded at the chosen window. Plugging in the scale costs $o_P(s)$ because $r(t)-tr'(t)$ is bounded for $\alpha<1/2$. Uniform versions of these premises yield uniform transfer. Pointwise premises give pointwise conclusions.
+
+For a Gaussian approximation a sufficient conditional Lyapunov condition at $c=\theta$ is
+\[
+ L_q=\frac{\sum |w_i|^q\E(|Y_i-m_Y-c(T_i-m_T)|^q\mid X_i)}{s(c)^q}=o_P(1).
+\]
+The lower variance and correlation restrictions give a lower bound proportional to $\sum w_i^2(\sigma_{Yi}^2+c^2p_i(1-p_i))$. For bounded $c$, bounded centered moments and $\max |w_i|/\|w\|_2\to0$ suffice. For arbitrary $c$, a sufficient further condition is a uniform positive lower treatment variance on weighted cells, or a direct standardized Lindeberg condition and relatively accurate variance for the actual contrast. Deterministic treatment at every weighted score contributes no centered noise. A few unlikely retirements can instead dominate: take left propensity zero, right propensity $1/n$, a unit spending jump and independent unit Gaussian noise. With fixed grid cell masses, $c=n$ and counts on the right have a Poisson limit. Correlation is zero wherever defined. Normal critical values and a plug-in Bernoulli variance have no general uniform justification. A small jump between two interior probabilities need not cause this failure. Fixed positive grid masses give many replicates pointwise; uniform grid statements need common probability lower bounds or conditional design screening. A regular continuous density yields diffuse local weights for $h\to0$, $nh\to\infty$ with stable side moment matrices. Pointwise continuity and positivity of each density alone do not give all uniform design rates.
+
+\paragraph{A sparse-stage fallback with its own coverage guarantee.}
+One can choose the following procedure from the outset, including with unknown variances. Use a fixed bounded window, select by scores alone, and project a joint rectangle for $(d_Y,d_T)$ by the membership rule of Sec.~1. Allocate $\alpha_Y+\alpha_T=\alpha$. For treatment use half-width $B_TD+\|w\|_2\sqrt{\log(2/\alpha_T)/2}$ around $J_T$ by the independent bounded-summand inequality. For spending use $B_YD+z_{1-\alpha_Y/2}\hat s_Y$, where $\hat s_Y^2=\sum w_i^2(Y_i-\hat m_i)^2$ and $\hat m$ is an unweighted side line on included observations. Clip the treatment interval to $[-1,1]$. Return the whole real line on rejected designs. For specificity require the unweighted side projection $H$ to have bounded maximum absolute row sum, $\max H_{ii}\le\epsilon_n$, and $\max |w_i|/\|w\|_2\le\epsilon_n$ for $\epsilon_n\downarrow0$ slowly. Fixed screen constants may sacrifice precision on some designs.
+
+To see uniform validity, remove the tangent line on each side. The remaining deterministic residual after projection is bounded by $(1+\|H\|_\infty)B_Yh^2/2$. Conditional fitted-noise error in each row has second moment at most $\sup\sigma_Y^2 H_{ii}$. Weighted mean squared fitted-noise error is consequently $o_P(\|w\|_2^2)$. The weighted average of squared true noises concentrates by truncation using $q>2$ and diffuse squared weights; the bounded deterministic residual has a vanishing centered cross term. Thus $\hat s_Y^2\ge s_Y^2-o_P(\|w\|_2^2)$ uniformly under common moment and variance constants. A conditional CLT for spending and a union bound finish the proof. This construction needs no lower bound on treatment variance or jump, nor a known numerical outcome variance cap. It permits gaps and can yield unbounded sets. It trades precision for robustness to rare counts. Choosing between procedures using observed take-up requires a separately justified selection rule.
+
+\paragraph{Shape.}
+For fixed weights and a positive semidefinite covariance estimate, extend $R$ to coefficients $(a,d)$ of $aY+dT$ using $b=D(|a|B_Y+|d|B_T)$ and the standard deviation seminorm. It is even, homogeneous and convex: implicit differentiation gives $r'=\tanh(tr)$ and $r''=(1-\tanh^2(tr))(r+tr')\ge0$. The perspective is increasing in both inputs. Strict rejection in an oriented direction is therefore an open convex cone $aJ_Y+dJ_T>R(a,d)$, together with its negative. Intersect with $(1,-c)$. Finite acceptance is closed and can be an interval, two rays, one ray, all real values or a limiting singleton; equality directions are included. For instance $|J_T|>R(0,1)$ rejects both tails and $|J_T|<R(0,1)$ accepts them. If $J_T\ne0$, $J_Y/J_T$ always belongs. If both estimates vanish every value belongs. With $J_T=0$ and zero treatment scale and bias, a nonzero outcome contrast exceeding its allowance gives the empty set. With positive treatment scale or bias the large tails in that case are accepted. Use the continuous radius at zero scale; never divide a singular estimate to define the test.
+
+For continuous $h(c)$ with nonsingular designs the acceptance inequality remains closed. It need not correspond to one fixed cone. If both tail windows converge to a common window with nonzero estimated first stage, continuity of $A(c)$ forces a root. More generally a sign crossing suffices; a strict tail acceptance condition also establishes nonemptiness. Tail equality needs inspection. Without such conditions neither connectedness nor nonemptiness follows in general. Indeed, if one window strictly accepts and another strictly rejects at a candidate, these inequalities persist in a neighborhood. A continuous window alternating between them there can generate multiple components. A finite-grid optimizer can switch discontinuously, even if the minimum radius is continuous; numerical inversion must check switches and tails. Returning $\R$ for an unusable fit is a conservative convention.
+
+\section{Two limiting experiments}
+On a fixed finite grid let $N_j/n\to\pi_j>0$, with fixed means, $\Var(Y\mid j)=n\omega_j^2$ and centered $q$th moment $O(n^{q/2})$. For fixed generating extension and finite $c$, the cell outcome mean has limiting variance $\omega_j^2/\pi_j$. Its Lyapunov ratio is $O(N_j^{1-q/2})$. Treatment noise vanishes and its covariance contribution is $O(n^{-1/2})$ in cell means by Cauchy--Schwarz. With aggregate limiting cell weights $W_j(h)$,
+\[
+ s_h^2(c)\longrightarrow\sum_j W_j(h)^2\omega_j^2/\pi_j .
+\]
+The centered contrasts are jointly asymptotically normal across fixed windows, since they are linear combinations of finitely many cell means. Within-cell sample variance divided by $n$ consistently estimates $\omega_j^2$ by truncation and the row moment bound; even though the outcome means themselves are noisy, centering the sample variance costs $o_P(n)$. Consequently (1) covers at least at nominal level at that fixed population sequence. Its optimal window generally balances two nonvanishing quantities. Over a compact full-rank window family, cell-weight continuity gives uniform convergence of the estimated criterion. Distance to the limiting argmin tends to zero; convergence to a specified window requires uniqueness or consistent selection among ties. Pilot splitting handles genuinely random ties. There is no universal shrinking-window or exact nominal-coverage conclusion. Infimal coverage over unrelated sequences requires common moment constants, cell-mass and scale control, stability and, for diverging $c$, renewed treatment-noise checks. The fixed-row result supplies none of these by itself.
+
+There are three distinct precision limits. Across a gap, two compatible extensions a distance $d$ apart force a set of diameter at least $d$ with probability at least $1-2\alpha$ under their common law. Even without a gap, consider interior constant side propensities with jumps $a/\sqrt n$ or $(a+\eta)/\sqrt n$, and a common spending jump $a/\sqrt n$. The two ratios differ by a fixed amount. The Bernoulli log likelihood has total expected divergence $O(\eta^2)$ by a Taylor expansion around the interior propensity; choosing fixed small $\eta$ prevents reliable discrimination. Uniform shrinking diameter is impossible. For a strong stage, adding a smooth right-side spending bump of height proportional to $h^2$ and width $h$ preserves a positive curvature bound and moves the ratio by order $h^2$. With unit Gaussian noise and positive bounded density its $n$-sample divergence is $O(nh^5)$. Taking $h$ proportional to $n^{-1/5}$ with a small constant gives the familiar $n^{-2/5}$ lower scale even with known denominator.
+
+In a regular continuous design take $|d_T|\ge\delta>0$, finite $\theta$, interior nonzero effective curvature and stable local variances. A local line has $D=O(h^2)$, $s\asymp(nh)^{-1/2}$ and the balanced window has order $n^{-1/5}$. For $c_n=\theta+u n^{-2/5}$, bounded $u$, the drift of $A(c_n)$ relative to zero is $-u n^{-2/5}d_T$ plus smoothing bias. In a common window
+\[
+ \hat\theta-\theta=(J_Y-\theta J_T)/d_T+
+ O_P\big((|J_Y-d_Y|+|\theta||J_T-d_T|)|J_T-d_T|\big)
+\]
+with constants depending on $\delta$. Both errors are $O_P(n^{-2/5})$. The remainder is negligible relative to the noise. A bias-aware delta interval uses the radius for the linearized contrast divided by $|d_T|$. If the two oracle criteria use the same bias envelope and limiting optimizing window, the drift, bias allowance and standardized centered errors agree to $o_P(1)$ at these candidates. Normal anti-concentration then gives an $o(1)$ difference in inclusion probabilities (uniform on compact $u$ under uniform stability). This is local equivalence, not a universal power ordering. If curvature vanishes, windows hit bounds or variances lack limits, use the actual standard-error scale and check the expansion anew. Feasible equivalence requires consistent ratio and denominator pilots, relative scale consistency and stable window selection; estimating different windows by noisy ratios can itself change rejection probabilities. When $J_T-d_T$ is comparable to $d_T$, division amplifies noise and a bounded symmetric interval misses the possibility of an unbounded set. Across a fixed gap extrapolation bias need not vanish even for a strong population stage. Linearization can then expand around the wrong denominator even with infinitely many observations per score.
+
+\section{Implementation, different windows and derivative targets}
+At repeated scores use the ordinary within-cell sample covariance matrix, aggregate weights divided by cell count for individual weights, and sum squared individual weights times conditional variance. With sparse cells, an alternative is a leave-out affine predictor from nearby same-side observations. For target $i$, use coefficients $l_{ij}$ reproducing constants and $X_i$, with $l_{ii}=0$. The outer product of $Z_i-\sum l_{ij}Z_j$, $Z=(Y,T)'$, divided by $1+\sum l_{ij}^2$, estimates the local covariance. Its expectation differs from $\Sigma_i$ by the weighted neighboring covariance differences and the squared interpolation error divided by the same factor. With Lipschitz covariance, shrinking neighbor radii and bounded coefficient norm $\sum |l_{ij}|$, these are $O(\text{radius})$ and $O(\text{radius}^4)$ respectively. Exact-score replicates require no radius. One neighbor at a different score fails affine reproduction and is unsafe for unrestricted slopes.
+
+Bounded fourth moments, sufficiently diffuse squared weights and controlled reuse of neighbors give consistency of the weighted sum: disjoint stencils have zero covariance and overlapping pairs contribute at most a constant times their weight products. Require the overlapping-pair sum divided by $(\sum w_i^2)^2$ to vanish. Uniform control over candidate windows (or independent pilot selection) is needed after selection; for a finite search a union bound suffices if the summed error probabilities vanish. For diverging $c$ or near-singular covariance, an absolute covariance error alone is inadequate. Check relative accuracy for $Y-cT$ or use the rectangle. Diagnostic quantities include $\max w_i^2/\sum w_i^2$, relative variance contribution, distinct ages, nearest distances and cell sizes. A count rule alone cannot ensure a CLT. Report sensitivities to $B_Y,B_T$ separately. Estimated polynomial curvatures have no automatic upper-confidence interpretation.
+
+With four response-by-side windows take signed weights $w_{Yi},w_{Ti}$ (zero outside each fit). The adjusted estimate has conditional variance
+\[
+ \sum_i(w_{Yi}^2\sigma_{Yi}^2+c^2w_{Ti}^2\sigma_{Ti}^2-2c w_{Yi}w_{Ti}\sigma_{YT,i}).
+\]
+Sum the four side Peano integrals with their respective bounds, multiplying treatment terms by $|c|$. Separate windows can reduce error on a dense or flatter side but change the covariance on shared observations. Minimize the resulting radius over an admissible four-dimensional set, or fix pilot windows; the same selection qualifications apply. Marginal standard errors alone do not determine precision.
+
+For derivative order $v\le p$, fit each side in the outward basis $1,u,\ldots,u^p$, taking $v!$ times coefficient $v$ and multiplying by $(-1)^v$ on the left to convert to score derivatives. Subtract the left derivative. At least $p+1$ distinct positively weighted scores per side make the Gram matrices invertible. Denote the resulting signed weights by $a_i$. Reproduction through degree $p$ cancels the Taylor polynomial exactly in the estimation error. Absolute continuity of derivative $p$ leaves the remainder kernel
+\[
+ K_s(r)=\frac1{p!}\sum_{i\in s}a_i(u_i-r)_+^p,\quad
+ D_p=\sum_s\int_0^{\max u_i}|K_s(r)|\,dr.
+\]
+For $p=0$ use $\ind\{u_i>r\}$. The sharp unrestricted smooth-class error is $BD_p$: integrate the remainder and choose derivative $p+1$ equal to $B\operatorname{sign}K_s$ on each side. Smooth approximations yield the supremum when classical derivatives are required. This integral, split at knots and polynomial roots, handles weights of either sign. A zero node contributes to reproduction and the derivative fit even though its remainder vanishes. Propensity range restrictions can lower the attainable error; exact sharpness then requires the constrained extension optimization of Sec.~1. For a nonzero treatment derivative jump invert (1) with derivative weights, corresponding kernels and covariances. The same conditional CLT, scale, selection and fallback principles apply with their design conditions rechecked; the generic continuous-design orders are $h^{p+1-v}$ and $(nh^{2v+1})^{-1/2}$. A slope ratio ($v=1$) is a ratio of changes in marginal responses. A causal marginal effect would require additional structural or smooth counterfactual derivative restrictions. The binary complier argument for levels does not prove it.
+
+\section{Individual retirement and household spending}
+The pooled 1993--2004 file has 16,556 ineligible and 13,450 eligible observations. I use log raw spending for each individual, equal row weights and years from formal eligibility. No wave, cluster or household identifier is available to check independence or reweight repeated households. The observed range is $-39$ to 49 years.
+\begin{center}\begin{tabular}{r rr r@{\qquad}r rr r}
+\toprule
+Age offset&Count&Mean log&Retired&Age offset&Count&Mean log&Retired\\\midrule
+$-1$&372&9.850&.250&1&527&9.782&.626\\
+$-2$&467&9.855&.152&2&501&9.763&.613\\
+$-3$&442&9.827&.158&3&550&9.772&.653\\
+$-4$&318&9.815&.135&4&500&9.752&.740\\
+$-5$&730&9.851&.045&5&611&9.745&.666\\
+$-6$&349&9.921&.063&6&523&9.714&.755\\\bottomrule
+\end{tabular}\end{center}
+Counts fluctuate considerably, with no observations at age offset zero. The nearest-pair contrasts are $-.068$ log point and $.376$ in share. Their quotient, about $-.18$, is descriptive: either side can trend over the missing interval.
+
+\begin{center}\small\begin{tabular}{lrrl}
+\toprule Method &Lower&Upper&Window in years\\\midrule
+Triangular inversion, quartic bounds&$-.629$&.082&5, 6 at endpoints\\
+Triangular inversion, quadratic bounds&$-.339$&.112&8, 9 at endpoints\\
+Delta, quartic bounds&$-.458$&.142&7\\
+Delta, quadratic bounds&$-.269$&.111&12\\
+Local quadratic bias correction, delta&$-.112$&.124&16 main, 24 auxiliary\\
+Common quartic plus eligibility, delta&$-.317$&$-.187$&all ages\\
+Separate lines, delta&$-.418$&$-.335$&all ages\\
+Optimized inversion, quartic bounds&$-.604$&.084&vector weights\\
+Optimized inversion, quadratic bounds&$-.344$&.106&vector weights\\
+Optimized delta, quartic bounds&$-.556$&.070&vector weights\\
+Optimized delta, quadratic bounds&$-.340$&.085&vector weights\\\bottomrule
+\end{tabular}\end{center}
+Entries are nominal 95\% sets in log-spending units per induced retirement. Bounds $(B_Y,B_T)$ are $(.004247,.008179)$ for quartics and $(.001733,.001515)$ for doubled quadratics. For these local integer windows $h$ the positive-weight support is $h-1$ distinct ages per side. Ordinary endpoints were refined numerically and checked over all projective directions $(\cos t,-\sin t)$. On each angle interval bound the change in a window radius by its half-width times $D(B_Y+B_T)+2\sqrt{\lambda_{\max}(V)}$, where $V$ is its jump covariance. Screen impossible minimizers and subdivide until every possible margin has the same sign or the interval has half-width below $10^{-8}$. Only neighborhoods of the four reported endpoints remain ambiguous, each narrower than $4\cdot10^{-8}$ in ratio units. At $h=5$ the largest individual squared-weight share is .00134, but one age accounts for .497 of all squared individual weights. Repetition improves sampling precision without filling the support gap. The optimized sets use a numerical scan through $|c|=100$; additional components beyond its resolution are unverified. The two global models divide the eligibility coefficients from separate response regressions and use the joint individual HC0 sandwich. The common quartic imposes identical slopes and higher coefficients across eligibility for each response. Both global models give much narrower negative intervals, conditional on strong functional-form assumptions. The supplied observations support a retirement-share increase and lower nearby average spending; they do not distinguish a small causal fall from zero under either local sensitivity specification.
+
+\section{Can a polynomial estimate a curvature bound?}
+Use 10,000 independent samples of 1,000 uniform scores per variance--signal cell. Reuse scores and standard normal shocks across cells for paired comparisons. On each side fit a quartic or quadratic with an intercept, maximize the absolute fitted second derivative over the sampled range (including interior stationary points), and take the larger side. Double only the quadratic result. Entries below are mean [first, third quartile], in derivative units.
+%CURV
+\begin{center}\small\begin{tabular}{rcccc}
+\toprule
+Noise var. & $x^2$, quartic & $x^2$, doubled & $x^2-x^4$, quartic & $x^2-x^4$, doubled\\
+\midrule
+0.0 & 2.0 [2.0,2.0] & 4.0 [4.0,4.0] & 10.0 [10.0,10.0] & 2.9 [2.9,3.0]\\
+0.1 & 10.8 [7.2,13.8] & 4.4 [4.0,4.8] & 16.0 [12.0,19.4] & 3.3 [2.9,3.7]\\
+0.2 & 15.1 [10.1,19.3] & 4.6 [4.0,5.2] & 19.4 [14.0,23.8] & 3.5 [2.9,4.0]\\
+0.3 & 18.4 [12.3,23.4] & 4.7 [4.0,5.5] & 22.2 [15.7,27.5] & 3.6 [2.9,4.3]\\
+0.4 & 21.2 [14.2,26.9] & 4.9 [4.0,5.7] & 24.6 [17.2,30.7] & 3.7 [2.9,4.5]\\
+0.5 & 23.7 [15.9,30.0] & 5.0 [4.0,5.9] & 26.8 [18.6,33.5] & 3.8 [2.9,4.7]\\
+0.6 & 25.9 [17.4,32.9] & 5.1 [4.0,6.1] & 28.8 [20.0,36.1] & 3.9 [2.9,4.9]\\
+0.7 & 28.0 [18.8,35.5] & 5.1 [4.0,6.2] & 30.7 [21.2,38.6] & 4.0 [2.9,5.1]\\
+0.8 & 29.9 [20.1,38.0] & 5.2 [4.0,6.4] & 32.5 [22.3,40.9] & 4.1 [2.9,5.2]\\
+0.9 & 31.7 [21.3,40.2] & 5.3 [4.0,6.5] & 34.2 [23.3,43.1] & 4.2 [2.9,5.4]\\
+1.0 & 33.4 [22.4,42.4] & 5.4 [4.0,6.7] & 35.8 [24.4,45.2] & 4.3 [2.9,5.5]\\
+\bottomrule\end{tabular}\end{center}
+%ENDCURV
+The true maxima on $[-1,1]$ are 2 and 10. The quartic population projection is exact for both signals. For $x^2$ the quadratic population calibration is 4. For the other signal the coefficient of $x^2$ in the quadratic projection of $x^4$ on $[0,1]$ is $12/7$: solving the Gram system with entries $1/(j+k+1)$ and right side $1/(j+5)$ gives $(3/35,-32/35,12/7)$. The projected quadratic coefficient of $x^2-x^4$ is $-5/7$, giving a doubled curvature of $20/7$. Reflection gives the same magnitude on the left. The quadratic explains $17/21$ of the variation of the second signal: integrated squared error is $16/11025$ and signal variance $4/525$. Adding noise variance $v$ changes population response $R^2$ to explained signal variance divided by signal variance plus $v$. Good level fit can coexist with poor curvature fit. Even noiseless random designs yield variable projections for the misspecified quadratic and random endpoints for the quartic. Sampling noise greatly inflates the high-degree derivative maximum. Doubling the quadratic often misses substantial localized curvature; inflation of the quartic mean supplies no lower-tail guarantee. Monte Carlo standard errors of the means, computed as the draw standard deviation divided by 100, range from numerical zero to .152. The reported quartiles describe dispersion across samples.
+
+\section{Calibrated spending and retirement populations}
+For each response fit two quadratic B-splines by individual least squares, one on each side in outward distance. End knots are 0 and 30 with multiplicity three. Interior knots are 10 and 20 in fit 1, and 5 and 15 in fits 2 and 3. Constrain the last two coefficients equal for a flat continuation. On the left impose nonincreasing propensity coefficients ending at zero, and on the right nondecreasing coefficients ending at one, within $[0,1]$. These sufficient monotonicity constraints are a choice of fitting space. For fit 3 impose left/right spending intercepts 10.02/10.00 and retirement intercepts .35/.40. These values define a weak-stage comparison; they are investigator choices. Piecewise second derivatives have bounded essential suprema, with continuous first derivatives at the joins. The Peano argument applies even where a classical second derivative is undefined.
+\begin{center}\begin{tabular}{rrrrr}
+\toprule Fit & $d_Y$ & $d_T$ & $B_Y$ & $B_T$\\\midrule
+1& .001044&.323059&.002235&.005078\\
+2&$-.103464$&.233315&.011747&.015836\\
+3&$-.020000$&.050000&.025690&.023941\\\bottomrule
+\end{tabular}\end{center}
+Any spending row can be paired with any retirement row; divide the two displayed jumps for the generating effect. The weakest stage need not correspond to the largest absolute effect. Changing one curve fixes the other but can change the effect, curvature, take-up variance and relative bias simultaneously. Moving knots or fixing intercepts refits other coefficients.
+
+Draw 30,006 original ages with replacement per replication, then retain ages (E), add independent $U[0,1]$ (J), or round outward distance to the nearest $1+kd$ with $d=3,6$ (R3,R6), breaking halfway ties outward and preserving eligibility. Evaluate both spline means at the resulting score. Draw Bernoulli retirement and Gaussian log spending independently conditional on original and transformed scores. Gaussian variance is the within-original-age spending variance in the log data. On rounding, the conditional spending distribution can be a scale mixture. This choice preserves original-age noise but discards conditional residual association between the responses. Hold curve extensions and their jumps fixed across laws. Jitter changes each side's leverage and effective sample density and leaves a right gap $(0,1)$. Rounding changes cell mixtures, distances to subsequent nodes and attainable windows. These contrasts do not isolate continuity, curvature or instrument strength one at a time. The jittered conditional variance can also jump at integer ages.
+
+Two alternative calibrations illustrate which features matter. Fixing fit 3 intercepts at the nearest observed cell means would give jumps $-.06766$ and $.37619$, hence a same-fit effect of $-.180$ instead of $-.400$ with a .050 stage. Jointly changing those intercepts changes the extrapolated curves as well. Also, the within-cell spending--retirement covariances at $-1,+1$ are $-.0467,-.0562$ (correlations $-.202,-.226$). One can keep Gaussian spending $m_Y+\sigma E$ and Bernoulli probability $p$ but take retirement when $\lambda E+\sqrt{1-\lambda^2}U\le\Phi^{-1}(p)$, with independent standard normals $E,U$. The covariance becomes $-\lambda\sigma\phi(\Phi^{-1}(p))$ by integrating a truncated normal. Negative covariance lowers the variance of $Y-cT$ for negative $c$, holding the marginals fixed. Thus the independent generator cannot determine power under every joint law matching the two fitted curves.
+
+\paragraph{Local comparisons.}
+Use triangular weights at integer windows from the first integer strictly above the third closest distinct distance on both sides through one above the rounded-up maximum distance. At generating $c$ optimize (1). For delta, at each candidate window plug $a_h=J_Y/J_T$ into $R_h(a_h)/|J_T|$, select the smallest minimizing window, and center there. Compare true derivative bounds (P), half (H), double (D), and in-sample quartic (Q) and doubled-quadratic (S) pilots. For the three other variants estimate the signed leading bias by applying the line weights to separate global quadratic terms. Minimize estimated squared bias plus variance for $Y-cT$ (I), or its delta counterpart at $a_h$ divided by $J_T^2$ (L). Use an ordinary normal interval ignoring bias (M), shrink this window by $n^{-1/20}$ (U), or remove estimated bias using separate local quadratic coefficients at $1.5h$ (C). For C subtract each line's second moment times its side's quadratic coefficient and use the covariance of the resulting joint linear weights. This corrects exact quadratics, with no guarantee of removing all allowed curvature. In the application the same corrected weights yield jumps .00237 and .41551, versus $-.04474$ and .44630 before correction. Dividing the corrected jumps gives .00570. A one-step subtraction $(J_Y/J_T)-(\hat b_Y-(J_Y/J_T)\hat b_T)/J_T$ gives $-.00161$ at the same windows. The centers agree to first order only when the denominator correction is relatively small.
+
+After selection and after shrinking, if a main or auxiliary window lacks respectively three or four distinct positive-weight nodes on either side, replace it by the next integer strictly above the larger side's required order statistic. Strict inequality matters for the triangular kernel. Verify both sides again for the final windows. In a regular continuous design shrinking an $n^{-1/5}$ window this way gives $n^{-1/4}$ and $nh^5\to0$, making second-order bias small relative to noise. With missing scores the support floor prevents that argument. The ordinary runs use within-cell covariance at ties; for jittered singleton scores use successive same-side differences divided by $\sqrt2$, with the last observation paired backward. Such differences have small mean contamination in these bounded-slope calibrated populations. Sec.~4 gives an affine-reproducing alternative for unrestricted slopes. Singleton cells on a discrete law contribute zero empirical within-cell variance in this computation. Consequently high leverage or rare counts can compromise plug-in inference.
+
+%SIMSUMMARY
+Across 256 replications per population, equally weighting the 36 populations, P coverage averages 0.984 for inversion and 0.891 for delta. With S the corresponding figures are 0.630 and 0.581. The largest Monte Carlo SE for a reported mean main window is 0.70 years. Actual ranges below pool replications, methods and curve pairs; auxiliary counts refer only to corrected fits.
+\begin{center}\small\begin{tabular}{lrrrrrr}
+\toprule
+Law & Main $h$ & Auxiliary & Main left & Main right & Aux. left & Aux. right\\
+\midrule
+E & 4.00--50.0 & 18.0--75.0 & 3--39 & 3--49 & 17--39 & 17--49\\
+J & 2.00--51.0 & 18.0--76.5 & 758--16719 & 476--13629 & 9947--16787 & 8932--13633\\
+R3 & 7.17--50.0 & 18.0--75.0 & 3--14 & 3--17 & 6--14 & 6--17\\
+R6 & 13.14--50.0 & 21.0--75.0 & 3--7 & 3--9 & 4--7 & 4--9\\
+\bottomrule\end{tabular}\end{center}
+%ENDSIMSUMMARY
+For each law and curve pair the appendix reports inclusion at the generating value and the average main window there for I, or the ratio estimation window for L. Window histograms in the numeric output record actual main and auxiliary windows and distinct support counts on both sides. For pair (2,3) the generating effect is $-2.069$. On E, I--P includes it in 243 of 256 draws at a four-year mean window; L--P includes it in zero at a mean of 8.7 years. On R6 both use 14 years, yet the counts are 256 and 90. A different window alone cannot explain that discrepancy. Averaged over populations, ignoring bias at the MSE window gives .425 for I and .272 for L; shrinking gives .512 and .456, and quadratic correction gives .478 and .425. A narrow set or low inclusion of a false effect is informative only in conjunction with coverage of the true value.
+
+%POWER
+For J with fits (1,1), the following are inclusion counts out of 256. The first block is I and the second L. Both use the same candidates; the first data column is the common reference.
+\begin{center}\scriptsize\begin{tabular}{r|rrrrrrrr|rrrrrrrr}
+\toprule
+$c$ & P & H & D & Q & S & M & U & C & P & H & D & Q & S & M & U & C\\
+\midrule
+-0.397 & 38 & 10 & 109 & 139 & 9 & 0 & 0 & 0 & 14 & 2 & 46 & 92 & 2 & 0 & 0 & 0\\
+-0.297 & 122 & 63 & 168 & 184 & 67 & 6 & 30 & 0 & 83 & 44 & 125 & 170 & 59 & 6 & 25 & 0\\
+-0.197 & 193 & 172 & 215 & 221 & 177 & 129 & 153 & 67 & 204 & 172 & 222 & 229 & 184 & 144 & 142 & 50\\
+-0.097 & 240 & 241 & 242 & 246 & 239 & 234 & 225 & 202 & 253 & 254 & 249 & 250 & 252 & 222 & 226 & 195\\
+0.003 & 247 & 236 & 251 & 253 & 243 & 158 & 232 & 240 & 255 & 247 & 256 & 255 & 246 & 83 & 220 & 235\\
+0.103 & 205 & 133 & 233 & 247 & 163 & 41 & 159 & 176 & 209 & 112 & 244 & 251 & 144 & 10 & 112 & 129\\
+0.203 & 125 & 56 & 179 & 203 & 67 & 0 & 78 & 79 & 68 & 2 & 163 & 207 & 32 & 0 & 31 & 38\\
+0.303 & 51 & 13 & 119 & 152 & 17 & 0 & 25 & 26 & 11 & 0 & 55 & 128 & 0 & 0 & 5 & 4\\
+0.403 & 18 & 0 & 67 & 108 & 3 & 0 & 6 & 3 & 0 & 0 & 17 & 54 & 0 & 0 & 0 & 0\\
+\bottomrule\end{tabular}\end{center}
+%ENDPOWER
+The same I--P reference is used in all four comparisons: I with other curvature bounds, L with curvature bounds, and I and L with the three alternative bias treatments. Shared random draws make comparisons paired. At truth I--P includes 247/256 and L--P 255/256. At truth plus .2 their counts are 125 and 68, while at truth minus .2 they are 193 and 204. Neither dominates across directions. At truth plus .2 both M procedures have zero inclusions, but their truth counts are only 158 and 83. Differences away from the center combine size distortion with discrimination. This population is continuous in the sense of having no atoms, but is outside the two-sided positive-density strong-stage theorem.
+
+\section{Choosing the weight vector}
+Let $W$ denote signed weights on distinct scores, constrained to reproduce a right-minus-left intercept contrast and annihilate both side slopes. For a candidate $c$ minimize
+\[
+ \sum_j W_j^2\sigma_j^2(c)/N_j
+   +(B_Y+|c|B_T)^2 D(W)^2 .
+\]
+This is worst-case conditional MSE over the unrestricted curvature envelope. It is an upper-risk objective if probability restrictions tighten the bias. $D(W)$ is the integral of the absolute piecewise-linear hinge sum on each side; outside the local-line family one cannot simply use a signed second moment. Convexity follows from the norm and positive quadratic variance. Strictly positive variances ensure a unique minimizer. Since the triangular family is feasible, the minimized envelope MSE cannot increase; coverage, interval length and power do not inherit this ordering. Use the optimized weights in (1). For delta choose weights for a preliminary ratio from global separate lines, recompute the ratio and scale with these weights, and use the corresponding delta radius. That preliminary ratio can be inconsistent in a gap.
+
+For the large distinct-score problem the solver introduces an epigraph $t$ for the bias, adds planes $t\ge (B_Y+|c|B_T)g'W$, where $g_j=\int_0^{u_j}(u_j-r)\operatorname{sign}K_s(r)dr$, and minimizes variance plus $t^2$ under these planes. The integrals are exact up to floating-point arithmetic, splitting segments at zero crossings. A feasible dual value bounds the minimum below; the best actual MSE bounds it above. Stop at relative gap .001 or an iteration cap, retaining the best feasible vector. On small grids without zero use the kernel heights at interior nodes as variables: second differences in outward slopes give the weights. Smooth the absolute value at subinterval midpoints, use damped Newton steps and evaluate the exact bias at each proposed solution. Midpoint sign coefficients in $[-1,1]$ yield valid lower planes since each kernel segment is affine. Tighten the smoothing and quadrature until the primal--dual gap criterion or numerical budget is reached. The small-grid algorithm uses the same bias objective and variance criterion. The estimated per-person objective variance has a numerical floor $10^{-8}$; inference uses the reported covariance. Jittered optimized fits pool covariance estimates within the original integer-age strata recoverable from the jittered score. This differs from the ordinary difference estimator. Model and pilot uncertainty apply to optimized weights too. Feasible coverage requires control of the standardized centered estimator at the selected vector, for example via pilot splitting or asymptotic equivalence to oracle weights. Minimizing an empirical quadratic form alone gives no such theorem.
+%OPTSUMMARY
+The optimized grid completed 16 replications per population. Average P coverage is 0.969 for inversion and 0.936 for delta. The maximum recorded relative optimization gap in that grid is 0.0010; coverage refers to the implemented vectors. The application endpoint searches have maximum recorded gaps below .001. In pair (2,3) on R6 optimized I--P covers in 16/16 draws and optimized L--P in 1/16. With S both cover in 0/16. These small counts can reveal a large failure but cannot resolve a few points of coverage difference.
+%ENDOPTSUMMARY
+
+\paragraph{Reproducibility and outstanding components.}
+Run \texttt{python3 analysis.py} with NumPy in the supplied directory. The program reads \texttt{inputs/input-001.csv}; the variable interpretation is from \texttt{inputs/input-002.txt}. It writes \texttt{results.json}, including spline coefficients, all observed-age summaries and unrounded simulation arrays. Modes \texttt{base}, \texttt{sim}, \texttt{optapp}, \texttt{optsim} run components; run base first in a fresh directory. Environment variables \texttt{REPS} and \texttt{OPT\_REPS} set the two calibrated replication budgets. Replications are independent within a cell and paired across several cells. For $k$ inclusions in $m$ draws use $\hat p=k/m$ and Monte Carlo SE $\sqrt{\hat p(1-\hat p)/m}$; even $k=m$ leaves one-sided 95\% lower binomial limit $.05^{1/m}$. Table precision does not represent extra independent replications. The requested 50,000-draw grids are incomplete. Differences below simulation uncertainty, historical calibration details, causal validity in the actual survey and the true derivative bounds remain open. The design, estimand, window repairs and nonidentification arguments require no historical benchmark.
+\appendix
+\section{Calibrated operating characteristics}
+%GRIDS
+The curve pair lists spending first. Each ordinary entry gives the inclusion count out of 256 followed by mean main window in years. Optimized entries give inclusion counts out of 16. To obtain coverage divide by the corresponding replication count. At .95 the Monte Carlo SEs are 0.014 and 0.054, respectively.
+\subsection*{Empirical ages}
+\begin{center}\scriptsize\begin{tabular}{llrrrrrrrr}
+\toprule
+Pair & Fit & P & H & D & Q & S & M & U & C\\
+\midrule
+11 & I & 244/8.0 & 232/11.0 & 252/6.0 & 253/5.5 & 237/10.0 & 145/13.4 & 232/8.0 & 240/13.4\\
+11 & L & 255/8.9 & 245/11.7 & 256/6.7 & 256/5.7 & 242/11.3 & 70/16.3 & 214/9.8 & 231/16.3\\
+12 & I & 245/8.0 & 233/10.9 & 252/6.0 & 253/5.5 & 237/10.0 & 143/13.4 & 232/8.0 & 241/13.4\\
+12 & L & 256/9.4 & 254/10.9 & 256/7.8 & 256/6.7 & 241/11.4 & 74/16.0 & 215/9.5 & 228/16.0\\
+13 & I & 246/8.0 & 232/10.0 & 252/6.0 & 253/5.5 & 230/10.0 & 122/13.3 & 227/8.0 & 239/13.3\\
+13 & L & 256/10.4 & 256/11.5 & 256/9.5 & 256/8.9 & 236/12.8 & 34/18.2 & 178/10.9 & 206/18.2\\
+21 & I & 251/5.0 & 231/6.0 & 254/4.0 & 249/5.1 & 84/9.5 & 3/16.9 & 28/10.1 & 0/16.9\\
+21 & L & 246/5.0 & 222/6.3 & 254/4.2 & 228/5.8 & 22/12.4 & 7/17.6 & 13/10.5 & 0/17.6\\
+22 & I & 244/4.0 & 234/5.0 & 255/4.0 & 236/5.0 & 5/9.2 & 0/20.5 & 0/12.2 & 0/20.5\\
+22 & L & 229/5.8 & 154/7.5 & 253/4.8 & 182/7.0 & 0/12.2 & 1/17.5 & 0/10.5 & 0/17.5\\
+23 & I & 243/4.0 & 212/4.2 & 256/4.0 & 185/5.0 & 0/8.6 & 0/14.5 & 0/8.7 & 0/14.5\\
+23 & L & 0/8.7 & 0/10.0 & 45/7.9 & 0/9.4 & 0/13.6 & 0/21.6 & 0/12.9 & 0/21.6\\
+31 & I & 254/4.0 & 252/5.0 & 256/4.0 & 250/4.9 & 228/10.5 & 217/14.5 & 224/8.6 & 103/14.5\\
+31 & L & 256/4.2 & 253/4.9 & 256/4.0 & 254/5.3 & 246/12.8 & 198/17.3 & 216/10.3 & 112/17.3\\
+32 & I & 254/4.0 & 253/5.0 & 256/4.0 & 250/4.9 & 216/10.4 & 200/14.7 & 208/8.8 & 60/14.7\\
+32 & L & 256/4.6 & 255/5.6 & 256/4.2 & 255/6.0 & 234/12.4 & 189/17.1 & 196/10.2 & 65/17.1\\
+33 & I & 255/4.0 & 246/4.0 & 256/4.0 & 243/4.6 & 20/9.4 & 3/20.8 & 0/12.4 & 1/20.8\\
+33 & L & 256/6.8 & 254/7.9 & 256/6.0 & 235/8.3 & 0/13.9 & 7/21.0 & 1/12.5 & 2/21.0\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{l|rrrrr|rrrrr}
+\toprule
+Pair & IP & IH & ID & IQ & IS & LP & LH & LD & LQ & LS\\
+\midrule
+11 & 15 & 14 & 15 & 16 & 14 & 15 & 15 & 16 & 16 & 15\\
+12 & 15 & 14 & 15 & 16 & 14 & 16 & 15 & 16 & 16 & 14\\
+13 & 15 & 14 & 16 & 16 & 14 & 16 & 16 & 16 & 16 & 14\\
+21 & 16 & 15 & 16 & 15 & 4 & 16 & 15 & 16 & 15 & 3\\
+22 & 16 & 15 & 16 & 15 & 1 & 16 & 15 & 15 & 15 & 1\\
+23 & 16 & 15 & 16 & 14 & 0 & 11 & 8 & 11 & 9 & 0\\
+31 & 16 & 16 & 16 & 16 & 13 & 16 & 16 & 16 & 16 & 14\\
+32 & 16 & 16 & 16 & 15 & 12 & 16 & 16 & 16 & 16 & 12\\
+33 & 16 & 16 & 16 & 15 & 2 & 16 & 16 & 16 & 16 & 1\\
+\bottomrule\end{tabular}\end{center}
+\clearpage
+\subsection*{Jittered ages}
+\begin{center}\scriptsize\begin{tabular}{llrrrrrrrr}
+\toprule
+Pair & Fit & P & H & D & Q & S & M & U & C\\
+\midrule
+11 & I & 247/8.0 & 236/10.9 & 251/6.2 & 253/5.3 & 243/9.4 & 158/13.2 & 232/7.9 & 240/13.2\\
+11 & L & 255/8.9 & 247/11.7 & 256/6.7 & 255/5.6 & 246/10.6 & 83/15.9 & 220/9.5 & 235/15.9\\
+12 & I & 247/8.0 & 237/10.7 & 251/6.1 & 253/5.3 & 241/9.4 & 154/13.2 & 233/7.9 & 241/13.2\\
+12 & L & 256/9.3 & 254/10.9 & 256/7.8 & 256/6.4 & 245/10.9 & 96/15.5 & 220/9.3 & 234/15.5\\
+13 & I & 247/7.9 & 233/10.0 & 252/6.0 & 253/5.3 & 238/9.3 & 131/13.1 & 230/7.9 & 239/13.1\\
+13 & L & 256/10.4 & 256/11.5 & 256/9.4 & 256/8.5 & 244/12.3 & 49/17.3 & 197/10.3 & 214/17.3\\
+21 & I & 250/4.6 & 241/6.0 & 255/4.0 & 249/4.8 & 151/9.1 & 6/16.7 & 66/10.0 & 0/16.7\\
+21 & L & 249/4.9 & 231/6.2 & 254/4.0 & 240/5.4 & 70/11.8 & 9/17.2 & 50/10.3 & 2/17.2\\
+22 & I & 249/4.0 & 234/5.0 & 255/3.7 & 242/4.6 & 42/8.9 & 0/20.8 & 0/12.4 & 0/20.8\\
+22 & L & 241/5.7 & 186/7.3 & 252/4.3 & 216/6.3 & 2/11.7 & 1/17.4 & 0/10.4 & 0/17.4\\
+23 & I & 247/4.0 & 205/4.1 & 255/3.0 & 195/4.3 & 0/8.1 & 0/14.2 & 0/8.5 & 0/14.2\\
+23 & L & 0/8.3 & 0/9.8 & 62/6.7 & 0/8.8 & 0/13.1 & 0/21.4 & 0/12.8 & 0/21.4\\
+31 & I & 255/4.0 & 249/4.5 & 256/3.0 & 252/4.2 & 221/10.8 & 128/15.1 & 201/9.0 & 239/15.1\\
+31 & L & 256/3.9 & 254/4.8 & 256/3.2 & 255/4.5 & 240/12.1 & 62/19.9 & 171/11.9 & 195/19.9\\
+32 & I & 256/4.0 & 250/4.3 & 256/3.0 & 250/4.2 & 241/10.6 & 157/15.5 & 219/9.2 & 231/15.5\\
+32 & L & 256/4.1 & 256/5.4 & 256/3.4 & 256/5.0 & 249/12.0 & 80/22.7 & 174/13.6 & 165/22.7\\
+33 & I & 256/3.8 & 251/4.0 & 256/3.0 & 251/4.1 & 187/9.3 & 78/25.8 & 22/15.4 & 43/25.8\\
+33 & L & 256/6.0 & 256/7.6 & 256/4.7 & 256/7.1 & 84/13.3 & 113/29.2 & 39/17.4 & 60/29.2\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{l|rrrrr|rrrrr}
+\toprule
+Pair & IP & IH & ID & IQ & IS & LP & LH & LD & LQ & LS\\
+\midrule
+11 & 15 & 15 & 15 & 16 & 15 & 15 & 15 & 16 & 16 & 15\\
+12 & 15 & 15 & 15 & 16 & 15 & 16 & 15 & 16 & 16 & 15\\
+13 & 15 & 15 & 15 & 16 & 14 & 16 & 16 & 16 & 16 & 15\\
+21 & 16 & 16 & 15 & 16 & 9 & 16 & 15 & 15 & 15 & 9\\
+22 & 15 & 16 & 15 & 16 & 5 & 15 & 14 & 15 & 14 & 2\\
+23 & 15 & 14 & 16 & 15 & 0 & 12 & 7 & 13 & 10 & 0\\
+31 & 16 & 16 & 16 & 16 & 13 & 16 & 16 & 16 & 16 & 13\\
+32 & 16 & 16 & 16 & 16 & 14 & 16 & 16 & 16 & 16 & 14\\
+33 & 15 & 16 & 16 & 16 & 14 & 16 & 16 & 16 & 16 & 14\\
+\bottomrule\end{tabular}\end{center}
+\clearpage
+\subsection*{Three-year grid}
+\begin{center}\scriptsize\begin{tabular}{llrrrrrrrr}
+\toprule
+Pair & Fit & P & H & D & Q & S & M & U & C\\
+\midrule
+11 & I & 247/8.0 & 235/11.0 & 255/8.0 & 256/8.0 & 241/10.0 & 164/13.5 & 233/8.0 & 243/13.5\\
+11 & L & 254/8.8 & 247/11.7 & 256/8.0 & 256/8.0 & 246/11.0 & 97/16.4 & 223/9.8 & 232/16.4\\
+12 & I & 247/8.0 & 237/11.0 & 255/8.0 & 256/8.0 & 241/10.0 & 164/13.5 & 233/8.0 & 243/13.5\\
+12 & L & 256/9.8 & 252/11.2 & 256/8.8 & 256/8.1 & 248/11.7 & 96/16.3 & 220/9.7 & 234/16.3\\
+13 & I & 248/8.0 & 236/10.0 & 255/8.0 & 256/8.0 & 237/9.9 & 150/13.4 & 229/8.0 & 239/13.4\\
+13 & L & 256/11.0 & 256/12.5 & 256/10.3 & 256/9.8 & 244/13.2 & 35/19.4 & 174/11.6 & 193/19.4\\
+21 & I & 256/8.0 & 236/8.0 & 256/8.0 & 249/8.0 & 119/9.7 & 6/17.5 & 49/10.5 & 0/17.5\\
+21 & L & 256/8.0 & 231/8.0 & 256/8.0 & 236/8.0 & 40/12.4 & 14/18.3 & 26/10.9 & 3/18.3\\
+22 & I & 256/8.0 & 231/8.0 & 256/8.0 & 235/8.0 & 31/9.3 & 1/22.2 & 0/13.3 & 0/22.2\\
+22 & L & 245/8.0 & 170/8.3 & 256/8.0 & 201/8.2 & 0/12.8 & 1/19.2 & 0/11.5 & 0/19.2\\
+23 & I & 256/8.0 & 94/8.0 & 256/8.0 & 64/8.0 & 0/8.1 & 0/14.0 & 0/8.3 & 0/14.0\\
+23 & L & 0/10.1 & 0/10.7 & 88/9.8 & 0/10.3 & 0/14.4 & 0/26.4 & 0/15.8 & 0/26.4\\
+31 & I & 256/8.0 & 256/8.0 & 256/8.0 & 256/8.0 & 239/10.5 & 229/14.7 & 231/8.8 & 123/14.7\\
+31 & L & 256/8.0 & 256/8.0 & 256/8.0 & 256/8.0 & 243/12.4 & 193/17.9 & 230/10.7 & 135/17.9\\
+32 & I & 256/8.0 & 256/8.0 & 256/8.0 & 256/8.0 & 229/10.3 & 216/15.1 & 221/9.0 & 87/15.1\\
+32 & L & 256/8.0 & 256/8.0 & 256/8.0 & 256/8.0 & 236/12.9 & 178/18.6 & 209/11.1 & 98/18.6\\
+33 & I & 256/8.0 & 256/8.0 & 256/8.0 & 251/8.0 & 75/9.3 & 13/23.4 & 1/14.0 & 4/23.4\\
+33 & L & 256/8.8 & 256/9.4 & 256/8.5 & 252/9.3 & 4/14.3 & 25/25.0 & 3/14.9 & 6/25.0\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{l|rrrrr|rrrrr}
+\toprule
+Pair & IP & IH & ID & IQ & IS & LP & LH & LD & LQ & LS\\
+\midrule
+11 & 15 & 14 & 15 & 15 & 14 & 15 & 15 & 15 & 15 & 15\\
+12 & 15 & 14 & 15 & 15 & 14 & 15 & 15 & 16 & 15 & 15\\
+13 & 15 & 14 & 15 & 15 & 14 & 16 & 15 & 16 & 16 & 14\\
+21 & 16 & 16 & 16 & 16 & 5 & 16 & 15 & 16 & 15 & 4\\
+22 & 16 & 14 & 16 & 14 & 2 & 16 & 13 & 16 & 13 & 2\\
+23 & 16 & 12 & 16 & 12 & 0 & 9 & 3 & 11 & 3 & 0\\
+31 & 16 & 16 & 16 & 16 & 14 & 16 & 16 & 16 & 16 & 14\\
+32 & 16 & 16 & 16 & 16 & 13 & 16 & 16 & 16 & 16 & 13\\
+33 & 16 & 16 & 16 & 16 & 2 & 16 & 16 & 16 & 16 & 2\\
+\bottomrule\end{tabular}\end{center}
+\clearpage
+\subsection*{Six-year grid}
+\begin{center}\scriptsize\begin{tabular}{llrrrrrrrr}
+\toprule
+Pair & Fit & P & H & D & Q & S & M & U & C\\
+\midrule
+11 & I & 252/14.0 & 223/14.0 & 256/14.0 & 256/14.0 & 228/14.0 & 165/14.1 & 170/14.0 & 242/14.1\\
+11 & L & 256/14.0 & 241/14.0 & 256/14.0 & 256/14.0 & 236/14.0 & 81/18.4 & 171/14.0 & 229/18.4\\
+12 & I & 253/14.0 & 225/14.0 & 256/14.0 & 256/14.0 & 227/14.0 & 165/14.1 & 170/14.0 & 242/14.1\\
+12 & L & 256/14.1 & 256/14.1 & 256/14.0 & 256/14.0 & 240/14.0 & 75/19.3 & 168/14.3 & 216/19.3\\
+13 & I & 255/14.0 & 226/14.0 & 256/14.0 & 256/14.0 & 219/14.0 & 149/14.1 & 150/14.0 & 243/14.1\\
+13 & L & 256/14.1 & 256/14.1 & 256/14.1 & 256/14.0 & 237/14.4 & 28/32.9 & 91/20.1 & 85/32.9\\
+21 & I & 256/14.0 & 256/14.0 & 256/14.0 & 256/14.0 & 172/14.0 & 103/21.5 & 73/14.3 & 41/21.5\\
+21 & L & 256/14.0 & 256/14.0 & 256/14.0 & 256/14.0 & 143/14.0 & 126/25.3 & 80/16.0 & 78/25.3\\
+22 & I & 256/14.0 & 256/14.0 & 256/14.0 & 256/14.0 & 61/14.0 & 107/35.4 & 38/21.2 & 67/35.4\\
+22 & L & 256/14.0 & 256/14.0 & 256/14.0 & 255/14.0 & 35/14.0 & 110/36.0 & 44/21.8 & 72/36.0\\
+23 & I & 256/14.0 & 256/14.0 & 256/14.0 & 232/14.0 & 0/14.0 & 0/14.0 & 0/14.0 & 0/14.0\\
+23 & L & 90/14.0 & 0/14.0 & 256/14.0 & 1/14.0 & 0/16.8 & 0/47.4 & 0/28.3 & 0/47.4\\
+31 & I & 256/14.0 & 256/14.0 & 256/14.0 & 256/14.0 & 255/14.0 & 226/16.1 & 243/14.0 & 192/16.1\\
+31 & L & 256/14.0 & 256/14.0 & 256/14.0 & 256/14.0 & 256/14.0 & 115/23.5 & 218/15.4 & 145/23.5\\
+32 & I & 256/14.0 & 256/14.0 & 256/14.0 & 256/14.0 & 256/14.0 & 225/16.9 & 240/14.0 & 172/16.9\\
+32 & L & 256/14.0 & 256/14.0 & 256/14.0 & 256/14.0 & 256/14.0 & 56/31.3 & 140/19.3 & 82/31.3\\
+33 & I & 256/14.0 & 256/14.0 & 256/14.0 & 256/14.0 & 159/14.0 & 185/39.0 & 83/23.3 & 148/39.0\\
+33 & L & 256/14.0 & 256/14.0 & 256/14.0 & 256/14.0 & 93/14.4 & 205/42.8 & 106/25.6 & 157/42.8\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{l|rrrrr|rrrrr}
+\toprule
+Pair & IP & IH & ID & IQ & IS & LP & LH & LD & LQ & LS\\
+\midrule
+11 & 14 & 14 & 16 & 16 & 14 & 15 & 14 & 16 & 16 & 14\\
+12 & 14 & 14 & 16 & 16 & 14 & 16 & 14 & 16 & 16 & 14\\
+13 & 14 & 14 & 16 & 16 & 14 & 16 & 16 & 16 & 16 & 14\\
+21 & 16 & 16 & 16 & 16 & 6 & 16 & 15 & 16 & 14 & 6\\
+22 & 16 & 14 & 16 & 12 & 3 & 16 & 9 & 16 & 9 & 3\\
+23 & 16 & 5 & 16 & 3 & 0 & 1 & 0 & 8 & 0 & 0\\
+31 & 16 & 16 & 16 & 16 & 16 & 16 & 16 & 16 & 16 & 16\\
+32 & 16 & 16 & 16 & 16 & 15 & 16 & 16 & 16 & 16 & 15\\
+33 & 16 & 16 & 16 & 16 & 6 & 16 & 16 & 16 & 12 & 5\\
+\bottomrule\end{tabular}\end{center}
+%ENDGRIDS
+\end{document}
