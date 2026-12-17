@@ -1,3 +1,4 @@
+import csv
 import gzip
 import io
 import json
@@ -127,7 +128,7 @@ class SourceInventoryTests(unittest.TestCase):
                'provider_oa_location_count': 1, 'open_access_lead': 'licensed_pdf_route', 'crossref_reports_tdm_endpoint': False,
                'crossref_fulltext_link_count': 1, 'licensed_pdf_locations': [{'url': 'https://example.org/PDF'}],
                'case_disposition': {'status': 'nominated', 'case_id': 'private_case'},
-               'sources': [{'file': '/private/home/document.pdf'}],
+               'sources': [{'file': '/private/home/document.pdf'}], 'crossref_endpoint_uris': [('crossref_tdm', 'https://example.org/tdm')],
                'acquisition_attempts': [{'sha256': 'f' * 64, 'status': 'downloaded-unread'}]}
         summary = {'source_status_counts': {'source_verified': 1}, 'attempt_outcomes': {'downloaded-unread': 1},
                    'queue_downloaded_bytes': 42, 'queue_downloaded_urls': 1, 'eligible_location_outcomes': {'pdf_acquired': 1},
@@ -137,6 +138,7 @@ class SourceInventoryTests(unittest.TestCase):
             reconcile.public_snapshot(out, [row], summary, {}, {})
             raw = gzip.decompress((out / 'source-status.tsv.gz').read_bytes()).decode()
             self.assertEqual(len(raw.splitlines()), 2)
+            self.assertEqual(list(csv.DictReader(io.StringIO(raw), delimiter='\t'))[0]['acquisition_status'], 'pdf_acquired')
             for private in ('private_case', '/private/home', 'https://'):
                 self.assertNotIn(private, raw)
             self.assertEqual(json.loads((out / 'source-status-summary.json').read_text())['doi_rows'], 1)

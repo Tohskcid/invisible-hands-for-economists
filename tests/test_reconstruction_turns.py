@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from blind_agent_turn import PLAN_LIMIT, run_turn
+from blind_agent_turn import PLAN_LIMIT, RESERVE_LIMIT, UNKNOWN_LIMIT, check_reserve, run_turn
 from run_reconstruction_batch import run as run_batch
 from score_reconstruction import adjudicate, rubric_rows
 from curate_benchmarks import sha
@@ -16,6 +16,32 @@ from write_from_packet import write
 
 
 class ReconstructionTurns(unittest.TestCase):
+    def test_usage_checks_both_windows_and_requires_a_valid_reading(self):
+        limits = {'primary': {'usedPercent': 79}, 'secondary': None}
+        report = {'ordinaryUsageAllowed': True, 'rateLimits': limits}
+        check_reserve(report)
+        limits['secondary'] = {'usedPercent': 80}
+        with self.assertRaisesRegex(RuntimeError, RESERVE_LIMIT):
+            check_reserve(report)
+        limits['primary'], limits['secondary'] = limits['secondary'], None
+        with self.assertRaisesRegex(RuntimeError, RESERVE_LIMIT):
+            check_reserve(report)
+        for bad in (None, {}, False, -1, 101, '12', float('nan')):
+            limits['primary'] = {'usedPercent': bad}
+            with self.assertRaisesRegex(RuntimeError, UNKNOWN_LIMIT):
+                check_reserve(report)
+        with self.assertRaisesRegex(RuntimeError, UNKNOWN_LIMIT):
+            check_reserve(None)
+
+    def test_unavailable_usage_stops_before_exec(self):
+        login = subprocess.CompletedProcess([], 0, 'Logged in using ChatGPT', '')
+        with TemporaryDirectory() as tmp, patch('blind_agent_turn.read_limits', side_effect=OSError), \
+                patch('blind_agent_turn.subprocess.run', return_value=login) as run:
+            with self.assertRaisesRegex(RuntimeError, UNKNOWN_LIMIT):
+                run_turn('task', Path(tmp))
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(run.call_args.args[0], ['codex', 'login', 'status'])
+
     def test_incomplete_data_author_keeps_work_without_a_submission(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -41,11 +67,12 @@ class ReconstructionTurns(unittest.TestCase):
             manifest = root / 'candidates.json'
             manifest.write_text(json.dumps({'cases': [{'id':'q001'}, {'id':'q002'}]}))
             output = root / 'runs'
-            with patch('run_reconstruction_batch.process', side_effect=RuntimeError(PLAN_LIMIT)) as process:
-                statuses = run_batch(manifest, output, 'model')
-            self.assertEqual(process.call_count, 1)
-            self.assertEqual(statuses['q001']['reason'], PLAN_LIMIT)
-            self.assertFalse((output / 'q002').exists())
+            for reason in (PLAN_LIMIT, RESERVE_LIMIT, UNKNOWN_LIMIT):
+                with patch('run_reconstruction_batch.process', side_effect=RuntimeError(reason)) as process:
+                    statuses = run_batch(manifest, output, 'model')
+                self.assertEqual(process.call_count, 1)
+                self.assertEqual(statuses['q001']['reason'], reason)
+                self.assertFalse((output / 'q002').exists())
 
     def test_fractional_rubric_weights(self):
         rows = rubric_rows([{'id': 'A', 'max_score': 2.0}, {'id': 'B', 'max_score': 1.5}])

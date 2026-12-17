@@ -5,9 +5,54 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import threading
 import time
 
 PLAN_LIMIT = 'existing account usage limit reached; preserve progress without purchasing credits'
+RESERVE_LIMIT = 'account reserve reached; pause reconstruction before starting another turn'
+UNKNOWN_LIMIT = 'account usage unavailable; pause reconstruction until it can be checked'
+PAUSE_REASONS = (PLAN_LIMIT, RESERVE_LIMIT, UNKNOWN_LIMIT)
+STOP_AT_USED_PERCENT = 80  # Leave 15% plus headroom for parallel turns and reporting lag.
+
+
+def read_limits(env):
+    """Read plan usage via the installed CLI without starting a model turn or logging account data."""
+    messages = [
+        {'id': 1, 'method': 'initialize', 'params': {'clientInfo': {'name': 'reconstruction', 'version': '1'}}},
+        {'method': 'initialized', 'params': {}},
+        {'id': 2, 'method': 'account/rateLimits/read', 'params': {}},
+    ]
+    with subprocess.Popen(['codex', 'app-server'], env=env, text=True, stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as server:
+        timer = threading.Timer(15, server.kill)
+        timer.start()
+        try:
+            server.stdin.write(''.join(json.dumps(m) + '\n' for m in messages))
+            server.stdin.flush()
+            for line in server.stdout:
+                reply = json.loads(line)
+                if reply.get('id') == 2:
+                    return reply.get('result')
+        finally:
+            timer.cancel()
+            if server.poll() is None:
+                server.kill()
+
+
+def check_reserve(report):
+    if not isinstance(report, dict) or report.get('ordinaryUsageAllowed') is not True:
+        raise RuntimeError(UNKNOWN_LIMIT)
+    limits = report.get('rateLimits')
+    if not isinstance(limits, dict) or not limits.get('primary'):
+        raise RuntimeError(UNKNOWN_LIMIT)
+    for window in (limits['primary'], limits.get('secondary')):
+        if window is None:
+            continue
+        used = window.get('usedPercent') if isinstance(window, dict) else None
+        if type(used) not in (int, float) or not 0 <= used <= 100:
+            raise RuntimeError(UNKNOWN_LIMIT)
+        if used >= STOP_AT_USED_PERCENT:
+            raise RuntimeError(RESERVE_LIMIT)
 
 
 def account_environment():
@@ -15,9 +60,13 @@ def account_environment():
     env = os.environ.copy()
     for name in ('OPENAI_API_KEY', 'CODEX_API_KEY'):
         env.pop(name, None)
-    status = subprocess.run(['codex', 'login', 'status'], env=env, capture_output=True, text=True, timeout=20)
-    if status.returncode or 'chatgpt' not in (status.stdout + status.stderr).lower():
-        raise RuntimeError('existing ChatGPT plan required; preserve progress until it is available')
+    try:
+        status = subprocess.run(['codex', 'login', 'status'], env=env, capture_output=True, text=True, timeout=20)
+        if status.returncode or 'chatgpt' not in (status.stdout + status.stderr).lower():
+            raise RuntimeError(UNKNOWN_LIMIT)
+        check_reserve(read_limits(env))
+    except (OSError, subprocess.SubprocessError, ValueError, AttributeError):
+        raise RuntimeError(UNKNOWN_LIMIT) from None
     return env
 
 

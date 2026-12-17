@@ -15,7 +15,7 @@ import struct
 import subprocess
 import tempfile
 
-from blind_agent_turn import PLAN_LIMIT
+from blind_agent_turn import PAUSE_REASONS
 from curate_benchmarks import (CASE_ID, INPUT, file_bytes, inspect_case, physical_pages, read_json, read_record, require,
                                review_case, safe_path, sha, strings, words)
 
@@ -464,7 +464,7 @@ def run(manifest, model):
                                 if status == 'source-read-awaiting-materials' else {'status': status, 'case': 'cases/' + case_id})
         except (OSError, ValueError, KeyError, TypeError, RuntimeError, StopIteration, csv.Error, subprocess.SubprocessError) as exc:
             results[case_id] = {'status': 'blocked', 'reason': str(exc)}
-            if str(exc) == PLAN_LIMIT:
+            if str(exc) in PAUSE_REASONS:
                 break
     return results
 

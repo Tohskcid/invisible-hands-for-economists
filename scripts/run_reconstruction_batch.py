@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from blind_agent_turn import PLAN_LIMIT
+from blind_agent_turn import PAUSE_REASONS
 from collect_papers import save
 from curate_benchmarks import CASE_ID, batch, read_record, require, safe_path, sha
 from read_benchmarks import run as read_candidates
@@ -80,7 +80,7 @@ def run(manifest, results, model, author_timeout=480):
             save(safe_path(folder, 'status.json'), status)
             statuses[key] = status
             print(json.dumps({key: status}), flush=True)
-            if status.get('reason') == PLAN_LIMIT:
+            if status.get('reason') in PAUSE_REASONS:
                 break
     return statuses
 

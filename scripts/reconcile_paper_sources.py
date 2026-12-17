@@ -284,8 +284,8 @@ def public_snapshot(out, rows, summary, discovery, hashes):
             for loc in row.get(field, []):
                 location_tokens[(kind, loc['url'])] = loc['status']
         for kind, url in row.get('crossref_endpoint_uris', []):
-            state = location_tokens.get(('pdf', url), 'provider_rights_or_entitlement_unverified')
-            location_tokens[(kind, url)] = state
+            endpoint_state = location_tokens.get(('pdf', url), 'provider_rights_or_entitlement_unverified')
+            location_tokens[(kind, url)] = endpoint_state
         for kind, url in row.get('reported_oa_uris', []):
             location_tokens.setdefault((kind, url), 'reported_outside_eligible_queue')
         coded_locations = '|'.join('/'.join((kind, digest(url.encode()), state)) for (kind, url), state in sorted(location_tokens.items()))
@@ -575,7 +575,22 @@ def main():
         repository_log = landing_dir / 'repository-records.jsonl'
         if repository_log.is_file():
             sources['repository_record_resolution'] = repository_log
-        hashes = {k: digest(p.read_bytes()) for k, p in sources.items() if p}
+        hashes = {}
+        archive = args.out / 'snapshot-inputs'
+        archive.mkdir(exist_ok=True)
+        for name, source in sources.items():
+            if source is None:
+                continue
+            content = source.read_bytes()
+            fingerprint = digest(content)
+            hashes[name] = fingerprint
+            stored = archive / fingerprint
+            if not stored.exists():
+                temp = stored.with_suffix('.tmp')
+                temp.write_bytes(content)
+                temp.replace(stored)
+            elif digest(stored.read_bytes()) != fingerprint:
+                raise ValueError('Changed immutable snapshot input')
         hashes['scanned_pdf_hash_set'] = summary['scanned_pdf_hash_set_sha256']
         associations = sorted((r['doi'], s['sha256'], s.get('role') or 'unknown', s['basis'])
                               for r in rows for s in r['sources'])

@@ -1,16 +1,16 @@
 {
-  "observed_at_utc": "2026-11-21T21:12:58.226049+00:00",
+  "observed_at_utc": "2026-12-17T12:21:50.226670+00:00",
   "doi_rows": 15168,
   "inventory": "source-status.tsv.gz",
-  "inventory_sha256": "201c8f45e6d27c8f187d4f275028d5b9d4356e5fb7e69534fff7d10e982f9807",
+  "inventory_sha256": "fa6e9844953a6aa342af877ff5e87a9c218d4d599bca38c9841f3d53b20e1c53",
   "input_sha256": {
     "catalog": "9f9311c16f185d664923e7731cb7dc35de0bebc693356736c72b80abc1b82834",
-    "queue": "021a253670711fbe3391f886512bb002c95b0bb4f78a9ecc197d423beb56ac9b",
-    "attempts": "53602378c0bd89de85ddd1a6a42dbe05a507fc33e1210e2b8212c4987f97457b",
+    "queue": "59ffb9c86cdfc1ccdb2ec3c81e1561ab7a02dd9987a2ebbcfb3f607ce64b0525",
+    "attempts": "dc130296a6beaaa5e28289abb0da46a4a536dba6f2a4a9cb5a864073d3805a9d",
     "oa_locations": "3595903b7a4e5e0d5ef0a21eb3514b587a55ffd4b978e98f11758fc5586419ad",
-    "queue_summary": "f5e91c578056aee9bd367d88f80f4ba2fee215eb277f9bc0b584690cac514776",
+    "queue_summary": "63a1fc8a89446c8286b6d4301110f3069cff66a1b3df510675b9acb3b8ca81f6",
     "reviews": "366c4e09db6818d77b970deb3c60066e4bf51253b9aeb3bd432897bc473174f7",
-    "location_status": "6be774f623b11806a1d09a5f48a823a278d1b017ba46e16f4131373db11cd514",
+    "location_status": "e9c76e679604e8639ee2fd8169ceac64ca5271296f3e53e21ce625f459c8f39c",
     "case_dispositions": "827fa5b421a619b25ce13ee74182c0d091422a3097d6eb46121df1b18efc5aba",
     "publisher_pairs": "4453e1b1882dc958be86d5ca412ec9fba70a062166c91de3b2967eb00ba78170",
     "classified_versions": "c7a5f2435dc65a19a5cb613d2e3aa105897a68882987cfd2f8f0ba94c1e91290",
@@ -18,12 +18,11 @@
     "checked_manifest_2": "65e824f10fa23de61379c76237cbeec861913815a86e8c4322dfbe8b4ccc49a2",
     "publisher_alternates": "4631deec39fea3bbf8a0bf1995c06673695f93bcf48047a9364ad6dc72ff283c",
     "pmc": "22ffe1d967c03e57441d703d12b615e9def97f3dceb64f229ab371feb9e3969a",
-    "checkpoint": "8fbc6099eba8852f0514efad314bfdfffdd6ea97ff29b0c97a0d4f5e94b228b2",
     "licensed_landing_queue": "d0c5af76182a7e9da4ecb25ae088f4165d8659bb7bf33a83e1595d9e2fdae61d",
-    "landing_resolution": "13942174c7e5fa7d4c26c5f75f14e29a500e188c6ae8a915721f61438a0539d3",
-    "repository_record_resolution": "4ef62cdb446aa609cbe37c52b2b645d664417d053f69800e08b084e129862774",
-    "scanned_pdf_hash_set": "ef2b19c2799b95094423c3e8d0aa3f8577c575ee3799ebdc4f452604e18839fa",
-    "matched_pdf_evidence": "e674949d527e67a777c5949e7458db51c9992c89a57cd129f6179b237a12156f"
+    "landing_resolution": "3ba5773e059118a30e3d0aab1ef0bcada050db7bead3d6f8d2d9354666aaa297",
+    "repository_record_resolution": "cbece416ef76a21af81009f4862e1eeaeba1bebd7b1b3532e4b9ca2f3c77fb97",
+    "scanned_pdf_hash_set": "c73ea4b2a334ba3bef961937b52c82a90d3892df376316e89cbe674574f4b055",
+    "matched_pdf_evidence": "b974201bdb70bb856253d45f3b65ce81ad6bea3c9714d6147f535f8ecf9c6d43"
   },
   "checked_manifest_dois": 131,
   "checked_manifest_cohorts": {
@@ -31,41 +30,40 @@
     "bulk-verified-candidates.json": 29
   },
   "source_status_counts": {
-    "metadata_only": 14511,
-    "local_candidate": 487,
+    "metadata_only": 14458,
+    "local_candidate": 540,
     "source_verified": 170
   },
   "acquisition_status_counts": {
-    "no_licensed_pdf_in_queue": 14076,
-    "host_access_deferred": 514,
-    "attempted_without_pdf": 127,
-    "queued": 38,
-    "pdf_acquired": 413
+    "no_licensed_pdf_in_queue": 14072,
+    "host_access_deferred": 369,
+    "attempted_without_pdf": 265,
+    "pdf_acquired": 462
   },
   "source_status_by_journal": {
     "aer": {
-      "metadata_only": 5303,
-      "local_candidate": 191,
+      "metadata_only": 5277,
+      "local_candidate": 217,
       "source_verified": 38
     },
     "econometrica": {
-      "metadata_only": 2958,
+      "metadata_only": 2953,
       "source_verified": 100,
-      "local_candidate": 60
+      "local_candidate": 65
     },
     "jpe": {
-      "metadata_only": 2571,
-      "local_candidate": 76,
+      "metadata_only": 2562,
+      "local_candidate": 85,
       "source_verified": 3
     },
     "qje": {
-      "metadata_only": 1661,
-      "local_candidate": 76,
+      "metadata_only": 1654,
+      "local_candidate": 83,
       "source_verified": 10
     },
     "restud": {
-      "metadata_only": 2018,
-      "local_candidate": 84,
+      "metadata_only": 2012,
+      "local_candidate": 90,
       "source_verified": 19
     }
   },
@@ -107,60 +105,61 @@
     "openalex_reported_oa_dois": 6775,
     "crossref_version_licensed_pdf_dois": 228,
     "openalex_location_licensed_pdf_dois": 865,
-    "eligible_dois": 1092,
-    "distinct_eligible_doi_urls": 1486,
+    "eligible_dois": 1096,
+    "distinct_eligible_doi_urls": 1498,
     "pmc_licensed_pdf_dois": 8,
     "pmc_jats_dois": 238,
     "openalex_licensed_landing_dois": 1313,
     "openalex_licensed_landing_doi_urls": 1683,
-    "openalex_landing_resolved_pdf_dois": 276
+    "openalex_landing_resolved_pdf_dois": 287
   },
-  "pdf_transfer_events": 712,
-  "workspace_pdf_files": 786,
-  "workspace_distinct_pdf_hashes": 679,
-  "queue_events": 736,
+  "pdf_transfer_events": 933,
+  "workspace_pdf_files": 847,
+  "workspace_distinct_pdf_hashes": 734,
+  "queue_events": 967,
   "catalog_with_tdm_endpoint": 1633,
   "catalog_with_any_crossref_fulltext_link": 13881,
   "attempt_outcomes": {
-    "403": 29,
-    "downloaded-unread": 515,
+    "403": 51,
+    "downloaded-unread": 576,
     "429": 2,
-    "non_pdf": 72,
+    "non_pdf": 81,
     "URLError": 22,
-    "redirect_disallowed": 32,
+    "405": 107,
+    "redirect_disallowed": 61,
     "cached": 1,
-    "404": 19,
+    "404": 20,
     "over_byte_limit": 41,
     "recovered_receipt": 1,
-    "401": 2
+    "401": 4
   },
-  "retained_pdf_bytes": 749333911,
-  "distinct_downloaded_locations": 517,
-  "dois_with_queue_pdf_bytes": 413,
+  "retained_pdf_bytes": 844108057,
+  "distinct_downloaded_locations": 578,
+  "dois_with_queue_pdf_bytes": 462,
   "licensed_landing_pair_outcomes": {
     "host_deferred": 1032,
-    "no_advertised_pdf": 161,
-    "pdf_link": 329,
-    "resolution_error": 43,
+    "no_advertised_pdf": 163,
+    "pdf_link": 341,
     "repository_http_error": 1,
+    "resolution_error": 31,
     "unusable_pdf_locator": 4,
-    "http_error": 48,
+    "http_error": 45,
     "ambiguous_pdf_links": 14,
     "no_primary_pdf_attachment": 30,
     "unusable_redirect": 3,
     "robots_disallow": 4,
     "repository_data_files_present": 1,
+    "repository_lookup_error": 2,
     "repository_attachments_unavailable": 8,
     "invalid_pdf": 1,
     "repository_multiple_pdf_attachments": 2,
-    "repository_lookup_error": 1,
     "other_media": 1
   },
   "open_access_lead_counts": {
     "no_reported_oa_location": 8391,
-    "reported_oa_location_without_direct_pdf": 2225,
-    "reported_pdf_requires_source_review": 3460,
-    "licensed_pdf_route": 1092
+    "reported_oa_location_without_direct_pdf": 2223,
+    "reported_pdf_requires_source_review": 3458,
+    "licensed_pdf_route": 1096
   },
   "publisher_pair_outcomes": {
     "downloaded-unread": 78,
@@ -169,8 +168,8 @@
   },
   "local_supplement_only_pdf_dois": 0,
   "local_pdf_status_counts": {
-    "metadata_only": 14735,
-    "local_candidate": 263,
+    "metadata_only": 14682,
+    "local_candidate": 316,
     "source_verified": 170
   },
   "reviewed_pdf_version_dois": {
@@ -198,32 +197,31 @@
   },
   "pmc_jats_only_candidate_dois": 224,
   "eligible_location_outcomes": {
-    "host_deferred_http_403": 600,
-    "host_deferred_http_429": 110,
-    "http_403": 29,
-    "pending": 55,
-    "host_deferred_http_401": 37,
-    "pdf_acquired": 517,
-    "http_404": 19,
-    "non_pdf": 72,
-    "redirect_disallowed": 32,
+    "host_deferred_http_403": 561,
+    "http_405": 107,
+    "http_403": 51,
+    "pdf_acquired": 578,
+    "host_deferred_http_401": 23,
+    "http_404": 20,
+    "non_pdf": 81,
+    "redirect_disallowed": 61,
     "dns_resolution": 2,
-    "TimeoutError": 3,
+    "TimeoutError": 2,
     "certificate_validation": 1,
     "ConnectionResetError": 3,
     "SSLEOFError": 1,
     "URLError": 1,
-    "http_401": 2,
+    "http_401": 4,
     "http_429": 2
   },
   "deferred_locations_by_host": {
     "academic.oup.com": {
-      "host_deferred_http_403": 371,
-      "http_403": 1
+      "host_deferred_http_403": 370,
+      "http_403": 2
     },
     "access.archive-ouverte.unige.ch": {
-      "host_deferred_http_401": 8,
-      "http_401": 1
+      "host_deferred_http_401": 7,
+      "http_401": 2
     },
     "aisberg.unibg.it": {
       "http_403": 1
@@ -231,40 +229,40 @@
     "boa.unimib.it": {
       "http_403": 1
     },
-    "cris.unibo.it": {
-      "host_deferred_http_403": 2,
+    "cf003.cdn.4science.cloud": {
       "http_403": 1
     },
+    "cris.unibo.it": {
+      "http_403": 2,
+      "host_deferred_http_403": 1
+    },
     "dash.harvard.edu": {
-      "host_deferred_http_429": 65,
       "http_429": 1
     },
     "doi.org": {
-      "http_403": 1,
-      "host_deferred_http_403": 6
+      "http_403": 1
     },
     "dspace.mit.edu": {
-      "host_deferred_http_429": 45,
       "http_429": 1
     },
     "dukespace.lib.duke.edu": {
-      "host_deferred_http_401": 29,
-      "http_401": 1
+      "host_deferred_http_401": 16,
+      "http_401": 2
     },
     "durham-repository.worktribe.com": {
       "http_403": 1
     },
     "escholarship.org": {
-      "host_deferred_http_403": 18,
-      "http_403": 1
+      "host_deferred_http_403": 17,
+      "http_403": 2
     },
     "iris.luiss.it": {
-      "host_deferred_http_403": 2,
-      "http_403": 1
+      "host_deferred_http_403": 1,
+      "http_403": 2
     },
     "iris.unibocconi.it": {
-      "host_deferred_http_403": 16,
-      "http_403": 1
+      "host_deferred_http_403": 15,
+      "http_403": 2
     },
     "iris.unimore.it": {
       "http_403": 1
@@ -272,36 +270,52 @@
     "iris.univpm.it": {
       "http_403": 1
     },
+    "kclpure.kcl.ac.uk": {
+      "http_403": 2
+    },
     "nottingham-repository.worktribe.com": {
-      "host_deferred_http_403": 22,
-      "http_403": 1
+      "host_deferred_http_403": 21,
+      "http_403": 2
     },
     "onlinelibrary.wiley.com": {
-      "http_403": 1,
-      "host_deferred_http_403": 6
+      "http_403": 2,
+      "host_deferred_http_403": 5
+    },
+    "pubs.aeaweb.org": {
+      "http_403": 1
+    },
+    "pure.au.dk": {
+      "http_403": 1
+    },
+    "pure.eur.nl": {
+      "http_403": 1
     },
     "qmro.qmul.ac.uk": {
-      "http_403": 1,
-      "host_deferred_http_403": 2
+      "http_403": 2
     },
     "research-information.bris.ac.uk": {
-      "http_403": 1,
-      "host_deferred_http_403": 1
+      "http_403": 2
     },
     "research.aalto.fi": {
       "http_403": 1
     },
     "research.cbs.dk": {
-      "host_deferred_http_403": 2,
+      "http_403": 2,
+      "host_deferred_http_403": 1
+    },
+    "research.manchester.ac.uk": {
+      "http_403": 1
+    },
+    "research.tilburguniversity.edu": {
       "http_403": 1
     },
     "researchdatabase.minneapolisfed.org": {
-      "host_deferred_http_403": 125,
-      "http_403": 1
+      "host_deferred_http_403": 124,
+      "http_403": 2
     },
     "researchprofiles.ku.dk": {
-      "host_deferred_http_403": 2,
-      "http_403": 1
+      "http_403": 2,
+      "host_deferred_http_403": 1
     },
     "run.unl.pt": {
       "http_403": 1
@@ -310,8 +324,8 @@
       "http_403": 1
     },
     "scholarship.law.bu.edu": {
-      "http_403": 1,
-      "host_deferred_http_403": 2
+      "http_403": 2,
+      "host_deferred_http_403": 1
     },
     "scholarship.law.columbia.edu": {
       "http_403": 1
@@ -323,15 +337,13 @@
       "http_403": 1
     },
     "www.aeaweb.org": {
-      "host_deferred_http_403": 4,
       "http_403": 1
     },
     "www.journals.uchicago.edu": {
-      "http_403": 1,
+      "http_403": 2,
       "host_deferred_http_403": 4
     },
     "www.minneapolisfed.org": {
-      "host_deferred_http_403": 15,
       "http_403": 1
     },
     "www.research.ed.ac.uk": {
@@ -367,7 +379,7 @@
     "data_reason": "Known reason for limited input access or readiness. Unassessed means no specific input finding was recorded."
   },
   "source_checkpoint": {
-    "phase": "operational",
-    "captured_at_utc": "2026-11-21T21:11:53.708079+00:00"
+    "phase": "observed",
+    "captured_at_utc": "2026-12-17T12:21:50.226670+00:00"
   }
 }
