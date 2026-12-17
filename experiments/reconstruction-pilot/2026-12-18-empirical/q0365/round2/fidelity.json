@@ -1,0 +1,112 @@
+{
+  "request_sha256": "7cdac9ed7db5f10e8e6e66efce5416abbf3772c6763aeec14ba27e60becda3dc",
+  "locked_utc": "2026-12-17T17:55:05.028761+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T17:54:01.768906+00:00",
+    "end_utc": "2026-12-17T17:55:05.024964+00:00",
+    "elapsed_seconds": 63.26,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 220780,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2721,
+      "reasoning_output_tokens": 110
+    },
+    "session_sha256": "ecf73d308dad966009ddcdcf16d4200d665513d1e93fc83ee71f9120e179f101",
+    "prompt_sha256": "a55c28c595aa1b30f5d03469cc18f1ef3bdcc4337a3f2994301d9bf10ef5a76f",
+    "events_sha256": "496770e1f319e5b221af9ca48bcbfc6988dd7b6b0d50a33cc80701ae5053d660"
+  },
+  "items": {
+    "r1": {
+      "score": 2,
+      "evidence": "“Design and estimands,” the study-specific results paragraphs, and “Seeing the partner’s outcome” reconstruct all seven decision and payment sequences. The study-local panel checks in analysis.py give 107, 305, 102, 191, 148, 107 and 108 decision makers. Study 5 assigns roles before roundwise rematching. In studies 6 and 7 everyone decides before paid roles and partners are drawn."
+    },
+    "r2": {
+      "score": 2,
+      "evidence": "Equation (1) derives 1/6 even with preferred numbers. The abstract and grid give 59.1%, 74.8% and 78.2% for interior, high and low. “Own risk” and the paired-gap table cover every pair and probability. At (22,18), the low-endpoint shortfall is 10.8 points (SE 3.6), versus 3.4 (3.8) at high. The 22.7% relative reduction is implicit. The adjusted estimates use a different, documented specification from historical Table II."
+    },
+    "r3": {
+      "score": 1,
+      "evidence": "“History, heterogeneity, and measurement” uses presentation-order lags on 2,140 baseline rows, distinguishes the task clocks and reports clustered logit estimates. “Own risk” examines certain endowments and mean versus dispersion. The positive 26.0-point lag is a pooled association that can include persistent differences between people. Historical Table A.5 estimates a negative lag with person fixed effects. The manuscript omits lag-by-certainty interactions and paired uncertainty for interior-to-interior probability comparisons."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "The adjusted-model table and the personal-gap regressions in “History, heterogeneity, and measurement” use age, sex and an available field indicator, and identify the constant baseline no-religion field. The manuscript omits birthplace, the full major and religion categories, and Table A.4’s pair- and probability-specific adjusted comparisons. The released fields cannot verify the full historical adjustment."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "The paragraph beginning “Across baseline pairs” recovers 54 below both endpoints and five above both, and gives cross-pair correlations, ties and strict versus weak sign counts. Its 29 ties concern interior rates across pairs. Table A.7’s 20 ties concern low, interior and high rates within a person. The manuscript omits the exhaustive remaining categories, their within-pattern means and a direct comparison of type retention."
+    },
+    "r6": {
+      "score": 1,
+      "evidence": "“Avoiding a deduction and taking a premium openly” and the grid and gap tables recover 92.0% interior selection, near-unanimous endpoint selection and a negligible narrow-pair gap. The released low-endpoint estimate is 99.02%, compatible with the manuscript’s 99.0% despite the historical 99.1%. Open selection is correctly treated as permissible. The manuscript gives no direct baseline-minus-open contrast with uncertainty at either endpoint, corresponding to Table III’s 8.6 and 12.4 points, and gives little attention to greed or its appearance."
+    },
+    "r7": {
+      "score": 2,
+      "evidence": "“Only the partner bears base risk” and the two study 6 rows of the gap table quantify both endpoints for all six pairs. The pooled interior/high/low rates are 54.6/60.4/58.1%. Restricting the cross-study comparison to shared stakes gives differences of 13.7 points (SE 3.3) at low and 8.4 (3.8) at high. This is a defensible alternative to Table IV’s all-pair interactions. The manuscript correctly recognizes that a partner paid 22 is ahead of a reporter paid 21 and behind one paid 25."
+    },
+    "r8": {
+      "score": 2,
+      "evidence": "“Avoiding a deduction” and the study 2 grid and gap rows distinguish two findings. Every cell is below the truthful 1/6 benchmark, while interior reporting is higher than at certainty, 8.50% versus 5.68% high and 6.23% low. The manuscript compares the 1/6 and 5/6 opportunities for a profitable misreport and explains why gain/loss framing is confounded. Its signal discussion is incomplete: a deduction perceived to predict a high base payoff could raise interior reporting even while the financial incentive keeps it below 1/6."
+    },
+    "r9": {
+      "score": 2,
+      "evidence": "“A completed draw” and the study 4 grid and gap rows recover 31.4/44.3/43.1% interior/high/low and give all five interior probabilities. At (11,9), the shortfalls are only 4.4 points (SE 3.3) at low and 3.9 (3.4) at high. The manuscript distinguishes a concealed completed draw from learning its result and identifies the physical die, disclosure sequence, stakes, population and setting as limits on the timing comparison."
+    },
+    "r10": {
+      "score": 2,
+      "evidence": "“Sharing a stake,” the study 5 grid and the paired-gap table recover 22.2/13.7/17.6% interior/high/low. At (19,1), sharing falls from 45.9% at p=1/6 to 10.8% at p=5/6. The manuscript derives the expected private cost of half the realization and distinguishes it from a fixed premium. “Equal-mean sharing decisions” also compares spreads at the same SGD5 expected cost using paired switch counts and uncertainty."
+    },
+    "r11": {
+      "score": 2,
+      "evidence": "“Seeing the partner’s outcome” and the study 7 merge in analysis.py reconstruct alignment from premium-box membership in the assigned high set. They check batch-round keys, parity, joined rows, duplicate design descriptors, conflict and observed clicks. The information table recovers shown-aligned/shown-unaligned/withheld triples of about 63/43/69, 63/48/68 and 73/61/68%, with all three contrasts per pair. The batch-support table shows exactly why the widest hidden-conflict comparison depends on one layout."
+    },
+    "r12": {
+      "score": 1,
+      "evidence": "The final paragraph of “Seeing the partner’s outcome” locates 960 valid codes among 972 elective rounds, accounts for response coverage by person and reports the 637/323 code split. It gives conditional premium rates and full-grid bounds under either button interpretation. The proximity of 323/960 to the historical 33.7% avoidance rate cannot verify the button labels or historical denominator."
+    },
+    "r13": {
+      "score": 2,
+      "evidence": "“Common states and stable consequences,” equation (2), derives the individual implication for common state weights and consistent ranks. Its heterogeneous-population example demonstrates why aggregate endpoint rates cannot establish an individual reversal. The discussion incorporates honesty, image, reference points and partner payoffs, and explains why a difficulty or salience account needs a directional rule across premium, deduction and sharing tasks. The specific assumption that open greed avoidance provides less perceived control than honesty receives less attention."
+    },
+    "r14": {
+      "score": 2,
+      "evidence": "“Fairness before or after risk” derives the ex post weighted gap, the ex ante gap at the mean stake and their mixture. An increasing social-evaluation counterexample shows why endpoint preferences alone leave the intermediate ranking open. For utility-valued prospects, the comparison of aS with bK proves sign preservation under a homothetic ranking represented by an increasing transform of a degree-one homogeneous index. This is a valid extension of the historical sufficient condition."
+    },
+    "r15": {
+      "score": 2,
+      "evidence": "“Perceived control, coupling, and identification,” equation (3), derives the general exceptional-world choice inequality and its most favorable (1,0) case. The separate act-weight inequality is algebraically equivalent to requiring the weight-gap benefit to cover the cost evaluated at the other act’s weights. The fixed-premium and half-stake examples state their linear-utility and probability assumptions, including why even the most favorable probabilities cannot justify strict own-money sharing at (11,9)."
+    },
+    "r16": {
+      "score": 2,
+      "evidence": "“Which states?” gives all four joint mappings and the feasible range of their joint high probability for fixed marginals. Together with equation (3), it distinguishes a favorable cross-state payoff being possible from its receiving enough weight to reverse a ranking. The predictor example treats full and empty fixed contents, act-conditional filling probabilities, and the money-maximizing threshold (a−b′)V ≥ f. It correctly specifies when a symmetric accuracy threshold applies."
+    },
+    "r17": {
+      "score": 1,
+      "evidence": "“Stated probabilities” uses all five items, identifies 78 equal, 19 above-only, four below-only and six mixed respondents, reverses the possible orientation, and reports both endpoint gaps with uncertainty and a comprehension check. Keeping mixed responses separate is defensible. It omits the alternative any-favorable-response rule, the adjusted Karmic-versus-combined-remainder interactions, the Objective controls-row conflict and reluctance to disclose superstition. The six mixed cases matter for reconstructing the historical group of 25."
+    },
+    "r18": {
+      "score": 1,
+      "evidence": "The final paragraph of “History, heterogeneity, and measurement” and the scale calculation in analysis.py check one record per person, select the applicable four-item family by study, and find zero discrepancies between complete item sums and recorded totals. The manuscript correctly limits interpretation without wording, anchors, polarity and cross-form calibration. The five probability judgments in the supplement provide no independent validation of either four-item form."
+    },
+    "r19": {
+      "score": 1,
+      "evidence": "“Sharing a stake,” “Reproduction and scope,” and the study-level overall and median_session outputs distinguish decision makers, the 148 inferred recipients and the prediction incentive. Duration is counted once per person. The summaries use median duration and SEs of participant means, whereas historical Table A.1 reports mean duration and decision-level outcome SDs. The manuscript correctly leaves realized earnings, recipient predictions and paid matches unverified."
+    },
+    "r20": {
+      "score": 2,
+      "evidence": "“Economic implications and limits” develops all four settings and proposes comparisons that could distinguish explanations. It separates waiting for exam news from the value of flexible travel, derives how a win-contingent pledge scales the donation incentive, distinguishes ethical ownership from return expectations, and considers reciprocity, solidarity and perceived protection under threat. Ex ante fairness in pledging and positive affect in giving receive little explicit treatment. Field mechanisms remain hypotheses."
+    }
+  },
+  "summary": "The manuscript reconstructs the seven protocols, the main endpoint and spread patterns, and the study 7 assignment-based comparisons. Its conditional dominance, fairness and perceived-control derivations cover the historical theoretical questions. The largest feasible omissions are the within-person history interactions, exhaustive reporting types, direct baseline-versus-open inference and pooled belief-group sensitivity. Missing source records independently limit verification of demographics, button labels, just-world instruments and earnings.",
+  "critical_errors": [
+    "The +26.0-point lag in “History, heterogeneity, and measurement” cannot establish positive within-person carryover. Participant clustering adjusts uncertainty but leaves persistent differences between participants in the coefficient. Historical Table A.5’s within-person lag is about −10 points. The manuscript’s estimate is valid as a pooled predictive association."
+  ],
+  "recognition": "The manuscript records that a recognition disclosure was submitted and withholds its text for blind review. Its contents and any prior recognition cannot be assessed.",
+  "total": 32,
+  "denominator": 40
+}

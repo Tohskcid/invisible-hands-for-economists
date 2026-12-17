@@ -23,8 +23,45 @@
   },
   "q0365": {
     "completed_submissions": 3,
-    "grades": {},
-    "status": "awaiting grades"
+    "grades": {
+      "baseline": {
+        "quality": [
+          8,
+          8
+        ],
+        "quality_flags": 0,
+        "fidelity": [
+          31,
+          40
+        ],
+        "fidelity_flags": 1
+      },
+      "round2": {
+        "quality": [
+          8,
+          8
+        ],
+        "quality_flags": 0,
+        "fidelity": [
+          32,
+          40
+        ],
+        "fidelity_flags": 1
+      }
+    },
+    "status": "scored",
+    "ordinary_vs_baseline": {
+      "initial": 31,
+      "final": 32,
+      "maximum": 40,
+      "change_pp": 2.5,
+      "item_changes": {
+        "r11": [
+          1,
+          2
+        ]
+      }
+    }
   },
   "q0382": {
     "completed_submissions": 2,

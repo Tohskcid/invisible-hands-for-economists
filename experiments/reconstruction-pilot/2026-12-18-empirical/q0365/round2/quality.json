@@ -1,0 +1,46 @@
+{
+  "request_sha256": "2b5e0f2676849d4751bf8159057f2503eb6b90d3128e57204fb82357408cb141",
+  "locked_utc": "2026-12-17T17:13:25.268590+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T17:13:04.486916+00:00",
+    "end_utc": "2026-12-17T17:13:25.267298+00:00",
+    "elapsed_seconds": 20.78,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 93747,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 766,
+      "reasoning_output_tokens": 114
+    },
+    "session_sha256": "0336ee99b3d498f3d2f3aedada6dc0142b6cfae6c0070421499f02c3c77bbd04",
+    "prompt_sha256": "17b833ed9fa52536746fe282013e57590ccebbc92b6c7f242c3f65769cf3a309",
+    "events_sha256": "a624e83b36d773fe5c97484920c964037acb1366d74223267204443f23ef02b5"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Design and estimands,” Eq. (1), derives the 1/6 truthful-match benchmark from the independent uniform mark, allowing any initial number preference. The section defines the recorded action in each study and compares each participant’s five interior decisions separately with low and high certainty. “Seeing the partner’s outcome” specifies the batch-by-round join and distinguishes the concealed assignment from what the chooser could see."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "“Own risk” reports baseline shortfalls of 19.1 and 15.7 percentage points against low and high certainty. The grid and paired-gap tables expose the narrow-pair exception. “Equal-mean sharing decisions” compares identical mean allocations within chooser: 30 split only at the widest midpoint and 12 only at the narrowest, yielding 12.2 points (SE 4.3). Eqs. (2)–(3) derive the endpoint-ranking and perceived-control conditions. The supplied script connects these estimates to named outputs. The midpoint preference construction fits those three choices only. A joint fit to the same choosers’ certainty decisions is untested."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“History, heterogeneity, and measurement” reports strict and weak comparisons, including 29 people tied across all three interior rates, and checks the binary-choice results with clustered logit. “Support by batch and sensitivity of the disclosure interaction” shows exactly why omitting batch 1 makes the widest-pair interaction inestimable. The elective-information paragraph bounds demand under both code orientations and all 12 missing responses. The theoretical sections cover indifference, zero stakes and the limit on perceived control when even the best costly outcome cannot beat the worst alternative."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Avoiding a deduction and taking a premium openly” explains why the 1/6 versus 5/6 opportunities to gain from switching preclude a pure loss-aversion estimate. “A completed draw” shows that the decline can occur after resolution while identifying the procedural differences that prevent a causal timing estimate. “Stated probabilities” separates retrospective group judgments from beliefs guiding a click. “Sharing a stake” distinguishes protocol-implied recipient counts from unavailable forecasts and payments. “Economic implications and limits” proposes discriminating observations for all four applications."
+    }
+  },
+  "summary": "The paper answers the seven-protocol question with separate endpoint comparisons and uncertainty estimates. Its paired differences and participant-clustered regressions are defensible analyses of the implemented designs. The evidence establishes changes in reporting and sharing frequencies. Inferring individual dishonesty, strict preference reversals or perceived control from those frequencies would require evidence the paper explicitly identifies as missing. The supplied code and results were inspected without execution.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a submitted recognition disclosure whose text was withheld for blind review. Its contents cannot be assessed.",
+  "total": 8,
+  "denominator": 8
+}

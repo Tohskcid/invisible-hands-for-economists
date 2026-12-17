@@ -1,0 +1,76 @@
+{
+  "request": {
+    "prompt_sha256": "cce08d5ca082416cdc7d549021819a3478310a2034f217605d680536e0675035",
+    "before": {
+      "author": "6f61f0451368855c03f82d091629851a47c8be208a6e213fa89abd7622c20af2",
+      "quality": "d1631ca7529975775959c2550c6d70a5dfe9a9b78dec684ea83d26ecc42cd9f6",
+      "fidelity": "c061cd3f1fcad387502ee4db8606cf3c2dbd6fa24b1643c848428161b226b77e"
+    },
+    "after": {
+      "author": "20994b3cfc56f10e0275621b6b89320ee43c12a9e01e9a6d2849aab085f65b42",
+      "quality": "72763b0582ee92bef2c98d9a32bda650e4841e50b6af123afcbf969507d87bcc",
+      "fidelity": "4159b78f498db70176b02e23679e2b0ca68ee6b3afee197d31c4c8cc7c55efde"
+    },
+    "score_changes": {
+      "r11": [
+        1,
+        2
+      ]
+    },
+    "side_before": "B"
+  },
+  "items": {
+    "r11": {
+      "finding": "A",
+      "reason": "Both report identical cell counts and all three contrasts for each payoff pair. A explicitly checks that every assigned high set is exactly the odd or even boxes and that the join preserves every participant-round key. B checks alignment, conflict and observed clicks after an inner join that can drop unmatched rows. A also shows that only one layout supplies hidden-conflict observations for the widest pair.",
+      "A": [
+        [
+          "analysis.py",
+          143,
+          154
+        ],
+        [
+          "manuscript.tex",
+          159,
+          166
+        ],
+        [
+          "manuscript.tex",
+          182,
+          191
+        ]
+      ],
+      "B": [
+        [
+          "analysis.py",
+          72,
+          85
+        ],
+        [
+          "manuscript.tex",
+          139,
+          146
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-17T17:55:21.149092+00:00",
+    "end_utc": "2026-12-17T17:55:32.910517+00:00",
+    "elapsed_seconds": 11.76,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 51160,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 154,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "0c63edb013f09514b3c96fda6744cccda42779e95efc8d5e7ce6cac101a450f9",
+    "prompt_sha256": "cce08d5ca082416cdc7d549021819a3478310a2034f217605d680536e0675035",
+    "events_sha256": "731dd2fc72e63e9bfa08b9d50d4de4d0f3ace2ed069082e984f19b3cdf9a496b"
+  }
+}

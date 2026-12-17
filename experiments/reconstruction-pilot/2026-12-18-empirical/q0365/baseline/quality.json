@@ -1,0 +1,46 @@
+{
+  "request_sha256": "19a7b01b2557994bc8b27a7ac909cbae2ecd33825061f98e314c461b05c236e4",
+  "locked_utc": "2026-12-17T17:13:03.660622+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T17:12:44.591434+00:00",
+    "end_utc": "2026-12-17T17:13:03.659425+00:00",
+    "elapsed_seconds": 19.07,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 74262,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 656,
+      "reasoning_output_tokens": 27
+    },
+    "session_sha256": "e919446d75abfdd9eabf32463262724791b5f49c3b3ec35487d5d501d4e66a2a",
+    "prompt_sha256": "2153b5c1ddced7addfda3ad32c14a11e9857fc9ab5c085fca2f4b3c8bd47be54",
+    "events_sha256": "575c7315239df86f3d247c7a98223c639a1755ca456bc6927bc1f03743951fec"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Design and estimands,” Eq. (1), derives the one-sixth truthful-match benchmark from the independent uniform mark, allowing arbitrary favorite numbers. It defines each study’s observed action and each participant’s interior-minus-low and interior-minus-high contrasts. The design descriptions distinguish private entries, submitted clicks, draw timing, and selection of the paying round."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Tables 1–3 and the supplied `profile` and `model` outputs support the baseline shortfalls of 19.1 and 15.7 percentage points, the smaller shortfalls under open choice, and the increases in deduction reports and sharing. The study 7 analysis verifies premium alignment by batch and design round. Eqs. (2)–(3) correctly derive common-weight dominance and the condition for perceived control to offset a monetary cost. One sentence after Eq. (2) asks for strict preference at both endpoints. That is sufficient but stronger than necessary: with positive interior weights, one strict and one weak endpoint ranking suffice against a strict interior reversal."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“Own risk” identifies the narrow-pair midpoint exception: 77.6% reported the premium versus 73.8% at high certainty. “History, heterogeneity, and measurement” reports ties, paired or participant-clustered uncertainty, and binary-logit sensitivity. “Seeing the partner’s outcome” accounts for 12 missing elective responses and gives demand bounds under both code orientations. Inference explicitly conditions on the realized layouts. The abstract’s suggestion of a stronger response at larger partner stakes has descriptive support, but the paper gives no uncertainty estimate for that between-pair difference."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Avoiding a deduction and taking a premium openly” explains why removing the need to misreport weakens an honesty-only account and why unequal opportunities to switch prevent a clean loss-aversion estimate. “A completed draw” identifies the other changes that accompany predetermination. “Fairness before or after risk” gives a valid counterexample for mean-payoff evaluation and a sufficient homothetic restriction. “Perceived control, coupling, and identification” shows how different beliefs and decision weights can generate the same choices. The applications specify evidence that could distinguish competing explanations."
+    }
+  },
+  "summary": "The paper answers the public question across all seven studies and connects its estimates to the supplied code and output. Its strongest distinction is between an observed frequency outside both endpoint rates and evidence that an individual strictly reversed a preference. The principal qualifications concern the strength of the endpoint evidence required and the precision of comparisons across partner stakes.",
+  "critical_errors": [],
+  "recognition": "The manuscript states that a recognition disclosure was submitted. Its contents are withheld for blind review.",
+  "total": 8,
+  "denominator": 8
+}
