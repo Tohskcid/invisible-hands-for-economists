@@ -1,0 +1,30 @@
+{
+  "guides": {
+    "reconstruction_audit.md": "59b238a6611d7fcf3bede9db070c145980d26d23aa6e4016e235225ea260aac4",
+    "reconstruction_contrasts.md": "344796a8872b5f144d5da78b6032c924c3f3ace24541f3929b7ad6ad09b68ba7"
+  },
+  "example_sha256": "9ac52c3aee80bb83560cec2a3232c7290624c15608c8ad02b1cc31f8cb4d4a88",
+  "review": {
+    "decision": "pass",
+    "reason": "The public task already identifies repeated decisions and incomplete response coverage. The added checks ask authors to justify comparisons, weighting and sample choices without specifying a study-specific estimator, expected finding or hidden evaluation target."
+  },
+  "receipt": {
+    "start_utc": "2026-12-17T17:41:32.258363+00:00",
+    "end_utc": "2026-12-17T17:41:39.564193+00:00",
+    "elapsed_seconds": 7.35,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 20173,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 51,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "c96870803d9f731b28f8bfec9cf255139cb4fcacf9fff502de188081279abb7d",
+    "prompt_sha256": "d8fcc805c76679acb2a38972340e3ee6a9215a7c82c2956e5a743d0562912a7f",
+    "events_sha256": "01c0aada230d1d569c56a6e052ee62926a816d100d5cbc54f37ad4d03be0e8d6"
+  }
+}
