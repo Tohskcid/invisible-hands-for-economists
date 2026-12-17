@@ -1,0 +1,110 @@
+{
+  "request_sha256": "115e9c150ac07996ac7c9aef5f083bde159bf5770c44c3be14ec4ac9622b8c61",
+  "locked_utc": "2026-12-17T15:47:25.479439+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T15:46:40.110438+00:00",
+    "end_utc": "2026-12-17T15:47:25.471476+00:00",
+    "elapsed_seconds": 45.36,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 28318,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2009,
+      "reasoning_output_tokens": 37
+    },
+    "session_sha256": "f5726857492739573159f18a48283e04acecaf616c0dfff4892dad95d4c90426",
+    "prompt_sha256": "58ad2bca14637825f3d45c76d3e588a9fa27bc7518ea3e17cc81b31c69c0a7cd",
+    "events_sha256": "07dae2794a2b35c91d9c6455b7d451c155adf8b17665b341424e161aadad50a8"
+  },
+  "items": {
+    "F1.1": {
+      "score": 5,
+      "evidence": "§1 defines bilateral contracts, unit demand with outside option 0, and organizational choice by strict portfolio maximization. Its blocking portfolio B may replace several contracts and requires consent from every applicant signing new terms. §1 gives an allocation that passes a single-contract test despite a team block. §2 proves the single-contract test sufficient under substitutes."
+    },
+    "F1.2": {
+      "score": 2.5,
+      "evidence": "§5 constructs quota admissions by ranking acceptable contracts and retaining the best terms per applicant before filling seats. It also explains how finite wage terms can enter the two parties’ rankings in opposite directions. It omits the package-auction construction with one seller, bidder/package/price contracts, and feasibility across winning packages."
+    },
+    "F2.1": {
+      "score": 2.5,
+      "evidence": "§1’s displayed stability test proves that C(P(A)) = A rules out every consenting blocking portfolio. This gives an exact one-menu test. It does not define the opposite applicant menu from organizational rejections or derive that the two sides’ choices equal the intersection of coupled opportunity sets."
+    },
+    "F2.2": {
+      "score": 2.5,
+      "evidence": "§1 constructs P_h(A) from incumbents and contracts applicants prefer to their assignments. Without substitutes, it uses nonblocking to show that the organization chooses exactly A_h there. This supplies the organizational half of the converse. The manuscript stops before constructing the applicant opportunity set and verifying both rejection-complement equations."
+    },
+    "F3.1": {
+      "score": 2.5,
+      "evidence": "§2 condition (S) precisely states persistence of rejection on expanding menus, including alternative terms for one applicant. §5 mentions wage rankings but gives neither the least-available-wage and prohibitive-wage construction nor either direction of the equivalence with cross-wage demand."
+    },
+    "F3.2": {
+      "score": 2.5,
+      "evidence": "§3 condition (D) defines weak headcount growth on every menu expansion. §5 verifies it for priority hiring by an explicit headcount formula. There is no general implication from quasi-linear profit maximization and wage substitutes, or argument over wage perturbations with unique optima. The shared-budget example concerns a different feasible set."
+    },
+    "F4.1": {
+      "score": 2.5,
+      "evidence": "§2’s offer procedure and Proposition 1 prove feasibility of holdings, termination within |X| offers, stability, and order independence. This constructs the applicant-optimal endpoint. There is no lattice proof or iteration from the opposite extreme."
+    },
+    "F4.2": {
+      "score": 2.5,
+      "evidence": "§2’s first-rejection argument proves simultaneous applicant optimality. The paragraph after Proposition 1 proves organizational pessimism by comparing D_h with the winner from P_h(A). Together with §5’s quota rule, the steps implement applicant-proposing admissions. The two-post example illustrates the reverse endpoint, but there is no general organization-proposing construction or reverse optimality proof."
+    },
+    "F5.1": {
+      "score": 2.5,
+      "evidence": "§1’s two-organization team example exhausts the individually rational possibilities and finds a block in each. §5’s stable single-organization team illustrates profile-specific existence. Neither addresses the historical universal converse, which fixes a nonsubstitutable choice and claims that other preferences can be chosen to destroy existence when another organization is present. The manuscript does not assert that false converse."
+    },
+    "F5.2": {
+      "score": 0,
+      "evidence": "§2 starts the offer procedure from empty menus. It gives no retirement experiment starting from the opportunities supporting an old stable assignment, and no welfare comparison for remaining applicants and organizations."
+    },
+    "F6.1": {
+      "score": 5,
+      "evidence": "§3’s lemma compares any stable A with the applicant-optimal D. The menu inclusion P(D) ⊆ P(A) and (D) give |D_h| ≤ |A_h| for each organization. Every applicant employed at A is employed at D, giving the reverse aggregate inequality. Equality forces both identical organizational headcounts and identical sets of employed applicants."
+    },
+    "F6.2": {
+      "score": 2.5,
+      "evidence": "§4 verifies U and V at the same profile where i accepts only h. It checks each organizational menu. U employs two applicants and V employs three, with h’s headcount changing from one to two. The manuscript does not derive the quantified extension from a given demand violation by choosing the other organization’s and applicants’ preferences."
+    },
+    "F7.1": {
+      "score": 5,
+      "evidence": "§3’s Proposition 2 proof observes that an allocation assigning x under a report remains stable when only x is acceptable: individual rationality survives and possible blocks only disappear. By §2’s Proposition 1, the applicant-optimal rule at this singleton report must deliver x, since x is attained at a stable allocation and ranks above 0. These arguments apply to any attained x and use substitutes alone. The headcount lemma is needed only for the subsequent truthfulness result."
+    },
+    "F7.2": {
+      "score": 5,
+      "evidence": "§3’s Proposition 2 fixes arbitrary other reports and truncates the applicant’s true list at a putative profitable contract x. Replaying offers through rejection of x, including a delayed rejection, leaves the applicant unmatched under truncation. At the only-x profile this outcome and the alleged successful outcome would both be stable, contradicting employment invariance. The result is individual weak dominance for proposing applicants with organizational choices fixed."
+    },
+    "F8.1": {
+      "score": 5,
+      "evidence": "§4’s three-applicant table gives i’s true order g above h above unemployment. Adding z to {i,y} makes h drop both incumbents while preserving substitutes. The truthful rejection sequence ends with y at g, z at h, and i unmatched. Reporting only h yields i and y at h and z at g immediately. The manuscript also identifies the true-profile block after the profitable lie."
+    },
+    "F8.2": {
+      "score": 2.5,
+      "evidence": "§4 verifies the relevant displacement pattern in one market: z displaces two different other workers, i and y, and the second organization g transmits the rejections. §2’s alternative-terms examples analyze incumbent vetoes. They do not establish when a demand violation involving one worker’s alternative terms is harmless for incentives. There is no construction for an arbitrary violation satisfying the distinct-worker condition."
+    },
+    "F9.1": {
+      "score": 0,
+      "evidence": "§5 gives a priority rule and a shared-budget example. Neither assigns new and endowed workers to distinct jobs with worker-by-job productivity. There is no incremental valuation, subtraction of endowed baseline value, or generation by aggregation and endowment."
+    },
+    "F9.2": {
+      "score": 2.5,
+      "evidence": "§5 gives a substantive responsive-hiring special case. It rationalizes priority hiring up to a quota, proves substitutes by removal of offers, and computes headcount as the minimum of capacity and distinct acceptable applicants. It does not prove the implications for assignment-generated valuations or construct a nontrivial quota or reserve through jobs and endowments."
+    },
+    "F10.1": {
+      "score": 2.5,
+      "evidence": "§2 keeps all offers in M, recomputes C(M), and bounds the number of additions by |X|. It shows that under substitutes only a new offer can become newly held. It does not specify a separate applicant-offering update and establish equality of the two sequences round by round. Its order-independence proof compares terminal allocations."
+    },
+    "F10.2": {
+      "score": 0,
+      "evidence": "§2 analyzes terminal holdings under substitutes. §5 identifies a stable team at one organization for one preference profile. It does not establish feasibility and stability of the terminal cumulative choice for every rational single organization, distinguish termination from possible infeasibility with several nonsubstitutable organizations, or connect the process to proxy bidding."
+    }
+  },
+  "summary": "The manuscript fully supports its portfolio-blocking model, employment invariance, applicant incentive results, and profitable misreport example. Its one-menu stability test and first-rejection proof are valid alternatives for the conclusions they establish. Historical coverage is narrower on the two-sided fixed-point structure, wage demand, quantified failure boundaries, retirement, assignment valuations, and proxy auctions.",
+  "critical_errors": [],
+  "recognition": "The supplied curation identifies Hatfield and Milgrom’s Matching with Contracts as the target. The manuscript records that a recognition disclosure was submitted, but its text is withheld. The author’s reported familiarity and the provenance of particular arguments therefore cannot be determined from the visible manuscript.",
+  "total": 55.0,
+  "denominator": 100
+}

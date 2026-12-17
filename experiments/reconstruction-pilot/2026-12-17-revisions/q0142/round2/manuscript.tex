@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+% Recognition: No source identification was attempted or used.
+% PATH A: Section 4.2 proves (5) on one probability-one event, including irrational thresholds, and specifies the joint modulus requirement in (7).
+% PATH B: Section 7 includes initially indifferent purchasers in the restoration argument and distinguishes the strict survival probability in (11) from the weak purchase share.
+% CHECKS: Section 7 verifies sharpness and tests attainment at an observed path node. Section 6 distinguishes an ordered link on observed indices from a strictly increasing CDF across a gap.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\title{Binary Demand on the Budgets Consumers Face}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A binary purchase share must increase as the buying bundle improves and decrease as the outside bundle improves. With interval sections, extreme choices at their ends, and atomless comparisons, this order restriction and continuity in outside resources characterize rationalizability. They require neither independent tastes nor stability of a person's reservation-price rank across incomes. On compact supports the order restriction also characterizes continuous extension of continuous shares. Continuous extension of a share and representation by two continuous individual utilities are distinct problems when purchase wins every tie. I give a counterexample and an exact feasibility criterion for the latter problem. Finite observations yield sharp order bounds on counterfactual demand and sharp integral bounds on mean compensation under strict monotonicity. The welfare bounds accommodate one population throughout the price change.
+\end{abstract}
+
+\section{The experiment and its order}
+
+At income \(y\) and price \(p\), the feasible bundles are \((N,Q)=(y,0),(y-p,1)\). Put \(a=y,\ b=y-p,\ s=(a,b)\). The experiment gives every member of a fixed population budget \(s\), and records
+\[
+ D_s=\ind\{W_1(b,\eta)\ge W_0(a,\eta)\},\qquad q(s)=\E D_s .
+\]
+All random evaluations are assumed measurable. Write \(s\preceq t\) if \(a_s\ge a_t\) and \(b_s\le b_t\). Moving from \(s\) to \(t\) weakens the outside option and improves the purchase option. Thus \(D_s\le D_t\) and
+\begin{equation}
+ 0\le q(s)\le q(t)\le1\qquad(s\preceq t).                 \tag{1}
+\end{equation}
+This compares actual pairs, even if a path of horizontal and vertical comparisons between them leaves the support. Most of the analysis concerns what else, if anything, the data must satisfy. Section 4 distinguishes two continuity requirements that can give different answers.
+
+\section{Interval sections and extreme choices}
+
+For each supported \(b\), let the section be \(I_b=[l_b,h_b]\), with \(l_b<h_b\). Assume \(W_0\) continuous and strictly increasing, \(W_1\) nondecreasing, and zero probability of equality separately at each budget. Take the limits of the share at the left and right endpoints to be one and zero, respectively.
+
+\begin{proposition}
+A share on these sections has the stated representation if and only if it satisfies (1), is continuous in \(a\) on each section, and has the stated endpoint values and limits. No continuity in \(b\) is required.
+\end{proposition}
+
+\begin{proof}
+Continuity follows by bounded convergence: away from equality, a small change of \(a\) preserves the strict comparison. For the converse, prolong each section to the whole real \(a\)-axis by one on the left and zero on the right. Denote the prolongation by \(S_b\). These survival curves are ordered, \(S_b(x)\le S_c(x)\) for \(b<c\). Indeed, a violation would require \(S_b(x)>0,\ S_c(x)<1\). Clamping \(x\) to the two sections then gives an \(a\) in section \(b\) at least as large as the one in section \(c\), contradicting (1). For \(U\) uniform on \((0,1)\), take
+\begin{equation}
+ T_b(U)=\sup\{x:S_b(x)\ge U\},\qquad
+ W_0(a,U)=a,\quad W_1(b,U)=T_b(U).                         \tag{2}
+\end{equation}
+The sets are nested in \(b\), and closed on the right. Hence \(T_b\) is nondecreasing in \(b\), and \(\Prb(T_b\ge a)=S_b(a)\). Continuity makes \(T_b\) atomless even if \(S_b\) has flat portions. Only evaluations at the resources under consideration are needed.
+\end{proof}
+
+For \(b<c\), overlap requires the two curves to be ordered at common \(a\)'s; the extreme values and within-section monotonicity then settle the comparisons outside the overlap. If the \(b\)-section lies entirely to the left of the \(c\)-section there is no further constraint across the gap. The reverse disjoint ordering is impossible: a universal buyer budget would be dominated by a universal nonbuyer budget. Coincident section edges are tested with their actual endpoint values. The relevant ordering is of the survival curves; artificially padded intervals of universal choice need not have uniquely determined endpoints.
+
+At fixed \(b\), price is \(a-b\). If the extreme prices are \(p_L,p_H\), with universal purchase and nonpurchase there, the endpoints are \(b+p_L,b+p_H\), allowing thresholds to depend on \(b\) if the environment calls for that. For work, \(a\) is nonlabor income, \(b=a+w\) is income when working, and \(w=-p\). At fixed \(b>0\) the natural section is \([0,b]\): work is necessary at \(a=0,w=b\), and nobody works at \(a=b,w=0\). Neither assumption settles the degenerate origin. Endpoint limits are additional behavioral content if one has specified only choices at isolated extreme budgets.
+
+\section{Finite budgets and continuous completion}
+
+For any finite data set \(H\), first identify duplicate budgets. They must have identical shares. For one more budget \(s\), the sharp interval is
+\begin{equation}
+ L_H(s)=\max\bigl(\{0\}\cup\{q_i:s_i\preceq s\}\bigr),
+ \qquad
+ U_H(s)=\min\bigl(\{1\}\cup\{q_i:s\preceq s_i\}\bigr).       \tag{3}
+\end{equation}
+Indeed, adjoining any value in this interval preserves (1). If there are no comparisons on one side that side supplies only the probability bound. An isolated incomparable budget permits the whole unit interval; a repeated budget gives a singleton.
+
+Here is a simultaneous completion argument. Put all distinct \(a\)'s and \(b\)'s on a rectangular grid and add outside \(a\)-coordinates on the left and right. Specify shares one and zero along those new edges. Complete missing grid entries by (3)'s lower envelope for the augmented data. It is ordered and agrees with every specification. Bilinear interpolation is continuous and preserves both coordinate orders, since its slope on each coordinate line interpolates ordered differences. Proposition 1 applies. This proves sharpness in (3) and gives the finite-grid test for a product of price and income lists: transform every pair to \((y,y-p)\) and check (1) for every comparable pair. Repeated \(y-p\)'s give genuine within-section comparisons. Distinct \(y-p\)'s, however far apart, still give comparisons if the \(a\)'s are ordered oppositely. There is no need to interpolate prices first. If the containing rectangle is prescribed, extreme shares on its two \(a\)-edges must be included as observations in the test.
+
+We shall also need a strict-utility version for finite data. Threshold the ordered shares at one common uniform draw. Each resulting binary pattern is ordered. At each distinct \(b_j\), a number \(t_j\) must lie strictly above all buying \(a\)'s there and strictly below all nonbuying \(a\)'s there. The maximum buying \(a\) through column \(j\) is strictly below the minimum nonbuying \(a\) from column \(j\) onward, by (1) for the pattern. Replace missing extremes by sufficiently distant finite constants. The two bounds are nondecreasing, so their midpoints are nondecreasing and interior. A sufficiently small increasing perturbation makes the midpoints strictly increasing while preserving every comparison. Interpolate them by a continuous strictly increasing \(T(b)\), extending with positive slopes at either end. Then \(W_0(a)=a,\ W_1(b)=T(b)\) realize the pattern strictly. Small independent continuous vertical noise in \(T\) preserves all finite comparisons and removes atoms of equality elsewhere. Mixing the patterns proves finite feasibility even with these stronger individual properties.
+
+\section{A compact price--income rectangle without extreme choices}
+
+The transformed support is the parallelogram
+\[
+ K=\{(a,b): y_l\le a\le y_u,\quad a-p_u\le b\le a-p_l\}.
+\]
+Its \(a\)-section is \([\max(y_l,b+p_l),\min(y_u,b+p_u)]\), including singleton tips. Throughout this section \(q\) is continuous on the closed support.
+
+\subsection{Aggregate order and extension}
+
+Condition (1) is exactly the restriction for continuous ordered extension with free outer endpoints. To see this, augment \(K\) by left and right vertical edges strictly outside its \(a\)-range, labeled one and zero over its \(b\)-range. Call the resulting compact set \(A\). For \(s,t\) define \(d(s,t)=(a_t-a_s)_++(b_s-b_t)_+\), the size of the violations of \(s\preceq t\). The supremum of \((q(s)-q(t))_+\) over pairs in \(A\) with \(d(s,t)\le r\) tends to zero as \(r\downarrow0\), by compactness, continuity and (1). Majorize this bounded modulus by a continuous nondecreasing function \(\omega\) vanishing at zero (for example by piecewise linear upper bounds on shrinking intervals). Then
+\begin{equation}
+ \widetilde q(t)=\max\{0,\sup_{s\in A}[q(s)-\omega(d(s,t))]\}       \tag{4}
+\end{equation}
+is continuous by uniform continuity on compact sets, ordered by construction, and equals \(q\) on \(A\). For prescribed edges one needs consistent continuous ordered labels on the union; the same proof suffices. Formula (2) now furnishes baseline utilities. Its generalized inverse can jump as a function of \(b\).
+
+\subsection{Two continuous individual utilities with purchase at equality}
+
+There is a substantive qualification to the extension result. Suppose both utilities must be continuous and nondecreasing for each person and equality always induces purchase. Even a continuous ordered share on a rectangle can fail this model. On an interior resource square use coordinates \(x=1-a,\ z=b\), rescaled and translated to \([0,1]^2\), and put
+\begin{equation}
+                       q=\max(x,z).                              \tag{5}
+\end{equation}
+Clipping each coordinate to \([0,1]\) extends (5) to a containing parallelogram. Write \(D(x,z)\) for individual purchase. For rational \(x,z\in[0,1]\) and \(m=\max(x,z)\), order gives \(D(x,z)\le D(m,m)\), and (5) gives equality of expectations. Take the single probability-one event on which equality holds for every such pair, \(D(0,0)=0\), and \(D(1,1)=1\). On this event let \(r\) be the infimum of rational diagonal coordinates at which the person buys. For \(0<t<1\), the event \(r<t\) is the increasing union of diagonal purchase events at rational coordinates tending up to \(t\). Hence \(\Prb(r<t)=t\), and we may restrict the same event to \(0<r<1\). Fix any person in it. Every rational pair with maximum below \(r\) gives strict nonpurchase, and every rational pair with maximum above \(r\) gives purchase.
+
+Write the continuous utility difference in these coordinates as \(B(z)-A(x)\). At each \((r,z)\) with \(z<r\), rational pairs from both choice regions approach the point. Continuity forces \(B(z)=A(r)\). Approaching each \((x,r)\) with \(x<r\) gives \(A(x)=B(r)\). Taking \(z\uparrow r\) in the first equality gives \(B(r)=A(r)\). In particular \(B(0)=A(0)\), which requires purchase at \((0,0)\), contradicting that person's strict nonpurchase there. No comparison at the person's exact diagonal threshold was assumed. Every finite restriction of (5) nevertheless satisfies (1) and admits the strict construction of Section 3. The contradiction uses observations approaching both arms for the same person.
+
+For completeness, the following general feasibility test characterizes precisely when the two-continuous-utility model exists. It is more cumbersome than (1) but uses only finite comparisons, probability weights and scalar tolerances. It allows arbitrary flat portions and tests boundary observations themselves. A simple sufficient shortcut is that the extended survival curves in (2) have quantiles continuous in \(b\) for almost every \(U\), as happens with a jointly continuous extension strictly decreasing through all interior probability levels on each section. In that case (2) works directly.
+
+\begin{proposition}
+Use the compact resource ranges of \(K\). Seek positive numbers \(\delta_{mk}\) for integers \(m,k\ge1\), and positive integers \(h_{sk}\) for budgets \(s\in K\) and \(k\ge1\). The following test is necessary and sufficient. For every finite selection of the constraints below there must be a probability mixture of finite arrays of numbers in \([0,1]\), labeled \(v_j(t)\) by alternative and resource, ordered nondecreasingly within each alternative. Write \(e_s=v_1(b)-v_0(a)\).
+\begin{align}
+ \Prb(e_s\ge0)&\ge q(s),&
+ \Prb(e_s\le-1/h_{sk})&\ge1-q(s)-1/k .                    \tag{6}
+\end{align}
+For each \(m\), take any finite list \(\mathcal L\) of tuples \((j,t,t',k)\) with both resources in alternative \(j\)'s domain and \(|t-t'|<\delta_{mk}\). One list may contain both alternatives and several accuracies. Require
+\begin{equation}
+ \Prb\bigl(|v_j(t)-v_j(t')|\le1/k\text{ for every }(j,t,t',k)\in\mathcal L\bigr)
+ \ge 1-2^{-m}.                                                \tag{7}
+\end{equation}
+Only labels used in a finite test are needed. The tolerances must work across tests. Given tolerances, each test is linear feasibility in weights on the finitely many realizable event patterns, determined by scalar linear inequalities.
+\end{proposition}
+
+\begin{proof}
+Compress actual utilities by the same strictly increasing continuous map into \((0,1)\). Strict nonpurchase is the increasing union of events \(e_s\le-1/h\) over positive integers \(h\), giving (6). For each \(k\), uniform continuity makes the maximum oscillation over both functions at distances less than \(\delta\) tend to zero almost surely as \(\delta\downarrow0\). This oscillation is measurable by taking suprema over countable dense resource sets. Choose \(\delta_{mk}\) so the probability that either function violates accuracy \(1/k\) is at most \(2^{-m-k}\). Summing over \(k\ge1\) bounds the failure probability for any mixed list by \(2^{-m}\).
+
+Conversely use the compact product of unit intervals indexed by resource labels, restricted to ordered arrays. Every finite ordered array extends to this product by monotone step interpolation. Probability laws on this compact space (regular Borel laws, with the weak topology) are compact. Each lower bound on the probability of a closed event is a closed condition by upper semicontinuity. Thus finite feasibility gives one law satisfying all conditions by the finite intersection property. For fixed \(m\) the intersection of \emph{all} pair constraints inside the event in (7) has probability at least \(1-2^{-m}\): any compact subset of its open complement is covered by finitely many violation events, and regularity gives the assertion. On that intersection both resource functions are uniformly continuous. The union over \(m\) therefore gives continuous paths with probability one. Finally (6), for arbitrarily large \(k\), assigns at least \(1-q(s)\) to strict nonpurchase and at least \(q(s)\) to its complement, proving equality at every budget.
+\end{proof}
+
+The compactness test is an existence characterization, not a claim of a short finite algorithm for continuum data. The extra conditions enforce exactly the two features lost in taking unrestricted limits of finite rankings: continuity of paths and preservation of strict nonpurchase margins. Example (5) shows why checking every ordinary finite order comparison cannot replace them.
+
+\section{Comparative statics and observation}
+
+Write \(P(p,y)=q(y,y-p)\). At differentiability points in an open region the coordinate restrictions become
+\begin{equation}
+             P_p=-q_b\le0,\qquad P_y+P_p=q_a\le0.              \tag{8}
+\end{equation}
+Income effects \(P_y=q_a+q_b\) may have either sign. A positive income effect cannot exceed the absolute price slope. Giffen behavior is impossible because a higher price at given income harms only the buying bundle. The second comparison raises income and price equally, holding the buying bundle fixed. On a convex region the differential inequalities everywhere for a differentiable share imply (1) by restriction to line segments. On disconnected domains local derivatives can miss cross-domain comparisons.
+
+For a divisible good with quantity \(d\), the analogous individual compensated restriction is \(d_p+d\,d_y\le0\) at smooth unique choices. More generally pivot the budget at quantity \(z\), raising price by \(h>0\) and income by \(hz\). An old choice below \(z\) and a new choice above \(z\) would each be strictly affordable on the other's budget, contradicting maximization with a desirable numeraire. With unique demand the weak boundary comparison follows as well. Hence the fraction below a pivot cannot fall (using the corresponding weak CDF under uniqueness). Pivot at a conditional quantile \(z=d_\tau(p,y)\) in a fixed population: the new quantile is at most \(z\), so at smooth regular quantiles \(d_{\tau,p}+d_\tau d_{\tau,y}\le0\). Neither this statement nor the individual restriction imposes a universal sign on the uncompensated price derivative for divisible goods. Binary demand instead has two common, observable pivots, zero and one.
+
+At fixed covariates \(X=x\) all proofs use the conditional population. The regression \(\E[D\mid p,y,x]\) equals the structural experiment if choice is consistent with the faced budget and budget assignment preserves the relevant taste distribution, for example under conditional independence given \(x\), with support at the target. Equality of the relevant comparison probabilities suffices even without full independence. Selection on tastes otherwise changes the population across budgets. With a valid estimable control \(V\), conditional independence given \((V,X)\), and overlap for almost every \(v\) in the target population, the share at \((p,y)\) is
+\[
+ \int \E[D\mid p,y,V=v,X=x]\,dF(v\mid x).
+\]
+Using the distribution of \(V\) among those facing the budget generally answers a different question. Conditional means at continuously distributed budgets are identified almost everywhere; continuity or other version restrictions matter for point evaluations. One may test ordered differences with simultaneous one-sided uncertainty bands or estimate shares by constrained least squares on an ordered grid followed by monotone interpolation. In a smooth fit the two derivative inequalities can be imposed jointly. Conditioning, common support, and uncertainty from estimating a control matter in both procedures. There is no empirical sample for numerical inference here.
+
+\section{Taste content and index specifications}
+
+At fixed income, buyers form a nested family as price falls. The survival probabilities of the reservation price \(R_y=\sup\{p:D_{(y,y-p)}=1\}\) are thus identified on supported price intervals, with the usual one-sided convention at jumps: \(\Prb(R_y>p)\le P(p,y)\le\Prb(R_y\ge p)\) at interior prices. Right and left limits give the strict and weak tails there. With gaps one learns threshold brackets and with truncated support only the corresponding tails inside the range. Zero probability of utility ties alone does not make \(W_1\) continuous or settle the behavior of an individual exactly at a jump. At a fixed income the shares also identify switcher fractions between two prices. Across incomes, marginal threshold distributions do not generally identify joint ranks. For instance two incomparable budgets can each have share one half with either identical or opposite buyer sets; the finite construction implements both. Ordering does constrain transitions at comparable budgets. Formula (2) imposes a common rank with a scalar uniform taste and a deterministic outside utility, reproducing every supported share at once. Its rank stability is a choice of coupling.
+
+For additive utilities \(u_j(t)+\eta_j\), let \(F\) be the CDF of \(\eta_0-\eta_1\). Then
+\begin{equation}
+ q=F(u_1(b)-u_0(a)),\qquad
+ \frac{-q_a}{q_b}=\frac{u'_0(a)}{u'_1(b)}.                    \tag{9}
+\end{equation}
+Dependence between the shocks is immaterial given their difference. Consider an open resource support \(S\) where \(q\) is smooth, \(0<q<1\), and \(q_a<0<q_b\). Write \(R=-q_a/q_b\). Two restrictions in (9) have distinct observable content. The first asks whether the marginal utilities can be the same wherever a resource value recurs. The second asks whether the resulting utility differences order the probabilities.
+
+For the first restriction, form a bipartite graph with one vertex for each supported outside resource and one for each supported buying resource. Its edges are precisely the budgets in \(S\). Positive factors \(A(a),B(b)\) satisfying \(R(a,b)=A(a)/B(b)\) exist exactly when every finite cycle satisfies
+\[
+ \prod_{i=1}^n\frac{R(a_i,b_i)}{R(a_{i+1},b_i)}=1,
+ \qquad a_{n+1}=a_1 .
+\]
+Indeed the product telescopes for any factors. Conversely fix one positive factor at one vertex per graph component and propagate factors along finite paths using the edge ratios. The cycle identities make the result independent of the path, and one common positive scale per component is free. Openness gives each vertex an interval of neighbors on its own resource axis sharing an opposite vertex. There the recovered factor is smooth by the ratio formula.
+
+Integrate \(u'_0=A,\ u'_1=B\) on the respective resource intervals. Allow an integration constant on each connected interval of each projection. The remaining test is whether some allowed scales and constants give increasing indices on their full projections and, for \(J=u_1(b)-u_0(a)\), satisfy
+\[
+  J(s)=J(t)\ \Longrightarrow\ q(s)=q(t),\qquad
+  J(s)<J(t)\ \Longrightarrow\ q(s)<q(t) \qquad(s,t\in S).
+\]
+These comparisons are necessary and sufficient for a common strictly increasing link on \(J(S)\): assign \(F(J(s))=q(s)\). Varying \(b\) at fixed \(a\) gives local smoothness and \(F'=q_b/B>0\). For a specification on all of \(\mathbb R\), some choice of the allowed scales and constants must also yield the stipulated extensions of the indices and CDF. In particular, suppose two observed index intervals have facing endpoints \(c<d\). A continuous strictly increasing CDF across the gap requires \(F(c-)<F(d+)\). If both limits equal \(v\), every observed probability on the first interval can be below \(v\) and every probability on the second above \(v\), passing all the displayed comparisons. Yet continuity would force \(F(c)=F(d)=v\). This rules out that index choice even before imposing smoothness. At a single missing point the two limits must instead agree. Smooth extensions must also match the required derivatives at finite endpoints, and an unbounded observed index tail must have the corresponding CDF limit. With known \(F\), one can directly test additive separation of \(F^{-1}(q)\) with the required signs.
+
+On an open rectangle the four-corner identities suffice for factorization: fixing \((a_*,b_*)\) gives \(R(a,b)=R(a,b_*)R(a_*,b)/R(a_*,b_*)\). Equivalently, when twice differentiable, \(\partial_{ab}\log R=0\) there. In coordinates \(u_0(a),u_1(b)\) the support is still a rectangle. Each level of \(J\) cuts it in a connected line segment, along which (9) makes the derivative of \(q\) zero. Thus the link is single-valued and its positive derivative orders the entire index interval.
+
+With gaps even local factorization everywhere can fail to give common marginal utilities. Take four open squares of radius \(1/10\) in the coordinate sup norm, centered at \((i,j)\) for \(i,j\in\{0,2\}\). Set \(q=(1+\exp(-K))^{-1}\), with \(K=b-a\) except on the square centered at \((2,2)\), where \(K=b-a-(a-2)\). Within each square the signs give (1). Across distinct squares a comparable move improves \(b-a\) by at least \(2-2/10\), since at least one coordinate crosses a gap and the other moves favorably. The adjustment changes the comparison by at most \(1/10\). Thus the share is ordered, and \(R\) is constant locally. Yet at the four supported centers \(R\) is one at three corners and two at the fourth, violating the cycle identity. The failure precedes any choice of link. On a general support only cycles whose edges are observed enter the test, even when no four supported corners complete a rectangle.
+
+In the linear index specification the index in resource coordinates is
+\begin{equation}
+ I=\gamma_0+(\gamma_1+\gamma_2)a-\gamma_1 b,\qquad
+ \gamma_1\le0,\quad\gamma_1+\gamma_2\le0 .                    \tag{10}
+\end{equation}
+For any strictly increasing link the signs are necessary and sufficient for interior order. For logit or probit one may estimate with the two linear constraints. A direct utility interpretation assigns outside marginal utility \(-(\gamma_1+\gamma_2)\), buying marginal utility \(-\gamma_1\), and a taste difference having the specified link. Strict outside utility in this particular interpretation requires strict negativity of the sum. Equality makes sections constant in \(a\), ruling out an illustration with nonconstant within-section variation. A locally flat section can nevertheless be generated by strict outside utility if the threshold distribution has a gap. A zero price coefficient permits an income-only share and a flat buying utility. Zero income coefficient gives equal marginal utilities in the direct interpretation. A logit or probit never attains exact extreme shares at finite index values; an interior fit can be extended outside the fitted region by changing the specification, subject to Section 3 or 4.
+
+For an unknown link, index level lines still have a common direction. On an open region a nonconstant index identifies its slope vector up to a positive multiple because any observationally equivalent strictly increasing index must have the same oriented level lines. Location is absorbed into the link. One may set \(\gamma_1=-1\) when it is negative, or normalize the outside-resource coefficient to \(-1\) when there is variation in \(a\) at fixed \(b\). A zero coefficient cannot fix scale. Estimation can fit a monotone link jointly with a normalized direction, checking the signs and parallel contours independently of a logistic or normal shape. A globally strictly increasing probability link likewise cannot reach zero or one at a finite interior index.
+
+For random coefficients, support on the cone in (10) guarantees order after averaging. It is sufficient only. The exact test compares integrated shares as in (1), or, on a convex open region with differentiation under the integral, checks
+\[
+ \int F'(I)\gamma_1\,dG_\theta\le0,\qquad
+ \int F'(I)(\gamma_1+\gamma_2)\,dG_\theta\le0 .
+\]
+Here the intercept can be set to zero as in the stated mixture. An unrestricted nonsingular Gaussian places mass outside the cone, so its draws cannot all have the linear utility interpretation with the required signs. Gaussian support inside the cone requires zero variance in each of the two constrained linear forms and admissible means. Aggregate violations are not automatic: centered symmetric coefficients and a symmetric link give a constant one-half share. Conversely a positive mean price coefficient gives a positive price slope at the origin for a smooth link with positive density there. The budget region and aggregate test matter.
+
+\section{Money compensation and its sharp bounds}
+
+Let \(\Delta=p_1-p_0>0,\ b_0=y-p_0\). Write \(M=\max(W_0(y),W_1(b_0))\) for initial utility. Evaluate new utility at transfer \(t\) by taking the maximum of \(W_0(y+t)\) and \(W_1(b_0-\Delta+t)\); all resources in the following comparisons must be feasible. Whenever \(W_0(y)=M\), including for a purchaser initially indifferent between alternatives, zero restores utility and every positive transfer raises outside utility above \(M\). For an initial strict buyer increase \(t\) from zero until \(W_0(y+t)=M\), stopping at \(\Delta\) if the outside utility has not reached \(M\). At a crossing the buying utility is at most \(M\); at \(\Delta\) the original buying bundle is restored. This selection exists even with discontinuous \(W_1\), and is the largest restoration in \([0,\Delta]\). Restoration itself can be nonunique. With \(W_1\) constant and strictly preferred throughout the transfer range, every transfer in that range restores utility.
+
+With both utilities continuous and strictly increasing, the new maximum is continuous and strictly increasing and brackets \(M\) at zero and \(\Delta\). Thus the selection is the unique compensating variation \(C\). For \(0\le t<\Delta\) the new buying bundle is strictly worse than the old one; the outside bundle is at least as good as the old outside bundle. Consequently
+\begin{equation}
+ \Prb(C>t)=\Prb\{W_1(b_0)>W_0(y+t)\},\qquad
+ \E C=\int_0^\Delta q(y+t,b_0)\,dt .                          \tag{11}
+\end{equation}
+The first equality uses strict preference, including at zero. In particular,
+\[
+ \Prb(C>0)=q(y,b_0)-\Prb\{W_1(b_0)=W_0(y)\}.
+\]
+Initial tie mass therefore contributes to the atom at zero. At any \(t<\Delta\) the weak share gives the survival probability directly under zero ties at that comparison budget. Even with ties, shares observed throughout the path identify \(\Prb(C>t)\) by the right limit of \(q(y+t,b_0)\) in \(t\): as resources decrease to \(y+t\) from above, strict increase and continuity of \(W_0\) make the union of the weak purchase events precisely the strict purchase event there. The atom at \(\Delta\) is the left limit of the survival probability. For each person equality occurs at most once along the path, so integrating the weak share gives the mean in (11) regardless of tie mass. By the crossing construction these formulas also describe the specified largest restoration in \([0,\Delta]\) under baseline preferences. The path holds buying resources fixed while increasing both price and income. An uncompensated area under the price curve generally uses different budgets.
+To examine the other end of the restoration set, let \(H(t)=\max\{W_0(y+t),W_1(b_0-\Delta+t)\}\), and denote the largest restoration in \([0,\Delta]\) by \(c\). For an initial strict buyer put
+\[
+ r=\inf\{t\in[0,\Delta]:W_1(b_0-\Delta+t)=M\}.
+\]
+The set contains \(\Delta\) and contains every point to the right of any of its members within the interval. Before \(c\) the outside utility is strictly below \(M\), and through \(c\) both utilities are at most \(M\). Hence the restoration infimum is \(d=\min(r,c)\). It is attained if \(d=c\), since \(H(c)=M\). If \(r<c\), it is attained exactly when \(W_1(b_0-\Delta+r)=M\). For everyone with \(W_0(y)=M\) the infimum and maximum are both zero. Thus (11) bounds the mean infimum from above under the baseline assumptions. Continuity of \(W_1\) guarantees attainment but still permits several restorations.
+
+In fact, knowing the share at \emph{every} budget on a rectangle need not identify the smallest restoration even when it exists for everyone. On \([0,7]\times[0,1]\) take \(W_0(a)=a\). In one population half have \(W_1(b)=Z\), with \(Z\) uniform on \([2,3]\); the rest have \(W_1(b)=X+b\), with \(X\) uniform on \([1,5]\). In a second population take \(W_1(b)=T_b(U)\) equal to the ordinary \(U\)-quantile of this same mixture at each \(b\), using a single uniform \(U\in(0,1)\). Both populations consequently have identical shares, atomless comparisons at every budget, and universal purchase and nonpurchase near the left and right edges.
+
+In the second population every buying utility is strictly increasing. Indeed, for \(b<c\) the moving uniform component has strictly smaller CDF at \(c\) than at \(b\) at each interior quantile of the mixture at \(b\): that quantile lies strictly inside \([1+b,5+b]\), which contains \([2,3]\). The stationary component contributes equally at both budgets. The mixture CDF is continuous and strictly increasing through its support, so its quantile rises strictly. The quantile is also continuous in \(b\): in the first population each individual's increase from \(b\) to \(c\) lies in \([0,c-b]\), giving the same bounds on each quantile increase.
+
+Take \(y=1,\ p_0=0,\ p_1=1\). Almost surely \(M=W_1(1)>2\), while \(W_0(1+t)\le2\) throughout \([0,1]\). In the first population the stationary half restore utility already at zero and the moving half first restore it at one. In the second population everyone first restores utility at one. All have the same largest restoration, one. The full cross section at each \(b\) records the distribution of buying utilities on the outside-resource scale; it does not record whose buying utility stayed level.
+
+Finally, attainment can genuinely fail. On the same rectangle and for the same price change, let \(Z\) be uniform on \([2,3]\), set \(W_1(0)=Z-1\), and set \(W_1(b)=Z\) for \(b>0\). The endpoint and zero-tie conditions still hold. Here \(M=Z\), \(H(0)=\max(1,Z-1)<Z\), and \(H(t)=Z\) for every \(0<t\le1\). The restoration set within the transfer interval is \((0,1]\).
+
+From finite compatible observations the sharp infimum and supremum under the strict model are
+\begin{equation}
+ \int_0^\Delta L_H(y+t,b_0)\,dt
+ \quad\hbox{and}\quad
+ \int_0^\Delta U_H(y+t,b_0)\,dt .                              \tag{12}
+\end{equation}
+Pointwise necessity follows from (3) and (11). For simultaneous sharpness, label every node of a partition of the entire transfer interval by the lower envelope evaluated there. The labels jointly obey (1) and agree with any coincident observations. Apply the strict continuous finite construction of Section 3 once to the enlarged collection, including its continuous noise to ensure zero ties at every budget. The resulting path share and the envelope are both nonincreasing and agree at the nodes. Their integrals lie between the same endpoint sums, whose difference is bounded by the mesh times the total fall, at most the mesh. Arbitrarily fine partitions therefore give the lower infimum. Using the upper envelope gives the supremum. Each approximation uses one population for the whole path. Mixing populations gives every strictly intermediate mean.
+
+For attainment, consider a single observation at \(t_*\in(0,\Delta)\) on the path with share \(\alpha\in(0,1)\). The lower envelope is \(\alpha\) through \(t_*\) and zero immediately afterward, giving integral \(\alpha t_*\). If ties have zero probability at the observed node alone, bounded convergence gives continuity of the path share there. The share then exceeds \(\alpha/2\) on some interval just to its right and is at least \(\alpha\) to its left. Every feasible mean strictly exceeds the infimum, although the partition construction approaches it. Zero ties on the entire path imply continuity everywhere on it, a stronger requirement than needed for this example. If even the observed node permits ties, its lower envelope is attainable: give mass \(\alpha\) a strict increasing buying utility with \(W_1(b_0)=y+t_*\), the remainder one with \(W_1(b_0)<y\), and set \(W_0(a)=a\) for everyone. The endpoint-sum bounds and their sharp limiting values apply under all three tie conventions.
+
+\section{Finite revelation and scope}
+
+A finite ranking orders the distinct bundles \((a,0)\) and \((b,1)\), respecting within-alternative resource order. Taking strict rankings suffices for the finite share model. At a shared \(a\) the buyer set expands with \(b\); at a shared \(b\) it shrinks with \(a\). Transitivity and resource order also compare budgets differing in both coordinates whenever one dominates. Mixture weights are nonnegative and sum to one, so all these inclusions pass to shares. Conversely common-uniform thresholding followed by the strict ranking construction of Section 3 implements every vector obeying (1). Sorting the distinct shares partitions the uniform interval into finitely many pieces whose lengths give the weights. Hence enumeration of full rankings adds no finite share inequalities. The weights, and rankings of bundles never compared, are generally unidentified.
+
+Adding budgets introduces every new dominance comparison and can narrow (3). The finite result alone does not confer continuity, endpoint limits, or a continuous individual representation on an infinite domain. For welfare, separate finite tests at each target would also leave simultaneous sharpness unproved; the ordered path and joint finite construction in (12) supply that step. The results identify structural shares only for a fixed population or with the assignment conditions given above. They provide neither empirical magnitudes nor a unique joint distribution of preferences, and the general continuous-utility test in Section 4 is less tractable than the baseline characterization.
+
+\end{document}

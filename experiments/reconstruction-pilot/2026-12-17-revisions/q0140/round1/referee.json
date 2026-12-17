@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nWhich features of an inherited partnership can exclude a stable outcome? Equation (2) gives an exact graph search, but the examples beside it leave open whether *unstable* starting arrangements can have different supports even when every existing partner is strictly acceptable. Hold rankings and the meeting rule fixed. Try to construct unstable starts and a stable endpoint attainable from one but excluded from the other. Give a legal move sequence for attainability and an invariant valid after every eligible move for exclusion. A couple’s persistence along one chosen sequence does not establish that it must survive. If the proposed invariant gives only a necessary condition, test its converse against the graph search and state its scope.\n\nPATH B\n\nHow much freedom does the meeting rule give over the *joint distribution* of stable outcomes once the start is fixed? Equation (5) evaluates a specified rule, and the example varies the probability of one outcome. Neither establishes which distributions the entire class of benchmark rules can generate. For a fixed start with several reachable stable endpoints, ask whether every distribution positive on that support is attainable exactly, attainable only as a limit, or subject to further restrictions. Test the claim on paths that merge before branching again. Any construction must assign the same outgoing probabilities at a shared state regardless of how it was reached, while preserving positive probability for every eligible move. Choosing a route at the outset may violate that requirement. Give either a general implementation argument or a market whose transition equations force a restriction.\n\nCHECKS\n\nFor Path A, list all eligible moves at the point where exclusion is claimed and explain why later moves preserve it. Check separately what survives when an inherited partner ties with solitude, since the induction in (3) starts from singles. For Path B, substitute the proposed probabilities into (5) and distinguish exact attainment from approximation by rules whose exit probabilities tend to zero. The observable distinction is whether the endpoint disappears from support when the start changes, or retains positive probability whose size depends on selection.",
+  "receipt": {
+    "start_utc": "2026-12-17T15:16:17.249393+00:00",
+    "end_utc": "2026-12-17T15:16:31.697184+00:00",
+    "elapsed_seconds": 14.45,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 22609,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 398,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "8990f6476e13365b0432fb582ccebe3c0e65147d103159a77cd52cc5d328104d",
+    "prompt_sha256": "2e24201f73bf16212dcd78eea0df9ae4234ed7801a9c019add0c5551c3fcdfe7",
+    "events_sha256": "8103ade77847e361de6e458515641e54c1302540e0e75da5a0ada43a641e70f6"
+  },
+  "parent": "0caf442372c496a63e60e27bfa9fb899d8d7a2ebdbb9fa3b9da6c16660e5e9a8"
+}

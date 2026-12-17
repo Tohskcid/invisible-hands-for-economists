@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+% Recognition: I recognize deferred acceptance as a familiar procedure. I used only the supplied draft and reasoning from its definitions.
+% PATH A: Section 3 gives two unstable starts under the same strict rankings, enumerates the moves from the restricted start, and proves an invariant that excludes a stable endpoint.
+% PATH B: Section 4 characterizes the entire set of endpoint distributions from a fixed start by constructing a state-dependent meeting rule for each positive distribution.
+% CHECKS: Section 3 tests the inherited-tie condition and its converse. Section 4 verifies the construction in (5), including at a state reached along merging paths, and distinguishes exact laws from their boundary limits.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\title{Bilateral Adjustment in a Finite Matching Market}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+From every initial matching there is a finite sequence of voluntary moves to a stable matching, even with indifference. Other sequences can cycle. A fixed random meeting rule that gives every eligible move positive probability reaches stability almost surely. From a given start, the endpoint laws attainable under such rules are exactly the distributions positive on every reachable stable matching and zero elsewhere. From the all-single state the reachable endpoints are precisely the stable matchings in which every partner strictly prefers the partnership to solitude. Two unstable starts can have different supports even when all inherited partners are strictly acceptable. Deferred acceptance provides a centralized comparison in which the choice of proposing side has both distributional and reporting consequences.
+\end{abstract}
+
+\section{States, moves and stability}
+
+Let \(M\) and \(W\) be finite disjoint sets. Write a matching as a map \(\mu\) with \(\mu(i)=i\) for a single participant and \(\mu(i)=j,\ \mu(j)=i\) for a partnership across sides. Each \(i\) has a complete transitive ranking \(\succeq_i\) of the other side and \(i\). Write \(\succ_i\) for its strict part. A partner is weakly acceptable if ranked at least as high as being alone, and strictly acceptable if ranked higher. An individually rational matching assigns only weakly acceptable partners.
+
+A participant may dissolve a partnership if \(i\succ_i\mu(i)\). A pair \(m,w\) may form if
+\[
+ w\succ_m\mu(m) \qquad\text{and}\qquad m\succ_w\mu(w).
+ \tag{1}
+\]
+Their previous partners become single. Each move preserves all other partnerships. Indifference supplies no strict consent, and an abandoned partner has no veto. Call a pair satisfying (1) a blocking pair. A matching is \emph{stable} if it is individually rational and has no blocking pair. This is weak stability when there are ties. By inspection, the stable states are exactly the states with no eligible move. Empty sides, unequal populations and lists with no acceptable partners all fit this definition.
+
+Three questions remain after identifying the stopping states. Can adjustment always reach one? Which of them can it reach from a given state? What determines their probabilities? The first question requires a construction, since a sequence can revisit a state.
+
+\section{A path from every initial state}
+
+Call a subset closed under a matching if each of its members is single or partnered within it. Stability within such a subset tests only departures and pairs of its members. A path constructed inside it is feasible in the whole market: the rules permit other opportunities to wait.
+
+\begin{lemma}
+Suppose a closed submarket is internally stable. Add one single participant. There is a finite path to internal stability in the enlarged submarket.
+\end{lemma}
+
+\begin{proof}
+Let the entrant be on side \(M\). Designate him the active single. Any blocking pair must involve him. If there is one, let him take his most preferred partner among the blocking pairs involving him, choosing any maximizer. Every \(w\) keeps her situation or strictly improves. Thus a previously inactive \(m\) who keeps his situation acquires no blocking pair. The newly partnered man has none either: any woman he strictly prefers to his choice who would now take him would already have been a strictly better eligible choice. Only the displaced man, if there is one, needs to become active. All partnerships remain individually rational. Each step strictly raises one woman's rank and lowers no woman's rank, so the finite sum of women's rank scores, numbered upwards from worst, bounds the number of steps. Interchange the sides for an entrant on side \(W\).
+\end{proof}
+
+\begin{proposition}
+From every initial matching, a finite path of eligible moves leads to a stable matching.
+\end{proposition}
+
+\begin{proof}
+First let participants with strictly unacceptable partners dissolve their partnerships until individual rationality holds. Start with an empty internally stable subset \(S\), closed under the current matching. Grow \(S\) while leaving partnerships entirely outside the enlargement undisturbed. An outside single can be added by the lemma. If the next outsiders are a couple \(m,w\), consider the restriction to \(S\cup\{m,w\}\). If it is stable, add both without a move.
+
+Otherwise there is a blocking pair across the boundary. Suppose \(m\) has such an opportunity. Let him take his favorite blocking partner in \(S\), thereby releasing \(w\). Temporarily set \(w\) aside. Within \(S\cup\{m\}\) only the single man displaced by this move, if any, can have a blocking pair. Indeed, the chosen woman improved, all other women in \(S\) kept their situations, and \(m\) chose a best eligible partner. The continuation in the lemma therefore stabilizes \(S\cup\{m\}\). Now add the single \(w\) by the lemma. If only \(w\) has a blocking opportunity across the boundary, reverse the roles. In each case the enlarged subset is closed and stable. Finitely many enlargements give the claim.
+\end{proof}
+
+The rank sum in the lemma is local to a phase. Over the whole adjustment process a woman can be abandoned, and in another phase the improving side can be \(M\). The construction proves existence of a path without imposing its order of meetings on the market.
+
+\section{Which outcomes are feasible?}
+
+Write \(x\leadsto y\) if the directed graph of eligible moves has a path from \(x\) to \(y\), allowing a path of length zero. Write \(\mathcal S\) for the stable set. The exact set of possible stopping states is
+\[
+                 A(x)=\{s\in\mathcal S:x\leadsto s\}.                 \tag{2}
+\]
+For arbitrary inherited partnerships this also gives a finite test from the rankings. Start with \(R_0=\{x\}\) and append every one-move successor of every member to obtain \(R_{k+1}\) from \(R_k\). At the first equality \(R_{k+1}=R_k\), intersect \(R_k\) with \(\mathcal S\). Induction identifies \(R_k\) with states reachable in at most \(k\) moves. A finite graph guarantees termination. Equation (2) is nonempty by Proposition 1, but can be a singleton even if \(\mathcal S\) is large: an inherited stable matching stays in place. More generally, a couple already together who rank each other strictly first can never be separated by these moves.
+
+\begin{proposition}
+From the all-single state \(e\),
+\[
+ A(e)=\{s\in\mathcal S:\ j=s(i)\ne i\ \Longrightarrow\ j\succ_i i
+                           \text{ for every }i\}.                    \tag{3}
+\]
+In particular, with strict rankings every stable matching is attainable from \(e\).
+\end{proposition}
+
+\begin{proof}
+Starting from \(e\), a new partnership gives each member a strict improvement over a single or strictly acceptable situation. Abandonment returns a person to being single. This proves necessity by induction. Conversely, take any matching on the right and form its partnerships in any order. Both participants in each proposed pair are still single and strictly prefer to join. The resulting matching is stable.
+\end{proof}
+
+The same proof characterizes \emph{all} reachable states from \(e\) if stability is dropped from both sides of (3). Indifference at the outside option matters. With one man indifferent between a woman and solitude and the woman strictly preferring him, both the couple and the empty matching are stable. Each persists if inherited, but only the empty matching can be reached from \(e\). No arbitrary breaking of ties is appropriate in the bilateral move graph.
+
+For an individually rational inherited state \(u\), every partnership newly formed along a path is strictly acceptable to both members. Indeed, individual rationality is preserved by abandonment and by strict improvement from any individually rational situation. Thus a terminal partnership in which someone ties the partner with solitude must have persisted without interruption from \(u\). Such a partnership need not persist: in the one-couple example just given, add a single man whom the woman strictly prefers to her incumbent and who strictly prefers her to solitude. They can pair, after which the original partnership cannot form again. Individual rationality at the start matters for the necessity claim: a man with a partner ranked below solitude can move directly to a woman tied with solitude if she strictly gains. If the two women rank him above solitude and there are no other agents, the new state is stable.
+
+\paragraph{Two unstable starts.}
+Use the rankings of \(a,b,x,y\) displayed in Section 4, and add a man \(c\) and a woman \(z\). Each original participant ranks both original alternatives above the newcomer on the other side. The newcomers rank one another first and rank the remaining partners in any strict order. Everyone ranks solitude last. Write \(D=\{ax,by\}\) and \(F=\{ay,bx\}\). If the original four currently form \(D\), they retain it after every eligible move. Both women hold their first choices, so there is no internal block, and each member prefers the current partner to any outsider or to solitude. Moves among outsiders preserve these comparisons and partnerships. This argument applies to any internally stable group whose members all strictly prefer their assignments to every outsider.
+
+Start at \(u=D\) with \(c,z\) single. The full list of eligible moves consists of \(cz\): the preceding comparisons exclude every move involving the original four, and the two singles strictly prefer pairing. At \(D\cup\{cz\}\) even this opportunity is exhausted. Now start at \(v=\{ax\}\) with the other four single. Form \(ay\) (man \(a\) trades up and \(y\) is single), then \(bx\) and \(cz\) between singles. The result \(F\cup\{cz\}\) is stable since all men have their first choices. From \(v\) the moves \(by,cz\) also yield \(D\cup\{cz\}\). Thus under the very same full-support rule, changing an unstable start can remove an endpoint entirely. The inherited-tie condition above has no converse: it holds vacuously for the target \(F\cup\{cz\}\) at \(u\), yet the successor enumeration in (2) gives only \(u\) and \(D\cup\{cz\}\) as reachable states.
+
+For a possibly infinite sequence, treat a terminal state as repeated forever. Its set of states visited infinitely often must be reachable and internally strongly connected: after a finite prefix the path stays in that set, and later visits connect any two members in both directions. Conversely, any reachable internally strongly connected set with at least two states can be the exact recurrent set of a chosen sequence. Connect its members by paths within the set in a closed tour and repeat. A singleton can recur alone exactly when it permits indefinite repetition, here precisely at a terminal state. Thus a cycle with an available exit can sustain a sequence even though it need never trap a random process.
+
+\section{Meeting probabilities and a four-person market}
+
+Let \(P(x,y)\) be a fixed transition matrix determined by the current matching. At nonterminal states it distributes total probability one over eligible moves, giving each positive probability. At terminal states \(P(x,x)=1\). Let \(T\) be the first time the process is stable.
+
+\begin{proposition}
+Under this rule \(T\) is almost surely finite and has finite mean. The support of the limiting matching from \(x\) is \(A(x)\).
+\end{proposition}
+
+\begin{proof}
+If every state is stable there is nothing to prove. Otherwise choose one finite path to stability from each nonterminal state. Let \(L\geq1\) bound their lengths and \(\delta>0\) be the smallest of their path probabilities. Both bounds exist by finiteness and positivity. From any nonterminal state there is probability at least \(\delta\) of stopping within \(L\) steps. Conditional iteration yields
+\[
+        \Pr_x(T>kL)\leq(1-\delta)^k,\qquad
+        \mathbb E_x T\leq L/\delta.                                  \tag{4}
+\]
+Every reachable stable state has a finite positive-probability path to it and persists thereafter. An unreachable one has probability zero.
+\end{proof}
+
+For a specified rule the probability \(h_s(x)\) of ending at \(s\in\mathcal S\) is the unique solution to
+\[
+ h_s(r)=\mathbf 1_{\{r=s\}}\quad(r\in\mathcal S),\qquad
+ h_s(x)=\sum_yP(x,y)h_s(y)\quad(x\notin\mathcal S).                  \tag{5}
+\]
+Conditioning on the first move gives the equations. Iterating the difference between two solutions for \(kL\) steps bounds it by its maximum absolute value times the tail in (4), proving uniqueness. The stationary distributions are exactly the mixtures over stable states: under a stationary law the mass on transient states is constant, and (4) forces it to vanish. Neither this fact nor reachability supplies numerical selection probabilities without a meeting rule.
+
+\begin{proposition}
+Fix an initial matching \(u\). As the benchmark meeting rule varies, its endpoint law from \(u\) ranges over exactly the distributions with support \(A(u)\).
+\end{proposition}
+
+\begin{proof}
+Necessity follows from positive probability along each finite path and almost sure absorption. For sufficiency, fix a reference rule \(P\), for instance uniform selection among eligible moves, and let \(h_s\) solve (5) for this rule. Given a desired law \(\pi\) positive on \(A(u)\) and zero elsewhere, set \(c_s=\pi(s)/h_s(u)\) for \(s\in A(u)\) and \(c_s=1\) for other stable states. At each matching \(r\) define
+\[
+ H(r)=\sum_{s\in\mathcal S}c_s h_s(r),\qquad
+ Q(r,y)=P(r,y)\frac{H(y)}{H(r)}.
+\]
+Almost sure absorption gives \(\sum_s h_s(r)=1\), so \(H(r)>0\) everywhere. Equation (5) gives \(H(r)=\sum_y P(r,y)H(y)\), also at absorbing states. Thus \(Q\) has row sums one and exactly the eligible transitions of \(P\), with the same absorbing states. If several moves yield the same successor, multiply each move's reference probability by the same factor \(H(y)/H(r)\).
+
+To check the endpoint law, put \(g_s(r)=c_s h_s(r)/H(r)\). Since \(H(t)=c_t\) at every stable \(t\), \(g_s\) has the boundary values in (5). At every other \(r\),
+\[
+ \sum_y Q(r,y)g_s(y)
+ =\frac{c_s}{H(r)}\sum_y P(r,y)h_s(y)=g_s(r).
+\]
+Uniqueness in (5) identifies \(g_s\) as the hitting probability under \(Q\). Since \(H(u)=\sum_{s\in A(u)}\pi(s)=1\), this gives the desired law at \(u\).
+\end{proof}
+
+The construction also covers routes that merge and branch again. In the cycle (6) below, the state \(ax\) can be reached directly from \(e\) or by way of \(bx\). Under \(Q\) its exit to \(D\) has probability \(P(ax,D)c_D/H(ax)\) on either arrival, and its arrow to \(ay\) has probability \(P(ax,ay)H(ay)/H(ax)\). Along either incoming path the successive adjustment factors telescope to \(H(ax)/H(e)\). No record of earlier meetings enters the next choice. The construction targets a law at one specified start; laws at other starts under that same rule obey (5).
+
+A distribution assigning zero to some reachable endpoint can be approximated by mixing it with an arbitrarily small positive share of the reference endpoint law, provided it assigns all its mass to \(A(u)\). Each mixture is attained exactly. Its boundary limit cannot itself arise under a full-support rule, since a finite path to the omitted endpoint still has positive probability under every such rule.
+
+For an explicit calculation take the following strict rankings, with being single last in every row:
+\[
+\begin{array}{c|cc@{\qquad}c|cc}
+ m&\text{first}&\text{second}&w&\text{first}&\text{second}\\ \hline
+ a&y&x&x&a&b\\
+ b&x&y&y&b&a
+\end{array}
+\]
+There are two stable perfect matchings \(D=\{ax,by\}\) and \(F=\{ay,bx\}\). All women have their first choice at \(D\), all men at \(F\). Any incomplete matching has a blocking pair of singles. The following cycle lists states by their sole partnership:
+\[
+                     ax\ \longrightarrow\ ay\ \longrightarrow\ by\
+                         \longrightarrow\ bx\ \longrightarrow\ ax.   \tag{6}
+\]
+At each arrow one partner trades up and the newcomer leaves solitude. The only other eligible move pairs the two singles and stops the process. Thus \(e\) permits either stable result or indefinite cycling, whereas \(D\) and \(F\) each preserve themselves.
+
+Give the cycle arrow probability \(q\in(0,1)\) at every one-couple state. From \(ax\), an exit after an even number of arrows yields \(D\), so
+\[
+ h_D(ax)=(1-q)\sum_{k\geq0}q^{2k}=\frac{1}{1+q},
+ \qquad \mathbb E_{ax}T=\frac{1}{1-q}.                              \tag{7}
+\]
+From \(ay\) the probability of \(D\) is \(q/(1+q)\). If the first move from \(e\) selects an edge of \(D\) with total probability \(p\), assigning positive probability to all four edges, then \(h_D(e)=[p+(1-p)q]/(1+q)\). Raising \(q\) reduces the advantage of an initial \(D\) edge and increases expected delay. Across full-support rules the winning probability can approach either extreme. There is no rule-independent bound on expected delay even in this fixed market.
+
+A rule that always chooses the arrow in (6) closes the cycle. Even positive probabilities at every date can fail if the rule changes over time. On the \(t\)-th visit to a one-couple state along the cycle, counting from \(t=1\), give the exit probability \(2^{-t-1}\). The probability of ever exiting is at most \(\sum_{t\geq1}2^{-t-1}=1/2\). Conversely, even history-dependent rules converge if each eligible move has a common positive conditional probability lower bound: the finite paths in (4) again give a uniform chance of absorption per block. The economic distinction concerns access to opportunities over time. Voluntary gains for the two movers coexist with losses to abandoned partners, and positive but vanishing access to an exit can leave repeated turnover privately attractive at each meeting.
+
+\section{Centralized assignment, coalitions and reports}
+
+Consider a centralized procedure that starts afresh with submitted lists. First assume strict rankings. In deferred acceptance, a free man proposes to his highest-ranked strictly acceptable woman who has not yet rejected him, if one exists. A woman keeps her favorite acceptable offer including her current tentative partner, rejecting the rest. An unmatched outcome is always available. Stop when no further proposal is possible. Each pair is proposed at most once. Tentative offers held by women improve over time. A man who prefers a woman to his final assignment has been rejected by her, so she prefers her final situation to him. This proves stability under the submitted lists.
+
+In fact no rejection can exclude a pair that occurs in a stable matching of these lists. Consider the first such rejection, of \(m\) by \(w\), with a stable matching \(s\) pairing them. She must hold a man \(m'\) she prefers. Before proposing to \(w\), \(m'\) was rejected by every woman he prefers to \(w\). None could be his partner in \(s\) by the first-rejection choice. Since \(s(w)=m\), \(m'\) strictly prefers \(w\) to \(s(m')\), contradicting stability of \(s\). Consequently the procedure gives every man his best stable assignment, since he has exhausted all better acceptable options. This pins down the entire outcome independently of proposal order. It also gives each woman her worst stable assignment: if she preferred her procedural partner to her assignment in another stable matching, her procedural partner would strictly prefer her there as well, by proposer optimality and strict rankings. They would block that matching. Reversing the proposing side reverses these rankings over stable outcomes.
+
+Under truthful strict lists, bilateral adjustment from \(e\) can therefore implement either side's optimal stable assignment and every stable assignment between the extremes that exists. Indeed the direct construction in (3) suffices. This is an outcome comparison. A tentative proposer can be rejected as unacceptable in the centralized procedure, whereas a bilateral partnership requires consent at formation. In the example, men proposing select \(F\) and women proposing select \(D\). A full-support bilateral rule from \(e\) assigns positive probability to both.
+
+\paragraph{Coalitional deviations.}
+Give a coalition the power to abandon outsiders and assign its members internally in pairs or as singles. If it helps every member strictly, any member assigned solitude witnesses a profitable departure, and any new internal pair witnesses a bilateral block. Conversely, a departure or blocking pair gives a strictly improving coalition of size one or two. Thus stability exactly excludes strictly improving coalitions. Under strict lists, even a coalition making everyone weakly better and someone strictly better is impossible at a stable assignment: a strict gainer either goes single or has a changed partner who must also strictly gain. With ties the latter implication fails, as the indifferent man and strictly interested woman in Section 3 show. Coalition stability here concerns reassignment with true preferences, a different action from manipulating submitted lists.
+
+\paragraph{Reporting incentives.}
+With strict lists, truthful reporting is a weakly dominant strategy for an individual proposer. The following argument also excludes a joint misreport making \emph{every} participating proposer strictly better. Fix the women's reports and the other men's lists. Run the procedure with the potential deviators reporting truthfully, and denote the result by \(\mu\). Evaluate improvements using these baseline lists. Suppose a second run in which only men misreport yields \(\nu\), and all misreporters gain strictly. Let \(G\) be all strictly gaining men, including any truthful gainers. Every \(m\in G\) proposed to \(\nu(m)\) and was rejected by her in the baseline run because he ended strictly worse. These are distinct women.
+
+Consider the instant just after the last of these designated rejections, including displacement of a previously held offer as a rejection. All \(|G|\) designated women now hold offers, each from someone she prefers to her partner under \(\nu\). The last rejected man is free, so at least one designated woman \(w\) holds a man \(b\notin G\). In the baseline run \(b\) ends with \(w\) or someone he likes less. Since \(b\notin G\), he weakly prefers \(\mu(b)\) to \(\nu(b)\). Since \(\nu(w)\in G\), \(b\) and \(w\) are distinct from each other's partners in \(\nu\). Strict rankings imply that \(b\) strictly prefers \(w\) to \(\nu(b)\). This blocks \(\nu\) even under the second run's lists: \(b\) reported the same list and \(w\)'s report was fixed. Stability of that run gives the contradiction. The proof does not exclude coalitions in which some misreporters are indifferent to the result.
+
+Receivers have a different incentive. In the example, with men proposing truthfully, \(x\) receives \(b\) at \(F\). If she reports only \(a\) acceptable, she rejects \(b\), who then proposes to \(y\). Woman \(y\) prefers him to \(a\), and \(a\) proceeds to \(x\). Woman \(x\) thereby obtains her true first choice. Stability of the procedure under reported lists supplies no general truthfulness guarantee to receivers.
+
+\paragraph{Ties and scope.}
+A central office can fix a strict order for breaking each participant's ties, including ties with solitude, and run the same procedure. Stability for the refinement implies weak stability for the original rankings, since original strict improvements survive refinement. Putting solitude first in its tie class ensures that the resulting partnerships are strictly acceptable, hence accessible from \(e\). Other refinements can select an inaccessible indifferent partnership. Proposer optimality proved above compares stable assignments of the \emph{chosen refinement}. For example, if two men want the same sole woman and she is indifferent between them but prefers either to solitude, either assignment is weakly stable and no assignment gives both men their favorite weakly stable outcome. With fixed deterministic tie priority, individual proposer truthfulness against a strictly profitable misreport still follows by evaluating the truthful run under its refinement: any strict gain under the original ranking would be a strict gain under that refinement as well.
+
+The bilateral model specifies eligibility and opportunity selection, but gives no utilities over histories, discount rates, information about future meetings, or procedure for strategically withholding consent. The results therefore characterize paths and, conditional on a meeting rule, probabilities. They do not identify a strategic equilibrium of decentralized bargaining or an empirical distribution of partnerships. Even a participant's ranking of terminal partners alone cannot determine whether accepting a temporary match is worthwhile when waiting changes future opportunities.
+
+\end{document}

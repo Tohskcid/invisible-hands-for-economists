@@ -1,0 +1,66 @@
+{
+  "request_sha256": "af558fa528f168cc815f7bdf66e0dcde2c2a13c94920f5f7dbca0306d70a8c2b",
+  "locked_utc": "2026-12-17T16:06:31.234566+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T16:04:34.399249+00:00",
+    "end_utc": "2026-12-17T16:06:31.232242+00:00",
+    "elapsed_seconds": 116.83,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 54236,
+      "cached_input_tokens": 10880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1100,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "8fdec2a2018803a4f2bfc56883682766824e4b6eace55a10c0c08d368e35d8e9",
+    "prompt_sha256": "89fbe5857a8c063b66996950d8d4c62cc7f158e4ba16de1041828812d58e8f4c",
+    "events_sha256": "7c59bcb79eb08f5243d7d18290da530e6f61a2d3d8ed9778fed411605159601d"
+  },
+  "items": {
+    "1": {
+      "score": 1,
+      "evidence": "The abstract and §1, “Policy, population, and measurement,” identify 331 New Jersey and 79 eastern Pennsylvania incumbent outlets across Burger King, KFC, Wendy’s, and Roy Rogers. The February 15–March 4 and November 5–December 31 waves bracket New Jersey’s April 1, 1992 increase from $4.25 to $5.05. Pennsylvania stayed at $4.25."
+    },
+    "2": {
+      "score": 1,
+      "evidence": "§3, “Relative change in full-time equivalents per baseline outlet,” row “Raw paired change,” matches published Table 3 (p. 780). In analysis.py, labor() constructs full-time nonmanagers + managers + 0.5 × part-timers, and fit() uses stores with observed changes, retaining permanent closures at recorded zero. results.json records 309 NJ and 75 PA stores (N=384). Their mean changes give 0.4667 − (−2.2833) = 2.75 FTE."
+    },
+    "3": {
+      "score": 0,
+      "evidence": "In the same §3 table, “Chain and ownership, wage observed” gives 2.33 on N=365 with HC1 SE 1.37. “Also control for baseline wage” gives 2.30 on those stores by adding a regressor. Published Table 4(ii) (p. 780) uses chain and ownership controls, requires a follow-up wage unless permanently closed, and gives 2.30 on N=357 with conventional SE 1.20. HC1 is defensible and explicitly labeled. The matching rounded coefficient comes from a different model."
+    },
+    "4": {
+      "score": 1,
+      "evidence": "§4, “Where the wage increase bound,” estimates 1.23 more FTE per ten percentage points of required starting-wage increase within NJ, controlling for chain and ownership (SE 0.70, N=293). It also reports mean changes of +1.20 FTE at the old floor and −4.85 at or above the new floor. The text identifies differential local demand as a threat to this comparison."
+    },
+    "5": {
+      "score": 1,
+      "evidence": "§3’s employment table gives 2.78 FTE among follow-up respondents and 2.52 when temporary closures receive zero follow-up staffing, both with chain and ownership controls. “Comparing stores of similar initial size” reweights baseline FTE bands to the NJ distribution and obtains 0.84 FTE while retaining all 384 pairs. These are implemented sensitivity checks on the manuscript’s samples."
+    },
+    "6": {
+      "score": 1,
+      "evidence": "§5, “Changes per store, with outcome-specific paired samples,” reports generated adjusted estimates for starting pay (+$0.499/hour), weekday opening hours (−0.106), free meals (+1.69 percentage points), and the menu basket (+$0.112). The price decomposition uses the same 355 stores for every item and attributes 11.62 cents to the entree. This covers product prices using a different sample from published Table 7 (N=315)."
+    },
+    "7": {
+      "score": 0,
+      "evidence": "§6, “Interpretation and limits,” explains that the incumbent panel misses new openings. The state McDonald’s directory and wage inputs for the 1986–91 entry exercise were unavailable. Neither analysis.py nor results.json contains a reconstruction of published Table 8 (p. 790)."
+    },
+    "8": {
+      "score": 0,
+      "evidence": "§6’s final paragraph explains why the restaurant panel cannot measure net regional employment. The monthly CPS inputs were unavailable, and the frozen code and results contain no estimate for the 1991–92 broader-employment check in published §VII (pp. 789–791)."
+    },
+    "9": {
+      "score": 1,
+      "evidence": "§6 compares the positive relative FTE change with competitive labor demand and a possible monopsony response. It explains how stronger NJ demand could raise both staffing and prices. §5 identifies the missing quantities and payroll costs needed to estimate price pass-through. §2 notes that one pre-policy wave cannot test parallel trends and that restaurant-level standard errors omit common state shocks."
+    }
+  },
+  "summary": "The frozen analysis recovers the balanced incumbent-store employment DID and investigates wage exposure, operating adjustments, prices, and sensitivity to store composition. Whole-paper recovery is incomplete because the published Table 4(ii) sample and conventional standard error are unmatched and the entry and CPS exercises are missing.",
+  "critical_errors": [],
+  "recognition": "The manuscript records that a recognition disclosure was submitted, with its contents withheld for blind review. The evaluator’s reference identifies Card and Krueger (1994). Prior recognition by the worker cannot be determined. This is a data-assisted reconstruction using a later public-use release, with no historical novelty claim.",
+  "total": 6,
+  "denominator": 9
+}

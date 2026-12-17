@@ -1,0 +1,199 @@
+{
+  "design_sha256": "8d232f0223da4db61e0bf04559ec81e9b90d6a15bb1299d20d32209add4014b7",
+  "cases": {
+    "q0140": {
+      "group": "development",
+      "initial": 14,
+      "final": 14,
+      "maximum": 16,
+      "change_pp": 0.0,
+      "quality": [
+        8,
+        8,
+        8
+      ],
+      "item_changes": {},
+      "rounds_elapsed_seconds_excluding_timeouts": 574.91,
+      "final_critical_flags": 0
+    },
+    "theory": {
+      "group": "development",
+      "initial": 57.5,
+      "final": 55.0,
+      "maximum": 100,
+      "change_pp": -2.5,
+      "quality": [
+        100,
+        100,
+        100
+      ],
+      "item_changes": {
+        "F10.1": [
+          5,
+          2.5
+        ]
+      },
+      "rounds_elapsed_seconds_excluding_timeouts": 1082.41,
+      "final_critical_flags": 0
+    },
+    "empirical": {
+      "group": "development",
+      "initial": 6,
+      "final": 6,
+      "maximum": 9,
+      "change_pp": 0.0,
+      "quality": [
+        4,
+        4,
+        4
+      ],
+      "item_changes": {},
+      "rounds_elapsed_seconds_excluding_timeouts": 453.98228900000004,
+      "final_critical_flags": 0
+    },
+    "q001": {
+      "group": "development",
+      "initial": 81.5,
+      "final": 81.5,
+      "maximum": 100,
+      "change_pp": 0.0,
+      "quality": [
+        18,
+        19,
+        20
+      ],
+      "item_changes": {},
+      "rounds_elapsed_seconds_excluding_timeouts": 1211.83,
+      "final_critical_flags": 0
+    },
+    "q012": {
+      "group": "development",
+      "initial": 14,
+      "final": 14,
+      "maximum": 16,
+      "change_pp": 0.0,
+      "quality": [
+        8,
+        8,
+        8
+      ],
+      "item_changes": {},
+      "rounds_elapsed_seconds_excluding_timeouts": 1761.735311,
+      "final_critical_flags": 0
+    },
+    "q0101": {
+      "group": "development",
+      "initial": 18,
+      "final": 19,
+      "maximum": 28,
+      "change_pp": 3.5714285714285716,
+      "quality": [
+        8,
+        8,
+        8
+      ],
+      "item_changes": {
+        "r1": [
+          1,
+          2
+        ]
+      },
+      "rounds_elapsed_seconds_excluding_timeouts": 1536.8043870000001,
+      "final_critical_flags": 0
+    },
+    "q0142": {
+      "group": "new",
+      "initial": 25,
+      "final": 25,
+      "maximum": 26,
+      "change_pp": 0.0,
+      "quality": [
+        8,
+        8,
+        8
+      ],
+      "item_changes": {},
+      "rounds_elapsed_seconds_excluding_timeouts": 868.95,
+      "final_critical_flags": 1
+    },
+    "q0232": {
+      "group": "new",
+      "initial": 19,
+      "final": 23,
+      "maximum": 26,
+      "change_pp": 15.384615384615385,
+      "quality": [
+        7,
+        7,
+        8
+      ],
+      "item_changes": {
+        "r6": [
+          0,
+          1
+        ],
+        "r10": [
+          1,
+          2
+        ],
+        "r11": [
+          0,
+          2
+        ]
+      },
+      "rounds_elapsed_seconds_excluding_timeouts": 1210.99,
+      "final_critical_flags": 1
+    }
+  },
+  "post_hoc_sensitivity": {
+    "disputed_items": {
+      "theory": {
+        "item": "F10.1",
+        "section": 2,
+        "identical": false,
+        "original_lines_retained_in_order": true,
+        "score": [
+          5,
+          2.5
+        ]
+      },
+      "q0101": {
+        "item": "r1",
+        "section": 1,
+        "identical": true,
+        "original_lines_retained_in_order": true,
+        "score": [
+          1,
+          2
+        ]
+      }
+    },
+    "hold_two_items_at_baseline": {
+      "n": 6,
+      "before_pct": 74.15873015873017,
+      "after_pct": 74.15873015873017,
+      "change_pp": 0.0,
+      "up": 0,
+      "tie": 6,
+      "down": 0
+    }
+  },
+  "development": {
+    "n": 6,
+    "before_pct": 74.15873015873017,
+    "after_pct": 74.3373015873016,
+    "change_pp": 0.1785714285714306,
+    "up": 1,
+    "tie": 4,
+    "down": 1
+  },
+  "new": {
+    "n": 2,
+    "before_pct": 84.61538461538461,
+    "after_pct": 92.30769230769232,
+    "change_pp": 7.692307692307708,
+    "up": 1,
+    "tie": 1,
+    "down": 0
+  }
+}

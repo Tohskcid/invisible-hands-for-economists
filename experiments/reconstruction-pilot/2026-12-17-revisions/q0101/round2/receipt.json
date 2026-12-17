@@ -1,0 +1,40 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-17T16:06:32.185320+00:00",
+  "end_utc": "2026-12-17T16:10:42.936219+00:00",
+  "elapsed_seconds": 250.750899,
+  "deadline_seconds": 900,
+  "usage": {
+    "input_tokens": 769209,
+    "cached_input_tokens": 714087,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 8982,
+    "reasoning_output_tokens": 879
+  },
+  "tool_calls": 19,
+  "events_sha256": "43e2daea228b185edc91ca3e5164af6f5a9ea16e703c7707c5cefc7c1090f369",
+  "session_sha256": "40c76cd4a8041bb67abd651a3e861137c05ade8d2a58e19b09be7cf5425cee4e",
+  "prompt_sha256": "f2445e2e2a79029d6454c77b930db9efc8c99eeb2dddf65e9b271ff989f4577f",
+  "condition": "audit",
+  "release_receipt_sha256": "6e0d345ab2347a90488cbab660f76c90285214699b69bf343ec6167ce9712acf",
+  "author_input_sha256": {
+    "public-task.json": "6b573d5076e6c1087357caa02e8ca96ad7b87f4983591e919a4c9ef43e76b8ab",
+    "inputs/input-1.csv": "723e5649fe471aa9f469c4e7064f5b6ed8f4363a2e0927d04756d041760976de",
+    "inputs/input-2.txt": "e783d646ab7bc9b2125e5d1f4f4c0ea3aeb4eeaf1fdbf2d3051708a23e9372dd"
+  },
+  "output_sha256": {
+    "analysis.py": "687348ac527e56e018bd0843e3e34c6c788fcce22d9aee2567d68368c5eca14b",
+    "manuscript.tex": "0240e058d4ef22e29a6ec3b8b440cda29e50fb6c74960f24c06d073d0ab9f24c",
+    "results.json": "3fb04852feee83e947f01728c66b0467c2a174e0049914836405e52922b64476"
+  },
+  "revision": {
+    "round": 2,
+    "parent_sha256": "aebb59abdbfd4d9a2ab122e5527e387df3ab16c0f764a087750417d475333d7d",
+    "report_sha256": "fb71d8754dce79fad7fd34f2f95d6d5c6345d5a30faba6b4ed47a1e69c7f0b9f",
+    "protocol_sha256": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33"
+  },
+  "scope_audit": {
+    "recognition_comment_present": true
+  }
+}

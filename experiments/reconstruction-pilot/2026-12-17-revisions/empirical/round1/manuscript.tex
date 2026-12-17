@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+% Recognition: No source identification attempted or remembered findings used.
+% PATH A: Tables tab:size and tab:chainbands; results.json baseline_size_by_chain and size_standardization.
+% PATH B: Table tab:exposure and the paragraph immediately following; results.json exposure_comparison.
+% CHECKS: Table tab:size retains six closures; tab:exposure gives outcome denominators. Actual hours and entrant employment are addressed in the staffing-mix and interpretation sections.
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs}
+\title{Staffing, Starting Pay, and Menu Prices after New Jersey's 1992 Minimum-Wage Increase}
+\author{Working paper}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+New Jersey raised its hourly minimum from \$4.25 to \$5.05 on April 1, 1992. Eastern Pennsylvania's minimum stayed at \$4.25. Across 384 restaurants with paired staffing reports, New Jersey gained 0.47 full-time equivalents per store while Pennsylvania lost 2.28. The resulting difference of 2.75 has a restaurant-level standard error of 1.34. Most of the contrast comes from full-time nonmanagement staffing. Starting pay concentrated at the new floor and a three-item menu basket became relatively more expensive. These changes describe incumbent stores over two survey waves. The employment estimate depends on the counterfactual trend, and weighting baseline size bands to New Jersey's distribution reduces it to 0.84 FTE (95\% interval $-1.02$ to 2.70). The share of low-paid workers predicted a steeper rise in starting pay in New Jersey than in Pennsylvania. Differences between the states' staffing and price slopes were too imprecise to establish their direction. The survey cannot measure entry or identify the change in total local employment.
+\end{abstract}
+
+\section{Policy, population, and measurement}
+The policy raised the nominal floor by \$0.80, or 18.8 percent. Interviews from February 15 to March 4 preceded implementation. Follow-up ran from November 5 to December 31 of the same year. The comparison asks how staffing at existing New Jersey outlets changed relative to outlets of the same four chains in eastern Pennsylvania. Three distinctions matter for interpretation. A starting wage measures the price of a new hire, staffing counts measure positions at the interview date, and neither measures the wage bill. A store can change its mix of full- and part-time workers without changing headcount. Finally, changing employment in the initial cohort includes losses at closures but misses jobs at new stores.
+
+The fixed-width file contains one row per baseline outlet, with both interviews on the same row. One sheet number occurs twice. We retain both rows because the state and chain differ. The New Jersey sample comprises 136 Burger Kings, 68 KFCs, 45 Wendy's, and 82 Roy Rogers outlets. The corresponding Pennsylvania counts are 35, 12, 15, and 17. Company-owned shares are 34.1 and 35.4 percent. The raw comparisons give each store equal weight within its state.
+
+\begin{table}[htbp]\centering
+\caption{From original outlets to measurable staffing}
+\begin{tabular}{lrr}\toprule
+ & New Jersey & Eastern Pennsylvania\\\midrule
+Baseline outlets &331&79\\
+Answered follow-up &321&78\\
+Permanently closed &5&1\\
+Temporarily closed &4&0\\
+Refused follow-up &1&0\\\midrule
+Staffing complete before &321&77\\
+Staffing complete after, including permanent closures &319&77\\
+Complete at both dates &309&75\\
+Both dates and baseline starting wage &293&72\\\bottomrule
+\end{tabular}\end{table}
+
+For store $i$ at date $t$, define full-time equivalents (FTE) as
+\begin{equation}
+ L_{it}=F_{it}+M_{it}+0.5P_{it}, \label{eq:fte}
+\end{equation}
+where the questionnaire excludes managers from both full-time ($F$) and part-time ($P$) worker counts and asks separately for managers and assistants ($M$). Equation~\eqref{eq:fte} approximates hours using a fixed weight. An FTE is neither a measured workweek nor a unique person across stores. Each count must be observed, including genuine zeros. The six permanently closed stores have recorded follow-up zeros in all three fields. Two renovations, one highway closure, and one mall fire lack complete follow-up staffing. A temporarily closed restaurant may keep staff on payroll. Refusal supplies no staffing information. For operating outcomes we use answered interviews with the outcome recorded at both dates. Missing fields, including coded dots, never become zeros by default.
+
+\section{Design and counterfactual}
+Write $S_i=1$ for New Jersey, $Y_{i1}(0)$ for an outlet's follow-up outcome under the old floor, and $Y_{i1}(1)$ for its outcome under the increase. With no anticipation at baseline and no spillovers into Pennsylvania, differencing within outlets and then across states gives
+\begin{equation}
+ D_Y=\overline{\Delta Y}_{NJ}-\overline{\Delta Y}_{PA}
+ =\overline{Y_{1}(1)-Y_{1}(0)}_{NJ}
+ +\left(\overline{\Delta Y(0)}_{NJ}-\overline{\Delta Y(0)}_{PA}\right).
+ \label{eq:did}
+\end{equation}
+The bars refer to the analyzed stores. Equal untreated mean changes remove the last term in expectation. Baseline levels may differ. A constant store effect drops out, but a state-specific demand recovery or seasonal change enters dollar for dollar or job for job. For example, an untreated relative gain of 2.75 FTE would explain the entire raw staffing contrast. There is only one pre-policy wave. The first questionnaire explicitly asked New Jersey managers about the forthcoming increase, so advance adjustment is possible. Cross-border customer or worker flows could also change Pennsylvania's trajectory.
+
+We estimate $\Delta Y_i=a+bS_i+X_i'c+u_i$ by least squares. With no controls the normal equations give the two group means and $b=D_Y$. The main adjusted model adds three chain indicators and company ownership, allowing changes to differ by chain and ownership. A causal interpretation requires comparability of untreated changes conditional on the controls and an adequate additive specification. Heterogeneous responses and different store composition can change the weighting. We show both estimates. For missing outcomes, inference about the original cohort additionally requires assumptions about unobserved changes. Conditioning on operating at follow-up can itself select on a policy outcome.
+
+Regression standard errors use the restaurant-level heteroskedasticity-robust sandwich with the $n/(n-k)$ correction for $k$ fitted coefficients. Intervals use 1.96 standard errors. With a single state on each side, restaurant sampling uncertainty cannot capture common state shocks or deliver credible state-clustered policy inference. The operating outcomes are exploratory, with pointwise uncertainty.
+
+\section{Employment in the incumbent cohort}
+On all available records, mean FTE rose from 20.44 to 21.03 in New Jersey and fell from 23.33 to 21.17 in Pennsylvania. The changing-sample contrast is 2.75. On the paired sample the means are 20.43 and 20.90 versus 23.38 and 21.10. Pairing yields almost the same contrast while holding stores fixed. The middle half of store changes ran from $-3.50$ to 4.50 FTE in New Jersey and from $-7.25$ to 3.38 in Pennsylvania. The medians were 0.50 and $-1.00$. The difference in means thus coexists with substantial losses at individual New Jersey stores.
+
+\begin{table}[htbp]\centering
+\caption{Relative change in full-time equivalents per baseline outlet}
+\small\begin{tabular}{lrrrr}\toprule
+Specification & NJ/PA stores & Estimate & SE & 95\% interval\\\midrule
+Raw paired change &309/75&2.75&1.34&[0.13, 5.37]\\
+Chain and ownership &309/75&2.78&1.34&[0.16, 5.41]\\
+Raw, wage observed &293/72&2.36&1.37&[$-0.32$, 5.04]\\
+Chain and ownership, wage observed &293/72&2.33&1.37&[$-0.35$, 5.01]\\
+Also control for baseline wage &293/72&2.30&1.37&[$-0.39$, 4.98]\\\midrule
+Add baseline FTE to chain and ownership &309/75&1.42&0.95&[$-0.44$, 3.28]\\
+Answered follow-up, chain and ownership &304/74&2.78&1.34&[0.15, 5.41]\\
+Temporary closures at zero, chain and ownership &313/75&2.52&1.34&[$-0.11$, 5.16]\\\bottomrule
+\end{tabular}\end{table}
+
+The raw contrast is about 13.5 percent of New Jersey's initial paired mean, although its own observed growth was only 2.3 percent. Dropping stores without baseline wages reduces the coefficient more than adding wage to the common-sample regression. Pennsylvania started larger. Conditioning on baseline FTE allows large and small establishments different expected changes and roughly halves the estimate. A transitory high staffing report predicts a subsequent decline mechanically, so this specification is sensitive to baseline measurement error. Excluding New Jersey shore outlets gives 3.04 (SE 1.35) with chain and ownership controls. This checks one source of seasonality without establishing parallel trends.
+
+Permanent closures accounted for 5 of 330 New Jersey outlets with known status and 1 of 79 in Pennsylvania, a difference of 0.25 percentage points (SE 1.43). The count is too small to resolve modest differences in exit. Staffing changes are missing for 22 New Jersey and four Pennsylvania stores. If their average changes differed from their respective observed state means by $d_N$ and $d_P$, the full-cohort contrast would be $2.75+(22/331)d_N-(4/79)d_P$. With $d_P=0$, canceling the contrast requires $d_N=-41.38$ FTE. This arithmetic addresses selection from missing records only. Even a fully observed cohort would require the counterfactual in equation~\eqref{eq:did}.
+
+\subsection*{Comparing stores of similar initial size}
+Table~\ref{tab:size} uses four baseline size bands common to both states. For each band $h$, we take the difference in mean changes $D_h$ and weight it by the fraction $p_h$ of paired New Jersey stores in that band. The estimate $\sum_h p_hD_h$ asks what the contrast would be if Pennsylvania had New Jersey's observed mix of sizes. Its variance conditional on cell counts is $\sum_h p_h^2(s^2_{Nh}/n_{Nh}+s^2_{Ph}/n_{Ph})$, where $N$ denotes New Jersey, $P$ denotes Pennsylvania, and $s^2$ is the within-cell sample variance of changes. This allows variability to differ across cells and assumes independence across outlets. A policy interpretation requires comparable untreated changes within bands.
+
+\begin{table}[htbp]\centering\small
+\caption{Staffing changes by baseline FTE. Every paired outlet is retained.}\label{tab:size}
+\begin{tabular}{lrrrrr}\toprule
+Baseline FTE & NJ/PA stores & NJ weight (\%) & $\Delta$ NJ & $\Delta$ PA & Difference\\\midrule
+Below 15 &83/15&26.9&1.51&2.02&$-0.50$\\
+15 to under 25 &156/36&50.5&2.35&2.19&0.16\\
+25 to under 35 &48/12&15.5&$-1.20$&$-4.23$&3.03\\
+35 or more &22/12&7.1&$-13.17$&$-19.13$&5.95\\\bottomrule
+\end{tabular}\end{table}
+
+Pennsylvania outlets in the largest band lost 19.13 FTE on average. Its 12 stores accounted for 16.0 percent of the Pennsylvania sample, compared with 7.1 percent for this band in New Jersey. Across all stores below 35 FTE, Pennsylvania gained 0.92 FTE per outlet and New Jersey gained 1.51. Their unweighted contrast is 0.59 [$-1.49$, 2.67] on 287 New Jersey and 63 Pennsylvania stores. Giving Pennsylvania the New Jersey size weights reduces the contrast from 2.75 to 0.84 FTE (95\% interval $[-1.02,2.70]$). The comparison excludes 0 percent of paired stores in either state and includes all six permanent closures.
+
+\begin{table}[htbp]\centering\small
+\caption{Baseline staffing distributions and within-chain comparisons}\label{tab:chainbands}
+\begin{tabular}{lrrr}\toprule
+Chain & Paired NJ/PA & NJ median [quartiles] & PA median [quartiles]\\\midrule
+Burger King &126/33&21 [17, 25.38]&24.5 [19.5, 36.5]\\
+KFC &67/12&12.25 [9.5, 15.25]&10 [8.5, 11.69]\\
+Roy Rogers &77/17&21.5 [16.5, 26.5]&18.5 [15.5, 20.5]\\
+Wendy's &39/13&20.25 [17, 28]&24 [19, 28]\\\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{llrrrr}\toprule
+Chain & Initial FTE & NJ/PA stores & $\Delta$ NJ & $\Delta$ PA & Difference\\\midrule
+Burger King & $<25$ &91/17&3.80&6.00&$-2.20$\\
+ & $[25,35)$ &23/7&0.18&$-4.00$&4.18\\
+ & $35+$ &12/9&$-15.06$&$-19.39$&4.33\\
+KFC & All &67/12&0.70&2.29&$-1.59$\\
+Roy Rogers & $<15$ &12/2&$-0.31$&0.00&$-0.31$\\
+ & $[15,25)$ &42/13&$-0.02$&$-2.75$&2.73\\
+ & $25+$ &23/2&$-4.61$&$-15.50$&10.89\\
+Wendy's & $<25$ &28/7&3.82&2.18&1.64\\
+ & $[25,35)$ &8/4&$-3.84$&$-2.19$&$-1.66$\\
+ & $35+$ &3/2&$-12.50$&$-19.00$&6.50\\\bottomrule
+\end{tabular}\end{table}
+
+Standardizing by chain alone gives 2.50 FTE [0.03, 4.96]. Crossing chain with size and merging adjacent bands where needed for at least two stores per state gives 0.82 [$-0.95$, 2.60], again retaining every pair (Table~\ref{tab:chainbands}). Nine of Pennsylvania's 12 largest-band outlets were Burger Kings, whose upper quartile was appreciably higher in Pennsylvania. Within that chain, stores in the largest band lost staff in both states. Initial size accounts for more of the raw contrast than chain composition does. Coarse bands still allow size differences within cells, and the KFC counts support no further size split at these boundaries. Because initial FTE also enters the change with a minus sign, a temporary staffing peak or reporting error can produce the observed declines among initially large stores.
+
+\section{Where the wage increase bound}
+Among outlets reporting starting pay twice, the change in New Jersey exceeded Pennsylvania's by \$0.497 per hour. Table~\ref{tab:pay} locates the increase in the distribution. At follow-up, 267 of 301 New Jersey reports equaled the new floor. The follow-up instrument prompted interviewers to verify the state-specific amount when a manager answered ``minimum.'' The concentration therefore reflects stated starting rates, including prompted responses. The survey does not establish compliance for individual outlets. The baseline question on nonmanagement workers earning \$4.25--\$5.00 yielded a mean reported share of 49.6 percent across 292 New Jersey outlets. This store average neither weights workers equally nor gives the change in pay for incumbents.
+
+\begin{table}[htbp]\centering\caption{Paired starting wages and counts at policy thresholds}\label{tab:pay}
+\begin{tabular}{lrrrrrr}\toprule
+State and wave & Stores & Mean (\$) & Median (\$) & At \$4.25 & Below \$5.05 & At \$5.05\\\midrule
+NJ before&301&4.615&4.500&95&274&4\\
+NJ after &301&5.082&5.050&0&1&267\\
+PA before&68&4.649&4.585&22&64&0\\
+PA after &68&4.619&4.500&20&65&1\\\bottomrule
+\end{tabular}\end{table}
+
+An alternative comparison stays inside New Jersey. Let $g_i=100\max\{5.05-w_{i0},0\}/w_{i0}$ be the percentage starting-rate increase needed to reach the new floor. In the paired staffing sample with observed wage, the 94 stores starting at \$4.25 gained 1.20 FTE on average. The 174 stores strictly between the floors gained 0.40, and the 25 already at or above \$5.05 lost 4.85. Regressing changes on $g_i$, chain, and ownership within New Jersey gives 1.23 more FTE per ten points of required increase (SE 0.70, $n=293$). Adding central, northern, and shore indicators gives 1.18 (0.71). The same ten-point contrast predicts \$0.440 higher wage growth (0.013, $n=301$) with chain and ownership controls.
+
+A statewide common shock cancels from this comparison. Its identifying condition is that underlying changes would be unrelated to the baseline wage gap after adjustment. Higher-paying stores might face different local demand or compete for the same workers as low-paying stores. Measurement error in baseline pay also enters both the gap and the measured wage change. Applying the hypothetical gap to Pennsylvania yields a wage slope of \$0.282 per ten points (0.068, $n=68$) even with its floor unchanged. Its staffing slope is $-0.39$ FTE (2.34, $n=72$). The gap supplies evidence on exposure, but its wage slope is a poor standalone measure of causal pass-through.
+
+\subsection*{Exposure of incumbent workers}
+The baseline workforce share earning \$4.25--\$5.00 measures how many nonmanagers earned pay in the specified band. The starting-rate gap $g_i$ measures the size of a required raise for a new hire. To compare the measures, we require both on the same outlets for each outcome. In each state and each of the three samples the reported share spans 0 to 100 percent. The staffing sample includes all six permanent closures. Pay and basket changes require operating respondents with both observations.
+
+\begin{table}[htbp]\centering\small
+\caption{Change per ten percentage points of baseline exposure}\label{tab:exposure}
+\begin{tabular}{llrrrrr}\toprule
+Outcome & Exposure & NJ/PA & NJ slope & PA slope & NJ minus PA & 95\% interval\\\midrule
+FTE & Worker share &265/69&0.27&0.17&0.10&[$-0.84$, 1.03]\\
+ & Starting gap &265/69&1.06&$-0.72$&1.79&[$-3.36$, 6.93]\\
+Pay (cents/hour) & Worker share &270/65&3.98&1.33&2.64&[0.02, 5.26]\\
+ & Starting gap &270/65&43.61&28.01&15.60&[0.97, 30.24]\\
+Basket (cents) & Worker share &244/64&1.74&3.33&$-1.59$&[$-4.14$, 0.96]\\
+ & Starting gap &244/64&4.65&10.31&$-5.66$&[$-15.83$, 4.51]\\\bottomrule
+\end{tabular}\end{table}
+
+Each row of Table~\ref{tab:exposure} fits a linear change model with state-specific intercepts, chain and ownership coefficients, and exposure slopes. The state-by-exposure coefficient estimates the slope difference directly. For a ten-point increase in worker share, starting pay rose an additional 2.64 cents per hour in New Jersey relative to Pennsylvania. Including the starting gap and its state interaction in the same regression gives 2.49 cents [$-0.19$, 5.17]. The two measures thus agree on the direction of relative wage growth, but the workforce share's independent contribution is uncertain. The gap also predicts wage growth in Pennsylvania, as one might expect when the baseline wage enters both variables.
+
+Neither exposure measure resolves a difference in staffing slopes. Basket prices rose more at stores with greater exposure within both states, with larger estimated slopes in Pennsylvania. These gradients provide little evidence that more exposed New Jersey stores raised prices by more specifically because of the policy. Reporting error and demand shifts correlated with low pay could affect either comparison. The exposure slopes would also miss a response shared equally by all New Jersey stores, which would enter the statewide contrast even if the slope difference were zero.
+
+\section{Staffing mix, consumer prices, and other adjustments}
+\begin{table}[htbp]\centering\small
+\caption{Changes per store, with outcome-specific paired samples}\label{tab:ops}
+\begin{tabular}{lrrrrrr}\toprule
+ & NJ/PA & $\Delta$ NJ & $\Delta$ PA & Difference & Adjusted & SE (adj.)\\\midrule
+Full-time nonmanagers &309/75&0.714&$-2.447$&3.160&3.155&1.578\\
+Part-time nonmanagers &309/75&$-0.563$&0.113&$-0.676$&$-0.595$&1.501\\
+Managers and assistants &309/75&0.035&0.107&$-0.072$&$-0.073$&0.168\\
+All workers, headcount &309/75&0.185&$-2.227$&2.412&2.487&1.496\\\midrule
+Starting wage (\$/hour) &301/68&0.467&$-0.030$&0.497&0.499&0.050\\
+Menu basket (\$) &287/68&0.067&$-0.034$&0.101&0.112&0.044\\
+Menu basket ($100\Delta\log$) &287/68&2.043&$-0.878$&2.921&3.192&1.300\\
+Medium soda (\$) &304/75&0.001&0.008&$-0.007$&$-0.005$&0.008\\
+Small fries (\$) &294/71&0.017&0.019&$-0.002$&$-0.001$&0.008\\
+Entree (\$) &301/73&0.043&$-0.033$&0.076&0.088&0.043\\\midrule
+Weekday hours open &320/78&0.001&0.109&$-0.108$&$-0.106$&0.092\\
+Registers installed &306/76&$-0.042$&0.132&$-0.174$&$-0.182$&0.111\\
+Registers open at 11 am &298/74&$-0.040$&$-0.216$&0.176&0.179&0.101\\
+Free meals (pp) &321/78&4.36&1.28&3.08&1.69&4.66\\
+Discount meals (pp) &321/78&$-8.72$&$-6.41$&$-2.31$&$-0.92$&3.88\\
+Usual first raise (\$/hour) &241/55&$-0.010$&$-0.018$&0.008&0.005&0.018\\\bottomrule
+\end{tabular}\end{table}
+
+Table~\ref{tab:ops} uses chain and ownership controls for the adjusted column. Staffing components use the same records as FTE. Giving each part-timer weight $h$ produces a raw contrast of $3.160-0.072-0.676h$ for $0\leq h\leq1$. The estimated sign survives that whole range of common weights. Actual weekly labor input could still decline if hours per employee fell. The comparison identifies neither hires and separations nor the earnings histories of individual workers.
+
+The basket sums a medium soda, small fries, and the chain's designated entree (a regular hamburger or two pieces of chicken or equivalent at KFC). This fixed item count tracks quoted menu prices, including tax as recorded, without sales weights or bundle discounts. Requiring complete prices in both waves gives an adjusted basket increase of 11.2 cents, or 3.19 log points in the log specification. On exactly those 355 records, adjusted contributions in cents are $-0.64$ for soda, 0.18 for fries, and 11.62 for the entree. Adding the available-item rows would mix samples. The basket is consistent with customers bearing some higher costs, but a change in taxes, product quality, or state demand could also move quoted prices. Without quantities and payroll costs there is no estimate of the share passed on to customers.
+
+Meal indicators equal one for the corresponding benefit, including restaurants offering both. Discount meals became less common in both states. There is little precision on their differential change, on the amount of a usual first raise among reporters, or on a reduction in opening hours. Installed registers and registers staffed at 11 am moved in opposite relative directions. One time-of-day count cannot measure daily throughput. The pre-wave coded recruitment variable refers specifically to cash bounties, whereas the post-wave field covers any special program. Their difference would mix a change in recruiting with a change in definition.
+
+\section{Interpretation and limits}
+At a firm taking wages and product prices as given, a binding floor above the initial wage raises the cost of an additional hour. For fixed demand and productivity, a declining marginal revenue product then implies fewer hours. The positive relative staffing estimate challenges that prediction if the measured FTE tracks hours and Pennsylvania gives the untreated trend. A firm facing upward-sloping labor supply $w(L)$ instead pays marginal hiring cost $w(L)+Lw'(L)$ before the increase. A floor above its initial wage flattens that cost at the floor up to the quantity workers offer there. Employment can rise when both worker supply and labor demand at the floor exceed initial employment. A sufficiently high floor again restricts hiring. Neither the wage concentration nor a positive employment coefficient identifies employer wage-setting power. Stronger demand in New Jersey could raise both prices and employment. Price increases, lower turnover costs, or lower margins could absorb a wage shock in different proportions. The survey lacks the sales, productivity, turnover flows, and profits needed to separate those explanations.
+
+For a geographic market, total job change equals the sum of changes at all baseline employers (counting exits at zero) plus follow-up employment at entrants. The panel follows selected outlets of four chains and has no entrant frame, population weights, or employment series for other employers. New openings, broader job displacement, and net regional employment therefore remain unmeasured. Establishment openings with opening dates and payroll, together with representative employment and hours over several pre- and post-policy periods, would address these separate questions. Additional pre-periods would also allow a direct check on differential trends. The observed short-run conclusion is narrower. Existing New Jersey outlets showed higher relative starting pay, menu prices, and FTE staffing, with the magnitude and uncertainty of the staffing contrast particularly sensitive to the comparison stores and their initial size.
+
+\paragraph{Reproduction.} Run \texttt{python3 -I analysis.py} in the delivery directory with NumPy installed. The script reads the column spans in \texttt{input/codebook}, parses \texttt{input/observations.dat}, and writes unrounded estimates, sample counts, diagnostic summaries, and robust intervals to \texttt{results.json}. The two blank questionnaires supply the item definitions. The release specifies the fieldwork windows. Individual baseline dates, actual hours per worker, and an independent check on managers' reports are unavailable.
+
+\end{document}

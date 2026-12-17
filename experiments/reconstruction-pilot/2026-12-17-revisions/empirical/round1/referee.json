@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nDoes the staffing contrast persist among outlets that were comparable in size before the increase? In “Employment in the incumbent cohort,” adjusting for baseline full-time equivalents appreciably reduces the estimate. The table leaves open whether that change reflects the mix of chains, a few unusually large Pennsylvania stores, or a relationship between initial size and subsequent staffing across both states.\n\nOn the paired sample, show baseline staffing distributions by state within each chain. Compare mean staffing changes within size bands represented in both states, then weight those contrasts to the New Jersey distribution among comparable outlets. Report cell counts, state-specific mean changes, the share of outlets excluded, and an interval for the weighted contrast. Compare it with the unadjusted contrast on exactly the same outlets. Concentration of the Pennsylvania decline in a sparsely represented size band would have a different implication from a decline spread across comparable stores. Sparse cells can make the comparison inconclusive, and error in baseline staffing can produce apparent declines among initially large outlets.\n\nPATH B\n\nDo changes in starting pay, staffing, and menu prices vary with how much of a restaurant’s workforce was exposed to the increase? “Where the wage increase bound” reports the mean baseline share of workers in the affected pay range but uses starting pay alone to estimate exposure gradients. Stores offering the same starting rate can have different shares of incumbent workers in that range.\n\nWithin each state, estimate how each outcome change varies with the reported affected share, allowing for chain and ownership. Estimate the difference between state slopes directly and report its uncertainty. For each outcome, compare the affected-share and starting-wage-gap results on the same records. Show the range of affected shares represented in both states. A wage gradient specific to New Jersey would support the exposure measure. Whether staffing or prices also vary along that gradient bears on which adjustments the survey can detect. Similar gradients in Pennsylvania would weaken a policy interpretation. Reporting error and demand changes correlated with low pay remain plausible even if the gradients differ.\n\nCHECKS\n\nCarry recorded permanent closures into staffing comparisons wherever the required baseline fields exist. Give separate denominators for wage and price outcomes, which require operating respondents. Path A estimates an average contrast for comparable incumbent outlets. Path B measures differences by exposure and could miss a response shared by all New Jersey outlets. Interpret disagreement accordingly. Keep entrant employment and actual worker hours explicitly unresolved. The supplied summaries do not contain the joint distributions needed for these tests, and no analysis was rerun for this report.",
+  "receipt": {
+    "start_utc": "2026-12-17T15:06:54.229417+00:00",
+    "end_utc": "2026-12-17T15:07:11.067444+00:00",
+    "elapsed_seconds": 16.84,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 33019,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 498,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "c66f3bbdfe673b5db0734729a410cb593b47c9cd245f13fa98d26ebacf7cb5f0",
+    "prompt_sha256": "dad14143efa3c5fe39c22ba100c6ac873ac20e7f8b1e70c345bf424202047f72",
+    "events_sha256": "afdf43e19ba340732cedca3d84574bd98037790e054175662c50bbe6588a0042"
+  },
+  "parent": "d841cef30b01d40a6bb681a1b685b3a6a0b8478eef28f3bf82f4494451f6d3ca"
+}

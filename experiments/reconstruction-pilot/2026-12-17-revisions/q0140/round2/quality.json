@@ -1,0 +1,46 @@
+{
+  "request_sha256": "f3e547c67cb229931ae47034557d0a6aec53270a5247b289e928cdb9f614b402",
+  "locked_utc": "2026-12-17T16:17:26.131496+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T16:17:07.527731+00:00",
+    "end_utc": "2026-12-17T16:17:26.130008+00:00",
+    "elapsed_seconds": 18.6,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 24614,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 557,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "6cea2528eb0d9b49803f89fe4cbd5876b8a06101eef2e3309a00dd7fd5d434ec",
+    "prompt_sha256": "abd544282a7d72e1b19f72fccba4507aa0af8f2b4c61851b262ef4a2de4e0610",
+    "events_sha256": "99b0b45026b1fd4b8174143e683ce88efdfb9a2a5413561abfeec4c200542680"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Section 1 defines partnerships, solitude, and strict consent on both sides. A partner tied with solitude may be retained, while forming a pair requires both movers to improve strictly. Sections 3–4 distinguish the reachable stable set A(x) in (2) from the endpoint probabilities under a specified meeting rule in (5)."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "The entrant lemma uses strict improvements on the receiving side to bound each phase, and Proposition 1 shows how to enlarge a stable submarket even when the next entrants are already paired. Equation (3) proves both directions of the all-single characterization. The uniform block bound in (4) establishes almost-sure absorption and finite mean. Proposition 4’s reweighting preserves every eligible move and delivers the claimed endpoint law at the specified start."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Section 3’s inherited mx example shows why compulsory dissolution can erase a reachable endpoint. “Two unstable starts” shows that initial partnerships can change support even with strict rankings and acceptable partners. After (7), two history-dependent exit schedules distinguish positive probability of perpetual cycling from almost-sure settlement with infinite mean. The common-rule calculation after (6) also shows why endpoint probabilities at different starts cannot always be chosen independently."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Section 5 derives the proposing side’s best stable assignment under strict lists and shows that bilateral adjustment from all-single can reach either side’s optimum. “Coalitional deviations” distinguishes strict gains for every member from weak gains with one strict beneficiary when rankings contain ties. “Reporting incentives” proves individual proposer truthfulness and exhibits a profitable receiver truncation. The closing paragraph identifies the missing preferences over histories and strategic consent rules needed to analyze deliberate waiting."
+    }
+  },
+  "summary": "The paper answers both parts of the question. Initial partnerships determine which stable endpoints are reachable. A fixed full-support meeting rule gives each reachable endpoint positive probability and determines the odds and expected delay. A permitted sequence can nevertheless cycle forever. For arbitrary starts, the finite graph search in (2) is a defensible exact characterization. The sharper partner-by-partner test in (3) is justified specifically for the all-single start.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a prior-recognition disclosure whose text was withheld for blind review. I recognize the standard deferred-acceptance results and assessed the arguments as written, without a reference comparison.",
+  "total": 8,
+  "denominator": 8
+}

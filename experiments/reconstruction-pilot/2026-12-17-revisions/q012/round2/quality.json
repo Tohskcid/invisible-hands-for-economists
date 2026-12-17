@@ -1,0 +1,46 @@
+{
+  "request_sha256": "df425ff8428d3438834df2bea1335e8fa8b0e31732110f15a6e3bae927d09e63",
+  "locked_utc": "2026-12-17T15:56:24.345367+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T15:47:49.863185+00:00",
+    "end_utc": "2026-12-17T15:56:24.341237+00:00",
+    "elapsed_seconds": 514.48,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 205064,
+      "cached_input_tokens": 10880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 673,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "db797872d638dd34bf7483d5d9030ddbf0c711ae4ba98921227265231d0f2f8e",
+    "prompt_sha256": "88ac2d64d94563acd56d7d346cf0d32a939f88606caae3228839688c929d82ca",
+    "events_sha256": "5251867d3d6e770689b0f62dc2b1d6ce73228f829bfe860a05306553e79a0923"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Section 1 derives within-population information T_i/σ_i² and explains how other populations inform shrinkage and the unknown cutoff. In the joint mean–variance model, the posterior uses variance information while qualification still uses the marginal mean quantile. Section 3 defines rank among the fixed competitors, and Section 5 applies both targets to the same 100 zones."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Section 2 derives the posterior threshold from expected loss and uses the .96/.86 example to show why a budget imposed on each observed list can yield a different optimum from a budget averaged across samples. Section 3 proves simultaneous rank coverage using Holm’s first true-null rejection. Tables 1–2 agree with the supplied output: at allowances .05, .10 and .20, the mixture selects the first 10, 11 and 12 zones by estimated mobility, and the pairwise rule certifies the first 4, 5 and 5. The corresponding computations are identifiable in analysis.py. A minor omission in ‘Reproduction and limits’ is that np.trapezoid requires NumPy 2.0 or later."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "‘What large panels learn’ gives sufficient conditions for plug-in risk convergence and a one-replicate counterexample to identification with unknown variance. Section 3’s pair tied across slots 90–91 shows exactly when reversing ranks changes membership. It also treats shrinking standardized gaps, dependent tests and estimated variances. Section 4 defines the false fraction as zero for an empty list and uses a covariance identity to explain why the two expected error ratios can differ. Section 5 derives the sharp minimum false fractions of 1/11 and 2/12 for the longer realized-top-ten lists."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "‘Teacher dismissal’ defines a wrongful act as dismissing a true top teacher and explains whose uncertainty each bound describes. Its example correctly converts a 5% conditional mean allowance into a 25% upper bound on the chance of exceeding a 20% wrongful share. For relocation, Table 3 gives a fitted top-ten error probability of 16.67% for a uniform choice from the twelve-zone list and 98.97% for choosing Pittsburgh. Section 5 explains why any choice from a simultaneously certified list inherits repeated-sampling protection, discloses uncertainty omitted by the fitted law, and limits the mobility interpretation to association."
+    }
+  },
+  "summary": "The paper answers both decision problems and reports membership at every requested allowance. The conditional posterior budget is a defensible implementation choice because γ and τ₂ = 0 leave τ₁ unspecified. The paper establishes the guarantee for that choice separately from optimality under the pooled constraint. The numerical assessment uses the submitted code and outputs without an independent rerun.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a recognition disclosure whose contents were withheld for blind review. The assessment uses only the public question and submitted materials.",
+  "total": 8,
+  "denominator": 8
+}

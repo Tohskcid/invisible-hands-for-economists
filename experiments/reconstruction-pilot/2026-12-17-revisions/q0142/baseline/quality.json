@@ -1,0 +1,46 @@
+{
+  "request_sha256": "2a3c80f0495283eb414ccb32666b77f22422e0a3a08e7f984767b3369393f3be",
+  "locked_utc": "2026-12-17T15:26:18.192736+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T15:17:03.195417+00:00",
+    "end_utc": "2026-12-17T15:26:18.191653+00:00",
+    "elapsed_seconds": 555.0,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 25310,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 633,
+      "reasoning_output_tokens": 65
+    },
+    "session_sha256": "f6d6b6bb064a0a51ec573571f074c6ff2d8c26d01aa463259d5ebff7632b9f69",
+    "prompt_sha256": "b1d5108f5c8a43bd4f2a8d280440bd4e23ba0612f05754f9215d662dc919f554",
+    "events_sha256": "e82c6dcbc89850ac474a25cf34980d4813901f538c8a4fd3b06cd99015576483"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Section 1 defines q(a,b) as the fraction who would buy if everyone faced the same budget. Section 5 distinguishes that estimand from the observed conditional share and explains which distribution of the control V to average over when assignment depends on tastes. Sections 2 and 4 state their different support, continuity, and tie assumptions explicitly."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Proposition 1 proves sufficiency by coupling the ordered section survival curves with one uniform draw. Section 4 shows why continuous aggregate extension does not suffice for two continuous individual utilities when purchase wins ties. In example (5), continuity forces equality inside a region where the choice pattern requires strict nonpurchase. For welfare, (11) derives the fixed-b transfer path, and the proof of (12) fits all partition nodes jointly, establishing sharp integral bounds for one population."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Section 2 handles both orderings of disjoint intervals and leaves the labor-supply origin open under the stated assumptions. Sections 3–4 cover repeated budgets, gaps, singleton boundary sections, and flat probabilities. Equation (3) gives a singleton at a repeated target and [0,1] at a wholly incomparable one. Section 7 distinguishes sharp welfare limits from attained extrema and explains why equality at an unobserved transfer can affect a pointwise tail without changing its integral."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Section 5 explains why a price rise can only reduce binary purchase demand while income effects may have either sign, and derives the divisible-good quantile comparison using a budget pivot. Section 6 distinguishes reservation-price marginals from unidentified cross-income ranks, gives testable additive-index restrictions, and shows why Gaussian coefficient draws outside the sign cone need not violate aggregate order. Section 7 identifies the largest restoring transfer in [0,Δ] as a defensible convention under baseline preferences and supplies a flat-utility example that rules out inferring uniqueness."
+    }
+  },
+  "summary": "The paper answers the public question across the stated settings. Its most consequential distinctions are between finite share feasibility and continuous individual representation, and between pointwise demand bounds and jointly sharp welfare bounds. The general continuous-utility criterion is an existence test whose continuum of constraints limits its practical use, a limitation the paper states. No material omission identified.",
+  "critical_errors": [],
+  "recognition": "The disclosure text is withheld. This assessment uses only the supplied manuscript and public question, with no reference comparison.",
+  "total": 8,
+  "denominator": 8
+}

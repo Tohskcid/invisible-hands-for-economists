@@ -1,0 +1,65 @@
+{
+  "empirical": {
+    "round1": {
+      "unchanged_main_and_control": true,
+      "size_adjustments": {}
+    },
+    "round2": {
+      "unchanged_main_and_control": true,
+      "size_adjustments": {
+        "fte": {
+          "effect": 0.8528645833333335,
+          "se": 0.9495757881776216,
+          "ci": [
+            -1.0083039614948048,
+            2.714033128161472
+          ],
+          "n": 379
+        },
+        "registers": {
+          "effect": 2.604303867495752,
+          "se": 1.3906440264749258,
+          "ci": [
+            -0.12135842439510247,
+            5.329966159386606
+          ],
+          "n": 379
+        }
+      }
+    }
+  },
+  "q012": {
+    "round1": {
+      "identical_memberships": 6,
+      "columns": 6,
+      "max_probability_difference": 2.220446049250313e-16,
+      "leave_one_out_cases": 100
+    },
+    "round2": {
+      "identical_memberships": 6,
+      "columns": 6,
+      "max_probability_difference": 2.220446049250313e-16,
+      "leave_one_out_cases": 100
+    }
+  },
+  "q0101": {
+    "round1": {
+      "n_by_sample": {
+        "Broad": 98,
+        "Intermediate": 75,
+        "OECD": 22
+      },
+      "prior_fits": 27,
+      "identical_coefficient_vectors": 27
+    },
+    "round2": {
+      "n_by_sample": {
+        "Broad": 98,
+        "Intermediate": 75,
+        "OECD": 22
+      },
+      "prior_fits": 27,
+      "identical_coefficient_vectors": 27
+    }
+  }
+}

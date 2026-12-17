@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nHow much does learning the marginal cutoff affect the family’s shortlist? The mobility section varies the mixture bandwidth, but both fits use every zone to estimate the standard against which that same zone is judged. Refit the mixing law with each zone omitted in turn. For each refit, rescore the full set of zones against its common refitted cutoff and reapply the stated list rule. Report the range of cutoffs, which omissions change membership, and whether any change comes from a shift in score order or from the next prefix crossing the allowance. For a borderline zone, repeat the score calculation with the original cutoff held fixed to distinguish movement of the standard from a change in shrinkage. A stable list would support a claim about sensitivity to individual observations. It would still leave calibration under a misspecified common law open.\n\nPATH B\n\nDoes the answer change when the family asks about rank among the actual competitors? The mobility tables change both the qualification event and the error guarantee at once. To distinguish their effects, retain the primary fitted law and posterior-mean error budget, but compute each zone’s posterior probability of belonging to the realized top group. Derive or simulate these probabilities from joint draws of all zone means, ranking competitors within each draw. Compare the resulting prefix with the marginal-cutoff prefix, then compare it with the simultaneous certificates for the same rank objective. Report boundary zones and their scores even if membership coincides. This comparison relies on the fitted joint posterior for the competitors. It cannot establish repeated-measurement protection for every fixed vector. Use a tie group straddling the boundary to test exactly where descending top-group membership and exclusion from the ascending bottom group diverge.\n\nCHECKS\n\nFor the continuous fitted law, verify that the posterior rank-membership probabilities sum to the number of places available. Explain whether the marginal qualification probabilities must satisfy that identity for the observed data. If using simulation, report uncertainty in the prefix average at the inclusion boundary. For each list, distinguish the risk for a family drawing uniformly from it from the risk for a family choosing its least certain member. State which risks condition on the observed list and which guarantee averages over repeated measurements.",
+  "receipt": {
+    "start_utc": "2026-12-17T14:50:21.440806+00:00",
+    "end_utc": "2026-12-17T14:56:14.426985+00:00",
+    "elapsed_seconds": 352.99,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 33972,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 440,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "8926a3c8100b260b05c9ee0962e9e598f33b7767f68409b64494913d5e935388",
+    "prompt_sha256": "c07a8b5462df6486dbac993dc616b57e2ace326cb33090a35ab2157951c22fb3",
+    "events_sha256": "f97324521cf050c331f50487b1d10bd41690831c2b7b48cf29d19fbdceb48229"
+  },
+  "parent": "8869cb5983aeeaeba5ade4f23d9e401aff21dc6c5770a04ccb6f4153ce0a5f68"
+}

@@ -1,0 +1,200 @@
+\documentclass[10pt]{article}
+% Recognition: No source identification attempted or used.
+% PATH A: Section 4, Table 6, paired differences and initial-gap diagnostics.
+% PATH B: Section 2, Table 2a, enrollment elasticity inversion and share projections.
+% CHECKS: Table 6 uses within-flag paired resampling; Section 5 propagates Table 2a into rentals.
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,graphicx}
+\newcommand{\est}[2]{\ensuremath{#1_{(#2)}}}
+\title{Investment, schooling and international income differences, 1960--1985}
+\author{Working paper}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In 98 non-oil economies, physical investment and population growth account for 59 percent of the cross-sectional variance of log final income on an adjusted basis. Adding secondary schooling raises this to 78 percent and, under proportional education spending, cuts the implied physical share from .60 to .31. Poorer countries grow faster conditional on these inputs, but only the OECD group shows clear unconditional catch-up. A model imposing country-specific adjustment speeds puts the mean augmented speed near 2.2--2.4 percent annually. The same technology moderates predicted return differences, although the country data measure neither realized returns nor capital flows.
+\end{abstract}
+\section{Accumulation and income}
+Write $y=Y/(AL)$, $k=K/(AL)$, $h=H/(AL)$, $D=1-\alpha-\beta$, $d=n+g+\delta>0$, and $q=Y/L=Ay$. Each active stock $x_j$ per effective worker obeys
+\begin{equation}
+ y=k^\alpha h^\beta,\qquad \dot x_j=s_j y-dx_j,\qquad c/(AL)=(1-\textstyle\sum s_j)y,
+ \label{dyn}
+\end{equation}
+where $c$ is aggregate consumption. Shares $s=s_K$ and, when active, $u=s_H$ are positive constants. With $D>0$, stationarity requires $x_j^*=s_j y^*/d$ and conversely substitution gives the unique positive solution
+\begin{equation}
+ \log q^*(t)=\log A(0)+gt+p\log(s/d)+v\log(u/d),\qquad
+ (p,v)=(\alpha,\beta)/D.\label{level}
+\end{equation}
+Terms for inactive stocks are dropped throughout. The result holds globally from positive stocks. Indeed the smallest and largest of $1$ and the initial stock ratios $x_j(0)/x_j^*$ bound a pair of proportional paths $x_j(t)=z(t)x_j^*$, with $z^D=1+(z(0)^D-1)e^{-Ddt}$. At first contact each stock derivative is increasing in the other stock, so these paths remain bounds (or take strictly wider initial bounds and pass to the limit). Both converge to one, ensuring positivity, boundedness and convergence. Individual stocks need not approach monotonically when initial ratios differ. Moreover $h/u-k/s$ decays exactly at rate $d$.
+
+Marginal products pay fractions $\alpha,\beta,D$ of output to physical capital, human capital and raw labor. If skills are paid through wages the observed labor share is $1-\alpha$. Taking unskilled earnings as the raw-labor payment per worker and manufacturing as representative, $D/(1-\alpha)=.30$--$.50$ implies $\beta=.33$--$.47$ at $\alpha=1/3$. Composition and hours matter for that comparison. Holding $h$ fixed gives output elasticity $\alpha$ to $k$ and stationary conditional elasticity $\alpha/(1-\alpha)$ to $s$ after physical adjustment. Holding $u$ fixed lets higher output finance more skills, giving $p$ in (\ref{level}). A doubling of $s$ multiplies stationary income by $\sqrt{2}$ with physical capital alone at the benchmark and by two with both shares one third. A doubling of $d$ divides it by $\sqrt{2}$ or four respectively. These comparisons require feasible shares.
+
+\section{Measurement and final income}
+The unit is an economy. $L$ is proxied by persons aged 15--64, irrespective of employment. Let $S=\log s$, $N=\log d$, $E=\log e$ for the enrollment fraction. Divide the percentage columns by 100 before taking logs or adding $.05$ to population growth. Physical investment includes government investment. The education proxy averages secondary enrollment among ages 12--17 times the number aged 15--19 per working-age person. It approximates student time, with mismatched ages, and omits quality, other schooling, training, direct costs and wage differences. Average enrollment measures a flow, not an initial stock.
+
+If $\log u=a+\theta E$, proportionality sets $\theta=1$ with unknown scale. In general the level slopes are $p,-(p+v),\theta v$. Their sum is $(\theta-1)v$. Given exogenous variation in $N$, one could recover $v=-b_N-b_S$ and then $\theta=b_E/v$ if $v\ne0$, though the dilution slope is imprecise. For example, constant resource cost per student relative to output per adult supports proportionality, whereas a rising relative cost changes the elasticity. Classical enrollment error can attenuate its partial slope and shift other slopes.
+
+If the whole flow $uY$ escapes GDP measurement, recorded income is $q_m=(1-u)q$, recorded physical investment share is $s_m=s/(1-u)$, and the level equation in recorded variables gains $(1+p)\log(1-u)$ when $u$ is a share of true output. Thus the schooling elasticity at fixed $s_m,d$ is $\theta[v-(1+p)u/(1-u)]$. If human spending is also expressed relative to measured output as $u_m=u/(1-u)$, the correction to the equation in $s_m,u_m$ becomes $-(1+p+v)\log(1+u_m)$. A constant country wedge cancels from log endpoint growth but affects the measured initial level. The file does not measure the wedge.
+
+Flags B, I and O denote the broad non-oil group excluding Lesotho (foreign earnings), its intermediate subset excluding the lowest income-quality rating and populations below one million in 1960, and historical OECD members above one million. Appendix A documents coverage of the complete released country file. All flagged rows have positive required log arguments and both endpoints. Available and common samples therefore coincide in every nested comparison. Each economy gets equal weight. The outcome here is log 1985 income. Reading coefficients structurally requires proximity to balanced growth, common technology parameters, and mean independence of the persistent component of $\log A(0)$ and specification errors from investment, schooling and dilution. Period averages must approximate lasting policies. Feedback from prosperity to education or saving violates that interpretation.
+
+\begin{center}\small
+\begin{tabular}{llrrrrrr}
+\toprule Group&Model&Constant&$S$&$N$&$E$&Adj. $R^2$&RMSE\\\midrule
+B&K&5.43(1.58)&1.42(.14)&-1.99(.56)&&.592&.689\\
+I&K&5.35(1.54)&1.32(.17)&-2.02(.53)&&.588&.611\\
+O&K&8.02(2.52)&.50(.43)&-.74(.85)&&.012&.377\\
+B&KH&6.84(1.18)&.70(.13)&-1.75(.42)&.65(.07)&.779&.508\\
+I&KH&7.79(1.19)&.70(.15)&-1.50(.40)&.73(.10)&.771&.455\\
+O&KH&8.64(2.21)&.28(.39)&-1.08(.76)&.77(.29)&.244&.330\\\bottomrule
+\end{tabular}
+
+Table 1. Unrestricted levels. Throughout, B, I, O have 98, 75, 22 observations.
+\end{center}
+\begin{center}\small
+\begin{tabular}{llrrrrrrrr}
+\toprule & &Constant&$S-N$&$E-N$&Adj. $R^2$/RMSE&$F$ ($p$)&$\alpha$&$\beta$\\\midrule
+B&K&6.87(.12)&1.49(.13)&&.593/.688&.83(.36)&.598(.020)&\\
+I&K&7.09(.15)&1.43(.14)&&.586/.612&1.29(.26)&.589(.024)&\\
+O&K&8.62(.53)&.55(.37)&&.058/.368&.06(.81)&.356(.151)&\\
+B&KH&7.85(.14)&.74(.12)&.66(.07)&.779/.507&.74(.39)&.308(.043)&.274(.033)\\
+I&KH&7.97(.15)&.71(.14)&.73(.09)&.775/.452&.02(.88)&.290(.048)&.300(.040)\\
+O&KH&8.72(.47)&.28(.33)&.77(.28)&.284/.321&.001(.97)&.138(.147)&.375(.120)\\\bottomrule
+\end{tabular}
+
+Table 2. Restricted levels under proportional schooling investment.
+\end{center}
+Parentheses on estimates are standard errors. RMSE uses residual degrees of freedom. The one-restriction $F$ uses the increase in residual sum of squares divided by the unrestricted residual variance. Slopes summing to zero allow the two differences in Table 2 and imply shares $(p,v)/(1+p+v)$. Nonrejection leaves considerable latitude, particularly in O. Under K, $\alpha=1/3$ requires the restricted investment slope to equal .5. The discrepancies in B and I are about 7.9 and 6.7 standard errors, versus .15 in O. Adding schooling brings the broad physical share within one standard error of a third. The broad human share falls somewhat below the rough wage benchmark.
+
+Regressing $E$ on a constant, $S,N$ gives slope pairs $(1.111,-.374),(.845,-.708),(.292,.435)$ respectively. Multiplication by the corresponding KH schooling coefficient gives exactly the omitted-variable shifts in Table 1 before rounding. The broad investment slope rises by .73 and the dilution slope becomes .24 more negative on omission. In O the dilution shift changes sign. Including education improves fit even there, but the smaller dispersion and sample yield little precision on physical investment. These projections document covariation, not causal displacement.
+
+\paragraph{How much does the enrollment elasticity identify?}
+For each $\theta>0$, write $b=(b_S,b_N,b_E)'$ and $r=(\theta,\theta,1)'$. The null $r'b=0$ equates the human accumulation elasticity inferred from dilution, $-b_N-b_S$, to that inferred from schooling, $b_E/\theta$. With the full OLS slope covariance $V$, invert $(r'\hat b)^2/(r'Vr)\leq F_{1,\mathrm{df};.95}$. This quadratic inequality in $\theta$ remains valid when estimated dilution is weak. At an accepted value, the constrained slopes are $\tilde b=\hat b-Vr(r'\hat b)/(r'Vr)$. Table 2a maps these into shares using $p=\tilde b_S$, $v=-\tilde b_N-p$ and $(\alpha,\beta)=(p,v)/(1+p+v)$.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule & $\hat\theta$ &95\% set for $\theta$& Profile $\alpha$& Profile $\beta$&Joint $\alpha$&Joint $\beta$\\\midrule
+B&.62&.325--4.70&.187--.417&.070--.529&.118--.488&0--.594\\
+I&.91&.402--$\infty$&.196--.455&0--.496&.114--.516&0--.571\\
+O&.96&.178--$\infty$&.051--.316&0--.579&0--.563&0--.754\\\bottomrule
+\end{tabular}
+
+Table 2a. Level estimates allowing education spending to vary in elasticity with enrollment.
+\end{center}
+Profile ranges trace fitted values across the accepted elasticities and include limiting values. Sampling uncertainty in $p,v$ at a given elasticity adds another source of variation. The last two columns project the joint 95\% OLS ellipse for $(b_S,-b_N-b_S)$, intersected with the nonnegative quadrant, through the share formula. The ellipse uses the full transformed covariance and cutoff $2F_{2,\mathrm{df};.95}$ under independent Gaussian homoskedastic errors. These marginal projections need not attain their endpoints together. A zero endpoint denotes the closure of the positive-share model. This calculation leaves the spending elasticity free. Enrollment predicts income in all three groups, but its coefficient identifies only the product $\theta v$. No education expenditure observations identify the conversion directly.
+
+If permanent efficiency can have an arbitrary linear association with $N$, its slope can absorb the dilution restriction. Maintaining exogeneity of the residual variation in $S,E$ conditional on $N$, fix $p=\hat b_S$ and take $v=\hat b_E/\theta$. Every positive $\theta$ now fits the same unrestricted regression. As $\theta$ increases, $\alpha$ rises from zero toward .411, .412 and .216 in B, I and O, respectively, while $\beta$ falls from one toward zero in each. These are sensitivity ranges at the fitted slopes. If endogeneity extends to the two partial slopes, those ranges have no structural interpretation.
+
+\section{Transitions and the constant-returns boundary}
+Around the interior steady state let $w_j=\log(x_j/x_j^*)$ and $m=\alpha w_K+\beta w_H$. Then $\dot w_j=d[\exp(m-w_j)-1]\simeq d(m-w_j)$, giving $\dot m\simeq-Ddm$. The other mode adjusts at $d$. With $T=25$, $l=\log q(0)$ and $G=\log q(T)-l$,
+\begin{equation}
+ G\simeq gT+C_i[\log A_i(0)+p(S-N)+v(\log u-N)-l],\quad C_i=1-e^{-Dd_iT}.\label{growth}
+\end{equation}
+The local half-life is $\log 2/(Dd)$. At $d=.06$, the K and equal-thirds KH speeds are .04 and .02, half-lives 17.3 and 34.7 years, and fractions of the log gap closed .632 and .393. On the proportional paths in Section 1, the exact log effective-income gap is $(1-D)\log[1+(z(0)^D-1)e^{-Ddt}]/D$. This covers all one-stock paths. Off the ray, two economies with the same $y$ can have different $\dot y/y=y(\alpha s/k+\beta u/h)-(1-D)d$. Endpoints alone do not give an exact scalar transition from arbitrary imbalances.
+
+At $D=0$ consider $Y=BK^\alpha H^{1-\alpha}$, $0<\alpha<1$. The ratio $r=H/K$ satisfies $\dot r=B r^{1-\alpha}(u-sr)$, moving monotonically to $r^*=u/s$ from every positive starting point. The mix is unique, the scale is free. Gross output per unit of the balanced investment bundle gives $b=B s^\alpha u^{1-\alpha}$. Balanced aggregate net growth is $b-\delta$, per-worker growth $b-\delta-n$, and per-effective-worker growth $b-d$. Interior stationary effective allocations exist exactly at $b=d$, then at every scale on the ray. Off it $r-r^*$ decays locally at $b$ and $\dot K/K=Bs r^{1-\alpha}-\delta$ tends to the balanced rate. Its deviation is integrable, so initial scale and imbalance leave a permanent level effect. Effective stocks shrink to zero or grow without bound according to the sign of $b-d$ when it is nonzero. With only physical capital at the boundary, $Y=BK$, and these formulas use $b=Bs$ with no mix adjustment. Scaling both investment rates raises $b$ proportionately, permanently raising growth. At a fixed total investment share, maximizing $b$ allocates fractions $\alpha$ and $1-\alpha$ to the two stocks. Diminishing returns instead imply a permanent level response with no permanent effect on per-worker growth. As $D\downarrow0$ adjustment becomes arbitrarily slow.
+
+\section{Catch-up across countries}
+Table 3 regresses total log growth per working-age person on initial log income, then adds determinants of long-run income. Aggregate GDP growth uses a different denominator and cannot replace $G$. An unrestricted common initial-income slope $b_l$ implies a descriptive annual speed $-\log(1+b_l)/25$. Conditional inference requires mean independence of shocks and persistent efficiency from initial income as well as from inputs (or an explicit model of their dependence). In particular, high initial income may signal high permanent efficiency. Initial measurement error enters $l$ and $G$ with opposite signs, inducing spurious catch-up.
+\begin{center}\small
+\begin{tabular}{llrrrrrrr}
+\toprule &&Constant&$l$&$S$&$N$&$E$&Adj. $R^2$/RMSE&Speed\\\midrule
+B&Raw&-.27(.38)&.094(.050)&&&&.026/.440&-.36(.18)\\
+I&Raw&.59(.43)&-.004(.055)&&&&-.014/.408&.02(.22)\\
+O&Raw&3.69(.69)&-.341(.079)&&&&.460/.183&1.67(.48)\\
+B&K&1.92(.83)&-.141(.052)&.65(.09)&-.30(.30)&&.383/.351&.61(.24)\\
+I&K&2.25(.86)&-.228(.057)&.65(.10)&-.46(.31)&&.353/.326&1.03(.30)\\
+O&K&2.14(1.18)&-.350(.066)&.39(.18)&-.77(.35)&&.623/.153&1.72(.40)\\
+B&KH&3.02(.83)&-.288(.062)&.52(.09)&-.51(.29)&.23(.06)&.463/.327&1.36(.35)\\
+I&KH&3.71(.91)&-.366(.067)&.54(.10)&-.55(.29)&.27(.08)&.435/.304&1.82(.43)\\
+O&KH&2.76(1.20)&-.398(.070)&.33(.17)&-.86(.34)&.23(.15)&.651/.147&2.03(.47)\\\bottomrule
+\end{tabular}
+
+Table 3. Unrestricted transitions. Speeds in percent per year.
+\end{center}
+The cross-country standard deviation of log income moves from .901 to 1.079 in B, .864 to .951 in I and .508 to .380 in O. Conditional catch-up need not compress the unconditional distribution when destinations differ. The figure shows why controlling for destinations matters particularly outside the OECD.
+
+\newcommand{\panel}[2]{\begin{picture}(105,56)\put(3,8){\line(1,0){98}}\put(3,8){\line(0,1){42}}\put(5,44){\tiny #1}#2\end{picture}}
+\newcommand{\pt}[2]{\put(#1,#2){\circle*{3}}}
+\begin{center}
+\begin{tabular}{ccc}
+Broad&Intermediate&OECD\\
+\panel{Raw}{\pt{16}{19}\pt{31}{20}\pt{46}{25}\pt{63}{32}\pt{87}{25}}&
+\panel{Raw}{\pt{22}{27}\pt{40}{25}\pt{54}{35}\pt{71}{27}\pt{90}{26}}&
+\panel{Raw}{\pt{57}{45}\pt{78}{36}\pt{86}{31}\pt{88}{33}\pt{95}{23}}\\
+\panel{Partial}{\pt{14}{32}\pt{36}{35}\pt{49}{29}\pt{65}{24}\pt{89}{13}}&
+\panel{Partial}{\pt{14}{36}\pt{37}{40}\pt{49}{24}\pt{62}{23}\pt{87}{11}}&
+\panel{Partial}{\pt{17}{39}\pt{45}{31}\pt{57}{25}\pt{62}{20}\pt{79}{17}}
+\end{tabular}
+
+Figure 1. Mean initial log income (horizontal) and total log growth (vertical) in five nearly equal-sized groups sorted by the horizontal variable. Raw axes span approximately $6$--$9.5$ and $0$--$1.15$. Partial axes span $-1$--$1$ and $-.36$--$.47$. Both partial variables remove a constant, $S,N,E$ before grouping. Points summarize countries, not regression weights.
+\end{center}
+\begin{center}\scriptsize
+\begin{tabular}{llrrrrrrrrr}
+\toprule &&Constant&$l$&$S-N$&$E-N$&Adj. $R^2$/RMSE&$F$ ($p$)&Speed&$\alpha$&$\beta$\\\midrule
+B&K&1.11(.35)&-.151(.051)&.62(.08)&&.382/.351&1.16(.28)&.65(.24)&.804(.043)&\\
+I&K&1.82(.39)&-.234(.056)&.62(.09)&&.359/.324&.32(.58)&1.07(.29)&.727(.037)&\\
+O&K&3.10(.60)&-.352(.066)&.47(.15)&&.625/.152&.89(.36)&1.74(.40)&.574(.088)&\\
+B&KH&2.46(.47)&-.298(.060)&.50(.08)&.24(.06)&.465/.326&.69(.41)&1.41(.34)&.484(.067)&.228(.049)\\
+I&KH&3.09(.53)&-.372(.067)&.51(.10)&.27(.08)&.437/.304&.70(.40)&1.86(.43)&.442(.073)&.232(.058)\\
+O&KH&3.55(.63)&-.402(.069)&.40(.15)&.24(.14)&.659/.145&.62(.44)&2.06(.46)&.381(.126)&.232(.115)\\\bottomrule
+\end{tabular}
+
+Table 4. Common-speed restricted transitions. Speeds in percent per year.
+\end{center}
+The restriction tests exclude $l$ from the slope sum. If $a,b$ are the slopes on the differences, the shares are $(a,b)/(a+b-b_l)$ with $b=0$ for K. These estimates impose the long-run slope ratios but let speed be free. The broad K transition needs a still higher physical share than its level regression. Adding schooling accelerates estimated adjustment by allowing low-schooling countries to have lower destinations. Restricted KH half-lives are approximately 49, 37 and 34 years.
+
+Conventional least-squares standard errors condition on regressors and independent homoskedastic country disturbances. Share and speed errors use the full coefficient covariance and first derivatives, including the derivative $-1/[25(1+b_l)]$ for speed. Normal inference is approximate, especially for 22 observations. As a sensitivity check, HC3 (residuals divided by one minus leverage in the sandwich covariance) gives initial-income slope errors .057, .062, .095 for unrestricted KH versus .062, .067, .070 conventionally. The conditional signs survive. Neither calculation addresses correlated international shocks.
+
+Equation (\ref{growth}) actually predicts different speeds when $n$ varies. A pooled coefficient need not even recover the arithmetic mean speed. Table 5 fits that equation directly with $g=.02$, $\delta=.03$, replacing country log efficiency by a common intercept and taking $u=e$ up to a common proportionality constant absorbed there. For each $D$ profile out the intercept and the schooling elasticity $v$ by least squares, imposing $p+v=1/D-1$ and nonnegative shares, then minimize the residual sum over $0<D<1$. The reported solutions are interior. The speed column averages $100Dd_i$. Errors use the local nonlinear least-squares Jacobian conditional on the observed $d_i$. This specification disciplines the common-speed regression at the cost of stronger assumptions on productivity and initial gaps.
+\begin{center}\small
+\begin{tabular}{llrrrrr}\toprule &&Intercept&$\alpha$&$\beta$&Mean speed&RMSE\\\midrule
+B&K&5.56(.23)&.712(.022)&&2.08(.16)&.408\\
+I&K&5.99(.23)&.687(.025)&&2.24(.18)&.362\\
+O&K&6.73(.58)&.634(.059)&&2.20(.36)&.165\\
+B&KH&6.91(.22)&.431(.050)&.241(.038)&2.36(.15)&.341\\
+I&KH&7.10(.24)&.411(.059)&.251(.048)&2.42(.16)&.307\\
+O&KH&7.45(.50)&.381(.112)&.254(.095)&2.19(.31)&.144\\\bottomrule
+\end{tabular}
+
+Table 5. Transitions imposing both dilution and speed by country.
+\end{center}
+\paragraph{Carrying shares from levels into growth.}
+Insert the Table 2 shares into (\ref{growth}), recompute $C_i$ for each country, and refit only the intercept inside the bracket by least squares, with regressor $C_i$. Write $J_i$ for the resulting bracket (the estimated initial log income shortfall), and $e_i=G_i-gT-C_iJ_i$. Table 6 compares this fit with the freely estimated shares in Table 5 on identical observations. Both errors are $\sqrt{\sum e_i^2/N_{\rm obs}}$ in log points over the full 25 years. The last column regresses the transferred model's error on a constant and $J_i$.
+
+\begin{center}\scriptsize
+\begin{tabular}{llrrrrrr}
+\toprule &&$\alpha_{G}-\alpha_L$ [95\%]&$\beta_G-\beta_L$ [95\%]&Level/free error&Increase [95\%]&Error slope on $J_i$ [95\%]\\\midrule
+B&K&.114 [.087,.147]& &.449/.403&.046 [.029,.069]&$-.271$ [$-.391,-.141$]\\
+I&K&.099 [.069,.138]& &.389/.357&.032 [.016,.055]&$-.246$ [$-.398,-.111$]\\
+O&K&.278 [.074,.698]& &.206/.157&.049 [.004,.123]&$-.253$ [$-.432,-.032$]\\
+B&KH&.123 [.062,.185]&$-.033$ [$-.080,.016$]&.366/.335&.031 [.018,.050]&$-.107$ [$-.205,.013$]\\
+I&KH&.121 [.036,.214]&$-.049$ [$-.120,.019$]&.320/.301&.019 [.008,.040]&$-.083$ [$-.205,.050$]\\
+O&KH&.243 [$-.033,.600$]&$-.120$ [$-.448,.166$]&.152/.133&.019 [.002,.063]&$-.088$ [$-.285,.193$]\\\bottomrule
+\end{tabular}
+
+Table 6. Growth errors and differences in shares under proportional education spending.
+\end{center}
+The bracketed values are marginal percentile intervals from 1,999 whole-country bootstrap samples per comparison. Within each historical flag, the same draw supplies the levels, both transition fits and the gap regression. This preserves the shared final income and propagates uncertainty in the generated gap. Level slopes and transition shares are constrained to the closure of their feasible sets in resamples. The intervals assume independent country draws, and boundary fits and the small OECD sample limit precision. The free model mechanically improves the in-sample error, so the error increase measures the cost of transferring the shares, rather than testing equality or forecasting new countries.
+
+The refitted intercepts inside the gap are 6.318, 6.632 and 8.257 for K and 7.304, 7.516 and 8.416 for KH (B, I, O). For simultaneous coverage of both KH share differences within each group, use the bootstrap 95th percentile of the largest absolute centered difference divided by its bootstrap standard error, taken across the two shares. The resulting intervals for $(\Delta\alpha,\Delta\beta)$ are $([.056,.190],[-.083,.018])$ in B, $([.026,.216],[-.124,.025])$ in I and $([-.096,.582],[-.452,.212])$ in O.
+
+Physical capital alone predicts too much growth for countries further below their fitted destination relative to those closer to it. Schooling reduces this residual gradient, with all three augmented slope intervals covering zero. Even so, in the larger groups the augmented growth fit raises the physical share by about .12, while the intervals for changes in the human share include zero. These differences can arise if 1985 income still reflects the transition, if permanent efficiency covaries with initial income, or if the local transition omits sizeable initial stock imbalances. They do not isolate a change in technology.
+
+\section{Returns and the limits of the reconciliation}
+Competition gives a physical rental $\alpha Y/K$, and net return $r_K=\alpha Y/K-\delta$. At stationarity $K/Y=s/d$, so $r_K=\alpha d/s-\delta$, independent of $u$ at fixed investment rates. Analogously $r_H=\beta d/u-\delta$. Common goods prices alone do not enforce equal returns under exogenous investment rules. Equality at stationarity would also require $u/s=\beta/\alpha$. With $\alpha=1/3$ the 75 intermediate observations yield a mean annual net physical return of 12.26 percent, sample standard deviation 8.47 percentage points and range 2.15--42.06 percent. These are plug-in predictions, with no yields used in estimation.
+
+Away from stationarity, impose equal within-economy rentals across active stocks, hence $H/K=\beta/\alpha$. Substituting into production at common $A$ gives $q=A^D(\beta/\alpha)^\beta(K/L)^{1-D}$. Thus gross rentals vary as $q^{-D/(1-D)}$; take the ratio factor as one in the K case. For a tenfold rich-to-poor income ratio the poor-to-rich rental ratio is 100 at $\alpha=1/3,\beta=0$, versus $\sqrt{10}$ at equal thirds. Depreciation must be subtracted after this comparison. At $D=0$ the equal-return mix yields a common rental independent of scale. If productivity differs, or skills and physical capital are out of balance, income alone cannot rank returns.
+
+For the same tenfold income contrast, the gross rental ratio is $10^{1/(p+v)}$. Mapping the paired $(p,v)$ values along each Table 2a profile gives 2.50--11.32 in B, 2.79--15.82 in I and 3.84--145.18 in O. Projecting the joint ellipses instead gives 2.29--24.67, 2.50--45.98 and 2.11 with no finite upper bound, respectively. The OECD ellipse reaches arbitrarily small total accumulation elasticities. With an unrestricted dilution slope and the two other slopes fixed at their estimates, the limiting range is one to $10^{1/\hat b_S}$, or approximately 27, 27 and 4,182 at the upper end. These ranges describe a gross rental comparison at common efficiency and equal within-country rentals. The intermediate steady-state net-return calculation above fixes $\alpha$ independently of enrollment.
+
+\begin{description}
+\item[Financial yields and international movements.] Comparable real, risk-adjusted yields and net inflows relative to domestic saving would test whether capital seeks high predicted rentals. A safe claim need not pay the marginal product of installed capital. Taxes, default, currency risk and restrictions can separate the two. Investment includes foreign-financed spending, so it cannot identify domestic saving or flow direction. The file has neither yields nor flows.
+\item[Productive capital and shares.] Comparable stocks and operating income net of labor payments could check $K/Y=s/d$ and $\alpha Y/K$ directly. A high rental with a small stock can coexist with an ordinary profit share. At a given capital-output ratio a very high rental instead requires a high share. No stock or profit series permits this distinction here.
+\item[Expropriation.] Expected confiscation loss can offset high physical productivity in the foreign investor's expected payoff. Frequency, exposure, value taken and compensation (including timing) are needed to measure that wedge. No nationalization or compensation observations are supplied.
+\item[Schooling earnings.] A private internal return equates discounted after-tax earnings gains to tuition and foregone wages. Comparing it across income levels requires comparable costs and earnings profiles with a credible counterfactual for selection. The social marginal product can also reflect spillovers and public costs. Enrollment gives neither measure. The manufacturing wage benchmark concerns a share, not an earnings gain caused by another year of schooling.
+\end{description}
+Augmentation reconciles much of the broad income dispersion with a physical share near one third, slows theoretical adjustment and reduces the predicted rental gradient. The transition fits still favor a larger physical share than the levels in the larger groups. The three comparisons therefore support a common mechanism more clearly than a single parameter vector. At fixed physical intensity, measured productivity $Y/[K^\alpha L^{1-\alpha}]=(H/L)^\beta A^D$ combines skills with underlying efficiency. Treating that residual as technology alone confounds the two. Historical sample selection, participation and age composition, persistent efficiency, endogenous investment, and unmeasured changes in policy can affect levels and growth. Annual investment paths and initial stocks are missing, and the model takes saving, schooling, fertility and efficiency growth as given. The cross section establishes conditional associations and calibrated returns, leaving causal effects and historical return comparisons unresolved.
+\appendix
+\section{Country data and sample coverage}
+The accompanying \texttt{inputs/input-1.csv} is the country appendix in machine-readable form. It preserves all 121 supplied rows, including excluded economies, historical names, membership flags and empty fields. The three flags identify the broad, intermediate and OECD samples; zero denotes exclusion. The endpoints give comparable dollars per person aged 15--64. The remaining four numeric fields report annual aggregate output growth, annual working-age population growth, investment as a share of GDP and the schooling proxy, all in percent. Empty numeric fields denote missing observations. The released dictionary in \texttt{inputs/input-2.txt} gives the field definitions.
+\end{document}

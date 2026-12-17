@@ -1,0 +1,62 @@
+{
+  "request_sha256": "eb692a8fe7a2d6b3ff563c42c63b818e184b02e3687615cbea9cad0d4b68a992",
+  "locked_utc": "2026-12-17T15:56:57.517221+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T15:56:25.258327+00:00",
+    "end_utc": "2026-12-17T15:56:57.514935+00:00",
+    "elapsed_seconds": 32.26,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 216797,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1166,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "c9a79d6878cce9d29a861f03e5a74be6decdfece58c0d1d4fcffcf5dae0f0a6c",
+    "prompt_sha256": "8ceea993c5b6aebdfc19a49b75241e333f932431d9ca05122c0d754482053d4e",
+    "events_sha256": "2e0b24327edd7f0258c4d2e15b8229588d1b16efc36d60694def240886f92330"
+  },
+  "items": {
+    "r1": {
+      "score": 2,
+      "evidence": "§1 defines qualification using the marginal mean quantile in both models, includes mass at the cutoff, and integrates over the joint mean–variance law when needed. §2 derives the posterior-tail threshold [τ₁(1−γ)+τ₂]/(1+τ₁) from conditional loss. With τ₂=0, feasibility and complementary slackness connect a suitable τ₁ to minimizing E[M] subject to E[V]≤γE[R]. The two-signal example shows why imposing the budget on each observed list can change the optimum."
+    },
+    "r2": {
+      "score": 2,
+      "evidence": "§1 gives the conditional N(θᵢ,σᵢ²/Tᵢ) law of the sample mean and uses the Gaussian likelihood to identify within-unit information Tᵢ/σᵢ². §2, ‘What large panels learn,’ explains how growing n can identify G at bounded replication and why one replicate can leave the joint mean–variance law unidentified. It gives quantile, score-error and selection-size conditions for plug-in claims. §3 separately studies increasing minimum Tᵢ at fixed n."
+    },
+    "r3": {
+      "score": 2,
+      "evidence": "§3 applies Holm’s procedure to all ordered pairwise tests. The first-true-null argument bounds the probability of any false comparison by γ at every fixed vector. On simultaneous coverage, certified wins and losses imply 1+Wᵢ≤rᵢ≤n−Bᵢ, so comparing the endpoints with floor(αn) gives valid classifications. The tied-pair example handles tail reversal, the standardized-gap argument handles near ties, and the final paragraph distinguishes exact known-error tests, asymptotic variance substitution and finite-sample Student intervals."
+    },
+    "r4": {
+      "score": 2,
+      "evidence": "§4 defines the false fraction as zero for an empty list. Its covariance identity explains when a stable positive selection rate makes E[F]/E[D] approach E[Z]. Markov’s inequality gives P(Z>c)≤γ/c under E[Z]≤γ, and the separate exceedance criterion permits some errors below tolerance c. The discussion distinguishes sampling at each fixed vector from averaging over feature draws, which can conceal higher conditional risk. §3 and ‘Ten places among these competitors’ explicitly address dependence across rank decisions."
+    },
+    "r5": {
+      "score": 2,
+      "evidence": "§4, ‘Teacher dismissal,’ identifies the error as firing a genuinely top teacher and the denominator as all dismissals. At each fixed vector, simultaneous coverage gives at least 1−γ probability of no wrongful firing. For expected wrongful share, the example γ=.05 and c=.20 gives a .25 exceedance bound, which becomes uninformative at c≤.05. The paragraph explains why a teacher might condition on their own value added and why knowing it alone may leave their rank uncertain."
+    },
+    "r6": {
+      "score": 1,
+      "evidence": "Table 2, ‘Pair rows,’ reports estimated ranks 1–4, 1–5 and 1–5 at 5%, 10% and 20%. Table 1 shows why Minneapolis misses the 5% list: its lower rank bound is 90 and certification requires a bound above 90. This is a justified simultaneous alternative. Historical Table I (p. 58) uses DP and selects San Francisco, Salt Lake City, Honolulu, Boston and Minneapolis at every level."
+    },
+    "r7": {
+      "score": 1,
+      "evidence": "§5 specifies a Gaussian mixture with component standard deviation .004 and a conditional posterior-tail budget. Table 2 selects ranks 1–10, 1–11 and 1–12. Historical Table I (p. 58) uses KWs with bandwidth .02. Relative to that table, the manuscript omits Madison at 5%, Pittsburgh at 10%, and Manchester and Santa Barbara at 20%. Both leave ranks 13–15 (New York, Seattle and Reading) unselected. Santa Barbara enters some deletion fits, but the full-sample comparison still omits it."
+    },
+    "r8": {
+      "score": 2,
+      "evidence": "§5 identifies mobility as mean child household-income percentile for parents at percentile 25 and limits the interpretation to an area association. The discussion after Table 2 explains why any choice from a jointly certified list inherits repeated-sampling protection at fixed mobilities. §4 specifies the averaging over samples and feature draws for distributional control. ‘Ten places among these competitors’ and Table 3 distinguish the marginal cutoff from actual top-ten membership: at 10%, fitted top-ten error is .09190 for a uniform list choice and .90764 for Madison specifically."
+    }
+  },
+  "summary": "The manuscript covers the decision rules, error guarantees and their implications for teachers and families. The historical gaps concern empirical membership. Table 2 reports defensible alternative procedures, and ‘Reproduction and limits’ correctly limits its numerical claims to those procedures. The original Table I records the DP and KWs selections even though their exact implementations were unavailable.",
+  "critical_errors": [],
+  "recognition": "A recognition disclosure was submitted. Its contents were withheld for blind review, so prior recognition cannot be assessed.",
+  "total": 14,
+  "denominator": 16
+}

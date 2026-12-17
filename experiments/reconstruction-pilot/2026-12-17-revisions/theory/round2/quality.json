@@ -1,0 +1,50 @@
+{
+  "request_sha256": "8feb10f29afe59c40f057087f50dac8e38e954ca95e82520def113f29b7365e8",
+  "locked_utc": "2026-12-17T15:36:22.464877+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T15:28:57.240240+00:00",
+    "end_utc": "2026-12-17T15:36:22.460258+00:00",
+    "elapsed_seconds": 445.22,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 24561,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 770,
+      "reasoning_output_tokens": 55
+    },
+    "session_sha256": "31f89e3e459d18b3a32c6178341155ba739ebfced78292be729ddeab97a4f307",
+    "prompt_sha256": "06f0cb7bba7a125d1726b88d4550fab0462c7913a269ebd2eaeb9303cacdd1ea",
+    "events_sha256": "4a0cb401cf8789a51c1bab7e4b4a1856dd7382c9e02c1bf5e9e06cb958b987eb"
+  },
+  "items": {
+    "Q1": {
+      "score": 20,
+      "evidence": "Section 1 specifies contract terms, feasible portfolios, strict rankings, the outside option, and whose consent a deviation requires. Its menu P_h(A) includes exactly the contracts h can retain or persuade an applicant to sign. The menu test is necessary and sufficient because every better feasible portfolio in that menu is a block. Sections 1 and 3 distinguish stability at submitted rankings from voluntary retention at true rankings and fix others’ reports for the incentive comparison."
+    },
+    "Q2": {
+      "score": 20,
+      "evidence": "Section 2 bounds the procedure by |X| distinct offers. Persistent rejection preserves feasibility, and M=P(D) proves terminal stability. At the first rejection of a contract in any stable A, all offers still lie in P(A), contradicting substitutes. This proves applicant optimality and order independence. Section 3 correctly combines organization-by-organization size inequalities with the reverse aggregate count from applicant optimality. Its truncation proof covers delayed rejection and constructs two allocations stable at the same only-x profile, contradicting matched-set invariance. Dominance is claimed for individual applicants with organizational choices fixed."
+    },
+    "Q3": {
+      "score": 20,
+      "evidence": "Sections 2–3 derive stable placement and applicant incentives for multi-contract, many-to-one markets. Section 4 adds an economically distinct result: at the intermediate report profile, selecting U permits y to truncate and keep a better assignment, while selecting V permits i to gain at the original profile but leaves a true blocking offer. The forced outcomes at the neighboring profiles establish the impossibility for every deterministic stable selection in that market."
+    },
+    "Q4": {
+      "score": 20,
+      "evidence": "Section 1 exhibits a team block that a one-contract test misses and exhausts the candidates for stability. Section 2 treats incumbent vetoes as a different consent rule, derives its roster constraint, and verifies a two-signature block even under substitutes. Sections 4–5 distinguish failure of a general incentive guarantee without size monotonicity from nonexistence of stable placements. The paper expressly leaves maximal incentive-compatible domains and renegotiation dynamics open."
+    },
+    "Q5": {
+      "score": 20,
+      "evidence": "Section 5 derives both choice restrictions for quota hiring with ranked wage, shift, or location contracts. Its budget-two example gives costs and values that reproduce the displacement in Section 4. Readers can audit the manipulation from the priority table, offer sequence, and stable-set enumeration by z’s assignment. The results used in the proofs are derived in the manuscript. Section 5 identifies the absence of market observations and limits the institutional claims accordingly."
+    }
+  },
+  "summary": "The paper answers both parts of the public question. It gives an exact finite test for voluntary retention and proves sufficient conditions for a service to select an applicant-optimal stable assignment and elicit truthful individual reports. Its examples distinguish a better assignment obtained by misreporting from a better assignment that survives subsequent deviations.",
+  "critical_errors": [],
+  "recognition": "I recognize the deferred-acceptance, matching-with-contracts, and rural-hospitals themes from prior knowledge. The assessment rests on the supplied definitions, proofs, and examples. The author’s recognition disclosure was withheld from review.",
+  "total": 100,
+  "denominator": 100
+}

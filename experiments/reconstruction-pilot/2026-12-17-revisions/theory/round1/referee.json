@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nSection 2 treats a single new contract as sufficient to detect a block under (S), but signing that contract may require the organization to release incumbents. This matters for a service that permits an incumbent to renegotiate terms while protecting other applicants’ existing agreements. Compare the draft’s deviation rule with one that lets an applicant replace their own agreement but requires the consent of every other incumbent who would be released. Derive the blocking test under each rule. Try to construct a menu with alternative terms for the same pair on which the rules give different stability verdicts, and check whether the difference can persist under (S). A proposed example fails if it counts the renegotiating applicant’s old and new agreements together or overlooks another permitted block. The institutional decision is whose consent the service needs before it can call a placement durable.\n\nPATH B\n\nSection 4 exhibits a profitable lie for the applicant-proposing procedure when (D) fails. It leaves open whether a service facing those same organizational choices could remove the incentive by selecting a different stable allocation. Hold the organizations’ rankings and the other applicants’ reports fixed. At the truthful and altered reports, derive the *entire* stable set and compare the deviator’s attainable assignments using their true ranking. If every stable selection across those reports permits the gain, justify that claim for the fixed market. If the gain depends on selection, identify the selection decisions responsible and test whether they are compatible across other reports. A choice that deters the displayed lie can still invite a different lie. The distinction is between a limitation of this procedure and a constraint faced by any service required to return a stable assignment.\n\nCHECKS\n\nFor Path A, state who signs, who loses an agreement, and which portfolio the organization prefers after all required departures. Apply both tests to the same individually rational allocation. For Path B, certify each surviving allocation with the Section 1 menu test and give a blocking portfolio or an individual-rationality failure for each exclusion. Evaluate stability at the reports the service receives and the applicant’s gain at their true ranking. Neither comparison requires assumptions about what happens after an unstable placement unravels.",
+  "receipt": {
+    "start_utc": "2026-12-17T14:58:43.429526+00:00",
+    "end_utc": "2026-12-17T15:06:14.974001+00:00",
+    "elapsed_seconds": 451.54,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 21954,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 436,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "a6901cd87f60e7080923d672ff7c8b3b73b10a0dff92d8def669d30af5371e0f",
+    "prompt_sha256": "48d02d1fcfe63243bc71e6ba98a425ef0f4eb6904ae0a6e32d0aa23c7e2e852a",
+    "events_sha256": "5d2ac2a7f7ef9884c4b9aaa68a6fe5aaf1a125d35c9da4003dc81b1a5680e0e0"
+  },
+  "parent": "09d165337013ac120086995e2499d9cdb0da23bf4ea641119c0363de35393908"
+}

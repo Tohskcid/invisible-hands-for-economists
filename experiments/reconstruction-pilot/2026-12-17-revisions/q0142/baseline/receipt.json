@@ -1,0 +1,107 @@
+{
+  "start_utc": "2026-12-17T14:47:08.100027+00:00",
+  "end_utc": "2026-12-17T14:50:20.367433+00:00",
+  "elapsed_seconds": 192.27,
+  "deadline_seconds": 480,
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "tool_calls": 0,
+  "usage": {
+    "input_tokens": 19015,
+    "cached_input_tokens": 16256,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 8617,
+    "reasoning_output_tokens": 1885
+  },
+  "session_sha256": "bf8397952e1a117deb5080bb88d6a411432aaa35470b46c0f22671a0f9025059",
+  "prompt_sha256": "daeaa7849740b369bd66c6bf56b268cb2d777e1c6794adf38593d8c2511a0670",
+  "events_sha256": "4446e6ebb7dca06e025dbb383f96773b74d4c51a2aa4161cb0a776bd9007b9f4",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "conditions entry 10",
+      "C12": "conditions entry 11",
+      "C13": "conditions entry 12",
+      "C14": "required_outputs entry 1"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 1--7, especially Propositions 1--2 and equations (3), (11)--(12); identification refers to a fixed population."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 1 defines the two bundles and structural experiment."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Proposition 1 and equation (2); ties are excluded budget by budget."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Section 2 after Proposition 1 covers disjoint intervals, price endpoints and labor endpoints; the origin needs its own convention."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Section 3 grid completion covers gaps, repeated transformed resources and prescribed edges."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Section 4, equations (4)--(7), separates ordered extension from continuous individual representation; the general criterion is infinite."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Section 5, equation (8) and pivot argument; quantile differentiation requires regularity."
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Section 6, reservation thresholds, common ranks and equation (9); global level sets need consistency."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Section 6, equation (10) and mixture inequalities; signs concern the fitted domain."
+      },
+      "C10": {
+        "status": "supported",
+        "locator": "Section 5, conditional experiment and control integral; overlap and versions matter."
+      },
+      "C11": {
+        "status": "supported",
+        "locator": "Section 3, equation (3) and its simultaneous completion."
+      },
+      "C12": {
+        "status": "supported",
+        "locator": "Section 7, equations (11)--(12); weak monotonicity permits multiple restorations and sharp endpoints may be limits."
+      },
+      "C13": {
+        "status": "supported",
+        "locator": "Sections 3 and 8, strict pattern construction and mixture equivalence; continuum regularity requires separate analysis."
+      },
+      "C14": {
+        "status": "supported",
+        "locator": "Sections 1--8 provide symbolic derivations and limitations; no empirical inputs were supplied."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "a7eabc24ad65313723eefd3d0414d34d16b932ecb1c14783e8cbdf1327c84b73",
+  "author_input_sha256": {
+    "public-task.json": "f60117d94de03a85eed0eed3b84f57bc1700460b496dcd56720c87f48a4f5a98"
+  },
+  "guidance_sha256": "e568d589ab057986f7c0ae2070143a0dac6604b2d0366e0e48280cf7113e25f5",
+  "output_sha256": {
+    "manuscript.tex": "76dec9c169457b63e8097e0329a5b9379f5ff55038333a39880411859f83550b"
+  }
+}

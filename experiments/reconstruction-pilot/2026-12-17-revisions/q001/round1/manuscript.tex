@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+% Recognition: I recognize the envelope and incentive-compatibility arguments in the supplied draft. I used no recalled source-specific findings or outside material.
+% PATH A: In Section 2 I prove convergence of both partition sums without attainment and construct a smooth menu in which their limits differ.
+% PATH B: In Section 4 I derive sharp two-sided chain bounds and construct payments implementing the entire quantity schedule at every welfare difference in the interval.
+% CHECKS: Section 2 distinguishes a single tie from errors on every partition cell. Section 4 checks all ordered reports on two disconnected domains of choices and gives the resulting investment comparison.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\argmax}{\operatorname{arg\,max}}
+\title{Marginal and Finite Changes in the Best Attainable Payoff}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An action that is optimal today remains available tomorrow. This observation bounds welfare changes without a distance, derivative, or probability distribution on actions. At a differentiability point of the value, every differentiable active payoff gives its derivative. Over an interval, integrating these marginal payoffs recovers the change in value under absolute continuity. At a kink, actions arbitrarily close to optimality can matter even if today's optimum is unique. I characterize this effect under a uniform first-order approximation, then show what concavity and compactness add. Applications distinguish the information in implemented menu choices, the marginal return to investment in type, the roles of opposing players and constraint prices, and the conditions for smooth contact at a stopping boundary.
+\end{abstract}
+
+\section{The fixed opportunity set}
+
+Let \(A\ne\varnothing\) be a set. Action \(a\) gives the real payoff \(u(a,t)\) at \(t\in[0,1]\). Write
+\[
+ V(t)=\sup_{a\in A}u(a,t)<\infty,\qquad
+ A_\epsilon(t)=\{a:u(a,t)\ge V(t)-\epsilon\},\qquad A^*(t)=A_0(t).
+\]
+Every positive-tolerance set is nonempty. The exact set may be empty. The questions concern the slope at a point, the change between two points, and whether observations of implemented actions identify either quantity. The same distinctions matter when an opposing player, a moving constraint, or the option to wait changes the comparison.
+
+For \(a_s\in A_\epsilon(s)\) and \(a_t\in A_\eta(t)\), feasibility at both parameters gives
+\begin{equation}
+ u(a_s,t)-u(a_s,s)-\epsilon
+ \ \le\ V(t)-V(s)\ \le\
+ u(a_t,t)-u(a_t,s)+\eta .                         \label{eq:revealed}
+\end{equation}
+For example, the first inequality follows by evaluating the supremum at \(t\) using \(a_s\). The bounds require neither regularity nor a choice rule between the endpoints. With exact choices they also imply that the payoff increment of the final choice weakly exceeds that of the initial choice. In particular, if every payoff is nondecreasing, so is value, even without attainment, by letting both tolerances go to zero.
+
+\subsection{Contact at a point}
+
+Suppose \(a\in A^*(t)\) and \(t\) is interior. The function \(V-u(a,\cdot)\) has a minimum of zero at \(t\). If \(u(a,\cdot)\) has derivative \(d_a\) there, division of the contact inequality by positive and negative increments gives
+\begin{equation}
+ \limsup_{h\uparrow0}\frac{V(t+h)-V(t)}{h}
+ \ \le d_a\le\
+ \liminf_{h\downarrow0}\frac{V(t+h)-V(t)}{h}.       \label{eq:contact}
+\end{equation}
+Only the available side applies at an endpoint. In particular, if \(V'(t)\) exists, then \(V'(t)=d_a\) for \emph{every} differentiable active payoff. There is no derivative of the choice rule in this statement. At a tie between differentiable payoffs with distinct slopes, \(V\) cannot be differentiable. Two actions with payoffs \(0\) and \(t-1/2\) illustrate both the kink and the danger of using an arbitrary tie breaker for a directional prediction.
+
+Even a unique optimum does not imply differentiability. Include an action paying zero and actions \(n=1,2,\ldots\) paying \(t-1/2-1/n\). At \(1/2\) only the zero action is optimal, but \(V(t)=\max(0,t-1/2)\). Adding a common quadratic term to the latter actions is unnecessary to produce the failure: their linear expansions are already exact. What is missing is control of the slopes of \emph{nearly} optimal actions by those of attained optima.
+
+\begin{proposition}[Directional slopes without attainment]\label{prop:near}
+At a fixed \(t\), suppose there are bounded numbers \(d_a\) such that
+\[
+ \sup_a |u(a,t+h)-u(a,t)-h d_a|=o(|h|).
+\]
+On each available side the corresponding derivative exists, with
+\begin{equation}
+ V'_+(t)=\lim_{\epsilon\downarrow0}\sup_{a\in A_\epsilon(t)}d_a,
+ \qquad
+ V'_-(t)=\lim_{\epsilon\downarrow0}\inf_{a\in A_\epsilon(t)}d_a. \label{eq:near}
+\end{equation}
+Thus at an interior point differentiability is equivalent to the limiting near-optimal slope range having zero width.
+\end{proposition}
+
+\begin{proof}
+Write \(g_a=V(t)-u(a,t)\ge0\) and \(|d_a|\le M\). For \(h>0\) the quotient is \(\sup_a(d_a-g_a/h)+o(1)\). Restricting to \(g_a\le h^2\) gives the lower bound \(\sup_{A_{h^2}}d_a-h\) before the remainder. For any fixed \(\epsilon>0\), the terms with \(g_a>\epsilon\) are bounded by \(M-\epsilon/h\), while a term with \(g_a\le h^2\) is at least \(-M-h\). Hence the limiting upper bound is at most \(\sup_{A_\epsilon}d_a\). Nestedness gives the first formula. Applying the same proof to the reversed parameter changes \(d_a\) to \(-d_a\), giving the second.
+\end{proof}
+
+Uniformity has content. At \(z=t-1/2\), take the zero action and countably many payoffs \(u_n(z)=z\phi(nz)-1/n^2\), where \(\phi\) is a smooth bump between zero and one, supported in \((1/2,2)\), with \(\phi(1)=1\). All slopes at zero vanish, but at \(z=1/n\) the value is at least \(1/n-1/n^2\). Individual first-order expansions miss the actions that become attractive on the scale of the parameter change.
+
+\section{Finite changes and the regularity of welfare}
+
+A sufficient condition requiring no attainment is a common integrable bound \(b\ge0\) on increments:
+\begin{equation}
+ |u(a,t)-u(a,s)|\le\int_s^t b(r)\,dr
+ \quad(0\le s<t\le1,\ a\in A).                    \label{eq:bound}
+\end{equation}
+For example, each payoff path may be absolutely continuous with absolute derivative bounded almost everywhere by \(b\). Taking suprema in the two increment inequalities gives the same bound for \(|V(t)-V(s)|\). Summing over disjoint intervals proves absolute continuity of \(V\), by absolute continuity of the integral. Consequently \(V\) is differentiable almost everywhere and equals its initial level plus the integral of its derivative.
+
+In particular, suppose that for almost every interior \(r\) one can choose an active \(a_r\) whose payoff path is differentiable \emph{at \(r\)}. Then
+\begin{equation}
+ V(t)-V(s)=\int_s^t u_t(a_r,r)\,dr.                \label{eq:integral}
+\end{equation}
+Indeed, (\ref{eq:contact}) identifies the integrand with \(V'\) on a full-measure set. One can use that measurable version of the integrand, without imposing a measurable structure on actions. The proof needs only absolute continuity of value itself once the active derivatives exist. Conversely, a representation of all interval changes by a single integrable density implies absolute continuity. A common bound such as (\ref{eq:bound}) is sufficient, not necessary.
+
+Two distinctions prevent misapplication. First, differentiability almost everywhere for \emph{each} action need not give differentiability for the \emph{selected} action almost everywhere. For \(u(a,t)=-|t-a|\), \(a\in[0,1]\), the unique active path has a corner at every point of selection, although \(V\equiv0\). Second, even smooth actions can generate a discontinuous supremum: on writing \(z=t-1/2\), take \(u_n=1-\exp[-n^2(\max(z,0))^2]\). Each path is continuously differentiable; the supremum jumps from zero to one immediately to the right of zero. Its almost-everywhere derivative misses the entire change. In the absence of integral regularity, (\ref{eq:revealed}) still holds.
+
+\begin{proposition}[Finite changes from approximate choices]
+On \([s,t]\), suppose there are slopes \(d_a(x)\), uniformly bounded by \(M\) in absolute value, and a nondecreasing function \(\omega(\delta)\to0\) as \(\delta\downarrow0\) such that
+\[
+ |u(a,y)-u(a,x)-(y-x)d_a(x)|\le |y-x|\omega(|y-x|)
+ \qquad(a\in A,\ x,y\in[s,t]).
+\]
+Take any sequence of partitions of mesh \(m\to0\). On each cell \([x_i,x_{i+1}]\) of length \(h_i\), choose any \(a_i\in A_{\epsilon_i}(x_i)\), with \(\max_i\epsilon_i/h_i\to0\). Then both sums
+\[
+ S=\sum_i h_i d_{a_i}(x_i),\qquad
+ P=\sum_i [u(a_i,x_{i+1})-u(a_i,x_i)]
+\]
+converge to \(V(t)-V(s)\), including when the supremum is nowhere attained.
+\end{proposition}
+
+\begin{proof}
+The expansion bounds every short payoff increment by \((M+\omega(m))|y-x|\) for \(|y-x|\le m\). Taking suprema and subdividing gives Lipschitz continuity of \(V\). Fix an interior differentiability point \(r\) of \(V\), and let \(x_i\le r<x_{i+1}\) on each partition. For small mesh, both \(x_i\pm h_i\) belong to \([s,t]\). Evaluating the chosen action at those two points gives
+\[
+ \frac{V(x_i)-V(x_i-h_i)}{h_i}-e_i
+ \le d_{a_i}(x_i)\le
+ \frac{V(x_i+h_i)-V(x_i)}{h_i}+e_i,\qquad
+ e_i=\epsilon_i/h_i+\omega(h_i).
+\]
+Both secants tend to \(V'(r)\). Indeed, their endpoints are within \(2h_i\) of \(r\), so expanding \(V\) at the single point \(r\) incurs an error \(o(h_i)\) in each numerator. Thus the bounded step function with height \(d_{a_i}(x_i)\) converges almost everywhere to \(V'\). Dominated convergence and absolute continuity give the limit of \(S\). Finally \(|P-S|\le(t-s)\omega(m)\).
+\end{proof}
+
+The distinction between the sums can be measured exactly. Put \(g_a(x)=V(x)-u(a,x)\). Then \(V(t)-V(s)-P=\sum_i[g_{a_i}(x_{i+1})-g_{a_i}(x_i)]\), the accumulated change in the welfare gaps from holding each choice fixed. The discrepancy \(P-S\) measures only the error in linearizing those same payoffs. In the two-action crossing of Section 1, choosing the flat action at the tie misses the right slope, but its contribution to the error is at most the mesh.
+
+For an error that persists, take actions \((n,c)\), \(n\) a positive integer and \(c\in[0,1]\), paying
+\[
+ u((n,c),x)=\frac{\sin(2\pi n(x-c))-2}{2\pi n}.
+\]
+Every payoff is strictly negative and converges uniformly to zero as \(n\to\infty\), so \(V\equiv0\) without attainment. All paths are smooth and have slopes bounded by one. On the uniform partition of \([0,1]\) into \(N\) cells choose \(n=N^2\) everywhere. Every phase has gap at most \(3/(2\pi N^2)=o(1/N)\). Choosing \(c=x_i\) gives \(S=1\), while choosing \(c=x_i+1/(2n)\) gives \(S=-1\). In both cases \(P=0\) exactly because each cell spans an integer number of periods. Thus even with negligible choice errors and a common Lipschitz bound, the slope prediction can fail entirely through the linear approximation.
+
+\section{What structure on the optimization problem adds}
+
+\paragraph{Joint concavity.}
+Suppose \(A\) is convex in a vector space and \(u\) is jointly concave in \((a,t)\). Mix two approximately optimal action--parameter pairs. Feasibility of the mixed action and joint concavity bound the mixed-parameter value below by the mixed endpoint values, up to the optimization errors. Sending those errors to zero proves concavity of \(V\). A finite concave function is locally Lipschitz in the interior: its local secant slopes are bounded between secants to two fixed, more distant interior points. The ordered secants give \(V'_-\ge V'_+\). At a point with a differentiable active action, (\ref{eq:contact}) gives the reverse inequality, hence differentiability and the active slope. Integration follows on closed interior intervals when suitable active derivatives exist almost everywhere. Endpoint continuity needs attention: the single concave payoff equal to one on \((0,1]\) and zero at zero has an endpoint jump. Concavity in the parameter separately for each action does not suffice for concavity of value, as the maximum of the two affine payoffs in Section 1 shows. Strict concavity in actions gives at most one maximizer; it does not ensure existence on an open action set.
+
+\paragraph{Compactness and continuity.}
+Suppose instead that \(A\) is a compact metric space and \(u\) is jointly continuous. Each optimum is attained. Uniform continuity on \(A\times[0,1]\) implies continuity of \(V\) by taking suprema. If \(t_n\to t\), every cluster point of optimizers at \(t_n\) is optimal at \(t\), by passing to the limit in their payoff comparisons. Thus a unique optimizer at \(t\) attracts every such sequence. Ties need not admit a continuous selection, as the two-action crossing illustrates.
+
+If in addition \(u_t\) exists and is jointly continuous (one-sided at endpoints), the mean value theorem and uniform continuity give the expansion in Proposition~\ref{prop:near}. For a sequence of vanishing tolerances, a subsequence of near-optimal actions with slopes approaching the limiting supremum converges to an optimizer having that slope. The same argument applies to the infimum. Therefore
+\begin{equation}
+ V'_+(t)=\max_{a\in A^*(t)}u_t(a,t),\qquad
+ V'_-(t)=\min_{a\in A^*(t)}u_t(a,t).               \label{eq:compact}
+\end{equation}
+Equality of active slopes is now both necessary and sufficient for interior differentiability. Boundedness of \(u_t\) gives (\ref{eq:integral}) globally. Compactness does not supply concavity, and continuity alone does not supply derivatives, even for a singleton menu.
+
+\section{Private information, welfare, and investment}
+
+A type \(t\) sending message \(m\) receives outcome \(x(m)\) and utility \(u(x(m),t)\), inclusive of payments. The menu is independent of type. If \(x_t\) is implemented through an optimal message, mimicking any other type is feasible. Equation (\ref{eq:revealed}) is exactly the pair of utility bounds from mutual imitation. For a direct rule, the full family \(u(x_t,t)\ge u(x_s,t)\) for every ordered pair is also sufficient for truthful reporting when the menu consists of the prescribed outcomes. Outside options or other messages must separately be included if available.
+
+For an instructive converse let the outcome be a quantity and payment \((q,p)\), with utility \(tq-p\). Exact implementation requires
+\[
+ (t-s)q_s\le V(t)-V(s)\le(t-s)q_t\quad(s<t).
+\]
+Thus \(q_t\) must be nondecreasing. Summing these bounds on partitions gives lower and upper sums of a monotone function, whose difference is at most the mesh times \(q_t-q_s\). Consequently \(V(t)=V(0)+\int_0^t q_r\,dr\). Conversely, for \emph{any} finite nondecreasing schedule on \([0,1]\), define \(V\) by that integral and \(p_t=tq_t-V(t)\). Monotonicity gives both imitation bounds, so every designated choice is optimal, including whichever feasible monotone choice is specified at a jump. These payments exhaust the implementing schedules up to the initial welfare constant. Observed quantities therefore identify welfare differences and payment differences in this model. The level requires a payment observation or a binding participation condition. With general utility the analogous inference requires knowledge of its marginal dependence on type; adding an arbitrary type-only term preserves all choices and changes welfare differences.
+
+\paragraph{Several coordinates.}
+Let \(\theta\in D\subset\R^k\). Along a continuously differentiable feasible path \(\gamma:[0,1]\to D\), apply the scalar argument to \(u(x,\gamma(r))\). If outcomes' utilities are differentiable in type along the path and satisfy (\ref{eq:bound}) there, exact choices give
+\begin{equation}
+ V(\gamma(1))-V(\gamma(0))
+ =\int_0^1 \nabla_\theta u(x_{\gamma(r)},\gamma(r))\cdot\gamma'(r)\,dr .
+ \label{eq:path}
+\end{equation}
+Tangential identification works even along a tie surface where a full gradient of value fails to exist. Where \(V\) itself is differentiable in the interior, contact in each coordinate identifies its gradient. Integrals between common endpoints must agree, so observed marginal utilities face restrictions across paths; separate constants can remain on disconnected components.
+
+For \(u=\theta\cdot q-p\), a global restriction has a direct converse. With \(\theta_{n+1}=\theta_1\), imitation implies
+\[
+ \sum_{i=1}^n q_{\theta_i}\cdot(\theta_{i+1}-\theta_i)\le0
+\]
+by telescoping the lower welfare bounds. If this holds for every finite cycle, fix a base type and define \(W(\theta)\) as the supremum over finite paths from the base to \(\theta\) of the sum of the displayed edge terms. A direct edge bounds the supremum below, and closing any path by a single return edge bounds it above. Appending one edge implies \(W(\eta)\ge W(\theta)+q_\theta\cdot(\eta-\theta)\). Thus \(p_\theta=\theta\cdot q_\theta-W(\theta)\) implements the schedule. This construction tests global incentives without smoothness or convexity of the type domain.
+
+Suppose now that all designated quantities \(q_\theta\) are observed, payments are unobserved, and the menu consists of all designated reports. Assume the cycle inequalities above. Write \(L(\alpha,\beta)\) for the supremum of chain sums from \(\alpha\) to \(\beta\), allowing an empty chain at its base. The exact set of implementing welfare differences is
+\[
+ \big\{V(\beta)-V(\alpha)\big\}
+   = [L(\alpha,\beta),-L(\beta,\alpha)],
+\]
+where the set on the left ranges over all implementing payments. Indeed, every chain gives a lower bound by imitation, and chains in the reverse direction give the upper bound. To see sharpness, take \(W_\alpha(\theta)=L(\alpha,\theta)\). It is finite by the return-edge bound, and \(W_\alpha(\alpha)=0\) by the cycle test. The edge-appending inequality at every ordered pair implements \(W_\alpha\) on all of \(D\), attaining the lower endpoint. Basing the construction at \(\beta\) attains the upper endpoint. Every convex combination of these two welfare functions satisfies every edge inequality, and payments \(p_\theta=\theta\cdot q_\theta-W(\theta)\) implement it. Hence differences are identified exactly when the two directed bounds meet, whether or not a path in \(D\) connects the types.
+
+For example, let \(D=\{0,1\}\times[0,1]\), with types \((j,z)\). Give the left component quantity \((0,0)\) and the right component \((1,0)\). Every within-component edge has weight zero, so welfare is constant on each component. Normalize the left constant to zero and denote the right constant by \(K\). Every left-to-right edge has weight zero and every reverse edge has weight \(-1\), giving precisely \(0\le K\le1\). The implementing payments are zero on the left and \(1-K\) on the right. Within either component all reports are indifferent. A left type earns \(K-1\le0\) by reporting right, and a right type earns \(0\le K\) by reporting left. This verifies every ordered comparison, including ties at the endpoints.
+
+On the same disconnected domain, change only the designated quantity at \((1,0)\) to \((0,0)\). All within-component edge weights remain zero, so the same constants describe welfare. A report of \((1,0)\) now gives a reverse edge of weight zero, forcing \(K\le0\), while the forward bound still gives \(K\ge0\). At \(K=0\) charge one for quantity \((1,0)\) and zero for \((0,0)\). Every right type earns zero from either quantity, and every left type earns zero from its designated quantity and minus one from the other. A single cross-component comparison therefore identifies the difference even though local type variation cannot.
+
+\paragraph{Type chosen before reporting.}
+If investment purchases type \(t\) at cost \(c(t)\), the first-stage objective is \(V(t)-c(t)\). At a differentiable interior optimum \(t^*\), \(V'(t^*)=c'(t^*)\); whenever contact applies this compares cost to the direct utility derivative of the implemented outcome. At a kink the necessary inequalities are \(V'_-(t^*)\ge c'(t^*)\ge V'_+(t^*)\), using just the inward inequality at an endpoint. In particular a strict upward kink cannot maximize net welfare against smooth cost in the interior. Stationarity alone does not select investment: \(V(t)=t^2\), \(c(t)=t\) gives an interior minimum. Under (\ref{eq:integral}) and absolute continuity of cost, the full set of optimal investments consists exactly of the \(t^*\) satisfying
+\[
+ \int_{t^*}^{s}\big[u_t(x_r,r)-c'(r)\big]\,dr\le0
+ \quad\hbox{for every }s\in[0,1].
+\]
+Continuity on the compact interval ensures existence, and strict concavity of net welfare suffices for uniqueness. An additive welfare constant has no investment effect; a type-dependent utility normalization can change the investment decision.
+
+If investment moves the agent from a left type to a right type in the preceding examples at cost \(c\in(0,1)\), its net gain is \(K-c\). In the first schedule both strict investment preferences are consistent with the same observed quantities, as the implementing endpoint payments show. In the modified schedule the gain is \(-c\) under every implementing payment.
+
+\section{Opposing interests and moving feasibility}
+
+\paragraph{Zero-sum decisions.}
+Let the maximizer choose \(x\), the minimizer choose \(y\), and let \(F(x,y,t)\) be paid to the maximizer. Suppose a saddle \((x_t,y_t)\) exists at each parameter in question:
+\(F(x,y_t,t)\le v(t)=F(x_t,y_t,t)\le F(x_t,y,t)\).
+For any saddle choices at \(s,t\), writing \(\Delta F(x,y)=F(x,y,t)-F(x,y,s)\) gives
+\begin{equation}
+ \Delta F(x_s,y_t)\le v(t)-v(s)\le\Delta F(x_t,y_s).
+ \label{eq:saddle}
+\end{equation}
+For the lower bound \(F(x_s,y_t,t)\le v(t)\) and \(F(x_s,y_t,s)\ge v(s)\); the upper bound exchanges the roles. Uniform integral control of fixed-pair increments again gives absolute continuity. But contact of an arbitrarily chosen saddle \emph{pair} does not justify differentiating its payoff.
+
+Here is a directional characterization. Assume compact metric strategy sets, continuous \(F\), jointly continuous \(F_t\), and saddle existence nearby and at the point. Optimal security strategies at \(t\) form sets \(X_0,Y_0\): each \(x\in X_0\) guarantees at least \(v(t)\), each \(y\in Y_0\) guarantees at most \(v(t)\). Every cross-pair is a saddle. Put \(D(x,y)=F_t(x,y,t)\). The right slope is the saddle value of \(D\) on \(X_0\times Y_0\). To prove it, along any sequence \(h\downarrow0\) take a subsequence with convergent saddles \((x_h,y_h)\to(\bar x,\bar y)\) and convergent difference quotients with limit \(d\), possible by compactness and (\ref{eq:saddle}). Continuity of the saddle inequalities puts \((\bar x,\bar y)\) in \(X_0\times Y_0\). Uniform expansion in (\ref{eq:saddle}) gives
+\[
+ D(x,\bar y)\le d\le D(\bar x,y)
+ \qquad(x\in X_0,\ y\in Y_0).
+\]
+Inserting \(\bar x,\bar y\) gives equality at that pair. A saddle value is unique by cross-comparison, so all subsequences give the same slope. Parameter reversal gives the left slope as minus the saddle value of \(-D\) with the same player roles. A unique saddle thus yields its ordinary partial derivative on both sides. More generally these formulas identify the integrable marginal value almost everywhere under the stated global conditions.
+
+For \(F=(t-1/2)xy\) on \([-1,1]^2\), both players can guarantee zero by choosing zero. At \(1/2\) every pair is a saddle, yet the pair \((1,1)\) has partial derivative one while \(v'\) is zero. Without a saddle, the two security values may themselves differ, as in the two-action game paying one for a match and minus one otherwise when only pure actions are available.
+
+\paragraph{Inequality constraints.}
+Consider maximizing \(f(x,t)\) over \(x\in X\) with \(g_j(x,t)\ge0\). Yesterday's optimizer can become infeasible. The Lagrangian
+\(L=f+\sum_j\lambda_j g_j\), \(\lambda\ge0\), restores fixed strategy spaces if a \emph{global} primal--dual saddle exists. Indeed, minimization in \(\lambda\) gives complementary slackness and feasibility at a saddle, and maximization in \(x\) then bounds every feasible payoff by the saddle payoff. Conversely a feasible optimizer and complementary nonnegative prices supporting a global maximum of \(L(\cdot,\lambda,t)\) give a saddle directly. Local stationarity alone does not give that support.
+
+Equation (\ref{eq:saddle}) now applies with \(F=L\), even with multiple solutions. Under compact \(X\), continuous data and continuous parameter derivatives, the preceding directional proof also applies if all prices needed for nearby saddle selections lie in a common compact set and the base price set used in the restricted game contains their limits. For example, one may restrict prices throughout to a compact box containing a true saddle price at each parameter: the restricted game has the same value, and its own security sets must then be used in the formula. At a unique limiting primal--dual pair, when saddle selections converge to that pair from both sides and equal it at the base, (\ref{eq:saddle}) gives
+\[
+ v'(t)= f_t(x_t,t)+\sum_j\lambda_{jt}\,g_{j,t}(x_t,t).
+\]
+This follows by squeezing the two cross-pair increments and does not require derivatives of the optimizers. Compact bounds on strategies and prices together with bounded parameter derivatives along the interval give the finite change by integrating the almost-everywhere slope.
+
+For an explicit price ambiguity, maximize \(x\) subject to \(x\le t\) and \(x\le1-t\), with \(X=\R\). The value is \(\min(t,1-t)\). At \(1/2\), every nonnegative price vector summing to one supports the optimum. The candidate partial derivative \(\lambda_1-\lambda_2\) ranges from \(-1\) to \(1\); the right slope is the minimum and the left slope the maximum. In contrast, maximizing \(x\) subject to \(t-x^2\ge0\) gives \(\sqrt t\). At zero no finite price supports the optimizer since \(x-\lambda x^2>0\) for sufficiently small positive \(x\). Feasibility and primal attainment alone supply neither a price nor a finite marginal value there.
+
+\section{Stopping and sensitivity to the initial state}
+
+Let \(X\) be a time-homogeneous Markov state with initial condition \(x\). With discount \(\rho>0\), flow \(b\), and stopping payment \(G\), define
+\[
+ J(x,\tau)=\mathbb E_x\!\left[\int_0^\tau e^{-\rho s}b(X_s)\,ds+
+ e^{-\rho\tau}G(X_\tau)\right],\qquad U(x)=\sup_\tau J(x,\tau).
+\]
+Take observed-state stopping rules, give an infinite stopping time zero terminal payment, and assume expectations are defined and value finite. Immediate stopping is feasible. Thus \(U\ge G\) and the stopping set is \(S=\{x:U(x)=G(x)\}\), whether or not an optimal continuation rule exists elsewhere. On the interior of \(S\), every local value change is exactly the payment change; at any two points in \(S\) the same equality holds for their endpoint difference. At an interior state-space point on the boundary of \(S\), differentiability of both functions implies \(U'=G'\) by contact. Differentiability of \(G\) alone gives only the inequalities (\ref{eq:contact}). In several dimensions one can also take derivatives along curves lying in \(S\).
+
+Continuous time alone does not yield smooth fit. For the constant Markov state \(X_s=x\), flow zero and \(G(x)=x-1/2\), waiting forever pays zero. Discounting makes immediate stopping optimal for \(x\ge1/2\), and \(U(x)=\max(0,x-1/2)\). Even continuous sample paths allow a corner when the state cannot move across the boundary.
+
+For a sufficient condition that actually proves smooth fit, take a one-dimensional standard Brownian state near an interior contact point \(x\), bounded payments and flows, and \(G\) differentiable at \(x\). Assume the strong Markov restart property and admissibility of concatenating a first-exit rule with either of two subsequent stopping rules. Let \(\sigma\) be first exit from \((x-h,x+h)\). Brownian symmetry gives equiprobable exits. Also \(\mathbb E_x\sigma=h^2\): stopping the martingale \((X_s-x)^2-s\) at \(\sigma\wedge n\) first bounds \(\mathbb E_x(\sigma\wedge n)\le h^2\), then bounded convergence of the stopped square gives equality in the limit. At each exit point use a rule within \(\epsilon\) of its value. The flow before exit costs at most \(\|b\|_\infty h^2\) in expected absolute value, and replacing the exit discount by one costs at most \(\rho\|U\|_\infty h^2\), since \(1-e^{-\rho s}\le\rho s\). Value is bounded by the payment and discounted flow bounds. Letting \(\epsilon\) vanish gives
+\[
+ U(x)\ \ge\ \tfrac12[U(x-h)+U(x+h)]-O(h^2).
+\]
+At contact \(U(x)=G(x)\). Differentiability gives \(G(x-h)+G(x+h)=2G(x)+o(h)\). Hence the sum of the two nonnegative gaps \(U(x\pm h)-G(x\pm h)\) is \(o(h)\). Each gap is \(o(h)\), proving \(U'(x)=G'(x)\), even without a prior regularity assumption on \(U\) or a threshold description of \(S\). The economic force is the ability to wait for information over a distance \(h\) at expected time cost of order \(h^2\).
+
+\section{Scope and limitations}
+
+For the bare decision problem the unconditional finite comparison is (\ref{eq:revealed}); contact identifies a marginal payoff only where the requisite derivatives and active choice exist. Integral identification needs control of changes missed by almost-everywhere derivatives. Menu welfare requires cardinal utility information, the game and price arguments require security or global support, and the stopping-boundary proof uses a specific local motion. The primitives provide no observations for estimation and do not identify a particular investment level, equilibrium selection, multiplier, or stopping region. The sufficient conditions given here leave open case-specific sensitivity when uniform approximation, integral regularity, saddle existence, or local state mobility fails.
+
+\end{document}

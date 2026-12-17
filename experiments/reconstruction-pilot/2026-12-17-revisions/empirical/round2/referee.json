@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nIn “Comparing stores of similar initial size,” the four band contrasts weighted by New Jersey’s counts give 0.84 FTE per outlet, consistent with the draft. The 0.59 estimate below 35 FTE answers a different question because it excludes the largest outlets in both states. Retain both estimates. To test whether the attenuation depends on how size was measured, repeat the standardization using baseline registers installed as a separate size measure. On outlets with both measures, report the raw contrast, both standardized contrasts, cell counts, and intervals. Baseline FTE enters the staffing change with a minus sign, so an unusually high initial report can both place an outlet in the largest band and inflate its subsequent decline. Agreement across size measures would strengthen the composition interpretation. Divergence would leave its explanation open.\n\nPATH B\n\nIn “Exposure of incumbent workers,” the underlying pay slopes differ by 2.64 cents per ten percentage points of worker share, as reported. The interval barely excludes zero and crosses zero after adjustment for the starting gap. A further question is whether the gradient reflects differences in initial pay among stores that subsequently reported the same new floor. Using the common pay sample, tabulate worker-share distributions by state and baseline starting rate. Compare subsequent pay within the most frequent identical starting-rate group, reporting counts, slope uncertainty, and the fraction reporting the floor. The full 0–100 percent range in each state gives little information about overlap within a starting-rate group. If that comparison is sparse, qualify the abstract’s exposure claim accordingly.\n\nCHECKS\n\nEquation (2) has a scope error when applied to operating outcomes. A quoted follow-up menu price can be undefined for an outlet that would close under the alternative policy. The later warning about selection does not define that potential price. Restrict the decomposition to outcomes defined under both regimes, including cohort staffing with permanent closures counted at zero. Describe the price and pay comparisons as changes among observed operating respondents and state what additional survival assumption a causal comparison would require.\n\nIn “Staffing mix, consumer prices, and other adjustments,” the usual first raise is described only by its amount. The supporting results also contain an estimate for time to first raise. Verify its units and eligibility against the questionnaires, then report the contrast, interval, and respondent counts alongside the amount. A change in waiting time could alter compensation even with the same nominal raise. Entry and market-wide employment should remain explicitly unresolved. These checks use the supplied text, code, and summaries without a row-level rerun.",
+  "receipt": {
+    "start_utc": "2026-12-17T15:59:25.451217+00:00",
+    "end_utc": "2026-12-17T16:01:26.995363+00:00",
+    "elapsed_seconds": 121.54,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 42758,
+      "cached_input_tokens": 10880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 692,
+      "reasoning_output_tokens": 174
+    },
+    "session_sha256": "f78c226b8c3db2f68a9b19d606366763316a40b9cbcc9faccfca7bf4f75e968b",
+    "prompt_sha256": "c40ca54957c436fa8d71d9f5dd8704adca3661ca69b6c35fec38d6d7474085ae",
+    "events_sha256": "8610c9e4b7cf643fb8bc21ea34df89b6e6a56dd028f55558cd54a9e610f21bbd"
+  },
+  "parent": "cc29f75901f960f7d781f735513104bbb660e66ba86f49f6bc01a8d3fc5f61f3"
+}

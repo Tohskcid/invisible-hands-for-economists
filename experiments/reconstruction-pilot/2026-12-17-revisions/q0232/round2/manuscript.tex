@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+% Recognition: I did not identify a source or use a remembered result.
+% PATH A: Section 5 gives a uniform fixed-successor comparison, including cap switches, and isolates the strict consumption inequality needed for falling balances.
+% PATH B: Sections 3 and 4 derive the common private-threshold limits and test a three-date effort exchange against both intermediate caps and the separate entry condition.
+% CHECKS: Section 1 corrects the payment-timing statement. Section 3 checks the employer's deviation with a sunk transfer and gives an optimal implementation with a positive transfer.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathcal E}
+\newcommand{\C}{\mathcal C}
+\newcommand{\W}{\mathcal W}
+\newcommand{\K}{\mathcal K}
+\title{Spending, Saving, and the Credibility of Deferred Pay}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An employer who sees spending can condition continued employment on the resources a worker carries forward. A worker who saves privately can instead prepare for a future departure while still appearing to cooperate. I give equilibrium path tests for both games, bounds on the timing of pay, and distinct patience thresholds for attaining commitment profit. With visible consumption, if commitment profit is unattainable, every optimal agreement distorts effort at every finite date. Its payment schedule is pinned down conditional on the allocation. Consumption and balances fall, effort, pay and continuation profits rise, and the allocation approaches marginal efficiency. With private consumption, actual spending is constant, but departures between production dates can obstruct effort smoothing. The spending accounts illustrate the distinction between verifying expenditure and profiting directly from the goods purchased.
+\end{abstract}
+
+\section{Resources and the commitment benchmark}
+
+Write \(a=1-\delta,\ d_t=\delta^{t-1},\ x=ab_1\). Use capital script letters for date-\(t\) present values, for example
+\(\E_t=\sum_{j\geq t}\delta^{j-t}e_j\), and similarly \(\C_t,\W_t,\K_t\) for consumption, pay, and effort cost. Write \(U_t\) for the worker's continuation utility, \(P_t=\E_t-\W_t\) for the employer's, and
+\[
+ B(U)=v^{-1}(aU)/a.
+\]
+This is the wealth required to generate utility \(U\) without work. The best utility at wealth \(b>0\) without employment is \(v(ab)/a\), by Jensen's inequality; at \(b\leq0\) it is \(-\infty\). Interest and discounting at the same rate are essential here. All participation comparisons below allow borrowing. A current cash shortfall need not force departure.
+
+Under commitment the full set of agreements is given by the lifetime budget and \(U_1\geq v(x)/a\), with payoffs \((P_1,U_1)\). Add \(P_1\geq0\) if the employer can decline the agreement. Any bounded nonnegative payment schedule with the same \emph{discounted} total \(\W_1\) finances the same allocation. At a profit maximum consumption and effort are constant, the budget is exhausted, and participation binds. Indeed smoothing effort preserves output and saves disutility, and smoothing consumption preserves cost and raises utility. Either strict gain permits a reduction in the cost of compensation. Equivalently, solve
+\begin{equation}
+ c(e)=v^{-1}\!\left(v(x)+\psi(e)\right),\qquad
+ F^*(b_1)=\max_{e\geq0}\frac{e-c(e)+x}{a}.
+ \label{fb}
+\end{equation}
+The cost function is strictly convex, starts with zero slope, and eventually has slope exceeding one since \(\psi'\) is unbounded and \(v'\) is decreasing. The unique solution \(h>0,\ k=c(h)\) satisfies \(\psi'(h)=v'(k)\). Write \(p=k-x\) for its annuity wage. We have \(0<p<h\), and the envelope derivative of profit with respect to wealth is \(1-v'(x)/v'(k)<0\). Wealth makes a given utility cost of effort more expensive to reimburse in goods. Both \(p\) and \(h\) here depend on \(x\), even when the notation suppresses it.
+
+\section{The complete path tests}
+
+The worker moves first each period. Conditional on compliance through the current worker move, paying zero now and forever guarantees the employer at least current output. Thus bilateral discretion requires
+\begin{equation}
+ w_t\leq\delta P_{t+1},\qquad
+ \W_t\leq H_t:=\delta\E_{t+1},\qquad P_t\geq e_t .
+ \label{firm}
+\end{equation}
+These are equivalent inequalities. It is the entire remaining wage bill, including current pay, that must be backed by \emph{future} production.
+
+\paragraph{Observed consumption.}
+Precisely the equilibrium paths satisfy the budget, \eqref{firm}, and
+\begin{equation}
+ b_t=\C_t-\W_t,\qquad b_t\leq B(U_t)\quad(t\geq1).
+ \label{obs}
+\end{equation}
+In particular the budget binds. A positive lifetime resource surplus would make \(b_t\) diverge to \(+\infty\), contradicting bounded on-path consumption and the opportunity to leave. The participation test uses wealth \emph{before} the current worker move. On deviating the worker can supply zero effort and optimize all consumption starting now, even if the employer refuses all further pay.
+
+\paragraph{Hidden consumption.}
+Here consumption must be constant, say \(c>0\), and \(c=x+a\W_1\). Secret reoptimization against an unchanged public history establishes both claims. The additional tests are \eqref{firm} and
+\begin{equation}
+ \W_t\geq L_t^h:=
+ \frac{c-v^{-1}\!\left(v(c)-a d_t\K_t\right)}{a d_t}
+ \quad(t\geq1).
+ \label{hidden}
+\end{equation}
+To see the difference, consider a worker who first changes public behavior at date \(t\). From date one this worker can smooth consumption at \(c-a d_t\W_t\), collecting wages before \(t\) and saving all disutility from \(t\) onward. The inequality comparing this plan with compliance is exactly \eqref{hidden}. This argument includes saving for a departure many dates away. A comparison only at the balance reached by a compliant worker misses this deviation. At \(t=1\) the comparison is initial participation.
+
+\paragraph{Sufficiency and histories.}
+Use refusal of current pay after a detectable worker deviation, followed by permanent zero effort and zero pay. Use the same continuation after an employer deviation. In punishment the worker consumes optimally out of remaining resources. If no feasible positive consumption stream exists, every choice against permanent zero pay gives \(-\infty\). Zero effort and zero payment are sequentially rational in the punishment phase, including after an unexpected worker action there. At a cooperative payment node \eqref{firm} is exactly the comparison with the best deviation. With visible spending \eqref{obs} handles the first departure at every cooperative worker node. These strategies give subgame perfection.
+
+With hidden spending assign probability one to the prescribed balance along the public equilibrium path. After private saving mistakes the worker must still optimize. From the actual balance one compares each possible first public departure date and perpetual public compliance, smoothing the remaining affordable consumption for each alternative and taking zero effort from departure onward. Nonpositive affordable annuities have value \(-\infty\). The finite-date values converge to the perpetual-compliance value as the date recedes, including the limit \(-\infty\) at zero resources. Hence a best plan exists and can be selected consistently, for instance by taking the earliest maximizing departure when one exists. Punishment pay is independent of beliefs. This gives a perfect Bayesian equilibrium. Randomizing a deviation cannot improve on the best deterministic plan. In both games the tests are necessary independently of these particular punishments, since the deviator can guarantee the exit comparison used in their derivation.
+
+\paragraph{One-sided commitment.}
+For an employer who can promise history-dependent pay, delete \eqref{firm} and retain the corresponding worker test in its entirety. A committed refusal after a detectable deviation suffices. Both information structures then attain \eqref{fb}, for instance by deferring enough pay as specified below. Thus it is discretion over \emph{both} the worker's actions and the employer's reward that makes the observation technology relevant for maximum profit.
+
+\section{Timing, implementation thresholds, and a transfer variation}
+
+For observed spending set \(L_t^o=\C_t-B(U_t)\). These lower bounds are nonnegative by Jensen and nonnegative effort costs. In either information structure write \(L_t\) for the applicable bound. Then \(L_t\geq\delta L_{t+1}\). For observed consumption this follows from
+\[
+ aB(U_t)=v^{-1}\!\left(a[v(c_t)-\psi(e_t)]+\delta v(aB(U_{t+1}))\right)
+ \leq ac_t+\delta aB(U_{t+1}).
+\]
+For hidden consumption the result follows by subtracting \(\delta L^h_{t+1}\) from \eqref{hidden}, since \(d_t\K_t-d_{t+1}\K_{t+1}=d_t\psi(e_t)\).
+
+Fix an allocation and \(D=\C_1-b_1\). It is implementable exactly when \(L_1\leq D\leq H_1\) and \(L_t\leq H_t\) thereafter, subject to the consumption requirements already stated. Under one-sided commitment set \(H_t=+\infty\). In discounted date-one units the feasible tails \(z_t=d_t\W_t\) are precisely the decreasing sequences starting at \(D\), tending to zero, between \(d_tL_t\) and \(d_tH_t\), with bounded nonnegative payments \((z_t-z_{t+1})/d_t\). The earliest schedule takes the lower bound from date two onward. The latest under bilateral discretion takes
+\begin{equation}
+ z_t=\min(D,d_1H_1,\ldots,d_tH_t).
+ \label{late}
+\end{equation}
+This schedule delays the most compensation across \emph{every} date simultaneously. Under one-sided commitment there need not be a latest finite-payment schedule: a residual can be postponed arbitrarily far, though it must eventually be paid. With visible spending the earliest schedule leaves \(b_t=B(U_t)\) from date two. Its wage when current participation also binds is \(c_t+\delta B(U_{t+1})-B(U_t)\), covering both effort and any loss from uneven consumption equivalents. In the hidden game the corresponding minimum-tail wage is the difference of two inverse utilities divided by \(ad_t\); by the mean value theorem it is \(\psi(e_t)/v'(\xi_t)\) for a consumption \(\xi_t\) between the two inverse utilities. Compensation for effort need not be the contemporaneous payment.
+
+At the benchmark, \(D=p/a=L_1\). The observed lower bound is always \(p/a\); the hidden lower bound is
+\([k-v^{-1}(v(k)-d_t\psi(h))]/(ad_t)\).
+Strict convexity of the inverse utility implies this increases to \(\psi(h)/(av'(k))\). Consequently the exact respective conditions for commitment profit are
+\begin{equation}
+ \delta\geq p/h \quad\hbox{(visible)},\qquad
+ \delta\geq \psi(h)/(h\psi'(h)) \quad\hbox{(private)} .
+ \label{threshold}
+\end{equation}
+The second threshold is strictly greater than the first, since
+\(v(k)-v(x)>v'(k)(k-x)\), and strictly below one by strict convexity of cost. Both are fixed when patience changes holding \(x\) fixed. Equality suffices, including in the private test whose supremum is a limit. Constant pay works at the visible threshold; in the private game constant benchmark pay fails after the first date even when \eqref{threshold} holds. In general any hidden equilibrium allocation and wage stream passes the visible tests: private deviations include following prescribed spending until exit. Thus monitoring weakly increases maximum profit, and strictly increases it at least throughout the interval between the thresholds.
+
+At equality in the private test put \(H=\delta h/a\). The earliest tail from date two is \(L_t^h<H\), increasing to \(H\). The latest tail is \(\min(D/d_t,H)\), equal to \(H\) from a finite date onward. Thus finite-date discretion coexists with common limits in \emph{every} benchmark implementation. Squeezing the tails and then differencing them gives
+\[
+ \W_t\longrightarrow H,\qquad w_t\longrightarrow\delta h,\qquad
+ b_t=k/a-\W_t\longrightarrow(k-\delta h)/a,\qquad
+ P_t=h/a-\W_t\longrightarrow h .
+\]
+The limiting balance is strictly below \(b_1\), since \(p<\delta h\) at this threshold. The worker's continuation utility is constant throughout, since the effort and consumption allocation is constant.
+
+Suppose a privately saving worker may transfer \(m_t\geq0\) publicly before pay. Write \(N_t\) for the tail of net wages \(w_j-m_j\), and \(P_t=\E_t-N_t\). First public departure forfeits all subsequent net wages including the current one, so \(N_t\geq L_t^h\) and \(N_1=D\). At the payment node compliance gives \(e_t+m_t-w_t+\delta P_{t+1}\), against \(e_t+m_t\) under refusal and permanent shutdown. In particular, if \(m_t>0=w_t\), the comparison reduces to \(\delta P_{t+1}\geq0\). The current receipt is already secured under either choice. In general \(w_t\leq\delta P_{t+1}\), equivalently \(N_t\leq H_t-m_t\). Hence every allocation made possible with transfers passes the ordinary allocation tests and the earliest ordinary wage schedule reproduces both initial payoffs. Zero transfers attain maximum profit. Positive transfers can also occur at a maximum. For instance, at the private benchmark threshold the earliest schedule has \(D<H_1\). Add the same amount \(0<\epsilon<H_1-D\) to the initial transfer and initial gross pay. All net payments are preserved, the gross payment remains credible, and a change in the prescribed transfer triggers refusal just as a change in effort does.
+
+\section{Optimization with private saving}
+
+An exact, wage-free program for private saving is
+\begin{equation}
+ \max_{c,e_\bullet}\ \E_1-(c-x)/a,\qquad
+ L^h_1\leq(c-x)/a\leq H_1,\qquad L^h_t\leq H_t\quad(t\geq2).
+ \label{hp}
+\end{equation}
+Together with the tail interval above, the argmax describes all optimal agreements for general \(v,\psi\). It need not be solved by imposing a stationary wage or by maximizing a single-period surplus subject to a single-period incentive constraint.
+
+Here are existence and a limiting restriction for this program. On a maximizing sequence take nonnegative profit; a small positive constant effort with sufficiently deferred pay gives positive profit (the limiting unit compensation cost tends to zero with effort at any fixed positive consumption). Participation and profit imply
+\[
+ \psi(a\E_1)\leq a\K_1\leq v(c)-v(x),\qquad x\leq c\leq x+a\E_1.
+\]
+A linear upper support for \(v\) and superlinear \(\psi\) bound \(\E_1,c,\K_1\) uniformly. Discounted effort is then uniformly integrable: split at a large effort level and use \(e/\psi(e)\to0\) above that level. Thus \(d_tH_t\to0\) uniformly. For large \(t\), \eqref{hidden} and the cap give
+\[
+ \K_t\leq \frac{v(c)-v(c-ad_t H_t)}{ad_t}\leq M H_t\leq M\E_t
+\]
+with a common finite \(M\), since the consumption arguments stay above \(x/2\). Jensen now bounds \(\E_t\) uniformly even in date-\(t\) units, and hence bounds every \(e_t\). A diagonal subsequence and discounted dominated convergence give a feasible bounded maximizer. Failure of the private threshold therefore gives a strict profit loss, not just nonattainment. The same bounds permit a finite-dimensional approximation by relaxing tail constraints with bounded tail variables and passing to a diagonal limit.
+
+\paragraph{When effort can be smoothed.}
+Initial participation binds at every private optimum. Indeed, for fixed efforts the derivative of \(L_s^h\) with respect to \(c\) is
+\[
+ \frac{1-v'(c)/v'(\xi_s)}{ad_s}\geq0,\qquad
+ \xi_s=v^{-1}(v(c)-ad_s\K_s).
+\]
+With strict participation slack one can slightly lower \(c\), preserving participation by continuity, reducing the required wage bill \(D=(c-x)/a\), and weakly relaxing every later departure test. Profit strictly rises.
+
+Consider adjacent unequal efforts \(u=e_t,\ j=e_{t+1}\). Replace them by \(u+\eta,j-\eta/\delta\), choosing the sign and magnitude to bring them closer without crossing. Output from date one and the wage bill at fixed \(c\) are unchanged. Strict convexity gives
+\[
+ \Delta\K_t=\psi(u+\eta)-\psi(u)
+       +\delta[\psi(j-\eta/\delta)-\psi(j)]<0.
+\]
+For \(s\leq t\), \(\Delta\K_s=\delta^{t-s}\Delta\K_t\), so every such departure requires strictly less deferred pay, including departure at entry. The only changed employer cap is \(H_t\), which falls by \(\eta\). The only other changed departure bound is \(L_{t+1}^h\), which moves in the direction of \(-\eta\). These comparisons use date-one incentives even for departures after many periods of private saving.
+
+Consequently a downward step \(u>j\) at an optimum requires \(L_{t+1}^h=H_{t+1}\). Otherwise a small shift toward the later date passes every test. An upward step \(u<j\) requires \(L_t^h=H_t\) for \(t>1\), or \(D=H_1\) at entry: the only possible obstruction is the loss of output backing payment at \(t\). For \(t>1\) even equality cannot support an upward step if \(\psi'(j)-\psi'(u)>v'(\xi_t)\), since the right derivative of \(H_t-L_t^h\) in \(\eta\) is then \(-1+[\psi'(j)-\psi'(u)]/v'(\xi_t)>0\). In particular effort is constant across adjacent dates whose relevant caps are both slack.
+
+To verify the strict improvement whenever the exchange passes, first keep \(c\) fixed. Participation is now strictly slack. Lower \(c\) slightly as above and implement the new allocation with \(\W_1=D\) recomputed at the lower consumption and \(\W_s=L_s^h\) thereafter. The differences \(\W_s-\delta\W_{s+1}\) are nonnegative by Section 3 and bounded by the output caps. This constructs payments against every departure and strictly raises profit. Where the identified inequality obstructs the exchange, the fall in total disutility alone gives no such ordering.
+
+A three-date test allows an exchange blocked at one date to draw on output at another. Change efforts at \(t,t+1,t+2\) by
+\(\lambda(A,(B-A)/\delta,-B/\delta^2)\), with \(\lambda>0\) small and the changes respecting nonnegativity. At fixed \(c\) both discounted output and \(D\) are unchanged. Put \(g_i=\psi'(e_{t+i})\) and
+\[
+ J_0=(g_0-g_1)A+(g_1-g_2)B,\quad
+ J_1=[-g_1A+(g_1-g_2)B]/\delta,\quad
+ J_2=-g_2B/\delta^2 .
+\]
+These are the derivatives of the three cost tails, obtained by summing discounted marginal costs. At \(t+i\) the lower wage bound changes at rate \(J_i/v'(\xi_{t+i})\), while the three employer caps change at rates \(-A,-B/\delta,0\). Earlier caps are unchanged and earlier cost tails change at rate \(\delta^{t-s}J_0\) at date \(s<t\). Later tests are unaffected.
+
+In particular, \(J_0<0\) creates participation slack. For each binding comparison \(L_{t+i}^h=H_{t+i}\) after entry, subtract the stated lower-bound rate from the cap rate. If all these differences are strictly positive, the exchange passes for small \(\lambda\), provided also that \(A\leq0\) when \(t=1\) and \(D=H_1\). This last comparison is exact because the entry cap changes linearly and \(D\) is fixed. Lowering \(c\) then yields the strict profit gain proved above. The test illustrates the obstruction even for a declining triple \(g_0>g_1>g_2>0\). If the last cap binds, its lower bound requires \(B\geq0\). Reducing total cost then requires \(A<0\), so the middle cost tail rises while its cap weakly falls. If the middle cap also binds, no such direction passes. These signs restrict candidates without establishing that any particular blocked triple maximizes profit.
+In any feasible private agreement put \(m=\limsup_{t\to\infty}a\E_t\). Taking a subsequence at that upper limit, Jensen and the last displayed inequality with the local slope tending to \(v'(c)\) give
+\begin{equation}
+ \psi(m)\leq\delta v'(c)m .
+ \label{limhidden}
+\end{equation}
+The restriction is sharp for a stationary tail considered in isolation, by the inverse-utility bound. More precisely, \(L^h_t=\K_t/v'(c)+o(1)\) on every bounded path. This pins down late minimum compensation in present value even if wages oscillate. Balances are \(c/a-\W_t\) and profits are \(\E_t-\W_t\); their full ranges follow from the tail interval. Declining actual consumption cannot be an optimal private-saving prediction.
+
+\section{Observed spending as a continuation problem}
+
+Let \(F(b)\) be optimal observed profit starting at positive wealth \(b\). For an ongoing agreement the actual balance is sufficient to restart the game, since there are no other physical state variables. To preserve promises one must also specify a continuation utility or payoff pair. In particular, for any proposed allocation delivering \(U\), wealth \(B(U)\) is the greatest starting balance compatible with exit. Using earliest pay converts this utility into a convenient state. An inherited actual balance can be negative; it should not then be identified with the always positive \(B(U)\).
+
+The following recursion gives a more local characterization than optimizing over paths. Write \(b\) for equivalent wealth, \(s\) for next equivalent wealth, \(y=ab,\ z=as\), and \(q\) for current consumption. Choose \(q,s>0\) and effort \(i\geq0\) satisfying
+\begin{align}
+ \psi(i)&=v(q)+[\delta v(z)-v(y)]/a, \label{promise}\\
+ q&\leq b+\delta[F(s)-s], \label{cap}\\
+ F(b)&=\max\{b+i-q+\delta[F(s)-s]\}. \label{bell}
+\end{align}
+The wage is \(q-b+\delta s\geq0\) by concavity. At any optimum initial participation binds: otherwise raise current effort until it binds, without affecting affordability of current pay. With earliest pay every continuation is then optimal at its equivalent wealth. A profitable replacement there improves the preceding objective and relaxes earlier payment constraints, and a replacement can deliver exactly the specified utility by increasing its first effort. These arguments give \eqref{promise}--\eqref{bell} in both directions when \(F\) is defined by attainable paths. For fixed utility \(U\), the best production surplus \(\E_t-\C_t\) in a continuation with inherited wealth \(b'\le B(U)\) is \(F(B(U))-B(U)\) whenever the extra wage bill \(B(U)-b'\) can be financed at entry with that allocation. Otherwise the entry cap must be imposed separately. More generally \eqref{obs}--\eqref{late} give the entire continuation set, including the entry restriction.
+
+\paragraph{Existence and local optimality.}
+The following construction both identifies the value in the recursion and provides useful shape restrictions. Enforce bilateral discretion for \(N\) dates, then allow full commitment with a fresh participation decision. Use \eqref{fb} at the terminal equivalent wealth. These relaxed values bound infinite-game profit from above: any continuation with that utility can do no better under discretion. Backward maximization uses \eqref{promise}--\eqref{bell} with the remaining-horizon value in the cap and objective. At each finite horizon a maximizer exists. In detail, the aggregate Jensen bounds used for \eqref{hp} apply with \(c\) replaced by \(a\C_1\); they bound each fixed-date consumption and effort and the terminal constant allocation for fixed \(N\). Initial participation and the bounded upper utilities at all other dates bound each consumption away from zero for fixed \(N\), including terminal consumption. Continuation utilities then range over a compact interval. Equivalently one can maximize directly over these finite allocations with the closed tail inequalities. A small stationary effort with actuarially compensating constant pay costs \(o(i)\) and satisfies the cap, giving a strictly positive lower bound on continuation value, locally uniform in positive initial wealth.
+
+For clarity, the local first-order argument does not require differentiating a globally smooth value function. Hold the subsequent equivalent wealth and subsequent surplus fixed. At an optimal node, effort is positive: if the cap binds, effort equals the positive continuation value at the node by \eqref{bell}; if slack, raising \(q\) from a zero-effort corner raises effort by more than the resource cost because \(\psi'(0)=0\). For fixed endpoints effort is a strictly concave function of \(q\) where positive. Optimizing \(i-q\) subject to \eqref{cap} gives a multiplier \(\mu_t\geq0\) with
+\begin{equation}
+ \frac{v'(c_t)}{\psi'(e_t)}=1+\mu_t,\qquad
+ \mu_t(\delta P_{t+1}-w_t)=0
+ \label{mu}
+\end{equation}
+in the earliest implementation. For this fixed subsequent state the derivative of optimized profit with respect to entering wealth is
+\(1+\mu_t-v'(ab_t)/\psi'(e_t)\), with \(b_t\) here the equivalent wealth. This follows by differentiating \eqref{promise} and the cap; at a tangency the two one-sided expressions agree. Vary the intermediate equivalent wealth between two consecutive nodes while reoptimizing the two consumptions with the other endpoints fixed. The preceding node values an extra unit of subsequent profit at \(\delta(1+\mu_{t-1})\). Substitution of the preceding consumption condition gives
+\begin{equation}
+ \frac{1}{v'(c_{t-1})}
+ =\frac{1}{\psi'(e_t)}-\frac{\mu_t}{v'(ab_t)}
+ =\frac{1}{v'(c_t)}
+   +\mu_t\left[\frac{1}{v'(c_t)}-\frac{1}{v'(ab_t)}\right].
+ \label{euler}
+\end{equation}
+At the terminal commitment allocation the same identity applies with zero multiplier by the envelope derivative in Section 1.
+
+Terminal consumption exceeds terminal wealth annuity. Working backward, if \(c_t>ab_t\), \eqref{euler} gives \(c_{t-1}\geq c_t>ab_t\); promise keeping and positive effort then imply \(c_{t-1}>ab_{t-1}\). Hence throughout each relaxed solution
+\begin{equation}
+ c_t>ab_t,\qquad c_t\geq c_{t+1},\qquad
+ \psi'(e_t)\leq v'(c_t).
+ \label{shape}
+\end{equation}
+For completeness, these estimates allow passage to an actual infinite optimum. First consumption is uniformly bounded by the aggregate resource bound, so all consumptions are uniformly bounded above. At each fixed date the initial promise and this upper bound give a lower bound on continuation utility and consumption, and the aggregate cost bound bounds effort there. Take a diagonal limit of equivalent wealth, consumption and effort. Discounted outputs have uniformly small tails by superlinearity, and discounted consumption tails are uniformly small by monotonicity. Thus the objective and all surplus caps pass to the limit. Equivalent wealth stays bounded above and is positive at each fixed date. The limit also has bounded effort and consumption bounded away from zero, as follows. For sufficiently small positive wealth the commitment solution satisfies the visible threshold strictly: as \(x\downarrow0\), \(k\to0\) by the two commitment equations, and \(h\) is bounded away from zero. In that open region all relaxed solutions take the unique commitment allocation forever from entry. If the limiting equivalent annuities approach zero, some fixed date lies strictly in that region and the limiting tail is constant there by continuity of the benchmark. Otherwise the equivalent annuities have a positive lower bound and \eqref{shape} bounds both marginal utility and effort. Consequently promises telescope without a terminal utility residual. The resulting bounded path attains the limiting upper bound and is an equilibrium by Section 2.
+
+The shape restrictions apply to \emph{every} optimum. To see the backward argument directly on an infinite optimum, use earliest pay and the two-node variations, which give \eqref{mu}--\eqref{euler} regardless of horizon. If \(c_t\leq ab_t\), the promise implies \(ab_{t+1}>ab_t\). Equation \eqref{euler} implies \(c_{t+1}<ab_{t+1}\), since the opposite would give \(c_t\geq c_{t+1}\geq ab_{t+1}\). The equivalent annuities would increase forever to a finite positive limit (consumption is bounded). The promise with \(c_t\leq ab_t\) would force \(e_t\to0\). Yet when the cap binds \(e_t=F(b_t)\) has a locally uniform positive lower bound, and when it is slack \(\psi'(e_t)=v'(c_t)\) is bounded away from zero. This contradiction proves \eqref{shape}.
+
+\paragraph{What changes during the relationship.}
+In the earliest implementation current equivalent wealth exceeds zero and lies below \(c_t/a\). Positive distortion \(\mu_t>0\) entails paying the entire discounted next profit and \(P_t=e_t\). With \(\mu_t=0\) the current effort-consumption tradeoff is efficient, including the possibility of a just-binding payment constraint. For \(t>1\) a strict fall in consumption is equivalent to positive current distortion. These statements about allocations survive a change in pay schedule. At a positively distorted date even the minimum wage tail equals its cap, so every implementation has the same balance and continuation profit \emph{at that date}. Elsewhere \eqref{late} specifies the freedom exactly. In particular there is no general requirement that observed balances always fall, that the worker always be in debt, or that current pay equal current output.
+
+In fact an efficient date cannot immediately precede a distorted date. Use earliest pay, let \(b=b_t,\ s=b_{t+1}\) denote equivalent wealth, and suppose \(\mu_t=0<\mu_{t+1}\). The two-date variation in \eqref{euler} holds the outer utility promises fixed: a change of the intermediate promise changes next profit and hence today's payment cap, valued at \(\delta(1+\mu_t)\). Its strict implication here is
+\[
+ \frac1{v'(c_t)}=\frac1{\psi'(e_{t+1})}
+                    -\frac{\mu_{t+1}}{v'(as)}
+                 <\frac1{\psi'(e_{t+1})}.
+\]
+Thus \(\psi'(e_t)=v'(c_t)>\psi'(e_{t+1})\). The payment tests give \(F(b)\ge e_t>e_{t+1}=F(s)\), so \(b<s\) by strict value monotonicity proved below. Promise keeping now gives \(v(c_t)-\psi(e_t)<v(ab)\). Along the marginally efficient locus \(i(q)=(\psi')^{-1}(v'(q))\), the flow utility \(v(q)-\psi(i(q))\) strictly increases with \(q\). The commitment solution at \(b\) therefore has \(k(b)>c_t\) and \(h(b)<e_t\). But then
+\[
+ F^*(b)\ge F(b)\ge e_t>h(b).
+\]
+By \eqref{fb} this is precisely strict slack in the visible commitment test \(k(b)-ab\leq\delta h(b)\). The unique commitment allocation must be chosen from \(b\), contradicting next period's distortion.
+
+An efficient date therefore begins an efficient tail. Equation \eqref{euler} makes its consumption constant and \eqref{mu} makes effort constant, so it is the commitment allocation at its equivalent wealth. Such a tail also extends backward: if it starts at \(t+1\), then \(c_t=c_{t+1}\); strictly lower effort at \(t\) would imply \(b_t>b_{t+1}\) by promise keeping. Earliest pay would be strictly below the stationary wage \(c_{t+1}-ab_{t+1}\leq\delta F(b_{t+1})\), contradicting positive distortion. Hence failure of the initial threshold implies positive distortion from the first date forever. Satisfaction of the threshold implies zero distortion throughout. This conclusion uses a global commitment comparison as well as the local variations.
+
+In fact an initially inefficient relationship approaches a stationary, commitment-efficient allocation at the \emph{boundary} of enforceability. To prove this, its equivalent annuities stay outside the small-wealth commitment region. Consumption decreases to a positive limit \(\bar c\). Effort is bounded away from zero by the same compact-wealth argument used above. Since \(ab_{t+1}\leq c_{t+1}\leq c_t\), the promise gives \(v(c_t)-v(ab_t)\geq a\psi(e_t)\). Thus the bracket in \eqref{euler} is bounded away from zero. Convergence of consumption gives \(\mu_t\to0\), so effort converges to \(\bar e\) with \(\psi'(\bar e)=v'(\bar c)\). Discounted continuation utilities imply \(ab_t\to\bar x=v^{-1}(v(\bar c)-\psi(\bar e))\). The limiting stationary agreement is feasible by the closed tail inequalities. If its threshold were slack, continuity would put finite-date continuation states in the commitment region, contrary to persistence. Therefore
+\[
+ \bar c-\bar x=\delta\bar e .
+\]
+Both wage-tail bounds converge to \(\delta\bar e/a\). More strongly, below the initial threshold they coincide at \emph{every} date: positive distortion implies \(L_t^o=H_t\). Thus earliest and latest pay agree conditional on the allocation, actual wealth equals equivalent wealth, \(P_t=F(b_t)=e_t\), and \(w_t=\delta e_{t+1}\). In particular balances are positive. Consumption falls strictly by \eqref{euler}. Since \(c_t>\bar c\) and \(\psi'(e_t)<v'(c_t)<v'(\bar c)\), effort is strictly below \(\bar e\) at each finite date. Strict value monotonicity and convergence then give \(b_t>\bar x/a\) (the limiting feasible commitment allocation has \(F(\bar x/a)=\bar e\)).
+
+Balances actually fall strictly. The binding cap reads \(c_t=b_t+\delta[F(b_{t+1})-b_{t+1}]\). If \(b_{t+1}\geq b_t\), strict consumption decline and strict decrease of \(F(s)-s\) imply \(b_{t+2}>b_{t+1}\). Iteration contradicts convergence to the lower limit \(\bar x/a\). Thus effort and continuation profits rise strictly to \(\bar e\), and wages rise strictly to \(\delta\bar e\). These conclusions apply to every optimum below the threshold.
+
+At the visible commitment threshold the bounds coincide at \(p/a=\delta h/a\) at every date. Thus \(w_t=p=\delta h\), \(b_t=b_1\), and \(P_t=h\), although the employer is always indifferent at the payment node. Here \(\mu_t=0\) and consumption is constant. The strict inequality \(c_{t+1}<c_t\) used to propagate a putative balance increase in the preceding argument comes from positive distortion at \(t+1\) in \eqref{euler}. Binding pay alone supplies only the cap identity. Above the threshold earliest pay is slack forever. Latest pay instead reaches the employer cap at the smallest \(t\) with \(d_t\delta h\leq p\), and stays there in date-\(t\) units, by \eqref{late}. Earlier wages can be zero until a residual installment is needed. Thus the primitives determine the duration of marginal inefficiency, while even the same efficient allocation can admit different dates of payment enforcement.
+
+\paragraph{Value and efficiency.}
+The value \(F(b)\) decreases strictly with positive equivalent wealth. Fix a compact interval of positive entering wealths. In all its optimal first decisions, \(q\) is bounded above by the aggregate resource bound and below by \(ab\). Effort is uniformly bounded above by \eqref{shape}. It is uniformly bounded away from zero: at a binding cap it equals \(F(b)\), bounded below by the small stationary agreement, and at a slack cap \(\psi'(i)=v'(q)\). The stationary bound is uniform because the compensating wage \(v^{-1}(v(ab)+\psi(i))-ab\) is uniformly \(o(i)\) on this interval. Moreover \(as\leq q\) by \eqref{shape} at successive dates, so \eqref{promise} gives \(v(q)-v(ab)\geq a\psi(i)\). Thus \(q-ab\) is uniformly positive. The promise equation also bounds \(v(as)\) on both sides, confining \(s\) to a compact positive interval. The successor value \(f=F(s)\) lies between zero and \(F^*(s)\).
+
+To compare decisions at nearby wealths, fix the pair \((s,f)\) from the higher wealth's optimum. At entering wealth \(u\) its cap is \(C(u)=u+\delta(f-s)\). The unconstrained best consumption \(Q(u,s)\) is the unique root of
+\[
+ v(Q)-\psi\big((\psi')^{-1}(v'(Q))\big)
+       =[v(au)-\delta v(as)]/a .
+\]
+The left side increases continuously from \(-\infty\) to \(+\infty\), so \(Q\) is continuous. The local constrained choice is \(q(u)=\min\{Q(u,s),C(u)\}\), with effort recovered from \eqref{promise}: the fixed-successor objective increases in consumption up to \(Q\) and decreases thereafter. At the original wealth this formula recovers the optimum. On the compact closure of the original triples \((b,s,f)\), the formula and promise retain the strict uniform margins on effort, consumption and \(q-ab\) proved above. Uniform continuity therefore gives a common radius around each original \(b\) on which \(q(u)>au\) and the recovered effort is positive, both with uniform margins. This choice is feasible throughout that radius: it obeys the cap, and the promise and concavity give \(q(u)+\delta s-u\geq0\).
+
+The optimized fixed-successor profit has derivative
+\[
+ \frac{v'(q(u))-v'(au)}{\psi'(i(u))}.
+\]
+On the capped branch this follows by differentiating with \(C'(u)=1\). On the free branch the first-order condition cancels the consumption term (equivalently, compare the two neighboring free maximizers holding each consumption fixed). At a switch the branch derivatives agree because \(v'(Q)=\psi'(i)\). Compactness and the uniform margins bound this derivative above by some \(-\epsilon<0\). For nearby \(u<b\), keeping the optimizer's successor from \(b\) thus delivers at least \(F(b)+\epsilon(b-u)\) at \(u\). Partitioning the interval into such steps proves strict decrease without assuming differentiability of \(F\). This compares equivalent wealths; an inherited utility promise and a separately specified actual balance are governed by the entry test in Section 2.
+
+Each optimal continuation in the earliest schedule maximizes employer profit subject to participation at its equivalent wealth. More generally, any feasible improvement in continuation production surplus at the same utility that also satisfies the inherited payment constraints would improve the initial agreement. This constrained optimality is compatible with \(\psi'(e)<v'(c)\): at such dates a small increase in both work and consumption at constant current utility would create resources, but require a larger credible compensation package. Limiting marginal efficiency does not restore the lost initial profit.
+
+\section{Interpretation and boundaries}
+
+Effort is observed perfectly here. The incentive problem arises because an observable action cannot be compelled and a promised reward can be withheld. Wealth is a repeatedly adjustable investment in the ability to quit. Checking it only on hiring would miss subsequent secret saving. With noisy effort signals a contract could additionally reward informative output realizations; with uncertainty, transfers and asset positions could provide insurance. Neither inference from noisy signals nor mutual insurance enters these deterministic tests.
+
+Rank-specific expectations for cars, clothing and neighborhoods, imitation of executives' purchases, and court fashions accompanied by allowances are consistent with making expenditures verifiable. A recognizable purchase can certify that some compensation was spent. An allowance can finance the purchase while leaving less unrestricted wealth for exit. The model prices total consumption in one good. It has no intrinsic preference for one fashion, rank system or neighborhood, and predicts no imitation among peers without further structure. Status utility, signaling, coordination on an easily checked standard, or differences in job opportunities would give different accounts of those details. A perk consumed immediately may make a spending condition easier to verify; a resalable perk may instead preserve exit wealth. An employer loan finances current spending, but its effect on exit depends on repayment, recourse and the asset acquired. Ordinary borrowing at the account rate is already available here.
+
+A grower who viewed requested bins and housing as unnecessary reportedly declined and subsequently lost the relationship. Another grower's account attributes such requests to a desire to maintain debt. An employment sanction for refusing an observable outlay fits the enforcement logic. Equipment, however, can raise output, satisfy a production standard, or retain resale value. Buyer-specific facilities financed by collectible debt can reduce net resources on separation; transferable equipment or human capital valuable to other buyers can increase them. One would need productivity, financing, resale and alternative-buyer terms to compare these mechanisms. The reported sequence and the attributed motive do not identify the equipment's net effect.
+
+Formal freedom to shop elsewhere can coexist with an employment sanction. Purchases at a company store can document the amount spent; requiring a particular seller is useful for that reason only to the extent that other expenditures are harder to verify. A high store price can also transfer purchasing power directly to a store owner, even for fixed quantities. Expenditure, real consumption, and the seller's margin are then three different magnitudes. A song about accumulating debt describes an experience compatible with several pricing and credit arrangements. Neither the song nor reports of reprimands establish that preserving work incentives was the employer's motive.
+
+The private-saving exchange restricts where effort can rise or fall. A general ordering across dates with binding departure and payment tests remains open here. With visible spending the commitment threshold determines whether distortion persists at all finite dates, even though its magnitude vanishes in the limit. The accounts supply no balance, price, productivity or counterfactual employment data with which to estimate these mechanisms.
+
+\end{document}

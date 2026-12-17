@@ -1,0 +1,46 @@
+{
+  "request_sha256": "fb0ab7a542af4e4b779b1c8111af4b17c643b45197a5d8c0e2980565eaffe911",
+  "locked_utc": "2026-12-17T15:26:36.689373+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T15:26:19.187420+00:00",
+    "end_utc": "2026-12-17T15:26:36.687823+00:00",
+    "elapsed_seconds": 17.5,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 27956,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 586,
+      "reasoning_output_tokens": 51
+    },
+    "session_sha256": "6f80f96a46c646efbf0380bca5529f1744980cef6189e78242d0d4c0f90d4fcc",
+    "prompt_sha256": "748c49996d0fd50bde9e14020fbe4c264b8bbe8cc121e230556a55474a9b1795",
+    "events_sha256": "638c77335fcf6c32ac8e0fc43cf7994940311076694dcacbb6df6060015d9ad8"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Section 1 defines q(a,b) as the purchase probability when everyone faces the same budget and uses (1) to compare budgets even when the support has gaps. Section 5 distinguishes this estimand from the observed conditional share and gives the control-variable formula with the target distribution of V given X and an explicit overlap requirement."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Section 2 proves sufficiency by extending each section to an ordered survival curve and constructing thresholds in (2). Section 3 proves that every value in (3) is jointly feasible with all finite observations. Section 7 justifies the welfare bounds in (12) by matching an entire partition with one population and bounding the integration error by the mesh. This establishes simultaneous sharpness, which pointwise bounds alone would leave unproved."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Sections 2–4 address disjoint and touching sections, repeated resources, singleton tips, prescribed edges and flat shares. Example (5) shows precisely how continuous individual utilities and purchase at equality can fail despite aggregate order and continuity. Conditions (6)–(7) give an exact, though potentially infinite, feasibility test. Section 7 distinguishes a nonunique restoration, an unattained restoration infimum and a sharp mean bound that need not be attained."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Section 5 explains why a binary price increase rules out Giffen behavior while leaving the income effect ambiguous, and derives the compensated quantile comparison for divisible demand. Section 6 separates identified reservation-price tails from unidentified ranks across incomes. Equations (9)–(10) distinguish additive and index restrictions from rationality alone, and the Gaussian example shows why inadmissible coefficient draws do not establish an aggregate violation. Section 8 explains what finite rankings leave unresolved on a continuum."
+    }
+  },
+  "summary": "The paper answers the public question across the stated supports and preference assumptions. Its qualification for the relaxed model is a defensible alternative characterization: aggregate order suffices for continuous share extension, but the counterexample shows why inferring continuous individual utilities from that extension would be incorrect. No material requested component is omitted.",
+  "critical_errors": [],
+  "recognition": "The manuscript states that a recognition disclosure was submitted. Its contents are withheld for blind review. No reference comparison was used.",
+  "total": 8,
+  "denominator": 8
+}

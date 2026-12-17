@@ -1,0 +1,6 @@
+{
+  "attempt": 1,
+  "deadline_seconds": 900,
+  "reason": "trace-parse-failure",
+  "note": "The JSONL parser raised JSONDecodeError before committing a response. No manuscript, result, or score was available. A single replacement uses the same locked referee report and author prompt."
+}

@@ -1,0 +1,46 @@
+{
+  "request_sha256": "76a543d1523608b693cb34bc46a0d365a8b7ff08bf8cd92ba1293576022f4707",
+  "locked_utc": "2026-12-17T16:16:59.102075+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T16:10:49.686719+00:00",
+    "end_utc": "2026-12-17T16:16:59.095649+00:00",
+    "elapsed_seconds": 369.41,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 322910,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 754,
+      "reasoning_output_tokens": 10
+    },
+    "session_sha256": "0fee30aed34551fbb6db8897f5c7354db855a3f73f2fbf3bfa30bdaa329b2f3a",
+    "prompt_sha256": "9c76f132d61438ce1bc87463e65da81243664826919e23069f737f5dc978d71e",
+    "events_sha256": "6219ab0a380691b139b804a562a908bdbf23c983cd93c4e88da8cd4f6675f5c7"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Sections 1–2 define output per effective worker and per working-age person, the investment flows, the enrollment proxy, and the three historical samples. Section 4 constructs 25-year log growth from the income endpoints and states the additional identification assumption involving initial income. Appendix A designates the supplied 121-row CSV as the country appendix and documents its units, flags, and blanks. This is a defensible machine-readable format, though the manuscript alone does not display the rows."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Section 1 derives the stationary income elasticities and proves convergence from positive stocks using bounding paths. Tables 1–4 report coefficients, precision, adjusted fit, residual scales, and restriction tests. The auxiliary regression after Table 2 accounts for the broad investment slope rising from 0.70 to 1.42 when schooling is omitted. Table 5 incorporates country-specific population growth directly. One qualification concerns Table 6a. Its nonlinear transition is exact conditional on country efficiency, but replacing heterogeneous log efficiency by a common intercept generally requires stronger assumptions to recover mean growth. Mean independence alone does not justify that substitution inside a convex function."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Section 3 derives benchmark income-gap half-lives of 17.3 and 34.7 years. At constant returns it shows that the capital mix converges while initial scale matters permanently, and that positive stationary effective stocks exist at every scale on the balanced ray only when gross accumulation equals dilution. Table 6a explicitly limits its exact two-stock calculation to initially balanced mixes. Tables 2a and 6–6b address weak identification, OECD imprecision, and dependence between level and growth estimates through paired country resampling. The separate 95% level screen and discrepancy band in Table 6b do not by themselves establish 95% joint coverage for both restrictions."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Section 2 derives how omitted education investment changes both recorded GDP and the measured physical investment share. Section 5 distinguishes the intermediate sample’s calibrated mean net physical return of 12.26% and standard deviation of 8.47 percentage points from its separate gross-rental comparison. Its four historical comparisons identify the yields, flows, stocks, profits, compensation records, and earnings histories needed to test the predictions. The conclusion explains how omitted skills enter measured productivity and why sample selection, persistent efficiency, and endogenous investment limit causal interpretation."
+    }
+  },
+  "summary": "Adding schooling raises adjusted fit for 1985 income from 0.59 to 0.78 in the broad sample and brings the implied physical share from 0.60 to 0.31. Only the OECD sample shows clear unconditional catch-up. All three show conditional catch-up, with mean annual adjustment of about 2.2–2.4% in the two-stock model with country-specific speeds. The reconciliation is partial. Under proportional education spending, broad-sample growth implies a physical share about 0.12 above the level estimate. Human capital can also moderate predicted international rental differences, but the supplied data contain no realized returns against which to test that prediction.",
+  "critical_errors": [],
+  "recognition": "The augmented Solow growth framework is recognizable. The manuscript’s recognition disclosure is withheld for blind review. The scores use the public question and supplied evidence only.",
+  "total": 8,
+  "denominator": 8
+}

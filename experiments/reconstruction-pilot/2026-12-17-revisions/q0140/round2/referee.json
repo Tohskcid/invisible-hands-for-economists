@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nSection 2’s couple-enlargement step is where the reachability proof could fail. A woman with a blocking opportunity involving the newly released \\(w\\) is irrelevant during the restricted phase, but a blocking pair wholly inside \\(S\\cup\\{m\\}\\) would matter. Test the invariant with a tie among \\(m\\)’s best eligible partners and with a chosen partner who was single. In both cases, a woman whom \\(m\\) strictly prefers to his choice and who would now accept him would already have been a better eligible choice. If nobody was displaced, the restricted phase is already finished. The construction survives these tests.\n\nIn Section 3, test equation (3) against an *unacceptable* inherited partnership by comparing immediate dissolution with an eligible direct switch before dissolution. State explicitly what the comparison establishes about Section 2’s first step. Dissolution is valid for proving existence of a path. Requiring it before enumerating successors could discard a reachable endpoint. The draft’s example supports this distinction.\n\nPATH B\n\nSection 4’s endpoint-law proposition fixes one start while varying the rule. The question also invites a comparison that holds the rule fixed while varying the start. Use the cycle in (6) to test whether the probabilities of reaching \\(D\\) from \\(ax\\) and \\(ay\\) can be prescribed independently. Allow each state its own positive arrow probability, write the first-step equation at \\(ax\\), and identify the restriction that its direct exit to \\(D\\) places on those two probabilities. This would make the common-rule qualification concrete. Equation (7)’s common \\(q\\) is a reasonable specialization, but imposing it in this test could introduce restrictions absent from the benchmark.\n\nCHECKS\n\nThe exit parity in (7) gives the stated \\(1/(1+q)\\), and the waiting time counts the exit move. In the endpoint-law proof, \\(H(u)=1\\) supplies the required normalization even when routes merge. I find no calculation error in either result.\n\nOne consequential boundary remains in Section 4’s paragraph on time-dependent selection. It establishes that positive exit probabilities can allow perpetual cycling. Test also whether a visit-dependent rule on (6) can give almost-sure exit with infinite expected waiting time. Check the survival product and the sum of its tails separately. This would distinguish two economically different forms of persistent turnover and clarify which conclusions of (4) survive outside the benchmark.",
+  "receipt": {
+    "start_utc": "2026-12-17T16:07:22.350475+00:00",
+    "end_utc": "2026-12-17T16:07:48.305496+00:00",
+    "elapsed_seconds": 25.96,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 23976,
+      "cached_input_tokens": 10880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 813,
+      "reasoning_output_tokens": 309
+    },
+    "session_sha256": "b66c4943bde02f4174f17b5243c59e6b9eda60cb7dc97410bf3d3adaa232b70f",
+    "prompt_sha256": "543ea3bdc597f3dd7352c1c011cc5c23c5278c0f3ac7dc39c091041572553a01",
+    "events_sha256": "b2972ab356d7ee7ba81025591ab7f3a1e0ae7616dfec8eb75f515e69ab9be13c"
+  },
+  "parent": "e5b21e782993e9fe796d66d6c557beb7e5fdfb22b2fb80a14dd68515929ad764"
+}

@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nCan an optimal agreement with observed consumption begin with efficient effort and develop a distortion later? The persistence argument in “What changes during the relationship” rules out entry into an efficient stationary tail. It leaves open whether an isolated efficient date can precede a distorted one. Test that transition directly. Hold the endpoints of a short continuation fixed, vary the intermediate utility promise, and check promise keeping, the employer’s payment constraint, and the gain from reoptimizing effort and consumption. If the transition appears possible, establish optimality for admissible preferences and costs. A path satisfying the local first-order conditions establishes only a candidate. Use the result to say what the primitives determine about the onset and duration of distortion. Track a positive multiplier separately from a payment constraint that holds with equality, since the latter can depend on the wage schedule.\n\nPATH B\n\nWith private consumption, can the employer increase profit by moving effort across dates while holding the worker’s constant consumption and the present value of output fixed? “Optimization with private saving” gives a wage-free program and a limiting effort bound, but neither establishes which direction of effort variation a maximizer can sustain. Compare a proposed unequal pair of effort levels with a perturbation that brings them closer. Calculate the change in discounted effort cost, wages needed to deter each possible departure, and future output available to support payment. The comparison could fail even when total disutility falls, because a departure between the affected dates faces a different wage requirement and a different payment cap. Seek an ordering result where the perturbation is feasible, or identify the binding inequality that obstructs it. This path tests the timing of production even though actual consumption stays constant.\n\nCHECKS\n\nFor Path A, compare the earliest and latest feasible pay schedules for the same optimal allocation. Verify which claimed dates of enforcement survive that change, including at the commitment threshold. For Path B, reconstruct a bounded nonnegative wage stream after the perturbation and check departure incentives from the initial date, allowing private saving before departure. If the comparison preserves profit and strictly relaxes participation, show whether that slack can be converted into a profit gain before excluding the original path from the set of optima.",
+  "receipt": {
+    "start_utc": "2026-12-17T16:06:38.036283+00:00",
+    "end_utc": "2026-12-17T16:06:56.995729+00:00",
+    "elapsed_seconds": 18.96,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 26333,
+      "cached_input_tokens": 10880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 469,
+      "reasoning_output_tokens": 27
+    },
+    "session_sha256": "81ef605ce5eb23cc33557fd435745ea928e2c9ab3720e1a33dc5288b0e015762",
+    "prompt_sha256": "7dfb6dc9f3464e986493b7d0eb6d961348977ff56a36f5df03855a5cb6c2ff32",
+    "events_sha256": "a61cadce846e6f3a6dcf90e757afa72945d21ff0ac43bff96c0d5a5975e34b56"
+  },
+  "parent": "b35bb16de67879633297009687fb9976fe824510f7628d88fa05fe0730834e55"
+}

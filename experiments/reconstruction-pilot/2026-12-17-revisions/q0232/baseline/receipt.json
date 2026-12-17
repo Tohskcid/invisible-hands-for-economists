@@ -1,0 +1,122 @@
+{
+  "start_utc": "2026-12-17T15:58:39.993772+00:00",
+  "end_utc": "2026-12-17T16:06:37.140910+00:00",
+  "elapsed_seconds": 477.15,
+  "deadline_seconds": 480,
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "tool_calls": 0,
+  "usage": {
+    "input_tokens": 18952,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 14161,
+    "reasoning_output_tokens": 6470
+  },
+  "session_sha256": "cb3dd25c5da374acb12c54c3d31ffd5c914e3b6e2715276f3adfe516457943ea",
+  "prompt_sha256": "2ae1b392e23b445efa83e1ca54bef53d9b6c686bc529e87e83883b2f61fa5b1c",
+  "events_sha256": "09ca1197c1bb4764d89d4d86ab0ea19868baba908bcc079c27a652c64e222fc0",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "conditions entry 10",
+      "C12": "conditions entry 11",
+      "C13": "conditions entry 12",
+      "C14": "conditions entry 13",
+      "C15": "conditions entry 14",
+      "C16": "conditions entry 15",
+      "C17": "required_outputs entry 1"
+    },
+    "reported": {
+      "C01": {
+        "status": "partial",
+        "locator": "Sections 1--5 characterize paths, values, thresholds and visible-game convergence; finite distortion sequences are characterized recursively rather than classified across primitives."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 2, employer inequality (2) and the cooperative and punishment node arguments use worker-first timing."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Section 1, annuity and continuation-value definitions and commitment program."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Sections 1--3, inverse utility, Jensen comparisons, and exit at nonpositive wealth."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Sections 1, 4 and 5, uniqueness, compactness and marginal-efficiency arguments."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Sections 1--2, wealth identity, budget exhaustion and hidden saving deviation."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Sections 1, 4 and 5, participation and existence within bounded paths."
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Sections 1--3, full commitment, deletion of the employer cap, and bilateral discretion."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Section 2, sufficiency and histories including optimization following private saving mistakes."
+      },
+      "C10": {
+        "status": "partial",
+        "locator": "Sections 1, 3 and 5, wealth derivative, thresholds, wage extremes and duration; no explicit taxonomy of all transient distorted paths."
+      },
+      "C11": {
+        "status": "supported",
+        "locator": "Section 3, net wage tails and sunk transfers at the payment node."
+      },
+      "C12": {
+        "status": "supported",
+        "locator": "Section 5, equivalent wealth recursion, value monotonicity, persistence and boundary convergence."
+      },
+      "C13": {
+        "status": "supported",
+        "locator": "Section 6, observable effort, repeated saving, risk and transferable investments."
+      },
+      "C14": {
+        "status": "supported",
+        "locator": "Section 6, allowances, visible goods, perks and loan terms."
+      },
+      "C15": {
+        "status": "supported",
+        "locator": "Section 6, grower accounts and net exit value of equipment."
+      },
+      "C16": {
+        "status": "supported",
+        "locator": "Section 6, store verification, price margins, credit and employment sanctions."
+      },
+      "C17": {
+        "status": "supported",
+        "locator": "Sections 1--6, self-contained theoretical paper and explicit limits of interpretation."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "d29d20c638bac4cf3ed1192d2af1a6d6ca256e8e9fb4193fc954d91efff6bdc9",
+  "author_input_sha256": {
+    "public-task.json": "f1e9aeb5616e32800d7ac7147d0f86a3285cb034e73c3fdcd090095a678bc1be"
+  },
+  "guidance_sha256": "49f919526159e8369472c96e891db8da31351545d10e9bd53d9d0e05748e66dc",
+  "output_sha256": {
+    "manuscript.tex": "bc27c0d4f53fc0b23426233e830d3113fcb053226fb0013234e84af8dd5d4e35"
+  }
+}

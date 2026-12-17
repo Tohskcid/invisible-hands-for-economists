@@ -1,0 +1,7 @@
+{
+  "commitment": "a7eabc24ad65313723eefd3d0414d34d16b932ecb1c14783e8cbdf1327c84b73",
+  "inputs": {
+    "public-task.json": "f60117d94de03a85eed0eed3b84f57bc1700460b496dcd56720c87f48a4f5a98"
+  },
+  "design_sha256": "8d232f0223da4db61e0bf04559ec81e9b90d6a15bb1299d20d32209add4014b7"
+}

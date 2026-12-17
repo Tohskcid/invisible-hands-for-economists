@@ -1,0 +1,46 @@
+{
+  "request_sha256": "e134141653a3d227a8bca96752496f418e4975211420e9052e457af2bbd74793",
+  "locked_utc": "2026-12-17T16:28:52.150281+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T16:28:11.899828+00:00",
+    "end_utc": "2026-12-17T16:28:52.149250+00:00",
+    "elapsed_seconds": 40.25,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 28926,
+      "cached_input_tokens": 10880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1400,
+      "reasoning_output_tokens": 842
+    },
+    "session_sha256": "ec780eaa8df216a93d44e5d93d1d3b50f3bb7701ec6ab01fa9d8b8b8500f45b0",
+    "prompt_sha256": "bc935185d37bfefbd28bca57ab6ab47225a522576d89215dc611908247d43e44",
+    "events_sha256": "bf6a8628a1af66d81e3e447e0ffc17defc617799254db87bf239b848e79f3207"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Sections 1–2 define profit, worker utility, the outside option and the timing of both parties’ deviations. The observed-consumption test uses wealth before the worker acts. The hidden-consumption test evaluates a departure planned from date one, allowing the worker to save secretly beforehand. Section 5 distinguishes the actual balance from the wealth equivalent of a promised utility."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Section 2 derives the employer’s wage-tail cap and the two worker participation tests, then checks punishment play and worker choices after off-path private saving. Sections 3–5 use those tests to derive payment bounds, prove existence and obtain the visible-consumption dynamics. The wage-free private-saving program is a defensible exact characterization of the optima. Section 4 correctly treats a blocked effort-smoothing exchange as a necessary local test, without inferring that the candidate path is optimal."
+    },
+    "3": {
+      "score": 1,
+      "evidence": "Section 3 handles equality at both patience thresholds, including the private threshold approached only in the limit. Section 5 distinguishes a binding payment constraint from a positive marginal distortion. Two conclusions remain incomplete. Section 4 leaves the ordering and duration of constrained private-effort episodes unresolved. Section 3 states strict monitoring gains only between the thresholds, although Sections 4–5 also imply strict gains below the visible threshold. There a private maximizer exists and has constant consumption, while every visible optimum has strictly declining consumption."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Section 6 explains how a recognizable purchase could verify spending and why rank-specific imitation needs additional structure. For growers it distinguishes debt from the equipment’s productivity and resale value. For stores it separates the amount spent, the seller’s margin and the employment sanction. It treats the grower’s attribution and the miner’s song as evidence about reported experience, with the employer’s motive unresolved."
+    }
+  },
+  "summary": "The paper establishes equilibrium path tests, commitment thresholds and a detailed account of optimal visible-consumption dynamics. Its private-saving program identifies optimal agreements implicitly but gives only local restrictions on effort over time. Its own results yield a sharper profit comparison than it states explicitly: observing consumption strictly raises maximum profit whenever the private game falls short of commitment profit, and the maxima coincide otherwise.",
+  "critical_errors": [],
+  "recognition": "The packet says a recognition disclosure was submitted but withholds its text. Its contents cannot be assessed. No reference comparison was used.",
+  "total": 7,
+  "denominator": 8
+}

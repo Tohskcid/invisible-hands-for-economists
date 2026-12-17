@@ -210,6 +210,8 @@ The [next reconstruction round](experiments/reconstruction-pilot/2026-11-22-roun
 
 The [six-paper blind retest](experiments/reconstruction-pilot/2026-12-17-retest/README.md) compares revised manuscripts with the best prior scores for each task. It reports changes by rubric item, empirical replay checks and delivery within the original time limit.
 
+The [two-round study](experiments/reconstruction-pilot/2026-12-17-revisions/README.md) follows six earlier drafts and two first-time tasks through both blind rounds. It links the reports, manuscripts, item scores and a sensitivity check for different judgments of retained arguments.
+
 ## Research roadmap
 
 See the [harness optimization research plan](docs/research/harness-optimization-plan.md) (Traditional Chinese) for the proposed implementation work packages, controlled evaluation, milestones, and acceptance criteria grounded in the reconstruction pilot.

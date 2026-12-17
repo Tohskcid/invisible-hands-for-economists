@@ -1,0 +1,46 @@
+{
+  "request_sha256": "cecd3f97471544549a6cb427e061ff893c2b29ed96d6088d1235b60f827d5a5e",
+  "locked_utc": "2026-12-17T16:04:33.732957+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T16:04:15.635457+00:00",
+    "end_utc": "2026-12-17T16:04:33.731376+00:00",
+    "elapsed_seconds": 18.1,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 50782,
+      "cached_input_tokens": 10880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 576,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "eb3c472b1a71067c83120a9b57c6b576aad2eb31563d5c814478b849ac4e2d8e",
+    "prompt_sha256": "530b680ba9713a381e400f14caf332050aa99558da474797980f524b9366611d",
+    "events_sha256": "fcb91cd96317f73b3fb13b4753cf6d941dc2bbb18886ad5f87c584aae5b68b20"
+  },
+  "items": {
+    "1": {
+      "score": 1,
+      "evidence": "Section 1 identifies the April 1 wage increase, both interview windows, the four chains, and the eastern Pennsylvania comparison. Section 2, equation (2), defines the equal-outlet difference in mean changes. Staffing includes the six permanent closures at zero. Pay and price comparisons use operating outlets with paired quotes."
+    },
+    "2": {
+      "score": 1,
+      "evidence": "Section 1, Table 1 and equation (1), traces 410 baseline outlets to 384 paired staffing observations and defines FTE as full-time nonmanagers plus managers plus half of part-time nonmanagers. Section 5 documents the menu basket and the conflicting units for time to first raise. The Reproduction paragraph gives the command and inputs. The supplied script checks that staffing and price components sum to their reported contrasts on common samples. The supplied code and results were reviewed without an independent rerun."
+    },
+    "3": {
+      "score": 1,
+      "evidence": "Section 2 states the parallel-trends, no-anticipation, and no-spillover assumptions. One pre-policy wave precludes a trend check, and one state per policy condition leaves common state shocks outside the restaurant-level intervals. Section 3, Table 5, holds the same 379 outlets fixed: the raw contrast is 2.79 FTE, versus 0.85 when weighted by baseline FTE and 2.60 when weighted by registers. Both adjustments are defensible sensitivity checks. Baseline staffing error can itself induce regression to the mean, so the smaller estimate cannot establish how much confounding the adjustment removed."
+    },
+    "4": {
+      "score": 1,
+      "evidence": "Section 5, Table 9, attributes most of the staffing contrast to full-time nonmanagers and most of the common-sample basket increase to the entree. Section 6 explains why the data cannot distinguish employer wage-setting power from stronger demand or quantify cost pass-through. Its final paragraph explicitly leaves entry and regional employment unmeasured and identifies the missing entrant payroll and representative employment data."
+    }
+  },
+  "summary": "Paired New Jersey outlets gained 0.47 FTE on average while Pennsylvania outlets lost 2.28. Their 2.75-FTE difference is sensitive to how baseline size is measured. Starting pay and quoted menu prices also rose relatively in New Jersey. The manuscript supports these short-run comparisons and states the assumptions required to attribute them to the policy.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a submitted recognition disclosure. Its contents were withheld for blind review and played no role in scoring.",
+  "total": 4,
+  "denominator": 4
+}

@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nCan nearly optimal choices recover a finite welfare change when the supremum is never attained? “Finite changes and the regularity of welfare” proves absolute continuity without attainment, but its integral formula uses a differentiable active action almost everywhere. The directional proposition suggests a test. On a partition, choose an approximately optimal action at each left endpoint and sum the interval lengths times the chosen slopes. State conditions on the payoff remainders across the interval and on the choice errors relative to interval length. Prove convergence for every permitted selection, or construct a menu where different selections give different limits. Compare the slope sum with the sum of the *actual payoff increments of those same actions*. This distinguishes failure of the local linear approximation from loss due to switching actions. The moving-bump example tests the first issue but does not settle the accumulated error.\n\nPATH B\n\nWhich welfare differences do observed choices identify when types have several coordinates and the observed domain has gaps? “Several coordinates” constructs one implementing welfare function from finite imitation chains. Existence of one such function leaves open whether others assign a different welfare difference to a given pair of types. Use imitation chains in both directions to bound that difference. Test sharpness by asking whether each bound can be attained by a payment schedule implementing the *entire* observed allocation. Compare a disconnected domain on which different welfare differences are feasible with one on which cross-component imitation pins down the difference. A proposed example fails if shifting welfare on one component makes a report on the other component profitable. The distinction matters for investment whenever the agent can pay to move between those components.\n\nCHECKS\n\nFor Path A, include a menu with no exact optimizer and distinguish a bad slope prediction at a single tie from a discrepancy that survives partition refinement. For Path B, hold quantities fixed, specify that payments are unobserved, and check every ordered imitation inequality for each candidate schedule. Path A asks whether approximate optimization can recover the change in a given value function. Path B asks whether the same exact choices are consistent with different value changes.",
+  "receipt": {
+    "start_utc": "2026-12-17T15:16:50.163935+00:00",
+    "end_utc": "2026-12-17T15:26:17.304553+00:00",
+    "elapsed_seconds": 567.14,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 24403,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 414,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "ee4b92f40186e396ca96c18471eca22fd8ee3c2d91a892f585e65d0befd104a6",
+    "prompt_sha256": "8bc01ec2532b1c49bb465d358cac62a435339850fbf96f3f0df66bd94abc5b61",
+    "events_sha256": "191dc9ea0ceca1a513602c5c77be12acda9647e45effb9c3f16e559e7ab6b29b"
+  },
+  "parent": "874f0badf46160bc5af754c305d88fd782e332cd28449b92216d4420928e2672"
+}

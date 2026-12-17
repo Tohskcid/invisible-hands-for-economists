@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nSection 2 proves that one new signature detects any block when the organization may release incumbents. Its incumbent-consent example shows that protecting an incumbent can eliminate a block. It leaves open a different question about negotiable terms: can a protected placement survive every one-signature deviation even though several incumbents would all agree to change terms together? Test the roster-constrained criterion against the one-signature criterion with two incumbents, each offered revised terms. Check (S) on menus containing both terms for the same applicant. Either establish the reduction under protection or mark its scope explicitly. The unrestricted menu proof does not settle this case, since its chosen portfolio may omit a protected incumbent.\n\nPATH B\n\nSection 4’s impossibility argument survives a change of stable selection. At the intermediate report, selecting \\(U\\) exposes a profitable deviation by \\(y\\), while selecting \\(V\\) exposes one by \\(i\\) from the original profile. Preserve the distinction between these two true profiles. The institutional uncertainty is what either applicant gains if participants can decline the outcome or renegotiate immediately. For each branch, evaluate the induced allocation at the deviator’s *true* profile using the Section 1 menu test. State whether the gain is an assignment the applicant can voluntarily keep, or whether its eventual value depends on a renegotiation rule. The paper performs this check for \\(i\\) but leaves its implication for \\(y\\) implicit.\n\nCHECKS\n\nIn Section 3, test the truncation proof when \\(x\\) is held for several steps before rejection. The decisive point is whether the truthful offer sequence remains admissible throughout that interval. The applicant holding \\(x\\) makes no intervening offer, and the other applicants face the same holdings along the replicated sequence. This supports the proof even with delayed rejection.\n\nSection 5 has a specific gap in its illustration of nonnecessity. The complete-team example violates (S), but its chosen size rises when the team becomes available, so it does not witness failure of (D). The claim itself survives. Cite a specific stable allocation already verified in Section 4 at a profile where the organizational rule violates (D).",
+  "receipt": {
+    "start_utc": "2026-12-17T15:07:02.370454+00:00",
+    "end_utc": "2026-12-17T15:16:17.326331+00:00",
+    "elapsed_seconds": 554.96,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 23559,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 519,
+      "reasoning_output_tokens": 72
+    },
+    "session_sha256": "ee343dc095feab5137522b688985710d38d8371168961cd1026e9d6c8416efcc",
+    "prompt_sha256": "f4c08643f7803317f034db16d63403a95deeea38fff31f1a6646b2a80765c0fd",
+    "events_sha256": "f1b6a9fe7033d3277c55c5902f76ae550e13b1d4a1a1a24aceba5d21699b63f8"
+  },
+  "parent": "c8d7800d8c2c0c92a0450d4e9de61ab60d038d25ae02388270909710ee3c3b9c"
+}

@@ -1,0 +1,38 @@
+{
+  "review_sha256": "299aa0e8e71e6f8339f61c90364b2cc45fc8ad9dfd4f408ea020bf188f13a8d5",
+  "decision": "pass",
+  "sources": {
+    "article": "97515853651e7c4985a975deaf15445e7b8ea96839b071713a3d3acd8ade4b85",
+    "supplement": "b7db5aaa596769e02011418ac8b7a85be00c317ff86e87e96643105754eaa335"
+  },
+  "target": {
+    "doi": "10.3982/ecta16801",
+    "title": "The Empirical Content of Binary Choice Models",
+    "authors": [
+      "Debopam Bhattacharya"
+    ]
+  },
+  "rubric_maxima": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2,
+    "r4": 2,
+    "r5": 2,
+    "r6": 2,
+    "r7": 2,
+    "r8": 2,
+    "r9": 2,
+    "r10": 2,
+    "r11": 2,
+    "r12": 2,
+    "r13": 2
+  },
+  "source_review_session_hashes": [
+    "228a46ac74d3541d31d5e4b461b7e955f7d444d245f90c488588bd6c733fb5b2",
+    "41c7831310a0dffd50ffc741e2792c4bbf7547ac809b2abb8dc1f7645620fc1e",
+    "c335fd5119987a6640a83e31c9647b2c63f0bc502619779b4335535633156192",
+    "bc12e8ff711fe9ac9101fc73c6b16e9bbe9bd043fff23d0427764ccc5b11913b",
+    "5c8a2df42eb3742fb19f7e6261a7a3fc775fe26402c03b9b213eb395bd69e378",
+    "4166a9a9a03f166f1c967e0442b0141d63cf00f1e03972e87c915eb345dc0233"
+  ]
+}

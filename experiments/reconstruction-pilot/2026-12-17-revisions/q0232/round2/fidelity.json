@@ -1,0 +1,84 @@
+{
+  "request_sha256": "b8716ba7c502d56e0ea10035f9839797c65007eaa6d058986440c1a65026bff4",
+  "locked_utc": "2026-12-17T16:32:18.384532+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T16:29:35.913375+00:00",
+    "end_utc": "2026-12-17T16:32:18.380449+00:00",
+    "elapsed_seconds": 162.47,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 112455,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1763,
+      "reasoning_output_tokens": 57
+    },
+    "session_sha256": "1b496f6b1339c70f1e60aeabce0ad555b7b0f27837ab7cc121fb051eaa78e049",
+    "prompt_sha256": "2390ca91380b7812cb8da4a2f98c0bd32956c99a8e0b790efa0a5f9ee5c0a8e2",
+    "events_sha256": "254ff8bbef70c7596f6b1e7b19da0a4fdfa9403e36a0c382b29dffb136870908"
+  },
+  "items": {
+    "r1": {
+      "score": 2,
+      "evidence": "Section 1 uses strict Jensen inequalities to establish constant effort and consumption in every optimum. The strictly convex compensation function c(e) gives a unique positive effort h, binding participation, and ψ′(h)=v′(k). Any bounded nonnegative wage stream with present value (k−x)/a implements the allocation. The wealth derivative 1−v′(x)/v′(k) is strictly negative."
+    },
+    "r2": {
+      "score": 2,
+      "evidence": "Section 2, ‘Hidden consumption’ and ‘Sufficiency and histories,’ compares obedience with saving from date one for every possible first public departure. It derives constant consumption and the employer’s payment cap. After a private-only deviation, the worker reoptimizes from the actual balance over finite departure dates and perpetual compliance. The proof covers nonpositive resources, on-path beliefs, and punishment actions whose optimality is independent of off-path beliefs."
+    },
+    "r3": {
+      "score": 2,
+      "evidence": "Section 4 proves entry participation binds by lowering c under slack. Section 3 constructs credible earliest pay by differencing minimum wage tails and permits further delay under employer commitment. Its mean-value formula puts pay per unit of positive effort cost strictly between reciprocal marginal utilities at successive exit annuities, yielding the ordering across dates. The transfer paragraph correctly charges gross pay against credibility after the transfer is received. Its matched initial transfer and wage increase preserves net pay and uses strict initial slack, giving a valid positive-gross-transfer optimum."
+    },
+    "r4": {
+      "score": 2,
+      "evidence": "Section 3, beginning ‘At the benchmark,’ compares the minimum wage tails with δh/a at every date. It obtains the exact thresholds p/h for observed consumption and ψ(h)/(hψ′(h)) for hidden consumption, including equality. Both schedules have present value p/a. The public earliest wage is p. The preceding mean-value formula gives rising hidden earliest installments with limit ψ(h)/v′(k)>p. Holding x fixed keeps the benchmark choices fixed and orders the patience thresholds."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "Section 4, immediately after the wage-free program, uses superlinearity to control discounted effort tails, then bounds date-t effort uniformly and passes every fixed-date test to a diagonal limit. Small constant effort gives positive feasible profit. The manuscript does not rule out a zero-effort date in an optimum, so positivity of every earliest wage also remains unproved."
+    },
+    "r6": {
+      "score": 1,
+      "evidence": "Section 4, ‘When effort can be smoothed,’ proves that an upward step requires a binding cap at t and a downward step requires one at t+1. Thus effort is constant across adjacent slack dates. The three-date test does not prove finite first binding, persistence, or strict decline to a positive limit. Section 3 shows finite-date slack at the benchmark threshold but does not establish two initial slack dates in an inefficient optimum for some parameters for every admissible preference pair."
+    },
+    "r7": {
+      "score": 1,
+      "evidence": "The end of Section 4 gives the earliest-schedule prediction Lᵗʰ=K_t/v′(c)+o(1) and the balance identity b_t=c/a−W_t. Section 3 also squeezes wage tails at the exact benchmark threshold. Neither result proves the historical conclusion below first best: if the effort plateau ends at T, every optimum has the earliest wage tail for t>T, with w_{t+1}<w_t and b_{t+1}>b_t for t≥T+1. Early payment discretion is described, but the later necessity is missing."
+    },
+    "r8": {
+      "score": 2,
+      "evidence": "Section 2, ‘Observed consumption,’ tests exit at the balance before the worker moves and proves both directions using permanent shutdown, including at nonpositive off-path balances. Section 3 sets b_t=B(U_t)>0 under earliest pay from date two, and Section 5 proves entry participation binds at an optimum. Together these give a datewise-indifferent counterpart. Sections 2–3 implement the benchmark under employer commitment and tie constant benchmark balances to the constant-pay schedule."
+    },
+    "r9": {
+      "score": 2,
+      "evidence": "Section 5 distinguishes the actual balance needed to restart the game from the utility promise needed to preserve an inherited agreement. Its finite-horizon relaxations yield a bounded implementing path by diagonal convergence. The wealth bounds make the discounted terminal promise vanish in the correct lifetime units, v(ab)/a. ‘Value and efficiency’ proves strict decrease. Continuity is implicit in its common feasible neighborhood and uniformly bounded fixed-successor derivative: using each nearby optimizer at the other wealth bounds the value difference in both directions."
+    },
+    "r10": {
+      "score": 2,
+      "evidence": "Section 5, ‘Existence and local optimality,’ derives the adjacent-date Euler condition by varying intermediate equivalent wealth and compares c_t with the annuity ab_t. ‘What changes during the relationship’ rules out entry into an efficient tail at a finite date. Positive distortion then gives strict consumption decline. The binding cap propagates any putative balance increase, contradicting convergence from above, and the low-wealth first-best region keeps the limiting balance positive."
+    },
+    "r11": {
+      "score": 2,
+      "evidence": "Section 5, ‘What changes during the relationship,’ proves ψ′(e_t)<v′(c_t) at every finite date of an inefficient optimum. The minimum public wage tail then equals the employer cap, pinning down timing across implementations. Consequently P_t=F(b_t)=e_t and w_t=δe_{t+1}. Falling wealth and strict value monotonicity give rising effort, pay, and continuation profit. Vanishing distortion and limiting participation identify the benchmark allocation and value at limiting wealth."
+    },
+    "r12": {
+      "score": 2,
+      "evidence": "Section 2 identifies actual pre-move wealth as the public exit resource and derives the consumption attainable by secretly saving earnings before a planned departure. This explains why smooth on-path consumption leaves a joint deviation to check. Section 6 distinguishes repeated investment in exit resources from insurance under uncertainty and incentives under noisy effort signals. Its equipment and human-capital examples explain why productivity and value outside the relationship matter."
+    },
+    "r13": {
+      "score": 2,
+      "evidence": "Section 6 covers rank-specific goods, executive and court emulation, allowances, conformity, perks, and loan terms. It distinguishes the first grower’s refusal and subsequent loss of business from the second grower’s attribution of a debt motive, and considers equipment productivity and resale. The store paragraph separates the employment sanction, observable outlay, and seller’s margin. It treats the miner’s song as an illustration and leaves employer motive unidentified."
+    }
+  },
+  "summary": "The manuscript recovers the commitment benchmark, both equilibrium path tests, both patience thresholds, and the public-regime dynamics. Its principal coverage gap is the inefficient hidden-saving optimum. The local effort exchanges establish restrictions at slack dates, but the finite transition to persistent binding and the resulting wage and balance predictions across all optima remain unproved.",
+  "critical_errors": [
+    "The missing hidden-regime phase and timing theorems are substantive omissions relative to Propositions 4.3–4.4. The limsup bound permits zero limiting effort, and the wage-tail squeeze at the benchmark threshold addresses a different parameter case. The manuscript itself stops short of inferring the missing results."
+  ],
+  "recognition": "The manuscript records a submitted recognition disclosure whose text was withheld for blind review. Prior recognition cannot be determined from that notice. The fixed-annuity experiment was prescribed and receives no discovery credit.",
+  "total": 23,
+  "denominator": 26
+}

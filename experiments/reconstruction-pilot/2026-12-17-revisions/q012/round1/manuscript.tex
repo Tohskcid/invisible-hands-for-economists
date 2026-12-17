@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+% Recognition: No source identified or used.
+% PATH A: Mobility section, paragraph "Influence of individual zones"; results.json omissions.
+% PATH B: Mobility section, paragraph "Ten places among these competitors"; analysis.py realized_scores.
+% CHECKS: Rank-boundary tie example following the rank bounds; mobility rank-score sum, quadrature refinement and choice risks.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\title{Selecting at an Extreme When Economic Characteristics Are Measured with Error}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A marginal quantile sets a standard that another population could meet. A rank compares a population with the particular competitors under consideration. The first criterion admits a posterior probability of qualification and a decision rule that trades missed qualifiers against false selections. The second admits simultaneous confidence bounds conditional on all the true characteristics. In a reconstruction for 100 commuting zones, a fitted upper-decile rule selects ten zones at a 5 percent false-selection allowance. Using the same posterior budget for realized top-ten membership selects the same ten zones, although individual risks change. Four zones can be certified above the bottom 90 by a simultaneous rank procedure at the same nominal level. These guarantees concern different events and different sources of uncertainty.
+\end{abstract}
+
+\section{The information in a measurement}
+Write $X_i=\bar Y_i$, $D_i=\sum_t(Y_{it}-X_i)^2$, $a_i=\sigma_i^2>0$ and $s_i^2=a_i/T_i$. Conditional on the parameters, $X_i\sim N(\theta_i,s_i^2)$ independently across $i$. The identity
+\[
+ \sum_t(Y_{it}-u)^2=D_i+T_i(X_i-u)^2
+\]
+shows sufficiency of $X_i$ for a fixed mean at known variance and information $T_i/a_i$. Other populations contribute zero likelihood information about this unrestricted mean. At unknown variance the sufficient pair is $(X_i,D_i)$, with $D_i/a_i\sim\chi^2_{T_i-1}$ independent of the mean measurement conditional on the parameters. At $T_i=1$ there is no residual information.
+
+For independent draws of means from $G$ at fixed known standard errors, define $q=\inf\{x:G(x)\ge1-\alpha\}$ for $0<\alpha<1$. Let $Q_i=1\{\theta_i\ge q\}$. Writing $\phi_s$ for a centered normal density of standard deviation $s$, the posterior score is
+\begin{equation}
+ b_i=P(Q_i=1\mid Y)=
+ \frac{\int_{[q,\infty)}\phi_{s_i}(X_i-u)\,dG(u)}
+ {\int\phi_{s_i}(X_i-u)\,dG(u)}.                    \label{score}
+\end{equation}
+This design assumes that the given precision supplies no additional prior information about the mean. With a common joint law $H(du,da)$ of mean and variance, substitute the kernel
+\[
+ a^{-T_i/2}\exp\{-[D_i+T_i(X_i-u)^2]/(2a)\}
+\]
+and integrate over both coordinates in numerator and denominator, restricting $u\ge q$ in the numerator. Here $q$ is the quantile of the \emph{marginal} mean law. With observed $a_i$, use the conditional mean law given $a_i$ in the integrals. A residual variance can thus inform qualification through its association with value added or mobility as well as through measurement precision. These formulas condition on fixed or exogenous $T_i$.
+
+At a known mixing law, observations elsewhere add nothing to the posterior of $\theta_i$. At an unknown law they inform both shrinkage and the cutoff. Even at a continuous law the realized number above $q$ can differ from $\alpha n$ (it is binomial for iid means). With an atom, $1-G(q-)$ can exceed $\alpha$. Equal means can all qualify. Comparing to a realized order statistic changes the estimand. A plug-in calculation uses the same estimated law to compute both integrals and their integration boundary. A Bayesian analysis assigning a prior to the law would average the law-specific scores, with their respective cutoffs, over its posterior given all the data.
+
+\section{Loss, constraints and learning}
+Let $R=\sum\delta_i$, $V=\sum\delta_i(1-Q_i)$ and $M=\sum(1-\delta_i)Q_i$. Conditional expected loss equals $\sum_i b_i-\tau_2\alpha n$ plus
+\begin{equation}
+ \sum_i\delta_i\{\tau_1(1-\gamma)+\tau_2-(1+\tau_1)b_i\}.
+ \label{loss}
+\end{equation}
+All minimizers select where $b_i>h=[\tau_1(1-\gamma)+\tau_2]/(1+\tau_1)$, decline where $b_i<h$, and act arbitrarily at equality, including randomization. This also characterizes unconditional minimizers up to null events. The rule can select nobody or everybody. A larger count price raises $h$; a larger allowance lowers it at positive false-selection price. The count term prices an upper bound in expectation and alone imposes no exact quota. For the lower extreme use the lower marginal quantile and reverse the inequality in qualification (or negate the characteristic and specify the endpoint convention).
+
+For constraints $E(V-\gamma R)\le0$ and $E(R-\alpha n)\le0$, the loss is a Lagrangian for minimizing $EM$. Feasibility and complementary slackness together with loss minimization suffice for optimality by subtracting the priced constraints. Arbitrary fixed prices need not achieve feasibility. With $\tau_2=0$ only the false-selection constraint is priced. Over randomized rules, the attainable expected cost and reward pairs are convex (mix two rules). With strict feasibility, a supporting line at a constrained optimum supplies a nonnegative price, including zero at a slack constraint. Equivalently, sort score opportunities across the experiment: accepting a score $b$ gains $b$ true selections and costs $1-b-\gamma$. Take all negative-cost opportunities, then positive-cost ones in decreasing $b/(1-b-\gamma)$, equivalently decreasing $b$ on this region for $\gamma<1$. Randomize at the boundary to spend any residual budget. If every cost is positive, only abstention is feasible.
+
+A related \emph{conditional} choice, used below, orders the observed scores $b_{(1)}\ge\cdots\ge b_{(n)}$ and takes the longest prefix $k$ satisfying
+\begin{equation}
+ k^{-1}\sum_{j\le k}(1-b_{(j)})\le\gamma,                 \label{prefix}
+\end{equation}
+taking zero if no positive prefix qualifies. At fixed size, swapping in a higher score increases expected discoveries and reduces cost. The prefix averages are nondecreasing, proving optimality among deterministic subsets under this conditional budget. Equal scores allow multiple subsets. This data-dependent choice can forgo opportunities that an unconditional budget could finance across samples. Equation (\ref{prefix}) implements the no-count-constraint objective with a calibrated error budget; $\gamma$ alone does not specify a fixed $\tau_1$.
+
+\paragraph{What large panels learn.}
+For example, with common known $s$, the characteristic function of $X$ is that of $G$ times $\exp(-s^2t^2/2)$, which never vanishes. Thus even one measurement per unit identifies the common law in the population. Division at high frequencies amplifies sampling noise. One sufficient consistency construction on known compact mean support minimizes a summably weighted sum of absolute characteristic-function discrepancies at a dense countable set of frequencies. The empirical transform converges there almost surely, bounded tails control the infinite sum, and compactness yields subsequential weak limits. By continuity and identification every limit equals $G$. Known bounded heterogeneous errors allow averaging $\exp(itX_i+s_i^2t^2/2)$ at each fixed frequency by the independent bounded-variable law of large numbers.
+
+For the joint model an illustrative sufficient design has two replicates and compact joint support with variance bounded away from zero. The joint transform conditional on $(u,a)$ is $\exp(i(t_1+t_2)u-a(t_1^2+t_2^2)/2)$. At fixed sum $v$ it identifies $\int e^{ivu-za}dH$ for all $z\ge v^2/4$. Analytic continuation on compact support identifies it at every $z$, hence all transforms in the variance coordinate, and Fourier uniqueness in the mean coordinate identifies $H$. The same minimum-distance argument applies to replicated vectors. At one replicate per unit, $N(0,1)$ observations could instead arise from $N(0,1/2)$ means and constant variance $1/2$, or from zero means and variance one. Unknown joint laws are therefore not generically identified by a growing cross section alone.
+
+If the marginal crosses the target probability strictly on either side of $q$ and has no atom there, weak consistency gives quantile consistency. Sandwiching the estimated integration region between $[q\pm\epsilon,\infty)$ proves convergence of the numerator of (\ref{score}); its denominator is positive. For example, in the compact common-error design these convergences hold uniformly for $X$ in compact sets by continuity and equicontinuity of the kernels. Truncating the observation tails gives vanishing mean absolute score error averaged across units. The joint argument uses bounded sufficient statistics on truncated sets and positive bounded variances. From (\ref{loss}) normalized excess risk is bounded by $(1+\tau_1)$ times that average error, even at decision ties. Convergence of the selected labels additionally needs negligible mass near $h$, or explicit boundary handling. For a learned prefix, if a positive fraction is selected, its average oracle-score error also vanishes; more precisely, for the plug-in set $S$ the oracle conditional expected fraction is at most $\gamma+\sum_i|\hat b_i-b_i|/(|S|\vee1)$. If $|S|/n$ stays bounded away from zero in probability this implies $EZ\le\gamma+o(1)$. Conditional independence of qualification indicators at the true fixed marginal law gives conditional variance of the realized fraction at most $1/(4|S|)$ for a nonempty list. Hence for each fixed $c>\gamma$ its exceedance probability vanishes in this regime. For instance with an independently trained rule and a nonvanishing limiting selection probability, held-out false and total counts concentrate around their conditional expectations. No finite-sample calibration follows from plugging in a law. A flat quantile region, moving atoms, an unidentified variance model or a vanishing selected fraction can invalidate these steps. Even a perfectly learned law leaves overlap of the normal likelihoods at bounded precision.
+
+\section{Simultaneous classification for fixed populations}
+For $r_i=1+\#\{j:\theta_j<\theta_i\}$ and $p=\lfloor\alpha n\rfloor$, test every ordered hypothesis $\theta_i\le\theta_j$ against strict superiority. With known independent normal standard errors its one-sided $p$-value is $1-\Phi((X_i-X_j)/\sqrt{s_i^2+s_j^2})$. Order the $m=n(n-1)$ values increasingly and reject successively while value $k$ is at most $\gamma/(m-k+1)$. At the first true null reached, at least as many hypotheses remain as the total number of true nulls (none of the latter has been rejected earlier). If that null is rejected, the minimum true-null value is at most $\gamma/m_0$ for $m_0>0$ true nulls. A union bound gives probability at most $\gamma$ at every feature vector. Dependence among tests, including tests sharing a zone, is allowed.
+
+Denote certified wins and losses by $W_i,B_i$. On the simultaneous event all true ranks obey
+\begin{equation}
+ L_i=1+W_i\le r_i\le n-B_i=U_i.                         \label{bounds}
+\end{equation}
+Label inside the bottom group if $U_i\le p$, outside if $L_i>p$, otherwise undecided. Both types of assertions are jointly covered. Unresolved pair comparisons need not be ties. Equation (\ref{bounds}) is an outer bound, not a claim that all combinations of marginal endpoints are feasible. For higher-is-better ranks, apply the construction to $-X$. Its true rank is $1+\#\{j:\theta_j>\theta_i\}$. Writing $e_i$ for the size of the equality group, this is $n+2-r_i-e_i$; $n+1-r_i$ is correct only without ties. Excluding the bottom $n-k$ certifies membership in the descending top $k$, but can omit a tie group crossing the boundary. For example, let 89 values lie strictly below a tied pair and nine strictly above. Each tied zone has ascending rank 90 and descending rank 10. Both belong to the descending top ten, neither is outside the ascending bottom 90, and the descending top ten contains eleven zones. In general a tie group occupying ascending slots $a,\ldots,b$ is in the descending top $k$ if $b>n-k$, and outside the ascending bottom $n-k$ if $a>n-k$. The definitions diverge exactly when $a\le n-k<b$. At all equal means every ascending and descending rank is one. For $p=0$ the bottom group is empty.
+
+With fixed $n$ and fixed distinct means, increasing every $T_i$ eventually resolves all comparisons with probability tending to one at fixed level. Fixed nonzero gaps are essential for this claim: differences of order $\sqrt{s_i^2+s_j^2}$ retain bounded signal. At ties honest bounds may persist even with very long panels. If variances are estimated from repetitions, replacing them by consistent residual estimates gives asymptotically valid one-sided tests under normal sampling for fixed $n$ and growing minimum $T_i$. A finite-sample alternative constructs simultaneous Bonferroni Student intervals for the individual means and counts strictly separated intervals. Plug-in normal tests with noisy standard errors do not inherit exact coverage. Correlated mean errors require valid difference variances (or simultaneous individual intervals); dependence among valid tests poses a different issue.
+
+\section{From statistical errors to economic actions}
+For each affirmative action count $D$ acts and $F$ false acts. Selecting a putative qualifier errs if it fails to qualify. Certifying exclusion errs if the excluded unit qualifies; use the number of exclusions as denominator. The latter false count equals $M$ only if all unselected units are explicitly classified outside. Define $Z=F/(D\vee1)$, $A=P(F>0)$, $d=EZ$, $m_F=EF/ED$ for $ED>0$ (set to zero otherwise), and $t_c=P(Z>c)$ for $0<c<1$. Under any one specified probability law,
+\begin{equation}
+ d\le A,\qquad t_c\le\min(A,d/c),\qquad
+ d\le c+(1-c)t_c,\qquad
+ m_F=d+\operatorname{Cov}(D,Z)/ED\quad(ED>0).             \label{errors}
+\end{equation}
+These follow from $0\le Z\le1\{F>0\}$, Markov's inequality, splitting at $c$, and $F=DZ$. For $c<1/n$, $t_c=A$. A bound on $t_c$ otherwise permits some errors with high probability. The ratio $m_F$ weights samples by list size. For example, on two equally likely outcomes with $D=1,n$, making all errors on the first list and none on the second gives $d=1/2$ and $m_F=1/(n+1)$; reversing the error fractions reverses the ordering. With a stable positive selection rate ($D/n\to\rho>0$ in probability for constant $\rho$), boundedness and the covariance identity give $m_F-d\to0$.
+
+The simultaneous rank rule bounds $A$, hence $d$ and $t_c$, by $\gamma$ for each fixed vector, and therefore under any mixture of such vectors satisfying the observation assumptions. Its coverage averages over measurement repetitions and is unconditional on the issued list. An oracle conditional prefix bounds $E(Z\mid Y)$ and $E(F\mid Y)\le\gamma D$, hence both $d$ and $m_F$ after averaging over data and random characteristics. Its conditional exceedance bound is $\min(1,\gamma/c)$; a union bound for any error is $\min(1,D\gamma)$. The unconditional priced constraint by itself controls only $m_F$ when feasible. For example, independent posterior error probabilities $.05$ on 20 selections yield probability $1-.95^{20}$ of at least one error despite a 5 percent expected fraction.
+
+\paragraph{Teacher dismissal.}
+Rank teachers by descending value added and dismiss only those with descending lower bound greater than $\lfloor\alpha n\rfloor$. A wrongful dismissal removes a true top teacher. At each fixed vector the authority faces probability at most $\gamma$ of even one wrongful dismissal; the probability of a wrongful share exceeding any $c>0$ is at most that same level. This protects any particular top teacher in repeated measurement, even when the teacher regards their value added as fixed. It gives no conditional probability of guilt for someone already dismissed. For a marginal top standard, using posterior probabilities of being \emph{outside} as action scores gives the authority the prefix guarantees above. A 5 percent conditional mean allowance gives at most a 25 percent probability of exceeding a 20 percent wrongful share by Markov, and no informative Markov bound at $c\le.05$. A marginal teacher of known high value added can face a different risk from the mixture average. Statements about a teacher's own beliefs require conditioning on that teacher's information; a personal value added alone does not reveal a realized rank if peers' values are unknown.
+
+\section{Mobility in 100 commuting zones}
+Each supplied row is one of the 100 largest US commuting zones by 2000 population. All 100 identifiers are distinct and all estimates and positive standard errors are present. The outcome pools race and gender and measures mean child household-income percentile for children of parents at percentile 25. Population defines inclusion; zones receive equal weight. There are no individual outcomes, causal contrasts, or supplied cross-zone covariances. We use the supplied sampling errors as known and independent with normal estimation noise. A common distribution of true means for these purposefully included zones is an additional modeling assumption.
+
+For the distribution analysis we fit a smooth univariate normal mixture with centers from $.1500$ to $.5250$ spaced by $.0025$ and fixed component standard deviation $h_0=.004$ on the fraction scale. This allows multiple modes and defines a continuous cutoff without tie conventions for estimated atoms. For center $g_j$ the likelihood term is
+\[K_{ij}=\phi_{\sqrt{h_0^2+s_i^2}}(X_i-g_j).\]
+Starting from equal weights, update $w_j$ to $n^{-1}\sum_i w_j K_{ij}/\sum_l w_lK_{il}$ until successive per-row log likelihoods differ by less than $10^{-9}$. Bisect the fitted CDF at $.90$. Conditional on component $j$, the posterior variance is $v_i=(h_0^{-2}+s_i^{-2})^{-1}$ and mean $v_i(g_j/h_0^2+X_i/s_i^2)$. Weight its upper-tail probability by the posterior component probabilities to obtain (\ref{score}). This is a numerical sieve convention, with fixed smoothing in this application; unrestricted consistency is not asserted for this fit.
+
+\begin{table}[ht]
+\centering\small
+\caption{Membership in decreasing order of estimated mobility. $L$ is the ascending lower rank bound.}
+\begin{tabular}{lrrrr}
+\toprule
+Zone & Fitted $b_i$ & $L_{.05}$ & $L_{.10}$ & $L_{.20}$\\
+\midrule
+San Francisco &1.0000&94&94&94\\
+Salt Lake City &1.0000&94&94&94\\
+Honolulu &1.0000&92&93&93\\
+Boston &1.0000&91&92&92\\
+Minneapolis &1.0000&90&91&91\\
+Toms River &.9998&89&89&90\\
+Des Moines &.9894&83&85&86\\
+San Jose &1.0000&90&90&90\\
+Scranton &.9052&82&83&83\\
+Newark &.9968&88&88&89\\
+Madison &.1726&78&79&79\\
+Pittsburgh &.0140&80&80&80\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Selected lists as inclusive row numbers in Table 1. Budgets use unrounded scores.}
+\begin{tabular}{rrrrrr}
+\toprule
+$\gamma$ & Mixture rows & Mean error & With next row$^{*}$ & Rank rows & Rejected pairs\\
+\midrule
+.05 &1--10&.01087&.08511&1--4&4290\\
+.10 &1--11&.08511&.16018&1--5&4316\\
+.20 &1--12&.16018&.22476&1--5&4340\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+$^{*}$Mean error after adding the next zone in posterior-score order.
+\end{table}
+
+The raw top ten end with Newark. The fitted cutoff is $44.374$ percentile points. Lower precision can change the score ordering: Newark has a lower estimate than Scranton and a higher qualification probability. Madison's substantial uncertainty gives it some upper-tail mass. The budget pools error across the list, so Pittsburgh enters at $.20$ despite a fitted qualification probability of only $.0140$. Doubling the component standard deviation to $.008$ raises the cutoff to $44.394$ points. Membership is identical; the three fitted mean errors become $.01507,.08485,.16000$. These are sensitivity calculations on the same 100 observations. Neither fit propagates mixing-law estimation uncertainty.
+
+For the rank analysis apply the ordered tests to all 9,900 directions and require $L_i>90$. Minneapolis has exactly the insufficient bound of 90 at $.05$ and qualifies at $.10$. Tables 1 and 2 show the entire union of full-sample selections. With the assumed sampling law, even a family using its own preferences to choose a single certified zone inherits the unconditional bound on making a false choice: that event requires at least one false certification. Conditioning on certification or on a particular observed list changes the inference. Under the distribution model a family choosing uniformly from a nonempty observed list has conditional error equal to its mean posterior error under the fitted law. A family choosing a particular zone instead has fitted error $1-b_i$ given the data, assuming no additional information about mobility. Neither the marginal-quantile calculation nor a rank certificate measures the causal effect of that family's move.
+
+\paragraph{Influence of individual zones.}
+For each of the 100 omissions we refit the primary weights on 99 zones, compute their common cutoff, then score all 100 original measurements and apply (\ref{prefix}). Cutoffs range from $44.206$ points (omit San Jose) to $44.405$ (omit New York). Every omission preserves the lists at $.05$ and $.10$. At $.20$ omitting any one of the first ten zones in Table 1 adds Santa Barbara, seventeenth by estimate. All other omissions preserve the list. Santa Barbara is already next by score in the full fit. In the ten changed fits the original twelve plus Santa Barbara have mean error $.1850$--$.1948$, down from $.2248$. The same thirteen pass the budget once the scores change.
+
+Madison illustrates why both the cutoff and shrinkage matter. With San Jose omitted but the original cutoff held fixed, Madison's score falls from $.1726$ to $.1501$. Moving the cutoff to the refitted value then raises the score to $.3591$. The lower standard more than offsets the change in posterior weights. These deletions measure sensitivity to individual observations. Sampling uncertainty about the law and calibration under misspecification remain open.
+
+\paragraph{Ten places among these competitors.}
+Hold the primary fit and the prefix budget fixed, and replace marginal qualification by realized top-ten membership. Given the fitted law and the measurements, zone means have independent continuous posterior distributions $F_i$ with densities $f_i$. Conditional on $\theta_i=x$, each competitor beats $i$ independently with probability $1-F_j(x)$. The probability that at most nine beat $i$, integrated over its own uncertainty, is
+\[
+ b_i^{\rm rank}=\int f_i(x)\sum_{d=0}^{9}[z^d]
+ \prod_{j\ne i}\{F_j(x)+(1-F_j(x))z\}\,dx .
+\]
+Here $[z^d]$ extracts a coefficient. Multiplying one linear factor at a time and retaining degrees zero through nine gives the integrand. We use trapezoidal integration on a common grid spanning every posterior component mean plus or minus ten component standard deviations. Halving the spacing from $.0002$ to $.0001$ changes each probability by less than $10^{-12}$. Exactly ten places are filled in every posterior realization, so the scores must sum to ten. The computed sum agrees within $10^{-12}$. The marginal scores sum to $10.0782$, the conditional expected count beyond the fitted standard.
+
+\begin{table}[ht]
+\centering\small
+\caption{Fitted error probabilities conditional on the measurements. Uniform choice gives the expected false fraction of the observed list.}
+\begin{tabular}{r l rr rr}
+\toprule
+& & \multicolumn{2}{c}{Marginal cutoff} & \multicolumn{2}{c}{Realized top ten}\\
+$\gamma$ & Least certain member & Uniform & Least certain & Uniform & Least certain\\
+\midrule
+.05 & Scranton   & .01087 & .09476 & .01032 & .06054\\
+.10 & Madison    & .08511 & .82743 & .09190 & .90764\\
+.20 & Pittsburgh & .16018 & .98600 & .16671 & .98965\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The realized-rank prefix selects exactly the mixture rows in Table 2 at each allowance. The next candidates in both score orders are respectively Madison, Pittsburgh and Santa Barbara. Their marginal qualification scores are $.17257,.01400,.00024$ and their realized-rank scores are $.09236,.01035,.00018$. Admitting each next candidate raises the respective rank-prefix mean errors to $.09190,.16671,.23079$. Rank membership indicators are dependent, but linearity of expectation suffices for the list means in Table 3. For the same realized-rank objective the shorter simultaneous lists in Table 2 protect the whole list, hence a uniform or deliberately least-certain choice, over repeated measurements at every fixed vector. The certificates supply no conditional error probability for either choice given the observed list.
+
+\paragraph{Reproduction and limits.}
+\raggedright
+Run \texttt{python3 -I analysis.py} with NumPy beside the supplied \texttt{inputs/} directory. The script reads \texttt{input-001.csv}; \texttt{input-002.txt} defines its fields. It writes \texttt{results.json} in descending estimate order, with full-precision inputs, scores, cutoffs, selected names, prefix diagnostics and rank endpoints. Tables 1--3 round these outputs. Omission fits are keyed by zone identifier because place names can repeat. The exact empirical implementations, repeated samples, covariance estimates and a validation sample of true mobilities are unavailable. The numerical lists characterize the stated procedures; actual false counts and equivalence to other implementations cannot be measured here.
+
+\end{document}
