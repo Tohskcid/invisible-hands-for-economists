@@ -37,13 +37,16 @@ def verify(case, *, include_pending=False):
         if blind:
             require(receipt['tool_calls']==0,'reviewer used tools')
 
-    def draft(path, earliest):
+    def draft(path, earliest, contrast=None):
         receipt = read(path/'receipt.json')
         session(receipt,earliest)
         require(receipt['release_receipt_sha256']==screening['receipt_sha256']
                 and receipt['author_input_sha256']==expected, 'changed release')
         if 'revision' not in receipt:
             name = receipt['condition']
+            if contrast:
+                require(name=='contrasts','wrong development guide')
+                name='audit'
             require(name in ('coverage','audit'), 'unknown author condition')
             filename = f'reconstruction_{name}.md'
             guide = HERE.parents[2]/'references'/filename
@@ -52,6 +55,11 @@ def verify(case, *, include_pending=False):
             if name=='audit':
                 fields = research_checks(read(case/'public-task.json'))
                 instructions += '\nPublic fields in display order (one-based):\n'+json.dumps(fields)
+            if contrast:
+                extra = guide.with_name('reconstruction_contrasts.md')
+                require(sha(extra)==contrast['guides']['contrasts'] and sha(guide)==contrast['guides']['audit'],
+                        'development guidelines changed')
+                instructions += '\n\n'+extra.read_text()
             require(hashlib.sha256(instructions.encode()).hexdigest()==receipt['guidance_sha256'],
                     'initial author instructions do not match')
         for name in ['analysis.py','manuscript.tex']:
@@ -123,23 +131,44 @@ def verify(case, *, include_pending=False):
         result['status'] = 'awaiting grades'
         return result
     result['status'] = 'scored'
-    earliest = max(ends)
-    for grade in ('quality','fidelity'):
-        locks = []
-        for path in arms:
-            verdict = read(path/(grade+'.json'))
-            session(verdict['judge'],earliest,True)
-            locks.append(verdict['locked_utc'])
-            require(verdict['locked_utc'] >= verdict['judge']['end_utc'], 'invalid score lock')
-            limits = screening['rubric_maxima'] if grade=='fidelity' else {str(i):2 for i in range(1,5)}
-            require(set(verdict['items'])==set(limits) and verdict['denominator']==sum(limits.values())
-                    and all(0<=row['score']<=limits[k] for k,row in verdict['items'].items())
-                    and sum(row['score'] for row in verdict['items'].values())==verdict['total'],
-                    'grade does not match frozen criteria')
-            score = result['grades'].setdefault(str(path.relative_to(case)),{})
-            score[grade]=[verdict['total'],verdict['denominator']]
-            score[grade+'_flags']=len(verdict['critical_errors'])
-        earliest = max(locks)
+    def grade_sequence(labeled, earliest, scores):
+        for grade in ('quality','fidelity'):
+            locks = []
+            for label,path in labeled:
+                verdict = read(path/(grade+'.json'))
+                session(verdict['judge'],earliest,True)
+                locks.append(verdict['locked_utc'])
+                require(verdict['locked_utc'] >= verdict['judge']['end_utc'], 'invalid score lock')
+                limits = screening['rubric_maxima'] if grade=='fidelity' else {str(i):2 for i in range(1,5)}
+                require(set(verdict['items'])==set(limits) and verdict['denominator']==sum(limits.values())
+                        and all(0<=row['score']<=limits[k] for k,row in verdict['items'].items())
+                        and sum(row['score'] for row in verdict['items'].values())==verdict['total'],
+                        'grade does not match frozen criteria')
+                score = scores.setdefault(label,{})
+                score[grade]=[verdict['total'],verdict['denominator']]
+                score[grade+'_flags']=len(verdict['critical_errors'])
+            earliest = max(locks)
+        return earliest
+
+    last_lock = grade_sequence([(str(p.relative_to(case)),p) for p in arms],max(ends),result['grades'])
+    trial = HERE/'contrasts'/case.name
+    if trial.exists():
+        extra = read(HERE/'contrast-design.json')
+        screening2 = read(HERE/'contrast-review.json')
+        require(extra['case']==case.name and extra['release_receipt_sha256']==screening['receipt_sha256']
+                and screening2['review']['decision']=='pass'
+                and screening2['example_sha256']==expected['public-task.json']
+                and all(screening2['guides'][f'reconstruction_{k}.md']==v for k,v in extra['guides'].items()),
+                'development release mismatch')
+        session(screening2['receipt'],extra['locked_utc'],True)
+        rec = draft(trial,max(last_lock,screening2['receipt']['end_utc']),extra)
+        require('revision' not in rec and rec['deadline_seconds'] in extra['deadlines'],'wrong development run')
+        result['development']={'status':'awaiting grades','grades':{}}
+        if (trial/'fidelity.json').exists():
+            grade_sequence([('contrasts',trial)],rec['end_utc'],result['development']['grades'])
+            result['development'].update(status='scored',vs_baseline=paired_change(base,trial))
+        else:
+            require(include_pending and not (trial/'quality.json').exists(),'missing development scores')
     result['ordinary_vs_baseline'] = paired_change(arms[0],arms[1])
     if len(arms)>2:
         result['comparison_vs_baseline'] = paired_change(arms[0],arms[2])

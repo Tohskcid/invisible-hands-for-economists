@@ -49,6 +49,10 @@
       }
     },
     "status": "scored",
+    "development": {
+      "status": "awaiting grades",
+      "grades": {}
+    },
     "ordinary_vs_baseline": {
       "initial": 31,
       "final": 32,

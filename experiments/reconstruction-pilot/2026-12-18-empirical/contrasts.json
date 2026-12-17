@@ -1,0 +1,30 @@
+{
+  "receipt_sha256": "efae8eb9df2663cb2415297e33074022a211b824d07d0eb6a7694fcfc66e342d",
+  "history": {
+    "pooled_history": {
+      "n": 2140,
+      "subjects": 107,
+      "estimate": 0.28957617716050665,
+      "clustered_se": 0.034591757777129466
+    },
+    "history": {
+      "n": 2140,
+      "subjects": 107,
+      "estimate": -0.09074336514527762,
+      "clustered_se": 0.025557055599569275
+    }
+  },
+  "decision_makers_by_study": [
+    107,
+    305,
+    102,
+    191,
+    148,
+    107,
+    108
+  ],
+  "rates_checked": 27,
+  "matching_data": 27,
+  "matching_data_and_reference": 26,
+  "max_abs_difference": 1.1102230246251565e-16
+}

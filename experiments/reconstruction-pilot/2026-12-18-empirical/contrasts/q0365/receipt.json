@@ -1,0 +1,156 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-17T17:57:48.428515+00:00",
+  "end_utc": "2026-12-17T18:07:57.931494+00:00",
+  "elapsed_seconds": 609.502979,
+  "deadline_seconds": 1200,
+  "usage": {
+    "input_tokens": 594950,
+    "cached_input_tokens": 548700,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 27749,
+    "reasoning_output_tokens": 1440
+  },
+  "tool_calls": 14,
+  "events_sha256": "5f9c2cb4161c56502eb979d910e09fdcf8e312960fa382746d9b071ad97cb4ad",
+  "session_sha256": "390b55188d0426e4eaf77fa52e51a59da2d0a0b4f0cd67c6d7db2da2e952eaf9",
+  "prompt_sha256": "dc8888c1890e21e97215d02eef65db9447da596781d66514ceb560111cc6b952",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "conditions entry 10",
+      "C12": "conditions entry 11",
+      "C13": "conditions entry 12",
+      "C14": "conditions entry 13",
+      "C15": "conditions entry 14",
+      "C16": "conditions entry 15",
+      "C17": "required_outputs entry 1",
+      "C18": "required_outputs entry 2"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 2--7 compare decisions, requests, beliefs and mechanisms; private intentions unobserved."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 2 independent-match calculation and discrepancy bound."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Sections 1 and 3, payment isolation, order, quiz and timing."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Tables 1--2 and Section 3, within-person contrasts, ties and binary response."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Table 1 and Section 2, opportunity-adjusted deduction comparison."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Section 2 open selection and cross-study differences."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Section 2 and Table 1, partner payoff orderings and matched menus."
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Sections 1--2 and 6, sealed allocation and bundled comparison."
+      },
+      "C09": {
+        "status": "partial",
+        "locator": "Sections 1--2, Table 1, role counts and predictions distinguished; recipient observations and realized payments absent."
+      },
+      "C10": {
+        "status": "partial",
+        "locator": "Table 3 and Section 4 disclosure and missing clicks; source does not label the elective response direction."
+      },
+      "C11": {
+        "status": "supported",
+        "locator": "Table 4 and Section 5; orientation and scale comparability limited."
+      },
+      "C12": {
+        "status": "supported",
+        "locator": "Common-state restriction and economic interpretation, equation (1)."
+      },
+      "C13": {
+        "status": "supported",
+        "locator": "Sharing before or after resolving uncertainty, segment and ratio arguments."
+      },
+      "C14": {
+        "status": "supported",
+        "locator": "Perceived influence on chances, equation (2) and thresholds."
+      },
+      "C15": {
+        "status": "supported",
+        "locator": "Which worlds are compared, coupling bounds and predictor inequality."
+      },
+      "C16": {
+        "status": "supported",
+        "locator": "Economic interpretation and limits, applications and discriminating comparisons."
+      },
+      "C17": {
+        "status": "supported",
+        "locator": "Entire article; empirical and theoretical limits stated throughout."
+      },
+      "C18": {
+        "status": "supported",
+        "locator": "Reproduction and scope, analysis.py and results.json."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "design_audit": {
+    "checks": [
+      "units",
+      "composition",
+      "specification"
+    ],
+    "reported": {
+      "units": {
+        "status": "supported",
+        "locator": "Sections 1, 3 and 4, within-person and between-person estimates; conditional inference for shared maps."
+      },
+      "composition": {
+        "status": "supported",
+        "locator": "Tables 1 and 3, pair weighting, exposure intersections, click and batch weighting."
+      },
+      "specification": {
+        "status": "supported",
+        "locator": "Sections 3--5, common lag sample, logit, click coverage, comprehension and coding reversals."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "contrasts",
+  "release_receipt_sha256": "29278ab3ec77f38ff59bc72f7d39a3ae95daab369acf1d14e4edbba4ad2baaa5",
+  "author_input_sha256": {
+    "public-task.json": "9ac52c3aee80bb83560cec2a3232c7290624c15608c8ad02b1cc31f8cb4d4a88",
+    "inputs/input-001.csv": "6511eebe28cf1ac92ae9731d59361faaf7b61e6928c54e26a5933057b2c8f256",
+    "inputs/input-002.csv": "608ca01a5cf890dd8975a5fdae4c618cc6805dd1fd88a23f04ee20798b5286ee",
+    "inputs/input-003.txt": "4dbbe480fa692d63055507eb24daf6971711d2fa13650a43c6dd214ef98d8a47"
+  },
+  "guidance_sha256": "35331619f987fe79e2d59f94a6c89a7cf6a54da6ebfda163598b9521559e3803",
+  "output_sha256": {
+    "analysis.py": "6083629833cbd7e772471c04846db1ee00c3df5c140bc0dfa232912166906d53",
+    "manuscript.tex": "c1769705638442e5bef4295867c0b5bfede5c4650ddc4746aa8e32333df9736c",
+    "results.json": "aea6cc226cc07245d2c07c1894090797b2e6c5b211efcd208f924ebad39bc261"
+  }
+}
