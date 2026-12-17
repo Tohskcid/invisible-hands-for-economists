@@ -1,0 +1,115 @@
+"""Check released evidence and regenerate score changes offline. Never query a model."""
+from pathlib import Path
+import json
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2]/'scripts'))
+from run_reconstruction_batch import paired_change
+from curate_benchmarks import read_record as read, require, sha
+
+
+def verify(case):
+    screening = read(case/'screening.json')
+    require(screening['decision']=='pass' and screening['review_ended'] <= screening['frozen_at'],
+            'invalid source review')
+    design = read(HERE/('design.json' if case.name=='q0365' else 'second-draft-design.json'))
+    guides = read(HERE/'guide-review.json')
+    require(guides['review']['decision']=='pass', 'comparison guide not reviewed')
+    session_ids = set(screening['review_sessions'])
+    start = max(design['locked_utc'],screening['frozen_at'],guides['receipt']['end_utc'])
+    expected = read(case/'baseline/receipt.json')['author_input_sha256']
+    require(sha(case/'public-task.json') == expected['public-task.json'], 'public task mismatch')
+
+    def session(receipt, earliest, blind=False):
+        require(receipt['start_utc'] >= earliest and receipt['end_utc'] >= receipt['start_utc'],
+                'incorrect session order')
+        require(receipt['model']==design['model'] and receipt['reasoning']==design['reasoning'],
+                'unexpected model')
+        require(receipt['session_sha256'] not in session_ids, 'reused session')
+        session_ids.add(receipt['session_sha256'])
+        if blind:
+            require(receipt['tool_calls']==0,'reviewer used tools')
+
+    def draft(path, earliest):
+        receipt = read(path/'receipt.json')
+        session(receipt,earliest)
+        require(receipt['release_receipt_sha256']==screening['receipt_sha256']
+                and receipt['author_input_sha256']==expected, 'changed release')
+        for name in ['analysis.py','manuscript.tex']:
+            require(sha(path/name)==receipt['output_sha256'][name], 'changed submission')
+        check = read(path/'verification.json')
+        require(check['clean_data_replay'] is True and check['replay_errors']==[] and check['tex_exit']==0
+                and sha(path/'manuscript.pdf')==check['pdf_sha256'], 'unsuccessful verification')
+        if 'regenerated_results_sha256' in check:
+            same = check['regenerated_results_sha256']==receipt['output_sha256']['results.json']
+            require(check.get('replay_match', 'byte-identical')==('byte-identical' if same else 'json-content')
+                    and len(check['regenerated_results_sha256']) == 64, 'undocumented result change')
+        return receipt
+
+    base = case/'baseline'
+    first = draft(base,start)
+    require(first['condition']=='audit','wrong primary condition')
+    ends = [first['end_utc']]
+    arms = [base,case/'round2']
+    branches = [case]
+    if case.name != 'q0365':
+        independent = draft(case/'independent',start)
+        require(independent['condition']=='coverage','wrong additional author condition')
+        branches.append(case/'comparison')
+        arms.append(case/'comparison/round2')
+    for branch in branches:
+        parent, prior = base,first
+        for number in (1,2):
+            path = branch/f'round{number}'
+            ref = read(path/'referee.json')
+            earliest = prior['end_utc']
+            if number==1 and branch!=case:
+                require(ref['second_parent']==sha(case/'independent/receipt.json')
+                        and ref['comparison_guide']==guides['guides']['reconstruction_second_draft.md'],
+                        'incorrect second draft')
+                earliest = max(earliest,independent['end_utc'])
+            else:
+                require('second_parent' not in ref,'second draft leaked into another session')
+            session(ref['receipt'],earliest,True)
+            submission = draft(path,ref['receipt']['end_utc'])
+            chain = submission['revision']
+            require(chain['parent_sha256']==ref['parent']==sha(parent/'receipt.json') and chain['round']==number
+                    and chain['report_sha256']==sha(path/'referee.json')
+                    and chain['protocol_sha256']==guides['guides']['reconstruction_revision.md']
+                    and sha(path/'manuscript.tex')!=sha(parent/'manuscript.tex'), 'revision mismatch')
+            require(read(path/'request.json')==dict(chain,prompt_sha256=submission['prompt_sha256'],
+                                                     model=design['model']), 'wrong revision request')
+            ends.append(submission['end_utc'])
+            parent,prior = path,submission
+    result = {'completed_submissions':len(ends)+len(branches)-1,'grades':{}}
+    if not any((p/'fidelity.json').exists() for p in arms):
+        return result
+    earliest = max(ends)
+    for grade in ('quality','fidelity'):
+        locks = []
+        for path in arms:
+            verdict = read(path/(grade+'.json'))
+            session(verdict['judge'],earliest,True)
+            locks.append(verdict['locked_utc'])
+            require(verdict['locked_utc'] >= verdict['judge']['end_utc'], 'invalid score lock')
+            limits = screening['rubric_maxima'] if grade=='fidelity' else {str(i):2 for i in range(1,5)}
+            require(set(verdict['items'])==set(limits) and verdict['denominator']==sum(limits.values())
+                    and all(0<=row['score']<=limits[k] for k,row in verdict['items'].items())
+                    and sum(row['score'] for row in verdict['items'].values())==verdict['total'],
+                    'grade does not match frozen criteria')
+            score = result['grades'].setdefault(str(path.relative_to(case)),{})
+            score[grade]=[verdict['total'],verdict['denominator']]
+            score[grade+'_flags']=len(verdict['critical_errors'])
+        earliest = max(locks)
+    result['ordinary_vs_baseline'] = paired_change(arms[0],arms[1])
+    if len(arms)>2:
+        result['comparison_vs_baseline'] = paired_change(arms[0],arms[2])
+        result['comparison_vs_ordinary'] = paired_change(arms[1],arms[2])
+    return result
+
+
+if __name__=='__main__':
+    cases = sorted(p.parent for p in HERE.glob('q*/screening.json'))
+    require(cases,'missing study')
+    print(json.dumps({p.name:verify(p) for p in cases}, indent=2))

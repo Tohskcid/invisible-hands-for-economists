@@ -7,5 +7,47 @@
     "max_abs_proportion_difference": 1.1102230246251565e-16,
     "matches_independent_and_publication": 26,
     "differences_from_data": {}
+  },
+  "round1": {
+    "independent_extensions": {
+      "matched_sharing_pp": {
+        "19-15": 6.081081081081082,
+        "19-11": 12.162162162162163,
+        "15-11": 6.081081081081082
+      },
+      "disclosed_minus_hidden_gap_pp": {
+        "20": 27.722277722277727,
+        "15": 13.059400950436928,
+        "11": 12.447087280790159
+      }
+    },
+    "author_sha256": "339467ba814c6b5f2564f53a2aed5153503b6529399f960440b5e356d269b0df",
+    "samples_matching": 7,
+    "reported_rates": 27,
+    "matching_independent_counts": 27,
+    "max_abs_proportion_difference": 1.1102230246251565e-16,
+    "matches_independent_and_publication": 26,
+    "differences_from_data": {}
+  },
+  "round2": {
+    "independent_extensions": {
+      "matched_sharing_pp": {
+        "19-15": 6.081081081081082,
+        "19-11": 12.162162162162163,
+        "15-11": 6.081081081081082
+      },
+      "disclosed_minus_hidden_gap_pp": {
+        "20": 27.722277722277727,
+        "15": 13.059400950436928,
+        "11": 12.447087280790159
+      }
+    },
+    "author_sha256": "20994b3cfc56f10e0275621b6b89320ee43c12a9e01e9a6d2849aab085f65b42",
+    "samples_matching": 7,
+    "reported_rates": 27,
+    "matching_independent_counts": 27,
+    "max_abs_proportion_difference": 1.1102230246251565e-16,
+    "matches_independent_and_publication": 26,
+    "differences_from_data": {}
   }
 }

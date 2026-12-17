@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nCan the sharing choices be explained by evaluating each person’s prospect at its monetary mean? “Sharing a stake” notes that the midpoint rounds have the same expected cost, but “Fairness before or after risk” leaves a stronger implication untested. Identify every set of rounds in which keeping gives the same pair of expected payoffs and splitting also gives the same pair. Include matches between an interior gamble and a certain stake from another payoff pair. Derive what a stable evaluation of mean payoffs predicts across those rounds, then compare the same chooser’s decisions. Report counts switching in each direction and paired uncertainty. For the same matches, work out whether evaluating realized allocations permits a different ranking. A systematic directional difference would challenge the monetary-mean account. Agreement could fit either account. State how indifference, presentation effects, or nonlinear valuation of money would limit that inference.\n\nPATH B\n\nDoes seeing the recipient’s mapping change how the chooser responds to a conflict? “Seeing the partner’s outcome” divides shown rounds by whether the premium pays the recipient high or low, yet uses a pooled withheld rate for both comparisons. The underlying mapping exists even when concealed. Use the assignment table to classify withheld rounds by the same rule. For each stake pair, estimate the aligned-minus-conflicting contrast under each disclosure regime and the difference between those contrasts. Report the underlying counts and uncertainty for the difference itself. A contrast specific to shown rounds would support a response to the disclosed mapping. A similar contrast under concealment would call for examining premium-box location, parity preferences, and batch composition. Tabulate which comparisons each batch supports before pooling. Sparse or absent overlap could leave a disclosure effect unresolved.\n\nCHECKS\n\nFor Path A, verify equality of both people’s expected payoffs under each act before comparing choices. Preserve participant pairing when several matches share a round. For Path B, verify that every participant-round survives the assignment join exactly once and that the high-box list agrees with the assigned parity. Show sensitivity to omitting each batch and distinguish uncertainty across choosers from uncertainty across shared layouts. Keep elective rounds separate because the decision to seek information can select different choosers and occasions.",
+  "receipt": {
+    "start_utc": "2026-12-17T17:05:56.240941+00:00",
+    "end_utc": "2026-12-17T17:06:14.128254+00:00",
+    "elapsed_seconds": 17.89,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 74457,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 440,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "ec1a55ee7afc0162f42f31be3aa2164193ee6cbf47622e3d37f1a33c95386938",
+    "prompt_sha256": "b04c8f47f91f0289d66e22d32080615f8d7aec3838189d0a9b3a885d19c74be0",
+    "events_sha256": "b33f579815512dd52bbd4a67280d6c5f9778c6ad84f444cbfd1c638da950166b"
+  },
+  "parent": "6f61f0451368855c03f82d091629851a47c8be208a6e213fa89abd7622c20af2"
+}

@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nIn “Equal-mean sharing decisions,” the widest and narrowest midpoint lotteries give both parties the same expected money under each act. The paired difference is supported by the switch counts, \\((30-12)/148=12.2\\) percentage points. This challenges a ranking based on mean money with invariant choice probabilities. The realized-allocation construction makes a stronger prediction. Ask whether a single value of \\(c\\) per chooser can accommodate that person’s three midpoint choices, allowing either choice at indifference. Report the frequencies of the eight possible choice patterns. The 12 people who split only at the narrower of the two extreme spreads are particularly informative. Distinguish a failure of this construction from a failure of realized-allocation preferences generally. Presentation order offers a competing explanation that can be checked using the order of the three decisions within chooser.\n\nPATH B\n\nIn “Seeing the partner’s outcome,” the widest-pair disclosure interaction follows from the four cell rates, but all 60 hidden-conflict decisions share one layout. The middle pair illustrates why composition matters even for the sign. Its pooled hidden alignment gap is positive, although the reported gap is negative within every batch. Show those within-batch gaps alongside the pooled estimate.\n\nThe submitted box also permits a more direct test of responsiveness to the partner’s payoff. For each compulsory round, classify whether the *clicked* box pays the partner high. Compare shown and hidden rounds separately by premium alignment and stake pair, retaining within-chooser covariance and reporting the contributing layouts. In visible conflict, passing up the premium still leaves both high-paying and low-paying alternatives for the partner. Their selection can distinguish directing money toward the partner from simply avoiding the marked box. Private intentions remain unobserved.\n\nCHECKS\n\nThe abstract’s claim that moving risk to a partner “attenuates” the contrast gives a causal interpretation to a cross-study comparison that the partner-risk paragraph correctly limits. Report the between-study difference in each endpoint gap with uncertainty, using the three common payoff pairs and averaging within person first. Describe the result as a difference between protocols.\n\nThe uncertainty description following the disclosure table specifies \\(108/107\\). In `disclosure()`, the correction uses the number of people in the sample for each contrast. Clarify that \\(108/107\\) applies to the pooled estimates and give the rule for batch-specific estimates. The CSV contents were unavailable in the supplied text, so the numerical checks above use the displayed counts and summaries.",
+  "receipt": {
+    "start_utc": "2026-12-17T17:08:57.914536+00:00",
+    "end_utc": "2026-12-17T17:09:33.194981+00:00",
+    "elapsed_seconds": 35.28,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 83176,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1150,
+      "reasoning_output_tokens": 643
+    },
+    "session_sha256": "0c875be76cee8e3e40acaf271cdcd2d1b78c4d95d6047dd02281a99afac5793d",
+    "prompt_sha256": "e7853ce982467b578a9f751c56dfb7501faf49ef7e615f65dbe8bd9508de5d12",
+    "events_sha256": "892b05dda88be83e755204d7b1e928f0517c74d99db0436fa5957fc7cac643d3"
+  },
+  "parent": "339467ba814c6b5f2564f53a2aed5153503b6529399f960440b5e356d269b0df"
+}
