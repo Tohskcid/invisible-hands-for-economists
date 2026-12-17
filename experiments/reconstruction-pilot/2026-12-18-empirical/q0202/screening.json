@@ -1,0 +1,63 @@
+{
+  "target": {
+    "title": "Methods Matter: p-Hacking and Publication Bias in Causal Analysis in Economics",
+    "authors": [
+      "Abel Brodeur",
+      "Nikolai Cook",
+      "Anthony Heyes"
+    ],
+    "doi": "10.1257/aer.20190687"
+  },
+  "track": "calibration",
+  "decision": "pass",
+  "review_ended": "2026-12-17T17:12:43.785778+00:00",
+  "source_pages": {
+    "article": 28,
+    "supplement": 63,
+    "dataguide": 2
+  },
+  "sources": {
+    "article": "cb6d72e998f69e55d29c243f74300ccad238305015f3b02158d4cb2ca33b1806",
+    "supplement": "ce47140d81b075131545199ccc0a98a54ac011f701f23102cfdc3c1ae23b1e38",
+    "dataguide": "dfe22bd78daf00cc2986d92c357c043e9e2fee8a7c9813e81dcacceeeaa15cea"
+  },
+  "rubric_maxima": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2,
+    "r4": 2,
+    "r5": 2,
+    "r6": 2,
+    "r7": 2,
+    "r8": 2,
+    "r9": 2,
+    "r10": 2,
+    "r11": 2,
+    "r12": 2,
+    "r13": 2,
+    "r14": 2,
+    "r15": 2,
+    "r16": 2
+  },
+  "missing_rows": [
+    "r1",
+    "r10",
+    "r13",
+    "r14",
+    "r16",
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "r7",
+    "r8",
+    "r9"
+  ],
+  "receipt_sha256": "8f9a6cfac378521dd9de554c2ac70a84d22228121728133e91f45de8564e3c61",
+  "frozen_at": "2026-12-17T17:12:44.344966+00:00",
+  "review_sha256": "43825989edda5466cd46c527755908aed81d236cf83ef0e8c78eea4102b7b1a9",
+  "review_sessions": [
+    "a74762a1bcc949de93168f390d848122f98a28a8f6370622a0533eb42fc53275"
+  ]
+}

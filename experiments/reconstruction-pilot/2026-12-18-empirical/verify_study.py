@@ -1,4 +1,5 @@
 """Check released evidence and regenerate score changes offline. Never query a model."""
+import argparse
 from pathlib import Path
 import json
 import sys
@@ -9,7 +10,7 @@ from run_reconstruction_batch import paired_change
 from curate_benchmarks import read_record as read, require, sha
 
 
-def verify(case):
+def verify(case, *, include_pending=False):
     screening = read(case/'screening.json')
     require(screening['decision']=='pass' and screening['review_ended'] <= screening['frozen_at'],
             'invalid source review')
@@ -53,7 +54,22 @@ def verify(case):
     ends = [first['end_utc']]
     arms = [base,case/'round2']
     branches = [case]
+    stages = ['baseline','round1','round2']
     if case.name != 'q0365':
+        stages.insert(1,'independent')
+        stages.extend(['comparison/round1','comparison/round2'])
+    released = {str(p.parent.relative_to(case)) for p in case.rglob('receipt.json')}
+    require(released==set(stages[:len(released)]),'release out of order or unexpected submission')
+    if len(released)<len(stages):
+        require(include_pending and not any(case.rglob('fidelity.json')) and not any(case.rglob('quality.json')),
+                'incomplete release, or grades before all submissions')
+    def pending():
+        return {'completed_submissions':len(released),'not_released':stages[len(released):],
+                'status':'awaiting submissions','grades':{}}
+
+    if case.name != 'q0365':
+        if 'independent' not in released:
+            return pending()
         independent = draft(case/'independent',start)
         require(independent['condition']=='coverage','wrong additional author condition')
         branches.append(case/'comparison')
@@ -62,6 +78,8 @@ def verify(case):
         parent, prior = base,first
         for number in (1,2):
             path = branch/f'round{number}'
+            if str(path.relative_to(case)) not in released:
+                return pending()
             ref = read(path/'referee.json')
             earliest = prior['end_utc']
             if number==1 and branch!=case:
@@ -82,9 +100,12 @@ def verify(case):
                                                      model=design['model']), 'wrong revision request')
             ends.append(submission['end_utc'])
             parent,prior = path,submission
-    result = {'completed_submissions':len(ends)+len(branches)-1,'grades':{}}
+    result = {'completed_submissions':len(released),'grades':{}}
     if not any((p/'fidelity.json').exists() for p in arms):
+        require(include_pending and not any(case.rglob('quality.json')), 'release all grades as a set')
+        result['status'] = 'awaiting grades'
         return result
+    result['status'] = 'scored'
     earliest = max(ends)
     for grade in ('quality','fidelity'):
         locks = []
@@ -110,6 +131,9 @@ def verify(case):
 
 
 if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--include-pending',action='store_true',help='Check a partial release without computing incomplete scores')
+    args = parser.parse_args()
     cases = sorted(p.parent for p in HERE.glob('q*/screening.json'))
     require(cases,'missing study')
-    print(json.dumps({p.name:verify(p) for p in cases}, indent=2))
+    print(json.dumps({p.name:verify(p,include_pending=args.include_pending) for p in cases}, indent=2))

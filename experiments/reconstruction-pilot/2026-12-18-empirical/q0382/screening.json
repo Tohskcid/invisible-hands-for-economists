@@ -1,0 +1,51 @@
+{
+  "target": {
+    "doi": "10.3982/ecta21442",
+    "title": "Double Robust Bayesian Inference on Average Treatment Effects",
+    "authors": [
+      "Christoph Breunig",
+      "Ruixuan Liu",
+      "Zhengfei Yu"
+    ]
+  },
+  "track": "calibration",
+  "decision": "pass",
+  "review_ended": "2026-12-17T16:52:09.050246+00:00",
+  "source_pages": {
+    "article": 31,
+    "supplement": 25
+  },
+  "sources": {
+    "article": "c2f6f77bbbf953b2562e0d775b09cf112b7831bf36ee46c193889611e5738f27",
+    "supplement": "c187ce9a8e49acabd684655aaaf301509cbc2cba852cee3fad71fbd7261d53ef"
+  },
+  "rubric_maxima": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2,
+    "r4": 2,
+    "r5": 2,
+    "r6": 2,
+    "r7": 2,
+    "r8": 2,
+    "r9": 2,
+    "r10": 2,
+    "r11": 2,
+    "r12": 2,
+    "r13": 2,
+    "r14": 2
+  },
+  "missing_rows": [
+    "r13",
+    "r14",
+    "r5",
+    "r6",
+    "r8"
+  ],
+  "receipt_sha256": "5d7c6945b12b93728f1b0d17de2d991fd23218bda17dde01fe65c1508712069a",
+  "frozen_at": "2026-12-17T16:52:11.160724+00:00",
+  "review_sha256": "0e93d21d91cad019ab8bc8999204917c4182989d8e10d2b30417f4228011f900",
+  "review_sessions": [
+    "4ab769dd65684060723ea5c0f66a8a18e329efaaca3b9392cf2640e80b9cefda"
+  ]
+}

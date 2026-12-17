@@ -1,0 +1,111 @@
+{
+  "input_sha256": "b57c711c39734568d55ec898537c36b603c4dd8d92de3e07bcd4f39db8e35d09",
+  "tests": 21740,
+  "articles": 684,
+  "methods": [
+    "DID",
+    "IV",
+    "RCT",
+    "RDD"
+  ],
+  "tests_by_method": [
+    5853,
+    5170,
+    7569,
+    3148
+  ],
+  "articles_by_method": [
+    241,
+    281,
+    145,
+    85
+  ],
+  "verified_windows": [
+    0.5,
+    0.4,
+    0.3,
+    0.2,
+    0.1,
+    0.075,
+    0.05
+  ],
+  "printed_cells_matched": {
+    "n": 28,
+    "share": 28,
+    "p": 28
+  },
+  "baseline_cutoff": 1.9599639845400534,
+  "printed_cutoff": 1.96,
+  "common_windows": {
+    "0.1": {
+      "DID": {
+        "baseline_n": 351,
+        "published_n": 352,
+        "baseline_share": 0.6410256410256411,
+        "published_share": 0.6306818181818182,
+        "difference_pp": 1.0343822843822847,
+        "exact_left_boundary_ties": 0
+      },
+      "IV": {
+        "baseline_n": 315,
+        "published_n": 315,
+        "baseline_share": 0.5777777777777777,
+        "published_share": 0.5746031746031746,
+        "difference_pp": 0.31746031746031633,
+        "exact_left_boundary_ties": 0
+      },
+      "RCT": {
+        "baseline_n": 394,
+        "published_n": 393,
+        "baseline_share": 0.5482233502538071,
+        "published_share": 0.5470737913486005,
+        "difference_pp": 0.11495589052066268,
+        "exact_left_boundary_ties": 0
+      },
+      "RDD": {
+        "baseline_n": 143,
+        "published_n": 142,
+        "baseline_share": 0.5384615384615384,
+        "published_share": 0.5422535211267606,
+        "difference_pp": -0.3791982665222182,
+        "exact_left_boundary_ties": 0
+      }
+    },
+    "0.5": {
+      "DID": {
+        "baseline_n": 1367,
+        "published_n": 1365,
+        "baseline_share": 0.5318215069495245,
+        "published_share": 0.5296703296703297,
+        "difference_pp": 0.21511772791947825,
+        "exact_left_boundary_ties": 0
+      },
+      "IV": {
+        "baseline_n": 1412,
+        "published_n": 1412,
+        "baseline_share": 0.5396600566572238,
+        "published_share": 0.5389518413597734,
+        "difference_pp": 0.07082152974504652,
+        "exact_left_boundary_ties": 0
+      },
+      "RCT": {
+        "baseline_n": 1719,
+        "published_n": 1719,
+        "baseline_share": 0.4677137870855148,
+        "published_share": 0.46713205351948806,
+        "difference_pp": 0.05817335660267542,
+        "exact_left_boundary_ties": 0
+      },
+      "RDD": {
+        "baseline_n": 707,
+        "published_n": 706,
+        "baseline_share": 0.471004243281471,
+        "published_share": 0.471671388101983,
+        "difference_pp": -0.06671448205120001,
+        "exact_left_boundary_ties": 0
+      }
+    }
+  },
+  "baseline_extra_window": 0.25,
+  "submitted_results_sha256": "c75666351bb1847251181b29bfe201eb8a853085ac1570d55d0df608781d2ab8"
+}

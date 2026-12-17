@@ -1,0 +1,43 @@
+{
+  "q0173": {
+    "completed_submissions": 1,
+    "not_released": [
+      "independent",
+      "round1",
+      "round2",
+      "comparison/round1",
+      "comparison/round2"
+    ],
+    "status": "awaiting submissions",
+    "grades": {}
+  },
+  "q0202": {
+    "completed_submissions": 1,
+    "not_released": [
+      "independent",
+      "round1",
+      "round2",
+      "comparison/round1",
+      "comparison/round2"
+    ],
+    "status": "awaiting submissions",
+    "grades": {}
+  },
+  "q0365": {
+    "completed_submissions": 3,
+    "grades": {},
+    "status": "awaiting grades"
+  },
+  "q0382": {
+    "completed_submissions": 1,
+    "not_released": [
+      "independent",
+      "round1",
+      "round2",
+      "comparison/round1",
+      "comparison/round2"
+    ],
+    "status": "awaiting submissions",
+    "grades": {}
+  }
+}

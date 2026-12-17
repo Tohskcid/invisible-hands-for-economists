@@ -1,0 +1,132 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-17T16:57:12.105178+00:00",
+  "end_utc": "2026-12-17T17:08:56.391011+00:00",
+  "elapsed_seconds": 704.285833,
+  "deadline_seconds": 1500,
+  "usage": {
+    "input_tokens": 1053974,
+    "cached_input_tokens": 1005444,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 30553,
+    "reasoning_output_tokens": 5605
+  },
+  "tool_calls": 20,
+  "events_sha256": "e38416e61d0817eeff6d9f52295d7a5346e9c449c034ae89f79d00fb8fb1527d",
+  "session_sha256": "fe65eecc3d1a1f9c49b4aad75b40c97a468adf5cc057e64a85f0f9ffd1113f9e",
+  "prompt_sha256": "f8d3ff6135f3c0cc8da452fc112e72333a9c43dc4005168df1f6515ec8f6213a",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "conditions entry 10",
+      "C12": "conditions entry 11",
+      "C13": "conditions entry 12",
+      "C14": "conditions entry 13",
+      "C15": "conditions entry 14",
+      "C16": "conditions entry 15",
+      "C17": "required_outputs entry 1",
+      "C18": "required_outputs entry 2"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 1--7, Tables 1--2; population, calibration, benchmark and paired-truth performance."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 1 identification; joint potential-response law is unidentified."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Equations (1)--(2) and the unit-derivative path; fixed-design contrast addressed."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Section 2, equation (3), and Section 5 numerical procedures."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Section 2, equation (4) and localization proof; moments and stability are additional hypotheses."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Section 3 fixed-rescaling argument and smoothness inequalities; sufficient regimes only."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Sections 3 and 5; empirical length optimization has no established rate here."
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Sections 3 and 5; common Gaussian and population draws."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Section 4 family table and parameter-domain conditions."
+      },
+      "C10": {
+        "status": "supported",
+        "locator": "Section 4 categorical score and shared shift."
+      },
+      "C11": {
+        "status": "supported",
+        "locator": "Section 4 linear, fixed-law and derivative targets, including boundary terms."
+      },
+      "C12": {
+        "status": "supported",
+        "locator": "Section 5 group counts, randomized interval and target populations."
+      },
+      "C13": {
+        "status": "supported",
+        "locator": "Section 5, Table 1 and composition summary; intervals condition on the fitted rule."
+      },
+      "C14": {
+        "status": "supported",
+        "locator": "Section 6 and Table 2; all 1000 replications, resampling approximation and MC errors."
+      },
+      "C15": {
+        "status": "supported",
+        "locator": "Section 6 paired truth on each retained fitting sample."
+      },
+      "C16": {
+        "status": "supported",
+        "locator": "Section 6 and Table 2, five scales in each design; baseline specified in Section 5."
+      },
+      "C17": {
+        "status": "supported",
+        "locator": "Sections 1--7; identification, inference, applications and limitations."
+      },
+      "C18": {
+        "status": "supported",
+        "locator": "Section 7, analysis.py and results.json; finite importance-sampling precision."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "5d7c6945b12b93728f1b0d17de2d991fd23218bda17dde01fe65c1508712069a",
+  "author_input_sha256": {
+    "public-task.json": "af0426c2d149124d17920daa0d39ff61b09c6da9c9f07ad9ae199d16db437722",
+    "inputs/input-001.csv": "cbf96630abfba562c5b85c8db9de23a5b00823d9d08ed74a1e3c7c9176ac8285",
+    "inputs/input-002.csv": "ffe8a52e6ce7c9624dd88b825a40817b31eda0ce42ce7f3243c84f0c752714d4",
+    "inputs/input-003.txt": "0d47a5eb1fdbbb4e41aa5ada810b3129fe4f39ce04e304bd6d69801c52b0af2c"
+  },
+  "guidance_sha256": "04677550f9ad4d62cc4a2181e0e985e6defd95e752895734e3c0890d6558c0e1",
+  "output_sha256": {
+    "analysis.py": "b4547832a8a2cd559cf7e00c41f8187080dce14541c2d400a4865e8d3a4f7bc8",
+    "manuscript.tex": "f5995c30001363a42480d05aa0e71651adfbb52fe57abd9fec2febc36c2052c2",
+    "results.json": "cb0bb861b7d2e649bcfe483912ee882dc1445928e9cd248c00faedba345f4d53"
+  }
+}

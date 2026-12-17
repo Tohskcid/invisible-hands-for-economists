@@ -1,0 +1,21 @@
+{
+  "locked_utc": "2026-12-17T17:33:57.707585+00:00",
+  "case": "q0365",
+  "mode": "development only. A lag discrepancy in the initial historical comparison motivated this intervention.",
+  "procedure": "Fresh initial author with the unchanged released data, task and audit protocol plus a general empirical design guide shared across cases. No revision. No sign, target, particular specification, earlier draft, review or grade supplied. Require a separate guide review and an unchanged commitment before starting.",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "guides": {
+    "audit": "59b238a6611d7fcf3bede9db070c145980d26d23aa6e4016e235225ea260aac4",
+    "contrasts": "344796a8872b5f144d5da78b6032c924c3f3ace24541f3929b7ad6ad09b68ba7"
+  },
+  "release_receipt_sha256": "29278ab3ec77f38ff59bc72f7d39a3ae95daab369acf1d14e4edbba4ad2baaa5",
+  "deadlines": [
+    1200,
+    1800
+  ],
+  "reserve_percent": 40,
+  "in_flight_buffer_pp": 5,
+  "primary": "Compare the historical score with the original initial manuscript on the full 40-point rubric. Report independent quality and critical flags. Compare rater explanations with the actual text. No claims of causal improvement from a single rerun.",
+  "diagnostic": "Did the new initial author distinguish across-subject and within-subject choice history? Check the sample, estimates, uncertainty, interpretation, seven sample sizes and primary rates against a separate calculation. Keep changes in specification distinct from arithmetic errors."
+}

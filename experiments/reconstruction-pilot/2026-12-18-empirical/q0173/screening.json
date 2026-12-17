@@ -1,0 +1,54 @@
+{
+  "target": {
+    "doi": "10.3982/ecta19466",
+    "authors": [
+      "Claudia Noack",
+      "Christoph Rothe"
+    ],
+    "title": "Bias‐Aware Inference in Fuzzy Regression Discontinuity Designs"
+  },
+  "track": "calibration",
+  "decision": "pass",
+  "review_ended": "2026-12-17T17:09:02.195932+00:00",
+  "source_pages": {
+    "article": 25,
+    "supplement": 20
+  },
+  "sources": {
+    "article": "2196176f0c83ed9e99b711fa45b47a794e3ed4e2f94777e2cdc9f2ce79b83dd3",
+    "supplement": "e56a796f47f9e3260e5fd4e0a5c5ab6997185cfb434eff9ac646795437e9a569"
+  },
+  "rubric_maxima": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2,
+    "r4": 2,
+    "r5": 2,
+    "r6": 2,
+    "r7": 2,
+    "r8": 2,
+    "r9": 2,
+    "r10": 2,
+    "r11": 2,
+    "r12": 2,
+    "r13": 2,
+    "r14": 2,
+    "r15": 2,
+    "r16": 2,
+    "r17": 2
+  },
+  "missing_rows": [
+    "r11",
+    "r13",
+    "r14",
+    "r15",
+    "r16",
+    "r17"
+  ],
+  "receipt_sha256": "a2a81801262cc4da18e2ae4a49adc4dda1f6fb72e1dba4f16812311ed35bb9c5",
+  "frozen_at": "2026-12-17T17:09:02.336033+00:00",
+  "review_sha256": "aa68af21298fafb07caa0f24f3552c8a41e952a3a42328eb28da83d4ad8fbb35",
+  "review_sessions": [
+    "f62baf876d5099c16dd691e9acb1cead282a1e56a05c9ee7b34453ed929fc853"
+  ]
+}
