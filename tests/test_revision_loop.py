@@ -80,3 +80,25 @@ class EditorialTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'inspect referee'):
                     loop.editorial_loop(*self.args)
             self.assertEqual(len(self.prompts),1)
+
+    def test_team_entrypoint_dispatches_blind_mode(self):
+        import run_research_team
+        with patch.object(sys, 'argv', ['run_research_team.py','reconstruct','in','out','--compare-drafts']), \
+                patch('run_reconstruction_batch.run', return_value={}) as launch, \
+                patch('run_research_team.run') as original:
+            self.assertEqual(run_research_team.main(),0)
+            original.assert_not_called()
+            self.assertEqual(launch.call_args.args[-4:],('audit',None,2,True))
+
+    def test_paired_change_reports_regressions_and_rejects_unmatched_rubrics(self):
+        from run_reconstruction_batch import paired_change
+        for folder, total in ((self.packet, 3),(self.source, 2)):
+            (folder/'fidelity.json').write_text(json.dumps({'total':total, 'denominator':4,
+                                                           'items':{'a':{'score':total}}}))
+        change = paired_change(self.packet,self.source)
+        self.assertEqual(change['change_pp'],-25)
+        self.assertEqual(change['item_changes'],{'a':[3,2]})
+        f = self.source/'fidelity.json'
+        f.write_text(json.dumps(dict(read_record(f),denominator=5)))
+        with self.assertRaises(ValueError):
+            paired_change(self.packet,self.source)

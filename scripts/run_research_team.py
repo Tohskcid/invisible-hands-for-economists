@@ -13,6 +13,7 @@ import json
 import shutil
 import subprocess
 import sys
+import sys
 import time
 import uuid
 import zipfile
@@ -428,7 +429,11 @@ def run(root: Path, contract_path: Path, agent_command: str, max_rounds: int) ->
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ['reconstruct']:
+        # Never launch literature search or send a full project tree into a blind paper task.
+        from run_reconstruction_batch import main as reconstruct
+        return reconstruct(sys.argv[2:])
+    parser = argparse.ArgumentParser(description=__doc__, epilog='For a frozen-paper study use reconstruct --help.')
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--contract", type=Path, required=True, help="Path relative to --root")
     parser.add_argument("--agent-command", default="codex", help="Codex-compatible CLI executable")

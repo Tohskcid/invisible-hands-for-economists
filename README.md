@@ -25,6 +25,12 @@ flowchart TD
   P --> G
 ```
 
+Run a paired study through the team entry point. A new private output directory keeps the starting draft and both revisions together.
+
+```bash
+python3 scripts/run_research_team.py reconstruct output/study/candidates.json output/study/revisions --compare-drafts
+```
+
 The editor sees the public problem and the current paper with its supporting work. Neither the reference nor historical grades go back to the author. See the [research paths and review instructions](references/reconstruction_revision.md) and [execution guide](references/benchmark_curation.md).
 
 ## Original research flow
