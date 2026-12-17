@@ -1,0 +1,120 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-17T14:08:46.943663+00:00",
+  "end_utc": "2026-12-17T14:22:40.261987+00:00",
+  "elapsed_seconds": 833.318324,
+  "deadline_seconds": 1200,
+  "usage": {
+    "input_tokens": 200510,
+    "cached_input_tokens": 174226,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 18675,
+    "reasoning_output_tokens": 235
+  },
+  "tool_calls": 6,
+  "events_sha256": "9df03de0637314ff48adc012c931dc3bcaaead45363e8df8c31764026c0fc98d",
+  "session_sha256": "b3b5649e70b21434d657bdd68461d76f6ef37eb2cea6718339023e245dc3af36",
+  "prompt_sha256": "a5c7984741730dc3fd4e74d0053a2ce54f5cfc885f3bfc0538326a32cbac8986",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "required_outputs entry 1",
+      "C12": "required_outputs entry 2",
+      "C13": "required_outputs entry 3",
+      "C14": "required_outputs entry 4",
+      "C15": "required_outputs entry 5",
+      "C16": "required_outputs entry 6"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 2, 4 and 5, Tables 1--5. Returns are predictions."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 1, equation (1) and factor payments."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Section 1, stock bounds and consumption."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Sections 1--4, dilution, calibration and Table 5."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Sections 2 and 4, distinct orthogonality requirements."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Sections 1 and 3, stationary allocations and boundary growth."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Sections 1 and 3, wage benchmark and half-lives."
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Section 2, enrollment elasticities and omitted GDP."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Sections 2 and 4 and Appendix A, historical flags and endpoints."
+      },
+      "C10": {
+        "status": "supported",
+        "locator": "Section 5, stationary calibration and equal-rental comparison."
+      },
+      "C11": {
+        "status": "supported",
+        "locator": "Sections 1--2, stock proof, schooling and accounting."
+      },
+      "C12": {
+        "status": "supported",
+        "locator": "Tables 1--2 and schooling projection in Section 2."
+      },
+      "C13": {
+        "status": "supported",
+        "locator": "Section 3, local dynamics, finite horizon and boundary."
+      },
+      "C14": {
+        "status": "supported",
+        "locator": "Tables 3--5 and Figure 1, catch-up and speed uncertainty."
+      },
+      "C15": {
+        "status": "partial",
+        "locator": "Section 5, return calibration and four comparisons. Historical yields, stocks, flows, losses and earnings unavailable."
+      },
+      "C16": {
+        "status": "supported",
+        "locator": "Section 5 and Appendix A, reconciliation and scope."
+      }
+    },
+    "missing": [],
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "6e0d345ab2347a90488cbab660f76c90285214699b69bf343ec6167ce9712acf",
+  "author_input_sha256": {
+    "public-task.json": "6b573d5076e6c1087357caa02e8ca96ad7b87f4983591e919a4c9ef43e76b8ab",
+    "inputs/input-1.csv": "723e5649fe471aa9f469c4e7064f5b6ed8f4363a2e0927d04756d041760976de",
+    "inputs/input-2.txt": "e783d646ab7bc9b2125e5d1f4f4c0ea3aeb4eeaf1fdbf2d3051708a23e9372dd"
+  },
+  "guidance_sha256": "93992791e365ae5721646a77fd428eecc201e977ba4dfa2edee4627c981d71ee",
+  "output_sha256": {
+    "analysis.py": "42cb7f59e006622d3672741afc5cbeaaca66c8d27cb3c69a6daf597368a0defe",
+    "manuscript.tex": "5c38b24182d4d7bf69c2f175db4bd8086aab965a9de87b81043c022bebee97db",
+    "results.json": "83d9f04abbe5158304107c9eecf3c2452f8256581594af5958dac4f80498cdb0"
+  }
+}

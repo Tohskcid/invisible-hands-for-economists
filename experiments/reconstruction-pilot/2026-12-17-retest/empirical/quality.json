@@ -1,0 +1,46 @@
+{
+  "request_sha256": "266701861d9a218b9aa009414240783412a2e167f40f8c561f833f35ef2cd07d",
+  "locked_utc": "2026-12-17T14:16:10.117903+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T14:07:34.063500+00:00",
+    "end_utc": "2026-12-17T14:16:10.114820+00:00",
+    "elapsed_seconds": 516.05,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 32776,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 589,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "761550ec45e97900d2e1c3d2b8214ffe465399134f6fac0d4cea6b45fd43564f",
+    "prompt_sha256": "db2da112bbe9ee4d8f944b5cc0f6b8110447f9603c90644d13db0576b32371e9",
+    "events_sha256": "9d050a07b8273991d1b87a4e75a113a0312515be255f11befd19fbdbdcfaec6f"
+  },
+  "items": {
+    "1": {
+      "score": 1,
+      "evidence": "Section 1 specifies the April 1 policy change, both survey windows, the four chains, and eastern Pennsylvania as the comparison area. Section 2, equation (2), defines the equally weighted difference in mean staffing changes for analyzed outlets. Table 1 traces 410 baseline outlets to 309 NJ and 75 PA outlets with paired staffing. Section 6 explains why this estimand excludes jobs at entrants."
+    },
+    "2": {
+      "score": 1,
+      "evidence": "Section 1, equation (1), defines FTE as full-time nonmanagers plus managers plus half of part-time nonmanagers. Table 1 and its accompanying text distinguish recorded zeros at permanent closures from missing staffing. Section 5 decomposes the price basket on the same 355 outlets so its components add up. The Reproduction paragraph identifies the command, inputs, NumPy dependency, and output. The supplied script implements the definitions and checks both the staffing and price decompositions."
+    },
+    "3": {
+      "score": 1,
+      "evidence": "Section 2, equation (2), shows how a differential untreated trend enters the estimate and discusses anticipation, spillovers, and the single pre-policy wave. It limits restaurant-level robust intervals to uncertainty across outlets because one state per side cannot resolve common state shocks. Table 2 reports 2.75 FTE [0.13, 5.37] for paired changes and 1.42 [−0.44, 3.28] after adjusting for baseline staffing. Section 3 separately quantifies sensitivity to missing outcomes."
+    },
+    "4": {
+      "score": 1,
+      "evidence": "Section 5 explains why staffing counts cannot establish hours worked and why quoted menu prices cannot establish the share of payroll costs passed to customers. Section 6 explains how employer wage-setting power or stronger local demand could fit the observations. Its final paragraph explicitly leaves entry, displacement, and net regional employment unmeasured and identifies the opening records, payroll, and representative employment series needed to study them."
+    }
+  },
+  "summary": "Across paired outlets, NJ gained 0.47 FTE per store and PA lost 2.28. The manuscript keeps NJ’s observed gain distinct from the 2.75 FTE relative change and makes causal attribution conditional on the untreated trend. Starting-pay and menu-price estimates use their own documented samples.",
+  "critical_errors": [],
+  "recognition": "Section 4’s within-NJ wage-gap comparison is a defensible alternative if outlets with different initial wage gaps would otherwise have had comparable changes. The positive wage-growth slope in unchanged-floor PA illustrates why the NJ slope alone cannot establish causal wage pass-through.",
+  "total": 4,
+  "denominator": 4
+}

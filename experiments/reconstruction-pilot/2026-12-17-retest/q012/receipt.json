@@ -1,0 +1,90 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-17T14:16:14.681177+00:00",
+  "end_utc": "2026-12-17T14:20:53.479567+00:00",
+  "elapsed_seconds": 278.79839,
+  "deadline_seconds": 1200,
+  "usage": {
+    "input_tokens": 143088,
+    "cached_input_tokens": 124822,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 12385,
+    "reasoning_output_tokens": 151
+  },
+  "tool_calls": 5,
+  "events_sha256": "62ba3611c6abc1fe0b0ff19c8fcf345b24d6d132e2d33d6038ed0011e1f69667",
+  "session_sha256": "b79103376c834ed08d5b368b4ef6b16bc1c44e0050d4298d6d5b05abcf5f5892",
+  "prompt_sha256": "aef5f1833bc08c407659ce5fbd3dc5ecdae28f028982dc57f074be1561f982ff",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "required_outputs entry 1",
+      "C10": "required_outputs entry 2"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 1--5 distinguish marginal standards, realized rank and action-specific risk."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 1 gives sufficiency, precision and cross-population learning."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Sections 1--2 give both mixing models, cutoff uncertainty and identification conditions."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Section 2, equations (2)--(3), characterize prices, constraints and plug-in risk under stated conditions."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Section 3, equation (4), gives simultaneous classification, ties, reversal and variance conditions."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Section 4, equation (5), distinguishes four errors and conditioning laws."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Section 4, Teacher dismissal, gives authority and individual interpretations."
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Section 5, Tables 1--2, gives reconstructed lists and family implications; original implementations unavailable."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Sections 1--5 provide derivations, applications and scope."
+      },
+      "C10": {
+        "status": "supported",
+        "locator": "Section 5, Reproduction and limits, ties the supplied data, analysis.py and results.json to both tables."
+      }
+    },
+    "missing": [],
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "4ce77147d7a94ec71902b13a3f3a29ce9aae0e4836e9748ec28a7bdc98737d3a",
+  "author_input_sha256": {
+    "public-task.json": "f7c52721424ae9ad4ec488d0f1d132cf489013fdc930c8f6fbd01b50138ec111",
+    "inputs/input-001.csv": "a720b864f05dcca5194c9954d80a7c0c52a35f5f4356939b00a672461cf1606d",
+    "inputs/input-002.txt": "f0f5744f47507bb8d3bbc127e9472a0c9cc1d340b8ff02ed46f7b316b787c925"
+  },
+  "guidance_sha256": "3b46b9333415fed278ce74a0b00efdeb2f1765d9424ff6f1788d5e472812a252",
+  "output_sha256": {
+    "analysis.py": "bc0ac832a531de74a3f8f48f49a714ec5c2563d26049f1f089c5cb1006cfeb17",
+    "manuscript.tex": "8622f08f419a0653b827fb1910487f1813cded170179b6e783bbd8bc116069ff",
+    "results.json": "1a917f497d9d09a1cbf71f4476e5050b61670b45f65f2659b1eba014e7c5261d"
+  }
+}

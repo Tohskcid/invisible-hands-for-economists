@@ -1,0 +1,46 @@
+{
+  "request_sha256": "3b4f48721443c048983b732e1bf25b6e0fe93fd1a97a33e31e0bb0fd6f6f16ab",
+  "locked_utc": "2026-12-17T14:27:16.018203+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T14:26:56.272892+00:00",
+    "end_utc": "2026-12-17T14:27:16.017285+00:00",
+    "elapsed_seconds": 19.74,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 44235,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 676,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "bdd38e6c72cedb4069afd45c204a778674253be6293d1875c065d691e98107f1",
+    "prompt_sha256": "edf4138dbf79404eb70b8edabdc302db79fe0a2363b584a2f803ef0dafa15d09",
+    "events_sha256": "8262745aa07a626c8c81a8a5a41f467be96fcac2adf6a1effba9eb55e3a3d376"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Sections 1–2 define both technologies, distinguish stocks per effective worker from income per working-age person, and distinguish holding the human-capital stock fixed from holding its investment rate fixed. Section 4 constructs 25-year log growth from the income endpoints. Sections 2 and 4 state how persistent efficiency can confound each regression. Appendix A identifies historical sample membership, units and missing observations."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Section 1 derives stationary income and proves convergence from positive stocks. Section 2 derives the recorded-GDP correction and uses an auxiliary schooling regression to explain the 0.73 increase in the broad investment slope when schooling is omitted. Tables 1–4 report estimates, uncertainty, fit, residual scales and slope-restriction tests across all three samples. Table 5 imposes the country-specific speed equation without separately testing its full functional form. Figure 1 shows raw and conditional catch-up, though its five bin means conceal country-level dispersion."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Section 3 distinguishes the local income transition from the exact proportional-stock path and explains why initial income alone cannot determine growth off that path. The benchmark half-lives are 17.3 and 34.7 years. At constant returns, the capital mix converges, initial conditions affect the eventual level, and positive effective stocks are stationary on the balanced ray exactly when b=d. Section 4 explains why a pooled slope need not recover the mean speed and reports covariance-based uncertainty, an HC3 sensitivity check and the limitation from correlated country shocks."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Section 5 reports an intermediate-sample calibrated mean net physical return of 12.26% and a standard deviation of 8.47 percentage points. For a tenfold income gap, the predicted poor-to-rich gross rental ratio falls from 100 to about 3.16 under equal physical and human shares. The four historical comparisons identify the yields, flows, stocks, profits, compensation and earnings evidence each would require. The closing discussion explains how skills enter measured productivity and why selection, endogenous investment and missing histories limit causal interpretation."
+    }
+  },
+  "summary": "Adding schooling raises adjusted fit for 1985 income from .592 to .779 in the broad sample, from .588 to .771 in the intermediate sample and from .012 to .244 in the OECD. Only the OECD shows clear unconditional catch-up, while all three samples show conditional catch-up. Human capital brings the broad physical share near one third in levels (.308), although the country-specific transition fit favors a higher share (.431). The model also moderates predicted return differences. Actual international returns remain unobserved.",
+  "critical_errors": [],
+  "recognition": "Table 4’s common-speed regression is a defensible descriptive approximation. Interpreting its transformed initial-income slope as the structural mean adjustment speed would be incorrect when population growth varies by country. Section 4 makes that distinction explicit, and Table 5 estimates the country-specific specification directly.",
+  "total": 8,
+  "denominator": 8
+}

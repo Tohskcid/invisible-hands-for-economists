@@ -1,0 +1,76 @@
+{
+  "start_utc": "2026-12-17T13:46:06.696992+00:00",
+  "end_utc": "2026-12-17T13:48:30.519962+00:00",
+  "elapsed_seconds": 143.82,
+  "deadline_seconds": 480,
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "tool_calls": 0,
+  "usage": {
+    "input_tokens": 18054,
+    "cached_input_tokens": 16256,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 6052,
+    "reasoning_output_tokens": 1327
+  },
+  "session_sha256": "b04038c6bdeeb2678e348e8583304cfbeaf4fbc88c0ee9412ab14dfbfcb5659e",
+  "prompt_sha256": "3c848917a62e63df701f71ae878f735e428b1d2578d66bed3d7072576b6cd5e9",
+  "events_sha256": "51a4a983d4ac175b490dd5bb0238fa47374e3550cfe27aac6e8aff3f7035415c",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "required_outputs entry 1",
+      "C08": "required_outputs entry 2"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 2--4, equations (2)--(7), characterize attainable and random long-run outcomes conditional on initialization and selection."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 1 defines finite markets, outside options and indifference. Section 3 characterizes the strict acceptability restriction from an empty market."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Section 1, equation (1), and the enlargement proof in Section 2 use exactly the unilateral and bilateral transitions."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Sections 3--4 distinguish recurrent sets of chosen paths, absorption under stationary full support, and failures under alternative rules."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Section 3, equations (2)--(3), gives a finite test for inherited states and a direct characterization for an empty market."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Section 5 derives deferred acceptance stability, side optimality, coalitional implications and reporting incentives with explicit tie boundaries."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Sections 2--4 prove reachability and absorption and compute a meeting-rule example. Numerical probabilities generally require a specified rule."
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Sections 4--5 interpret delay, selection and abandonment and specify the missing primitives for strategic bilateral consent."
+      }
+    },
+    "missing": [],
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "bacbdc390bc06e19dd44a38c91be9ba20c31ff627cc731f5ca5c47edff155d29",
+  "author_input_sha256": {
+    "public-task.json": "3772a7a3f1c24a49f758a0b2092d059b3df66ca34c93b8cf86e2228666c4509d"
+  },
+  "guidance_sha256": "3b177585e0f9aa1c4db5a8082f70abf5f819324427266b590e3f3ddbbc7a775c",
+  "output_sha256": {
+    "manuscript.tex": "ba18656cf51749518622a74580a776e453acebe8922a777aba199c3f867c5b49"
+  }
+}

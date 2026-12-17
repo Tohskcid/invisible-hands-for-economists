@@ -1,0 +1,62 @@
+{
+  "request_sha256": "4fb4cf9834a781d3591cfbc0b1e444510eed21ee4d95a43c101f1675e5ec7917",
+  "locked_utc": "2026-12-17T14:07:29.700797+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T14:06:58.395935+00:00",
+    "end_utc": "2026-12-17T14:07:29.699893+00:00",
+    "elapsed_seconds": 31.3,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 38910,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 975,
+      "reasoning_output_tokens": 35
+    },
+    "session_sha256": "e2c03f50de3baf3d2851865771d8a06dc33cb672cfc8ed7821baf26393e5f425",
+    "prompt_sha256": "e61502051e5926ae222f92dceb118a7ba71235cd8ab07b05a775ac48b44dba02",
+    "events_sha256": "f62267254ea3e9cffa3cf400a5f192da00e9444dce1f4e8378990350d6cc8f17"
+  },
+  "items": {
+    "model": {
+      "score": 2,
+      "evidence": "Section 1 defines a matching on finite, possibly unequal sides, distinguishes weak from strict acceptability, and permits unilateral departure. Equation (1) requires both movers to improve strictly. Displaced partners become single, all other partnerships persist, and stability is exactly the absence of an eligible move."
+    },
+    "cycle": {
+      "score": 2,
+      "evidence": "The rankings in Section 4 verify every arrow in (6). In order, a switches from x to y, y from a to b, b from y to x, and x from b to a. Each switch brings in a willing single and returns the market to its initial state after four moves. At each state the two singles can instead pair to reach D or F. This smaller example is a valid alternative to the original three-by-three cycle."
+    },
+    "path": {
+      "score": 2,
+      "evidence": "Section 2, Proposition 1, starts from any matching. Departures first dissolve strictly unacceptable partnerships. The construction then enlarges a closed, internally stable subset by admitting an outside single or both members of an outside couple. Once the subset covers the market, internal stability gives global stability."
+    },
+    "proof": {
+      "score": 2,
+      "evidence": "The Section 2 lemma explains why only the displaced participant can acquire a block after the active single chooses a favorite eligible partner. Each repair strictly improves one rank on the receiving side and lowers none, so the phase terminates even with ties. For an inherited couple, Proposition 1 sets the released partner aside, finishes the first repair, then admits that partner. Each completed enlargement adds participants, giving finite termination of the whole construction."
+    },
+    "stochastic": {
+      "score": 2,
+      "evidence": "Section 4, Proposition 3 and (4), use finiteness to obtain a common path-length bound and a positive minimum probability of following a selected path to stability. Iteration gives almost-sure absorption. The paragraph after (7) shows why date-by-date positivity can fail through summable exit probabilities and why a uniform positive conditional lower bound suffices even under history dependence."
+    },
+    "support": {
+      "score": 2,
+      "evidence": "Section 3, Proposition 2 and (3), prove that every partnership reachable from all single is strictly acceptable to both members. Conversely, forming the pairs of any qualifying stable target in any order reaches it. Section 4 gives each such finite path positive probability. Section 3's one-couple example correctly shows that even one partner tied with being single can make a weakly stable target inaccessible."
+    },
+    "institution": {
+      "score": 1,
+      "evidence": "Section 5 proves proposer optimality under strict rankings and correctly derives the one-to-one core equivalence for coalitions free to leave outsiders and rematch internally with every member strictly gaining. Its comparison with all-single adjustment establishes common attainable outcomes. It omits the stronger procedural connection on printed p. 1479: starting with the receiving side as the internally stable set and admitting proposers reproduces deferred acceptance through the successive changes in tentative partnerships."
+    },
+    "interpretation": {
+      "score": 1,
+      "evidence": "Section 4 connects meeting opportunities to turnover and selection. Section 5 distinguishes stability under submitted rankings from truthful reporting, exhibits a profitable receiver misreport, and explains why the bilateral model alone gives no strategic equilibrium prediction. It omits the medical-placement evidence motivating decentralized adjustment on printed p. 1475 and the distinct result cited on p. 1479 that deferred-acceptance equilibria in undominated strategies yield stability under true preferences."
+    }
+  },
+  "summary": "The manuscript establishes reachability, cycling with an exit, and random absorption, including the qualification needed for ties with solitude. The historical gaps concern the procedural link to deferred acceptance, the empirical motivation, and the cited equilibrium result. The receiver's profitable misreport is valid evidence about incentives. Inferring a general impossibility for all stable mechanisms from that example would be incorrect, and the manuscript makes no such inference.",
+  "critical_errors": [],
+  "recognition": "The packet identifies Roth and Vande Vate (1990). I used only the supplied manuscript, reading record, and article images. The manuscript itself gives no prior-recognition disclosure.",
+  "total": 14,
+  "denominator": 16
+}

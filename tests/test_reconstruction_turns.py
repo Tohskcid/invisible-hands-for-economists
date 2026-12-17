@@ -14,10 +14,45 @@ from run_reconstruction_batch import run as run_batch
 from score_reconstruction import adjudicate, anonymize, rubric_rows
 from curate_benchmarks import sha
 from verify_reconstruction_output import verify
-from write_from_packet import check_ledger, research_checks, write
+from write_from_packet import check_ledger, research_checks, submit, write
 
 
 class ReconstructionTurns(unittest.TestCase):
+    def test_author_recovery_is_bounded_private_and_does_not_replace_a_submission(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            args = (folder / 'packet', {}, 'digest', folder, 'audit', 'model', [480, 1200])
+            def interrupted(*params):
+                dest = params[3]
+                dest.mkdir()
+                (dest / 'draft').write_text('private')
+                raise subprocess.TimeoutExpired(['private-command'], params[-1])
+            with patch('write_from_packet.write_checked_packet', side_effect=interrupted) as attempt:
+                for _ in range(2):
+                    with self.assertRaises(TurnTimeout):
+                        submit(*args)
+                self.assertEqual(attempt.call_count, 2)
+                self.assertEqual((folder/'interrupted-1/draft').read_text(), 'private')
+                self.assertNotIn('private', (folder/'timeout-2.json').read_text())
+                signed = {'model':'model','release_receipt_sha256':'digest','author_input_sha256':{},'condition':'audit'}
+                (folder/'author').mkdir()
+                (folder/'author/receipt.json').write_text(json.dumps(signed))
+                self.assertEqual(submit(*args), signed)
+                self.assertEqual(attempt.call_count, 2)
+
+    def test_completed_turn_after_deadline_cannot_trigger_a_retry(self):
+        exc = subprocess.TimeoutExpired([], 600, output=b'{"type":"turn.completed"}\n')
+        with patch('blind_agent_turn.run_turn', side_effect=exc) as client:
+            with self.assertRaisesRegex(RuntimeError, 'without retrying'):
+                evidence_turn('task', '.', model='model')
+            self.assertEqual(client.call_count, 1)
+        with TemporaryDirectory() as tmp, patch('write_from_packet.write_checked_packet', side_effect=exc) as author:
+            folder = Path(tmp)
+            for _ in range(2):
+                with self.assertRaisesRegex(RuntimeError, 'without retrying'):
+                    submit(folder / 'packet', {}, 'digest', folder, 'audit', 'model', [480, 1200])
+            self.assertEqual(author.call_count, 1)
+
     def test_evidence_timeout_retries_but_never_rolls_a_new_verdict(self):
         interrupted = subprocess.TimeoutExpired(['sensitive-path'], 720, output=b'Reconnecting...')
         with patch('blind_agent_turn.time.sleep'), patch('blind_agent_turn.run_turn',
@@ -63,6 +98,12 @@ class ReconstructionTurns(unittest.TestCase):
         source = '% CHECK C01 | open | appendix\nResult at 5\\%\n  % CHECK C02 | supported | Result\n'
         self.assertEqual(check_ledger(source, checks)['missing'], ['C03','C04'])
         self.assertEqual(anonymize(source), 'Result at 5\\%\n')
+        declared = '% Recognition disclosure: I remember a named work.\n' + source
+        receipt = {'scope_audit': check_ledger(declared, checks)}
+        self.assertIn('disclosure submitted', anonymize(declared, receipt))
+        self.assertNotIn('named work', anonymize(declared, receipt))
+        self.assertNotIn('CHECK', anonymize(declared, receipt))
+        self.assertEqual(anonymize(declared, {}), anonymize(source))
 
     def test_usage_checks_both_windows_and_requires_a_valid_reading(self):
         limits = {'primary': {'usedPercent': 79}, 'secondary': None}

@@ -1,0 +1,68 @@
+{
+  "request_sha256": "928fead0ed2c7267e527caf13bd998843fc44fea616742cc642051d747bc3eca",
+  "locked_utc": "2026-12-17T14:16:40.894597+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T14:16:10.958969+00:00",
+    "end_utc": "2026-12-17T14:16:40.893328+00:00",
+    "elapsed_seconds": 29.93,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 36236,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1133,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "f81cac204b4c3d5d8ed0e8a9cc39ae222c5660181e39d9b73ea76834af553a84",
+    "prompt_sha256": "5b729d5c15730f3669250176b91e32453ad81ac716aa5ac307cef0de6bc60c6f",
+    "events_sha256": "f439231f3803751fb2d1c0dea8864740f656d6c18019d0e6ce64eb19ca4ff8b2"
+  },
+  "items": {
+    "1": {
+      "score": 1,
+      "evidence": "Section 1 and Table 1 identify 331 New Jersey and 79 eastern Pennsylvania incumbent outlets across the four chains. The February 15–March 4 and November 5–December 31 survey waves bracket New Jersey’s April 1, 1992 increase from $4.25 to $5.05. Pennsylvania’s floor stayed at $4.25."
+    },
+    "2": {
+      "score": 1,
+      "evidence": "Section 1, equation (1), defines FTE as full-time nonmanagers plus managers plus half of part-time workers. Section 3, Table 2, ‘Raw paired change,’ matches published Table 3, p. 780. In analysis.py, labor() constructs both waves and fit(change,s) retains complete pairs. The frozen employment.raw output gives 309 NJ and 75 PA stores, N=384. Their respective mean changes of +0.4667 and −2.2833 yield +2.7500 FTE."
+    },
+    "3": {
+      "score": 0,
+      "evidence": "Section 3, Table 2, reports 2.33 for chain and ownership controls among 365 stores with observed baseline wages. The next row reaches 2.30 by adding baseline wage as a regressor, still with N=365 and HC1 SE 1.37. Published Table 4(ii), p. 780, uses chain and ownership controls and also requires an observed follow-up wage or permanent closure, yielding N=357, coefficient 2.30 and conventional OLS SE 1.20."
+    },
+    "4": {
+      "score": 1,
+      "evidence": "Section 4, ‘Where the wage increase bound,’ estimates +1.23 FTE per ten percentage points of required wage increase within NJ, controlling for chain and ownership (SE 0.70, N=293). It also reports mean changes of +1.20 FTE at stores initially paying $4.25 and −4.85 at stores already paying at least $5.05. The frozen gap.jobs.NJ and gap_groups outputs support both comparisons."
+    },
+    "5": {
+      "score": 1,
+      "evidence": "Section 3, Table 2, reports adjusted estimates of +2.78 FTE when restricted to follow-up respondents (N=378) and +2.52 when temporary closures receive zero follow-up staffing (N=388). Both variants appear in analysis.py and results.json. Section 3 also quantifies sensitivity to missing changes, and Section 5 varies the part-time FTE weight using staffing components from the same paired stores."
+    },
+    "6": {
+      "score": 1,
+      "evidence": "Section 5, Table 4, reports generated adjusted NJ–PA changes in starting pay (+$0.499/hour), weekday opening hours (−0.106 hours), meal benefits and menu prices. The three-item basket rose by $0.112 on 355 paired stores. The common-sample price decomposition attributes 11.62 cents to the entrée. The frozen operations and common_price_parts outputs substantiate these estimates."
+    },
+    "7": {
+      "score": 0,
+      "evidence": "Section 6, ‘Interpretation and limits,’ explains why tracking baseline outlets misses entrants. The frozen inputs lack the state McDonald’s directory and wage data for the 1986–91 entry exercise. There is no generated counterpart to published Table 8, p. 790."
+    },
+    "8": {
+      "score": 0,
+      "evidence": "Section 6’s final paragraph identifies the lack of representative employment data. The monthly CPS inputs are absent, and neither analysis.py nor results.json contains the 1991–92 broader-employment check from published Section VII, pp. 789–791."
+    },
+    "9": {
+      "score": 1,
+      "evidence": "Section 6 compares the positive relative FTE estimate with the competitive prediction for hours and explains when an employer facing upward-sloping labor supply could expand hiring. Sections 5–6 consider cost pass-through and stronger NJ demand as explanations for higher prices. Section 2 identifies the untestable pretrend assumption, and Sections 5–6 explain why missing hours per worker, sales quantities and payroll costs limit mechanism inference."
+    }
+  },
+  "summary": "The frozen analysis recovers the balanced incumbent-store employment DID and generates within-NJ exposure, sensitivity and operating-outcome estimates. Whole-paper recovery is incomplete because the published Table 4(ii) specification, the entry exercise and the CPS check are missing.",
+  "critical_errors": [
+    "Crediting the manuscript’s rounded 2.30 as a replication of published Table 4(ii) would be an incorrect inference. The manuscript labels its extra wage control and robust uncertainty estimate. Both are defensible analytical choices, but the sample, regressors and standard-error calculation differ from the published model."
+  ],
+  "recognition": "This is a data-assisted reconstruction of Card and Krueger’s 1994 American Economic Review study using a later public-use dataset. The frozen code and output support the paired estimate. The recognizable setting and possible prior model exposure preclude a claim of independent historical discovery.",
+  "total": 6,
+  "denominator": 9
+}

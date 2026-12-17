@@ -71,9 +71,13 @@ def adjudicate(prompt, rows, dest, model, context, images=()):
     return saved
 
 
-def anonymize(text):
+def anonymize(text, author=None):
     """Keep the signed source intact, excluding full-line author comments from evaluation."""
-    return ''.join(line for line in text.splitlines(keepends=True) if not line.lstrip().startswith('%'))
+    visible = ''.join(line for line in text.splitlines(keepends=True) if not line.lstrip().startswith('%'))
+    # Earlier receipts lack this field. Preserve the exact evidence for their locked reviews.
+    if (author or {}).get('scope_audit', {}).get('recognition_comment_present'):
+        return '[Recognition disclosure submitted. Text withheld for blind review.]\n' + visible
+    return visible
 
 
 def score(frozen, submission, output, quality_file=None, model='gpt-6.2-astra', phase='both'):
@@ -86,7 +90,7 @@ def score(frozen, submission, output, quality_file=None, model='gpt-6.2-astra', 
                 'unexpected or changed author deliverable')
     context={'task':read_record(frozen/'public/public-task.json'),'manuscript':(submission/'manuscript.tex').read_text()}
     if author.get('condition') == 'audit':
-        context['manuscript'] = anonymize(context['manuscript'])
+        context['manuscript'] = anonymize(context['manuscript'], author)
     for name in ['analysis.py','results.json']:
         if name in author['output_sha256']:
             context[name]=(submission/name).read_text()

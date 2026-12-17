@@ -1,0 +1,62 @@
+{
+  "request_sha256": "8762b0909e4886676f88e85819969fb3c00bf22995bd1b35e90c05ff0033c1b3",
+  "locked_utc": "2026-12-17T14:26:42.665489+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T14:26:14.291992+00:00",
+    "end_utc": "2026-12-17T14:26:42.663700+00:00",
+    "elapsed_seconds": 28.37,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 45494,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1093,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "2302354a61152c587634a4b46a0c1bcc27dff38cd861ef11c39d320bf178d12f",
+    "prompt_sha256": "fccfac1570f86673c257dd0b1fb7ca564986b82168fb05b78241deb1b12bd956",
+    "events_sha256": "d02903911e096f26da6c3385b9fcbfffea517bedfdf412d648df79fe84093f4e"
+  },
+  "items": {
+    "r1": {
+      "score": 2,
+      "evidence": "Sections 1–2, equations (1)–(2), use the marginal mean quantile in both models, including when variance informs the posterior. The coefficient of selection in conditional loss gives the posterior-tail threshold and permits randomization at equality. With τ₂ = 0, feasibility and complementary slackness connect a suitable τ₁ to minimizing expected misses subject to E[V] ≤ γE[R]."
+    },
+    "r2": {
+      "score": 2,
+      "evidence": "Section 1 gives the conditional normal law of the sample mean, its variance σᵢ²/Tᵢ and information Tᵢ/σᵢ². Section 2, ‘What large panels learn,’ explains how other units identify a common law at bounded replication and why one observation per unit can fail to identify the joint mean–variance law. It gives quantile and score consistency conditions and bounds excess risk. Section 3 uses growing within-unit replication to resolve fixed nonzero gaps."
+    },
+    "r3": {
+      "score": 2,
+      "evidence": "Section 3 applies Holm’s procedure to ordered one-sided pairwise tests and proves the any-error bound at every fixed vector. Equation (4) converts certified wins and losses into simultaneous rank bounds, with classification at p = floor(αn). The following paragraphs handle reversal with ties, gaps on the standard-error scale, finite-sample validity at known variances and asymptotic validity for plug-in normal tests."
+    },
+    "r4": {
+      "score": 2,
+      "evidence": "Section 4, equation (5), sets the false fraction to zero for an empty list. Its covariance identity explains why the ratio of expectations approaches the expected fraction when the selection rate concentrates at a positive constant. Markov’s inequality gives the γ/c exceedance bound, and the discussion treats direct exceedance control as a separate target. Sections 3–4 account for shared rank comparisons and explain how averaging over features can conceal higher conditional risk."
+    },
+    "r5": {
+      "score": 2,
+      "evidence": "Section 4, ‘Teacher dismissal,’ counts firing a true top teacher as wrongful and uses all firings as the denominator. At every fixed vector, the probability of no wrongful firing is at least 1−γ. A 5% expected wrongful share gives only a 25% bound on the probability of exceeding a 20% share. The paragraph explains why a teacher who regards their value added as fixed may care about a different risk from the authority’s average."
+    },
+    "r6": {
+      "score": 1,
+      "evidence": "Section 5, Tables 1–2, reports Holm rank selections of 1–4, 1–5 and 1–5 at γ = 0.05, 0.10 and 0.20. Historical Table I (p. 58) reports the DP list of San Francisco, Salt Lake City, Honolulu, Boston and Minneapolis at every level. The sole membership discrepancy is Minneapolis at 0.05, where its manuscript lower bound of 90 falls short of the required 91."
+    },
+    "r7": {
+      "score": 1,
+      "evidence": "Section 5, Tables 1–2, uses a Gaussian mixture with component SD 0.004 and a conditional posterior-error budget, selecting ranks 1–10, 1–11 and 1–12. Historical Table I (p. 58) uses KWs with bandwidth 0.02. The manuscript omits Madison (11) at 0.05, Pittsburgh (12) at 0.10, and Manchester (16) and Santa Barbara (17) at 0.20. Both comparisons leave New York, Seattle and Reading (13–15) unselected throughout."
+    },
+    "r8": {
+      "score": 2,
+      "evidence": "Section 5’s opening and final empirical paragraphs identify the correlational outcome as mean child household-income percentile for parents at percentile 25. Joint rank coverage protects a family choosing any certified zone over repeated samples at fixed mobilities. Sections 1 and 4 explain why a marginal upper decile can contain a number other than ten and how the false share averages over samples and feature draws. Section 5 gives 1−bᵢ as a chosen zone’s fitted probability of missing the marginal cutoff and makes no causal claim about moving."
+    }
+  },
+  "summary": "The manuscript reconstructs the decision theory, error guarantees and economic interpretations. Historical coverage is partial for both empirical columns. The fixed-vector list differs at 0.05, and the distribution-based list differs at all three levels.",
+  "critical_errors": [],
+  "recognition": "The pairwise Holm construction and fitted posterior-tail prefix are defensible alternatives under their stated assumptions. The manuscript discloses their implementation and calibration limits. The frozen record establishes the historical memberships even though the external DP and KWs implementations are unavailable. The discrepancies therefore cost historical reproduction credit without establishing an invalid inference.",
+  "total": 14,
+  "denominator": 16
+}

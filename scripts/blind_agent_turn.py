@@ -44,6 +44,13 @@ def timeout_reason(exc):
     raw = exc.stdout or ''
     if isinstance(raw, bytes):
         raw = raw.decode('utf-8', 'replace')
+    for line in raw.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(event, dict) and event.get('type') == 'turn.completed':
+            raise RuntimeError('completed event before timeout; inspect interrupted session without retrying')
     return 'reconnect-timeout' if 'Reconnecting' in raw else 'deadline'
 
 

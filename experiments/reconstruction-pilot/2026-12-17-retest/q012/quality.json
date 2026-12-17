@@ -1,0 +1,46 @@
+{
+  "request_sha256": "5c167836e916b54e111dd5786af1f9fce81d6efa7b100845c9e77b945f54b761",
+  "locked_utc": "2026-12-17T14:26:13.580421+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T14:23:07.029818+00:00",
+    "end_utc": "2026-12-17T14:26:13.579644+00:00",
+    "elapsed_seconds": 186.55,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 33770,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 754,
+      "reasoning_output_tokens": 76
+    },
+    "session_sha256": "f62a3fd73434fb960365f15d8507acd19fc83eec8bae048b9d827b7910b72ef3",
+    "prompt_sha256": "a9f59593875bb68233a55df672c7e373c7a672eda8152d67f5f57c6944032b29",
+    "events_sha256": "a31ca50ce48bea0996d475dbbd51e5f760e13b9855545de2b5aa259dfd5f2548"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Section 1 defines qualification at the inclusive marginal quantile and shows that repeated measurements supply information T_i/σ_i² about an unrestricted mean. It explains how other populations inform the mixing law and cutoff, including when means and variances are associated. Section 3 separately defines rank among the fixed competitors and specifies how ties count."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Section 2 derives the posterior threshold from the incremental loss of selecting one unit. It distinguishes a fixed price, an unconditional expected-error constraint, and the observed-list budget used empirically. Section 3 proves simultaneous rank coverage by bounding the probability of the first false pairwise rejection. Tables 1–2 agree with the supplied results.json: in decreasing estimate order, the mixture selects the first 10, 11, and 12 zones, and the rank rule certifies the first 4, 5, and 5. The mixture() and ranks() functions specify rerunnable calculations; execution was not independently verified."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Section 2 gives sufficient conditions for learning with bounded replication, a one-replicate nonidentification example for unknown joint laws, and conditions for plug-in risk convergence. Section 3 treats rank reversal at ties, gaps comparable to their standard errors, dependence among comparisons, and estimated variances. Section 4 defines the false fraction on empty lists and uses a covariance identity to explain why the ratio of expectations can lie on either side of the expected fraction. One minor omission in Section 2 is that its constrained-allocation recipe skips zero-cost opportunities: a score equal to 1−γ can be accepted without spending the error budget."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "The teacher-dismissal paragraph identifies a wrongful act and explains whose uncertainty each bound describes. Its 5% allowance and 20% tolerance example gives a 25% exceedance bound under the oracle conditional rule. Section 5 explains why any choice from a rank-certified list inherits the repeated-sampling protection, while a particular zone has its own fitted marginal-qualification probability. Pittsburgh makes the distinction concrete: it enters the 20% list with a fitted qualification probability of only 1.4%. The paper discloses unpropagated mixing-law uncertainty, the assumed sampling law, and the correlational meaning of mobility."
+    }
+  },
+  "summary": "The paper answers the public question across both models and both economic decisions. It states when protection holds for every fixed feature vector, when it averages over random characteristics, and when an empirical number is only a fitted estimate. The reported memberships are traceable to explicit procedures and supplied output.",
+  "critical_errors": [],
+  "recognition": "The smooth-mixture fit and Holm pairwise rank bounds are defensible implementation choices given the unavailable exact procedures. The paper also justifies its conditional prefix as a distinct decision rule. Treating its fitted list-average error as a guarantee that each listed zone belongs to the realized top ten would be an incorrect inference; the paper avoids it.",
+  "total": 8,
+  "denominator": 8
+}

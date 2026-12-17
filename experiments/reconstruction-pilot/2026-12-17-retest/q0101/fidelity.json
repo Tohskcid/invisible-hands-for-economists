@@ -1,0 +1,86 @@
+{
+  "request_sha256": "d6f7cf9234072ef735922f4c43c4510b741ddf30fd60725457dd1f1157cdb4d6",
+  "locked_utc": "2026-12-17T14:36:40.687821+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T14:27:16.790458+00:00",
+    "end_utc": "2026-12-17T14:36:40.684638+00:00",
+    "elapsed_seconds": 563.9,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 81005,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1793,
+      "reasoning_output_tokens": 36
+    },
+    "session_sha256": "f65decf6827aecec59aba879cbaa6b040dfd6a94580c02c62e1c9b7d3f8436de",
+    "prompt_sha256": "44ce7d072f97761e1ad7ef4d021a6a0161fb702e3cf74a3f3e8ef3afd25f481f",
+    "events_sha256": "ee368ccd8f9ba463dc42f3c2d133bdfe75dd4075a58eecac25b8987b045741c1"
+  },
+  "items": {
+    "r1": {
+      "score": 1,
+      "evidence": "Section 1 derives the unique interior stocks through x*j = s_j y*/d, obtains the investment-rate elasticities, and proves global attraction from positive stocks by bounding them between convergent proportional paths. It gives the correct fixed-h investment elasticity α/(1−α), but stops short of deriving the full stock-conditioned relation, including the coefficient β/(1−α) on log h* in the original equation (12)."
+    },
+    "r2": {
+      "score": 1,
+      "evidence": "Sections 1–2 distinguish the schooling flow from the stock, explain productivity independence and income feedback, and cover the age mismatch, omitted education inputs, costs, and proportional versus log-linear proxy links. The GDP paragraph correctly derives the schooling elasticity holding the recorded physical investment share fixed. The historical exercise holds the true physical investment share fixed, giving v−u/(1−u) under proportionality, about 0.89 at equal thirds and u=0.1. The manuscript supplies the identity needed for this result but reports a different conditional elasticity."
+    },
+    "r3": {
+      "score": 2,
+      "evidence": "Appendix A preserves the 121 rows from Algeria through Papua New Guinea, including excluded economies, flags, percentage units and blanks such as Bahrain’s missing endpoints. Section 2 identifies the non-oil, quality, size and OECD selection rules and Lesotho’s foreign earnings. Table 1 gives 98/75/22 observations. Sections 2 and 4 distinguish endpoint income per working-age person from aggregate GDP growth and note the OECD sample’s limited variation and precision."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "The K rows of Tables 1–2 recover all six fits, including intercepts, slope uncertainty, adjusted fit, residual scales, restriction tests and implied shares. The paragraph after Table 2 correctly finds the intermediate slope about 6.7 standard errors above 0.5. That tests the benchmark, but leaves out how much income variation it explains when imposed. The historical adjusted fit falls from about 0.59 to 0.28."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "The KH rows of Tables 1–2 recover both panels for all groups, with restriction tests, both shares and their uncertainty. The paragraph after Table 2 gives intermediate auxiliary log slopes of 0.845 and −0.708, which validly quantify how omitting schooling changes the other regression slopes. Historical omission: the marginal associations in the original percent variables, correlations of 0.59 with investment and −0.38 with population growth, are distinct from those conditional log slopes. The projection and the reported share uncertainty are sound."
+    },
+    "r6": {
+      "score": 2,
+      "evidence": "Section 3 derives the local income speed Dd and finite-horizon gap closure, obtaining benchmark half-lives of 17.3 and 34.7 years. Its boundary analysis derives convergence of H/K to u/s, balanced gross growth B s^α u^(1−α), and the depreciation and population adjustments. It explains the permanent saving response, persistent scale gaps, and how an initial capital imbalance changes transitional growth."
+    },
+    "r7": {
+      "score": 2,
+      "evidence": "Table 3 recovers all nine specifications with intercepts, slopes, standard errors, adjusted fit, residual scales and annual speeds. The intermediate initial-income slope moves from −0.004 to −0.228 to −0.366 as controls enter. Only the OECD shows clear unconditional catch-up. Historical coverage is complete across control sets. Section 4 interprets pooled speeds descriptively and justifies the delta-method errors, which differ from several printed historical errors. Table 5 separately models country-specific speeds."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "Table 4 recovers the restricted fits, tests, speeds and shares with uncertainty for every group. Figure 1 correctly residualizes both coordinates for the fully conditioned comparison. Historical omissions: it skips the intermediate-sample comparison controlling only for investment and dilution, and five bin means conceal within-bin country dispersion. Its 25-year log changes convert exactly to annual log growth by division by 25. The binning and units are defensible for showing trends. Separately, the intermediate restricted speed SE of 0.43 percentage points per year follows from the reported slope and its SE, despite the original table’s 0.19."
+    },
+    "r9": {
+      "score": 2,
+      "evidence": "Section 5 derives the stationary net physical return αd/s−δ and reports an intermediate mean of 12.26% and sample SD of 8.47 percentage points. Under common productivity and equal within-country rentals, it derives gross-return scaling with exponent −D/(1−D). The exponents −2 and −1/2 give poor-to-rich rental ratios of 100 and √10 for a tenfold income gap. The manuscript identifies these as calibrations."
+    },
+    "r10": {
+      "score": 1,
+      "evidence": "Section 5, ‘Financial yields and international movements,’ explains why risk, taxes and restrictions can separate financial yields from productive rentals, and why investment alone cannot identify domestic saving or net inflows. The supplied data cannot substantiate the historical comparisons of relatively narrow real-yield differentials and high domestic investment in high-saving countries."
+    },
+    "r11": {
+      "score": 1,
+      "evidence": "Section 5, ‘Productive capital and shares,’ relates the rental to α/(K/Y) and identifies comparable stocks and operating income as necessary observations. The closing paragraph identifies missing initial stocks and annual investment paths. The manuscript gives little detail on accumulating depreciated investments and supplies no independent reconstruction of K/Y near one versus three or of comparable G-7 factor shares."
+    },
+    "r12": {
+      "score": 1,
+      "evidence": "Section 5, ‘Expropriation,’ explains how expected uncompensated losses raise the required pre-loss return and identifies exposure, value taken, compensation and payment timing. The historical denominators are foreign capital exposed and the book value of assets taken. The manuscript leaves those denominators implicit and has no independent records to verify the historical 19% incidence and 41% compensation figures."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "Section 5, ‘Schooling earnings,’ relates discounted incremental earnings to tuition and forgone wages and identifies the need for comparable earnings histories and a credible counterfactual. It correctly distinguishes enrollment and the manufacturing wage-share benchmark from a wage return. The historical finding of higher schooling returns in poorer countries cannot be reconstructed from the supplied observations."
+    },
+    "r14": {
+      "score": 1,
+      "evidence": "Sections 4–5 connect improved levels fit, slower predicted adjustment and a weaker rental gradient. They identify persistent efficiency, the human-capital component of measured productivity, and the unexplained determinants of saving, schooling, fertility and technical change. Two historical links remain incomplete: larger initial departures could jointly explain weak OECD levels fit and strong unconditional catch-up, and agreement between the estimated physical elasticity and the private factor share leaves little need for a large physical-capital externality. The explicit private-versus-social discussion concerns schooling."
+    }
+  },
+  "summary": "The manuscript recovers the principal levels and transition estimates, the historical samples, and both model-based return comparisons. Its main recoverable gaps concern the fit at an imposed one-third share, the stock-conditioned and GDP-accounting comparisons, marginal schooling associations, and the intermediate graphical comparison before schooling enters. Independent verification of the four historical returns comparisons requires records outside the permitted inputs.",
+  "critical_errors": [],
+  "recognition": "The proportional-path stability proof, exact treatment of initial capital imbalance, omitted-variable projection, and country-specific speed estimates make independent contributions to the public task. The manuscript also states the assumptions behind its uncertainty estimates and keeps calibrated rentals distinct from observed yields. These merits stand independently of historical table order, graphical layout and numerical rounding.",
+  "total": 18,
+  "denominator": 28
+}

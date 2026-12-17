@@ -177,6 +177,8 @@ The [November 2026 reconstruction pilot](experiments/reconstruction-pilot/2026-1
 
 The [next reconstruction round](experiments/reconstruction-pilot/2026-11-22-round2/README.md) tests a revised author workflow on new papers and provides the repeatable full-text-to-manuscript pipeline.
 
+The [six-paper blind retest](experiments/reconstruction-pilot/2026-12-17-retest/README.md) compares revised manuscripts with the best prior scores for each task. It reports changes by rubric item, empirical replay checks and delivery within the original time limit.
+
 ## Research roadmap
 
 See the [harness optimization research plan](docs/research/harness-optimization-plan.md) (Traditional Chinese) for the proposed implementation work packages, controlled evaluation, milestones, and acceptance criteria grounded in the reconstruction pilot.

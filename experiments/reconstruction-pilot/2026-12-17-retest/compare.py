@@ -1,6 +1,9 @@
 """Rebuild the six paired comparisons from public, signed results. No model calls."""
+import hashlib
+import json
 from statistics import mean
 from retest import DESIGN, LEGACY, ROOT, STUDY, read_record, require, sha
+from write_from_packet import AUDIT, research_checks
 
 
 def historical(k, spec):
@@ -35,7 +38,10 @@ def paired(old, new, denominator):
 
 def compare():
     rows = {}
-    sessions = set()
+    review = read_record(STUDY / 'guide-review.json')
+    require(sha(AUDIT) == DESIGN['guide_sha256'] == review['guide_sha256']
+            and review['review']['decision'] == 'pass', 'unreviewed instructions')
+    sessions = {review['receipt']['session_sha256']}
     for k, spec in DESIGN['cases'].items():
         folder = STUDY / k
         receipt, quality, score, verify = [read_record(folder / (n + '.json'))
@@ -44,23 +50,41 @@ def compare():
         require(receipt['author_input_sha256']['public-task.json'] == spec['task_sha256'], 'changed public task')
         require(receipt['model'] == DESIGN['model'] and receipt['condition'] == DESIGN['condition'],
                 'different author treatment')
+        task = ROOT / spec['prior_case'] / 'public-task.json'
+        checks = research_checks(read_record(task))
+        require(sha(task) == spec['task_sha256'] and checks == review['tasks'][sha(task)], 'wrong task map')
+        guide = AUDIT.read_text() + '\nPublic fields in display order (one-based):\n' + json.dumps(checks)
+        require(hashlib.sha256(guide.encode()).hexdigest() == receipt['guidance_sha256'], 'different guidance')
+        require(receipt['start_utc'] >= max(review['receipt']['end_utc'], DESIGN['locked_utc']),
+                'author started before design lock or review')
+        retry = (folder / 'timeout-1.json').exists()
+        if retry:
+            interrupted = read_record(folder / 'timeout-1.json')
+            require(interrupted['attempt'] == 1 and interrupted['reason'] in ('deadline', 'reconnect-timeout')
+                    and interrupted['deadline_seconds'] == DESIGN['deadlines_seconds'][0], 'invalid first timeout')
+        require(receipt['deadline_seconds'] == DESIGN['deadlines_seconds'][int(retry)], 'wrong timeout arm')
         for name, digest in receipt['output_sha256'].items():
             if name != 'results.json':
                 require(sha(folder / name) == digest, 'submitted file changed')
         if verify.get('pdf_sha256'):
             require(sha(folder / 'manuscript.pdf') == verify['pdf_sha256'], 'PDF changed')
+        require(sum(item['score'] for item in quality['items'].values()) == quality['total']
+                <= quality['denominator'], 'inconsistent quality score')
         for session in (receipt, quality['judge'], score['judge']):
+            require(session['model'] == DESIGN['model'] and session['reasoning'] == DESIGN['reasoning'],
+                    'model settings changed')
             require(session['session_sha256'] not in sessions, 'session reused')
             sessions.add(session['session_sha256'])
-        require(receipt['end_utc'] <= quality['locked_utc'] <= score['judge']['start_utc'],
-                'review lock out of order')
+        require(receipt['end_utc'] <= quality['judge']['start_utc'] <= quality['judge']['end_utc']
+                <= quality['locked_utc'] <= score['judge']['start_utc'] <= score['judge']['end_utc']
+                <= score['locked_utc'], 'review lock out of order')
         old, q = historical(k, spec)
         prior, maximum = spec['best_fidelity']
         changes = paired(old, score, maximum)
         rows[k] = {'baseline':prior, 'new':score['total'], 'max':maximum,
                    'change_pp':100 * (score['total'] - prior) / maximum, 'item_changes':changes,
                    'quality':[q, quality['total'], quality['denominator']],
-                   'on_time':receipt['deadline_seconds'] == DESIGN['deadlines_seconds'][0],
+                   'on_time':not retry, 'successful_turn_seconds':receipt['elapsed_seconds'],
                    'pdf':bool(verify.get('pdf_sha256')), 'data_replay':verify['clean_data_replay'],
                    'critical_flags':len(quality['critical_errors']) + len(score['critical_errors'])}
     def summarize(keys):
@@ -79,5 +103,4 @@ def compare():
 
 
 if __name__ == '__main__':
-    import json
     print(json.dumps(compare(), ensure_ascii=False, indent=2))

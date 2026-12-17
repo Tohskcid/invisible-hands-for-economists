@@ -1,0 +1,177 @@
+{
+  "design_sha256": "850252dbc03e759a9ff47b60a8ac2809bcea5fc7920545aa9c6de30ee81d3410",
+  "cases": {
+    "q0140": {
+      "baseline": 14,
+      "new": 14,
+      "max": 16,
+      "change_pp": 0.0,
+      "item_changes": {},
+      "quality": [
+        8,
+        8,
+        8
+      ],
+      "on_time": true,
+      "successful_turn_seconds": 143.82,
+      "pdf": true,
+      "data_replay": null,
+      "critical_flags": 0
+    },
+    "theory": {
+      "baseline": 52.5,
+      "new": 57.5,
+      "max": 100,
+      "change_pp": 5.0,
+      "item_changes": {
+        "F6.2": [
+          0,
+          2.5
+        ],
+        "F10.1": [
+          2.5,
+          5
+        ]
+      },
+      "quality": [
+        100,
+        100,
+        100
+      ],
+      "on_time": true,
+      "successful_turn_seconds": 106.72,
+      "pdf": true,
+      "data_replay": null,
+      "critical_flags": 0
+    },
+    "empirical": {
+      "baseline": 6,
+      "new": 6,
+      "max": 9,
+      "change_pp": 0.0,
+      "item_changes": {},
+      "quality": [
+        4,
+        4,
+        4
+      ],
+      "on_time": false,
+      "successful_turn_seconds": 287.084274,
+      "pdf": true,
+      "data_replay": true,
+      "critical_flags": 1
+    },
+    "q001": {
+      "baseline": 78.0,
+      "new": 81.5,
+      "max": 100,
+      "change_pp": 3.5,
+      "item_changes": {
+        "A4.1": [
+          1,
+          2
+        ],
+        "A4.2": [
+          0,
+          1.5
+        ],
+        "A4.3": [
+          1,
+          2
+        ],
+        "A4.4": [
+          1,
+          2
+        ],
+        "D2.3": [
+          1.5,
+          0
+        ],
+        "E1.4": [
+          1,
+          2
+        ],
+        "E1.5": [
+          0.5,
+          0
+        ]
+      },
+      "quality": [
+        19,
+        18,
+        20
+      ],
+      "on_time": false,
+      "successful_turn_seconds": 701.37,
+      "pdf": true,
+      "data_replay": null,
+      "critical_flags": 1
+    },
+    "q012": {
+      "baseline": 13,
+      "new": 14,
+      "max": 16,
+      "change_pp": 6.25,
+      "item_changes": {
+        "r4": [
+          1,
+          2
+        ]
+      },
+      "quality": [
+        8,
+        8,
+        8
+      ],
+      "on_time": false,
+      "successful_turn_seconds": 278.79839,
+      "pdf": true,
+      "data_replay": true,
+      "critical_flags": 0
+    },
+    "q0101": {
+      "baseline": 19,
+      "new": 18,
+      "max": 28,
+      "change_pp": -3.5714285714285716,
+      "item_changes": {
+        "r1": [
+          2,
+          1
+        ]
+      },
+      "quality": [
+        8,
+        8,
+        8
+      ],
+      "on_time": false,
+      "successful_turn_seconds": 833.318324,
+      "pdf": true,
+      "data_replay": true,
+      "critical_flags": 0
+    }
+  },
+  "all": {
+    "n": 6,
+    "best_prior_pct": 72.29563492063492,
+    "standard_prior_pct": 71.87896825396825,
+    "audit_pct": 74.15873015873017,
+    "change_vs_best_pp": 1.8630952380952408,
+    "change_vs_standard_pp": 2.279761904761912,
+    "up": 3,
+    "unchanged": 2,
+    "down": 1
+  },
+  "within_original_deadline": {
+    "n": 2,
+    "best_prior_pct": 70.0,
+    "standard_prior_pct": 68.75,
+    "audit_pct": 72.5,
+    "change_vs_best_pp": 2.5,
+    "change_vs_standard_pp": 3.75,
+    "up": 1,
+    "unchanged": 1,
+    "down": 0
+  }
+}

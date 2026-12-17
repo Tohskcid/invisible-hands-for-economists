@@ -13,10 +13,10 @@ import tempfile
 STUDY = Path(__file__).resolve().parent
 ROOT = STUDY.parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from blind_agent_turn import PAUSE_REASONS, timeout_reason
+from blind_agent_turn import PAUSE_REASONS
 from curate_benchmarks import inventory, read_record, require, sha, verify_freeze
 from verify_reconstruction_output import verify_inputs
-from write_from_packet import AUDIT, COMMON, research_checks, write_checked_packet
+from write_from_packet import AUDIT, COMMON, research_checks, submit
 
 DESIGN = read_record(STUDY / 'design.json')
 FROZEN = ROOT / 'output/reconstruction-round2'
@@ -77,34 +77,6 @@ def gate(k, packet):
     require(research_checks(read_record(task)) == review['tasks'][sha(task)], 'unreviewed task map')
 
 
-def author(k, folder, packet, expected):
-    stamp = DESIGN['cases'][k]['commitment_sha256']
-    dest = folder / 'author'
-    if (dest / 'receipt.json').exists():
-        receipt = read_record(dest / 'receipt.json')
-        require(receipt['release_receipt_sha256'] == stamp and receipt['condition'] == 'audit'
-                and receipt['author_input_sha256'] == expected, 'wrong previous submission')
-        return
-    for attempt, deadline in enumerate(DESIGN['deadlines_seconds'], 1):
-        failed = folder / f'timeout-{attempt}.json'
-        if failed.exists():
-            continue
-        if dest.exists():
-            require(not any(dest.iterdir()), 'inspect interrupted run before continuing')
-            dest.rmdir()
-        try:
-            write_checked_packet(packet, expected, stamp, dest, 'audit', DESIGN['model'], deadline)
-        except subprocess.TimeoutExpired as exc:
-            info = {'attempt': attempt, 'reason': timeout_reason(exc), 'deadline_seconds': deadline}
-            failed.write_text(json.dumps(info) + '\n')
-            if dest.exists():
-                dest.rename(folder / f'interrupted-{attempt}')
-            print(k, info, flush=True)
-            continue
-        return
-    raise RuntimeError('author deadlines exhausted')
-
-
 def run(k, phase):
     if phase == 'preflight':
         with export(k) as (packet, _):
@@ -116,7 +88,8 @@ def run(k, phase):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         gate(k, packet)
         if phase == 'author':
-            author(k, folder, packet, expected)
+            submit(packet, expected, DESIGN['cases'][k]['commitment_sha256'], folder, DESIGN['condition'],
+                   DESIGN['model'], DESIGN['deadlines_seconds'])
         stamp = DESIGN['cases'][k]['commitment_sha256']
         submitted = folder / 'author'
         if phase in ('author', 'verify'):

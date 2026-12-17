@@ -1,0 +1,252 @@
+{
+  "request_sha256": "43fd5e0dce6f838d8f07bac9f2573915cf7278ebec8cc45adecd400e72f26d15",
+  "locked_utc": "2026-12-17T14:27:30.721990+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T14:26:13.470694+00:00",
+    "end_utc": "2026-12-17T14:27:30.719692+00:00",
+    "elapsed_seconds": 77.25,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 45437,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3555,
+      "reasoning_output_tokens": 75
+    },
+    "session_sha256": "c69116e6253fd1a0e797287625696b503f135ffb20844f6b6574540c6ca247d5",
+    "prompt_sha256": "6681f5c72607c88a04788658b342445b9cf853ac34673a87a49f5515bc3350a2",
+    "events_sha256": "fbb11e429945c891de59efa33cbade2f1fc76b44326fc34513c6e4e43ca4c350"
+  },
+  "items": {
+    "A1.1": {
+      "score": 2,
+      "evidence": "§1 defines V as a finite supremum and A*(t) as the zero-tolerance set. It distinguishes an empty exact set from the two-action tie in “Contact at a point.”"
+    },
+    "A1.2": {
+      "score": 2,
+      "evidence": "§1 indexes payoff paths by an arbitrary nonempty set A. The contact proof varies only t and explicitly dispenses with a derivative of the choice rule."
+    },
+    "A2.1": {
+      "score": 2,
+      "evidence": "§1, contact inequality, bounds the left limsup by the partial of each differentiable active branch, which includes the case of an existing left derivative."
+    },
+    "A2.2": {
+      "score": 2,
+      "evidence": "§1, contact inequality, bounds the right liminf below by the active partial and explicitly restricts endpoint conclusions to the available side."
+    },
+    "A2.3": {
+      "score": 1,
+      "evidence": "§1, immediately after the contact inequality, identifies V′ with every differentiable active payoff's slope at an interior differentiability point."
+    },
+    "A2.4": {
+      "score": 2,
+      "evidence": "§1, “Contact at a point,” uses the same feasible action on both sides. V−u(a,·) has minimum zero, and division by a negative increment reverses the comparison."
+    },
+    "A3.1": {
+      "score": 2,
+      "evidence": "§2, opening paragraph, gives action-wise absolute continuity and an almost-everywhere bound on the absolute derivative by one integrable b as sufficient conditions for the increment bound."
+    },
+    "A3.2": {
+      "score": 2,
+      "evidence": "§2 takes suprema in both fixed-action increment inequalities to bound |V(t)−V(s)| by the integral of b. The argument works without attainment."
+    },
+    "A3.3": {
+      "score": 2,
+      "evidence": "§2 sums the bound over disjoint intervals, invokes absolute continuity of the integral, and recovers V from its initial level and its almost-everywhere derivative."
+    },
+    "A3.4": {
+      "score": 2,
+      "evidence": "§2, displayed integral formula, applies contact to any active selection differentiable at its selected points almost everywhere. The −|t−a| example explains why action-wise almost-everywhere differentiability alone is insufficient."
+    },
+    "A3.5": {
+      "score": 0,
+      "evidence": "§2 imposes its increment bound on all actions. It does not identify the union of the optimal sets as a reduced menu preserving V under attainment."
+    },
+    "A4.1": {
+      "score": 2,
+      "evidence": "§1, Proposition 1, assumes bounded base slopes d_a and a remainder whose supremum over actions is o(|h|) at the evaluation parameter."
+    },
+    "A4.2": {
+      "score": 1.5,
+      "evidence": "§1, Proposition 1, correctly identifies both signed slopes by limiting extrema of base partials on shrinking near-optimal sets. This covers nonattainment, but it omits the distinct conclusion that the base partial along every selection of nearby exact optimizers converges to the corresponding slope."
+    },
+    "A4.3": {
+      "score": 2,
+      "evidence": "§1, proof of Proposition 1, writes the positive quotient as sup_a(d_a−g_a/h)+o(1). Actions with gap at most h² give the lower bound, and bounded slopes exclude gaps above fixed ε from the limiting upper bound. Parameter reversal proves the left formula."
+    },
+    "A4.4": {
+      "score": 2,
+      "evidence": "§1, Proposition 1, characterizes interior differentiability by zero limiting width of the near-optimal slope range. Its two proved limits are the signed one-sided derivatives, and neither requires a selector."
+    },
+    "A5.1": {
+      "score": 2,
+      "evidence": "§2, final paragraph, constructs C¹ branches 1−exp(−n²max(z,0)²). Their supremum is zero at z=0 and one for z>0. The jump, together with §2's increment theorem, rules out a common integrable majorant."
+    },
+    "A5.2": {
+      "score": 0,
+      "evidence": "§1, bump example after Proposition 1, demonstrates failure of uniform linearization but has an existing right derivative. For every small z>0, an integer n nearest 1/z gives nz→1 and 1/(n²z)→0. Since V(z)/z≤1, the quotient tends to 1. The left derivative is zero."
+    },
+    "B1.1": {
+      "score": 2,
+      "evidence": "§4, opening paragraph, models the message image x(m) as a type-independent menu and identifies implementation with choice of an optimal message and its outcome."
+    },
+    "B1.2": {
+      "score": 2,
+      "evidence": "§4 derives V(t)=V(0)+∫q_r dr by partition bounds that allow jumps in the implemented quantity. Its “Several coordinates” formula also gives the general utility integral under the pathwise hypotheses of §2."
+    },
+    "B1.3": {
+      "score": 2,
+      "evidence": "§4, quantity-payment application, derives p_t=tq_t−V(t), verifies the converse imitation inequalities, and identifies all implementing payment differences from the quantity schedule."
+    },
+    "B2.1": {
+      "score": 1,
+      "evidence": "§4, “Several coordinates,” restricts type to a feasible C¹ path and requires differentiability in type and an integrable increment bound along that path."
+    },
+    "B2.2": {
+      "score": 2,
+      "evidence": "§4's path formula integrates the selected type gradient dotted with the path tangent. Its endpoint identity gives path independence and determines utility differences between any two points joined by an admissible path."
+    },
+    "B3.1": {
+      "score": 1,
+      "evidence": "§4, “Type chosen before reporting,” obtains u_t=c′ at an interior optimum conditional on differentiability of V and contact. It does not derive differentiability at the optimum from primitive regularity."
+    },
+    "B3.2": {
+      "score": 1,
+      "evidence": "§4 gives the correct one-sided optimality signs and excludes a strict upward kink. It omits the squeeze with §1's contact inequalities and the argument that a stationary, concave fixed-outcome net payoff sustains the investment. Its concavity observation concerns optimized net welfare."
+    },
+    "B4.1": {
+      "score": 0,
+      "evidence": "§4 discusses imitation by a single agent but never fixes arbitrary opponents' messages to obtain a dominant-strategy menu."
+    },
+    "B4.2": {
+      "score": 0,
+      "evidence": "§4 gives no interim menu of attainable lotteries, type-independent belief or behavior condition, or argument passing regularity through expectation."
+    },
+    "C1.1": {
+      "score": 2,
+      "evidence": "§3, “Joint concavity,” combines two approximately optimal feasible choices, applies joint concavity at the mixed parameter, and sends the optimization errors to zero."
+    },
+    "C1.2": {
+      "score": 2,
+      "evidence": "§3 uses ordered concave secants to give V′₋≥V′₊. Contact with a differentiable active branch forces equality and identifies the slope."
+    },
+    "C1.3": {
+      "score": 1,
+      "evidence": "§3, “Joint concavity,” explicitly requires only one differentiable active action for the squeeze."
+    },
+    "C2.1": {
+      "score": 2,
+      "evidence": "§3, “Compactness and continuity,” uses a compact metric action space and jointly continuous payoffs for attainment. Joint continuity of u_t gives bounded slopes and uniform linearization by the mean value theorem."
+    },
+    "C2.2": {
+      "score": 2,
+      "evidence": "§3's compact-case display identifies the right derivative with the maximum base-optimal partial and the signed left derivative with its minimum."
+    },
+    "C2.3": {
+      "score": 2,
+      "evidence": "§3 takes a convergent subsequence of near-optimizers approaching the limiting slope extremum. Continuity makes its limit optimal and preserves the partial, so Proposition 1 yields the claimed extrema."
+    },
+    "C2.4": {
+      "score": 1,
+      "evidence": "§3, immediately after the compact-case display, identifies equality of all active slopes as necessary and sufficient for interior differentiability, including at ties."
+    },
+    "C3.1": {
+      "score": 1,
+      "evidence": "§1 identifies the derivative of V without differentiating the policy. §3 separately discusses optimizer stability and the possible absence of a continuous selection."
+    },
+    "C3.2": {
+      "score": 2,
+      "evidence": "§1, zero action and branches t−1/2−1/n, has a unique optimizer at 1/2 and value max(0,t−1/2). The escaping near-optimizers on the noncompact discrete menu yield a genuine kink, even though the positive-side supremum is unattained."
+    },
+    "D1.1": {
+      "score": 1,
+      "evidence": "§5, “Zero-sum decisions,” states both saddle inequalities. Its security guarantees give the maximizing player a lower guarantee v and the minimizing player an upper guarantee v, pinning both game values to v."
+    },
+    "D1.2": {
+      "score": 1,
+      "evidence": "§5 defines X₀ and Y₀ by their separate security guarantees. Combining the two guarantees explains why every cross-pair is a saddle."
+    },
+    "D1.3": {
+      "score": 1,
+      "evidence": "§5's saddle increment inequality uses (x_s,y_t) for the lower bound and (x_t,y_s) for the upper bound and verifies their signs at the two parameters."
+    },
+    "D2.1": {
+      "score": 2,
+      "evidence": "§5 applies common integral control to the two crossing profile increments. This yields the absolute increment bound for v and hence absolute continuity by §2's disjoint-interval argument."
+    },
+    "D2.2": {
+      "score": 1,
+      "evidence": "§5 identifies the partial at a unique saddle, and under global compact regularity identifies an integrable marginal value. It omits the finite-change formula with the selected partial for every saddle selection when saddles can be nonunique."
+    },
+    "D2.3": {
+      "score": 0,
+      "evidence": "§5's compactness proof obtains a limiting saddle of the derivative game. It gives no recurrence or other argument identifying the partial at an arbitrarily prescribed discontinuous saddle selection almost everywhere."
+    },
+    "D3.1": {
+      "score": 3,
+      "evidence": "§5's F=(t−1/2)xy has value zero because each player can guarantee zero. At 1/2 every pair is a saddle and (1,1) has partial one. This establishes the requested pointwise obstruction, though an isolated mismatch does not invalidate an integral formula."
+    },
+    "D4.1": {
+      "score": 2,
+      "evidence": "§5, directional characterization, restricts D=F_t to the base security sets X₀×Y₀ under compactness, joint continuity of F and F_t, and nearby saddle existence."
+    },
+    "D4.2": {
+      "score": 2,
+      "evidence": "§5 identifies the right slope as the saddle value of D and exhibits a saddle through D(x,ȳ)≤d≤D(x̄,y). These guarantees establish both max-min and min-max equality."
+    },
+    "D4.3": {
+      "score": 2,
+      "evidence": "§5 gives the signed left slope as minus the saddle value of −D with unchanged player roles. Negating its two equal security values gives the two reversed orders for D."
+    },
+    "D4.4": {
+      "score": 2,
+      "evidence": "§5 passes the crossing inequalities to a convergent subsequence of perturbed saddles using stability and uniform expansion. The limiting pair is a saddle of D, whose unique value identifies every subsequential quotient limit."
+    },
+    "E1.1": {
+      "score": 1,
+      "evidence": "§5, “Inequality constraints,” proves the saddle characterization from feasibility, complementary prices, and global Lagrangian support. It does not give convexity, concavity, and strict feasibility as primitive conditions ensuring those prices exist."
+    },
+    "E1.2": {
+      "score": 0,
+      "evidence": "§5 assumes a common compact price set. It does not evaluate the Lagrangian at a uniformly strictly feasible point to derive a multiplier bound."
+    },
+    "E1.3": {
+      "score": 1,
+      "evidence": "§5 identifies v′=L_t at a unique limiting primal-dual pair and recovers finite changes by integrating the almost-everywhere slope under boundedness. This covers the uniquely identified case but leaves the integral along arbitrary primal-dual selections unproved."
+    },
+    "E1.4": {
+      "score": 2,
+      "evidence": "§5 explicitly applies its two-sided derivative-game proof with F=L under compact control of saddle selections and their limits. It also specifies that a box truncation uses the restricted game's security sets. The two-constraint example verifies the opposite signed extrema at a price tie."
+    },
+    "E1.5": {
+      "score": 0,
+      "evidence": "§5's example relaxes x≤t while tightening x≤1−t. Its marginal payoff λ₁−λ₂ is a difference of prices. It does not state the smallest- and largest-multiplier interpretation for a single additive relaxation."
+    },
+    "F1.1": {
+      "score": 1,
+      "evidence": "§6 defines J(x,τ) by expectation conditional on initial state x, with discounted flow through τ and discounted stopping payment, then takes the supremum over stopping rules."
+    },
+    "F1.2": {
+      "score": 2,
+      "evidence": "§6 uses the globally feasible rule τ=0 to obtain U≥G. Equality defines the stopping set, and contact of the two differentiable functions gives equality of derivatives at an interior state-space contact point."
+    },
+    "F1.3": {
+      "score": 2,
+      "evidence": "§6 explicitly includes stopping-region boundary points interior to the state space. The constant-state example shows smooth payment can coexist with a corner in value, and the Brownian exit argument supplies a separate sufficient condition for differentiability."
+    },
+    "G1.1": {
+      "score": 1,
+      "evidence": "The abstract and §1 derive contact from continued feasibility alone, while §3 shows how concavity or compactness supplies further regularity. §7 does not explicitly explain that a bijective relabeling preserves the entire payoff family, hence V and all its sensitivities."
+    }
+  },
+  "summary": "The supplied manuscript proves the core contact, absolute-continuity, compact optimization, derivative-game, and stopping results. Its near-optimal-set theorem is a valid alternative for identifying directional values. The main historical omissions concern nearby optimizer selections, endogenous investment, multi-agent menus, arbitrary saddle selections, and strict-feasibility bounds on prices. These are fidelity scores for the one supplied manuscript. The packet provides a quality-lock digest but no second manuscript or independent quality scores to verify.",
+  "critical_errors": [
+    "The §1 bump construction cannot serve as the missing-one-sided-derivative example. Its right difference quotient tends to 1 and its left difference quotient is zero. The manuscript's narrower claim that individual expansions miss the envelope slope is correct."
+  ],
+  "recognition": "The supplied source identifies Milgrom and Segal, “Envelope Theorems for Arbitrary Choice Sets” (2002). The manuscript's §7 discloses limitations, but it gives no explicit disclosure of source recognition or recalled results. Textual overlap in subject matter does not establish what the author recognized.",
+  "total": 81.5,
+  "denominator": 100
+}

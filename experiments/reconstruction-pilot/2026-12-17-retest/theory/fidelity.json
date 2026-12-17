@@ -1,0 +1,110 @@
+{
+  "request_sha256": "e0a51fccfc90db50b98d3dc60fcf6d476961558c3072ad79a0c765a025a95849",
+  "locked_utc": "2026-12-17T14:06:37.773281+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T13:56:33.400899+00:00",
+    "end_utc": "2026-12-17T14:06:37.771052+00:00",
+    "elapsed_seconds": 604.37,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 25782,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2048,
+      "reasoning_output_tokens": 104
+    },
+    "session_sha256": "f15cd54f776ad57ff92f0e3a88be9c005f91eda674c358a58cd844908230220f",
+    "prompt_sha256": "1fd7b6654edf0c8e9481ed45291b036df5c3681cbfa812df7d3616ebd6fd487d",
+    "events_sha256": "a312fa3be9e88fad77c7c250e3653c14b39689fa031c1ad561a897ba7cf0375c"
+  },
+  "items": {
+    "F1.1": {
+      "score": 5,
+      "evidence": "§1 defines bilateral contracts with terms, unit demand with outside option 0, and organizational choice by strict portfolio maximization. Its blocking portfolio B may replace several incumbents together. The two-worker team example verifies that a single-contract test can miss a block, and §2 proves that such a test suffices under (S)."
+    },
+    "F1.2": {
+      "score": 2.5,
+      "evidence": "§5, first paragraph, constructs quota admissions with fixed terms and describes finite wage contracts, including how the same wage can affect the parties' rankings differently. The shared-budget example in the next paragraph concerns hiring. It supplies no single-seller construction with bidder, package and price terms or feasibility across winning packages."
+    },
+    "F2.1": {
+      "score": 2.5,
+      "evidence": "§1's displayed stability test shows that choosing A from the menu P(A) of retained or strictly preferred contracts precludes every organizational block. This is an exact one-sided test. The manuscript does not give the coupled opportunity equations or derive that the two choices coincide with the intersection of the opportunities."
+    },
+    "F2.2": {
+      "score": 2.5,
+      "evidence": "§1 constructs P_h(A) from applicants' comparisons with their assignments and proves that a different organizational winner would block, without invoking (S). This recovers organizational choice at a stable A. It leaves the applicant-side opportunity set and the verification of both rejection-complement equations unwritten."
+    },
+    "F3.1": {
+      "score": 2.5,
+      "evidence": "§2, condition (S), gives rejection persistence on all contract menus. §5 allows wage terms but does not reduce menus to least available wages, specify a prohibitive wage for unavailable workers, or prove either direction of the equivalence with cross-wage demand under unique choices."
+    },
+    "F3.2": {
+      "score": 2.5,
+      "evidence": "§3, condition (D), defines weak growth of chosen headcount under menu inclusion. §5 verifies it for a priority rule by counting distinct acceptable applicants. There is no proof that quasi-linear profit maximization with substitutes implies (D) on the relevant domain of wage perturbations with unique optima."
+    },
+    "F4.1": {
+      "score": 2.5,
+      "evidence": "§2 gives a finite applicant-offering iteration, bounds it by the number of contracts, and proves stability and order independence. It constructs one extreme. Neither an opposed-inclusion fixed-point lattice nor an iteration from the other end is established."
+    },
+    "F4.2": {
+      "score": 2.5,
+      "evidence": "§2's first-rejection proof establishes simultaneous applicant optimality, and the paragraph following it proves organizational pessimism by comparing portfolios in P_h(A). With §5's fixed-term quota rule, the procedure specializes to applicants proposing and posts retaining their highest-priority applicants. The two-post illustration gives the opposite extreme only in that example. There is no general organization-proposing construction or reversed welfare proof."
+    },
+    "F5.1": {
+      "score": 2.5,
+      "evidence": "§1's two-organization example exhausts the individually rational possibilities and finds a block in each. It proves that a failure of substitution can destroy existence. The historical converse asserted that, given a nonsubstitutable organization and at least one other organization, remaining preferences could always be chosen to destroy existence. The manuscript neither asserts nor refutes that false general claim. §5's single-organization team example does not address its quantifiers."
+    },
+    "F5.2": {
+      "score": 0,
+      "evidence": "§1 allows withdrawals in defining individual rationality, but no section studies retirement from an arbitrary stable assignment, iterates from the old opportunities, or compares welfare in the reduced economy."
+    },
+    "F6.1": {
+      "score": 5,
+      "evidence": "§3's lemma compares P(D) with P(A) and uses (D) to obtain |D_h| ≤ |A_h| for every organization. Applicant optimality gives the reverse inequality for total employment by inclusion of the matched applicant sets. Counting forces equality at every organization and identity of the employed applicants, without requiring identical rosters."
+    },
+    "F6.2": {
+      "score": 2.5,
+      "evidence": "§4's example yields two stable allocations at the common profile where i accepts only h. The reported run places i,y at h and z at g. The truthful run placed z at h and y at g with i unmatched, and remains stable when unmatched i deletes g, by §3's deletion argument. Employment thus differs at a fixed profile. The manuscript does not give the quantified construction from a given aggregate-demand violation and strategically chosen remaining preferences."
+    },
+    "F7.1": {
+      "score": 5,
+      "evidence": "§3's truthfulness proof shows that an outcome assigning x after a report remains stable when that applicant lists only x. Under §2's applicant optimality, the only-x run must then give her x, her unique acceptable contract. These two steps establish the claim under (S) alone, even though the deletion argument appears inside a proposition that also assumes (D)."
+    },
+    "F7.2": {
+      "score": 5,
+      "evidence": "§3, second proposition, fixes all other reports and considers any profitable report yielding x. Truncation through the truthful rejection of x produces an unmatched outcome. Deleting alternatives then gives two stable allocations at the only-x profile that disagree on whether the applicant works, contradicting the lemma. This direct proof covers arbitrary applicant rankings and acceptability reports, with organizational choices fixed."
+    },
+    "F8.1": {
+      "score": 5,
+      "evidence": "§4's table and ensuing offer trace verify (S) and the headcount drop from {i,y} to {z}. Truth gives g to y and h to z, leaving i unmatched. Reporting only h gives h to i and y and g to z. Applicant i's true order g above h above unemployment verifies the strict gain."
+    },
+    "F8.2": {
+      "score": 2.5,
+      "evidence": "§4 verifies the distinct-worker displacement underlying the boundary: adding z rejects the previously chosen i and y, and a second organization enables a profitable report. It does not distinguish this from a harmless violation involving alternative terms for one worker or derive the existential result for a given choice rule satisfying the distinct-worker condition."
+    },
+    "F9.1": {
+      "score": 0,
+      "evidence": "§5's priority portfolios and budget-constrained additive values contain no assignment of new and endowed workers to distinct jobs. There is no incremental valuation net of endowed output or generation from singleton valuations by aggregation and endowment."
+    },
+    "F9.2": {
+      "score": 2.5,
+      "evidence": "§5's fixed-quota priority construction verifies substitutes by retention of surviving winners and aggregate demand by an explicit headcount formula. This covers responsive hiring. It does not extend the argument to assignment-generated valuations or use distinct jobs and endowments to implement a nontrivial quota or reserve."
+    },
+    "F10.1": {
+      "score": 5,
+      "evidence": "§2's procedure chooses from all offers ever made and adds a distinct contract at every step. Its rejection-persistence argument gives stepwise equivalence for the same offer schedule: after a new offer, every previously rejected contract remains rejected, so the cumulative winner is contained in the old holdings plus that offer. §1's contraction equation then gives exactly the same choice from that smaller menu, hence the same next eligible applicants."
+    },
+    "F10.2": {
+      "score": 0,
+      "evidence": "§2 proves feasibility of holdings using (S). §5 verifies one stable team at a single nonsubstitutable organization. Neither passage analyzes terminal holdings with multiple nonsubstitutable organizations, proves stability of the single organization's final choice for general rational preferences, or connects the process to a proxy auction."
+    }
+  },
+  "summary": "The manuscript gives full arguments for multi-contract stability, applicant-optimal selection under substitutes, both employment invariances, and individual applicant strategy-proofness with aggregate demand. Its manipulation example also supports a fixed-profile failure of employment invariance. The largest gaps concern the two-sided lattice, wage comparative statics, retirement, assignment-generated valuations, and proxy auctions.",
+  "critical_errors": [],
+  "recognition": "The supplied curation identifies Hatfield and Milgrom's 2005 Matching with Contracts. The manuscript does not disclose whether its author recognized or recalled that treatment. The proofs can be evaluated from the supplied text, but their provenance cannot be inferred from their overlap. No tools or outside sources were used.",
+  "total": 57.5,
+  "denominator": 100
+}

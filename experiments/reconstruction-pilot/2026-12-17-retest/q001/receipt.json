@@ -1,0 +1,81 @@
+{
+  "start_utc": "2026-12-17T13:56:31.622662+00:00",
+  "end_utc": "2026-12-17T14:08:12.995693+00:00",
+  "elapsed_seconds": 701.37,
+  "deadline_seconds": 1200,
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "tool_calls": 0,
+  "usage": {
+    "input_tokens": 18111,
+    "cached_input_tokens": 16256,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 6779,
+    "reasoning_output_tokens": 436
+  },
+  "session_sha256": "17f0c776d9ea23e6abbd43d5dc1e2c613598b71df19a4ffeeaa5f749701fa253",
+  "prompt_sha256": "c4d41af86aa1a3e2e67827e365f7d1c92043b227b82a2aec959a86623a4ebbb8",
+  "events_sha256": "b39a8ca9c08f01be19983b8771cb72b8c3d84fd0b016ba18af90e31ec75e01ae",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "required_outputs entry 1",
+      "C08": "required_outputs entry 2",
+      "C09": "required_outputs entry 3"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 1--2, equations (1)--(5), give contact, near-optimal slopes, endpoint bounds, and the integral under explicit regularity."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 1 defines finite suprema and approximate optima; Proposition 1 and the unique-optimum example distinguish near attainment from exact contact."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Section 4 derives imitation bounds, payment recovery, path comparisons, cycle sufficiency, and the global investment test; levels need normalization."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Section 3 proves the separate consequences of joint concavity and compact continuity, including the compact active-slope formula."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Section 5 proves cross-saddle bounds and restricted-game slopes, with moving constraints, multiple prices, and a failure of price support."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Section 6 establishes stopping-set equality, conditional boundary contact, and Brownian smooth fit; general Markov dynamics alone permit a kink."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Sections 1--6 derive local and finite changes and the requested economic applications."
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Proposition 1 and Sections 2--6 give proofs, counterexamples, and qualifications, including singular marginal constraint value and immobile-state stopping."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Opening comment discloses recognition and recollection; Section 7 states the unresolved case-specific and identification limits."
+      }
+    },
+    "missing": [],
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "010a5e16420d7223cb593feacd59c353bb1d13b171d0412a619eb2ae1f2cfa4b",
+  "author_input_sha256": {
+    "public-task.json": "c8e6cbe30d44d143bdbce74d9708048be2504c901168fbce1ae48fd13bf4af10"
+  },
+  "guidance_sha256": "0c821fe3ffa27913732eda99f09f67794f41af744a94045983be05e2b6b49559",
+  "output_sha256": {
+    "manuscript.tex": "4fe05645b5e6d881e373e58d4b56b1cb7d840903558ef4e8ecd0f9c37019b93e"
+  }
+}

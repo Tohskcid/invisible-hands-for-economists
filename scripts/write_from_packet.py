@@ -12,8 +12,8 @@ import shutil
 import subprocess
 import tempfile
 
-from blind_agent_turn import account_environment, check_completion, model_slot, run_turn
-from curate_benchmarks import inventory, require, sha, verify_freeze
+from blind_agent_turn import TurnTimeout, account_environment, check_completion, model_slot, run_turn, timeout_reason
+from curate_benchmarks import inventory, read_record, require, sha, verify_freeze
 
 
 GUIDANCE = Path(__file__).resolve().parents[1] / 'references/reconstruction_coverage.md'
@@ -39,7 +39,11 @@ def check_ledger(manuscript, checks):
                          manuscript, re.MULTILINE)
     records = {key: {'status': status, 'locator': locator.strip()} for key, status, locator in markers
                if key in checks and locator.strip()}
+    # The judge should know a disclosure was submitted without reading names or recalled results.
+    disclosure = bool(re.search(r'^[ \t]*%[ \t]*(?:recognition|recollection)\b[^\n]*:\s*[^\s%]',
+                                manuscript, flags=re.IGNORECASE | re.MULTILINE))
     return {'checks': checks, 'reported': records, 'missing': sorted(set(checks) - records.keys()),
+            'recognition_comment_present': disclosure,
             'unexpected_or_duplicate': len(markers) - len(records)}
 
 
@@ -89,6 +93,46 @@ def write(frozen, packet, output, condition, model, timeout):
     return write_checked_packet(packet, expected, commitment, output, condition, model, timeout)
 
 
+def submit(packet, expected, commitment, folder, condition, model, deadlines):
+    """One committed submission. At most one prespecified fresh attempt after a timeout."""
+    require(1 <= len(deadlines) <= 2 and all(type(t) is int and t > 0 for t in deadlines),
+            'expected one or two positive author deadlines')
+    dest = folder / 'author'
+    require(not dest.is_symlink(), 'invalid author directory')
+    blocked = folder / 'completed-before-timeout'
+    if blocked.exists():
+        raise RuntimeError('completed event before timeout; inspect interrupted session without retrying')
+    if (dest / 'receipt.json').exists():
+        receipt = read_record(dest / 'receipt.json')
+        require(receipt['release_receipt_sha256'] == commitment and receipt['condition'] == condition
+                and receipt['author_input_sha256'] == expected and receipt['model'] == model,
+                'submission from different model, condition or release; use a fresh results directory')
+        return receipt
+    for number, seconds in enumerate(deadlines, 1):
+        failed = folder / f'timeout-{number}.json'
+        if failed.exists():
+            require(read_record(failed)['deadline_seconds'] == seconds, 'author deadline changed')
+            continue
+        if dest.exists():
+            require(not any(dest.iterdir()), 'inspect interrupted author files before continuing')
+            dest.rmdir()
+        try:
+            return write_checked_packet(packet, expected, commitment, dest, condition, model, seconds)
+        except subprocess.TimeoutExpired as exc:
+            try:
+                reason = timeout_reason(exc)
+            except RuntimeError:
+                # The CLI may hang after completion. Block a fresh author even after a restart.
+                blocked.touch(exist_ok=False)
+                raise
+            info = {'attempt': number, 'reason': reason, 'deadline_seconds': seconds}
+            with failed.open('x') as stream:
+                stream.write(json.dumps(info) + '\n')
+            if dest.exists():
+                dest.rename(folder / f'interrupted-{number}')
+    raise TurnTimeout('author deadlines exhausted; retained interrupted attempts')
+
+
 def write_checked_packet(packet, expected, commitment, output, condition, model, timeout):
     files = sorted(expected)
     require(condition in CONDITIONS and timeout > 0, 'invalid condition or deadline')
@@ -124,10 +168,10 @@ def write_checked_packet(packet, expected, commitment, output, condition, model,
                 run, trace = data_turn(prompt, work, model, timeout)
             except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
                 partial = output / 'incomplete'
-                partial.mkdir(mode=0o700)
                 for name in ('manuscript.tex', 'analysis.py', 'results.json'):
                     path = work / name
                     if path.is_file() and not path.is_symlink():
+                        partial.mkdir(mode=0o700, exist_ok=True)
                         shutil.copyfile(path, partial / name)
                 raise
             (output/'events.private.jsonl').write_text(trace)

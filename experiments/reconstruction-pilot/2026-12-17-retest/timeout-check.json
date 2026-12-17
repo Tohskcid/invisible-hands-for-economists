@@ -1,0 +1,55 @@
+{
+  "case": "q1011",
+  "stage": "private wording review",
+  "prior_deadline_seconds": 480,
+  "prior_outcome": "timeout",
+  "source_groups_reused": 6,
+  "review_history": [
+    {
+      "decision": "hold",
+      "receipt": {
+        "start_utc": "2026-12-17T13:42:44.157905+00:00",
+        "end_utc": "2026-12-17T13:45:58.223183+00:00",
+        "elapsed_seconds": 194.06,
+        "deadline_seconds": 600,
+        "model": "gpt-6.2-astra",
+        "reasoning": "medium",
+        "tool_calls": 0,
+        "usage": {
+          "input_tokens": 30681,
+          "cached_input_tokens": 16256,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 175,
+          "reasoning_output_tokens": 0
+        },
+        "session_sha256": "ce2bf48fcc33651b320949abe4cc5d1c3bd7e6ca5db0d964d8986c3f32b7e7cf",
+        "prompt_sha256": "9c74203c4d9c41bd92cb9654ff602779fa40084dd2b2b5fd101a39aea2277840",
+        "events_sha256": "eb4b9f2552d8c6e1e8d9b2640a86d3a35431c837b6ee64dd49b5f41b2ecd5600"
+      }
+    },
+    {
+      "decision": "hold",
+      "receipt": {
+        "start_utc": "2026-12-17T13:46:18.781361+00:00",
+        "end_utc": "2026-12-17T13:56:00.342093+00:00",
+        "elapsed_seconds": 581.56,
+        "deadline_seconds": 600,
+        "model": "gpt-6.2-astra",
+        "reasoning": "medium",
+        "tool_calls": 0,
+        "usage": {
+          "input_tokens": 30715,
+          "cached_input_tokens": 16256,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 161,
+          "reasoning_output_tokens": 0
+        },
+        "session_sha256": "c99d743749c8b84a662a7f88ded3e07db4c71fec6f80b32166c9d4fd1894d902",
+        "prompt_sha256": "4cc1af519a5bf44f4c5ac35efc0840c1d1378198f139a639afde6539e2e04ced",
+        "events_sha256": "96f3b9b85fd0402d2f7f5cbafe4f921f3c208e299eabdc54fbd96333dc1f24fc"
+      }
+    }
+  ],
+  "handoff": false,
+  "scope": "A previously interrupted wording review was completed from cached reading receipts. The two holds apply to different draft versions. No author received either version."
+}

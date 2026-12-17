@@ -46,7 +46,7 @@ def assess(k, folder, phase):
     require(receipt['output_sha256'] == {n: sha(author / n) for n in names}, 'changed manuscript or analysis')
     for n in sorted(names):
         context[n] = (author / n).read_text()
-    context['manuscript.tex'] = anonymize(context['manuscript.tex'])
+    context['manuscript.tex'] = anonymize(context['manuscript.tex'], receipt)
     rows, anchors = legacy_rows(rules, True)
     q = adjudicate('Assess only the public research problem. ' + anchors, rows, dest / 'quality.json', model, context)
     result = {'quality': [q['total'], q['denominator']]}

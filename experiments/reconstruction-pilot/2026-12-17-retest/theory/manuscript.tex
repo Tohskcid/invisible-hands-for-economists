@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+% Recognition disclosure: I recognize the connection to matching with contracts and deferred acceptance, and recall the roles of substitutes and aggregate demand. I use no recollection of a particular paper or its results as evidence. The arguments and examples below are derived from the stated primitives.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\title{Voluntary Placement with Negotiable Terms}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A placement must survive both withdrawals and new offers. I give a finite test for whether any such placement exists, allowing an organization to replace several agreements together. If each organization treats contracts as substitutes, a cumulative offer procedure passes this test and gives every applicant their favorite contract among stable placements. If the size of an organization's chosen portfolio also rises weakly with its opportunities, an applicant cannot gain by submitting a false ranking, even one that conceals acceptable terms. The size condition matters because withdrawing an early offer can otherwise prevent a sequence of displacements and secure a contract that truthful play would lose. Examples separate existence, selection among stable outcomes, and incentives to reveal preferences.
+\end{abstract}
+
+\section{What must a placement survive?}
+
+Let \(I\) and \(H\) be finite sets of applicants and organizations. Each contract \(x\) in a finite set \(X\) specifies one applicant \(i(x)\), one organization \(h(x)\), and all terms. Write \(X_i,X_h\) for the contracts naming the respective parties. An allocation \(A\subseteq X\) contains at most one contract per applicant. Write \(A_i\) for that contract or the outside option \(0\), and \(A_h=A\cap X_h\). Each \(i\) strictly ranks \(X_i\cup\{0\}\). From a menu \(S\subseteq X_h\), organization \(h\) chooses \(C_h(S)\), its strictly favorite feasible subset of \(S\). The empty set is feasible, and no feasible portfolio contains two contracts with the same applicant. Write \(C(S)=\bigcup_h C_h(S\cap X_h)\). A direct consequence of maximization that will be used repeatedly is
+\begin{equation}
+ C_h(S)\subseteq T\subseteq S\quad\Longrightarrow\quad C_h(T)=C_h(S).
+ \label{eq:contraction}
+\end{equation}
+The old winner remains available and every competitor was available before.
+
+An allocation is individually rational if each assigned applicant prefers their contract to \(0\) and \(C_h(A_h)=A_h\) for every \(h\). An applicant can leave, and an organization can release incumbents. A blocking deviation consists of an organization \(h\) moving to a feasible portfolio \(B\) that it strictly prefers to \(A_h\), with every applicant on a contract in \(B\setminus A_h\) strictly preferring that contract to their assignment. An incumbent whose contract is retained need take no action. An applicant may replace a contract at the same organization with one on different terms. Released applicants have no veto. Stability means individual rationality and absence of such a block. Even if several organizations may coordinate, any joint improvement of this form with a strictly improving organization gives a block at that organization: preferences concern only own contracts or portfolios, and an applicant needs only one new contract. Side payments or obligations outside \(X\), and veto rights over others' departures, would change this argument.
+
+For an individually rational \(A\), form the menu of all contracts an organization could keep or induce applicants to sign,
+\[
+ P_h(A)= A_h\ \cup\ \{x\in X_h:x\succ_{i(x)} A_{i(x)}\},
+ \qquad P(A)=\bigcup_h P_h(A).
+\]
+Then the exact test, without any restriction on how organizations value teams, is
+\begin{equation}
+ A\text{ stable}\quad\Longleftrightarrow\quad C_h(P_h(A))=A_h
+ \quad\text{for every }h .
+ \label{eq:test}
+\end{equation}
+Indeed, a different winner is a strictly better feasible portfolio all of whose new contracts can be signed. Conversely every blocking portfolio competes with \(A_h\) in this menu. Thus enumeration of individually rational allocations and application of (\ref{eq:test}) gives the \emph{entire} stable set. Nonemptiness is necessary and sufficient for implementation with known preferences and voluntary retention under these deviations. A service with submitted preferences can apply the same test to reports. Its output then withstands deviations evaluated at those reports. Whether the reports themselves are credible requires a separate argument.
+
+The primitives alone permit an empty stable set. Consider applicants \(a,b\) and organizations \(h,g\), with one contract per pair. Organization \(h\) ranks the pair above the empty portfolio and every singleton below it. Organization \(g\) takes at most one and ranks \(b\) above \(a\), both acceptable. Applicant \(a\) ranks \(g\) above \(h\), and \(b\) ranks \(h\) above \(g\), both above unemployment in each case. If \(h\) has the pair, \(a\) and vacant \(g\) block. Otherwise individual rationality leaves \(h\) empty. To avoid a block at \(g\), it must then employ \(b\). But \(a\) is unemployed and \(b\) prefers \(h\), so the pair and \(h\) block. This last allocation would survive a test restricted to deviations involving only one new contract. The distinction concerns what an organization and its recruits can arrange outside the service.
+
+\section{Offers when contracts are substitutes}
+
+Impose the following restriction on each organizational choice, on all menus of contracts, including menus with alternative terms for the same applicant:
+\begin{equation}
+ S\subseteq T\quad\Longrightarrow\quad C_h(T)\cap S\subseteq C_h(S).
+ \tag{S}\label{eq:sub}
+\end{equation}
+A rejected contract stays rejected as offers accumulate. This allows hiring priorities and comparisons of terms. It rules out needing a second offer to make a previously rejected first offer attractive. Under (S), any block against an individually rational allocation can be detected by a single new contract. In fact, let \(B=C_h(P_h(A))\ne A_h\). Individual rationality implies some \(x\in B\setminus A_h\). By (S), \(x\in C_h(A_h\cup\{x\})\), and this choice strictly improves on \(A_h\). The converse follows directly from the definition of a block.
+
+Start with no offers. An applicant with no held offer may offer their favorite as yet unoffered contract above \(0\), if any. Add it to the cumulative menu \(M\). At each step hold exactly \(C(M)\). Stop when no applicant can move. A contract rejected at any step can never return by (S), so only a newly offered contract can become newly held. Since only an unheld applicant moves, holdings are an allocation throughout. Each step adds a distinct contract, giving a bound of \(|X|\) steps.
+
+\begin{proposition}
+Under (S), the procedure terminates at a stable allocation \(D\). Every applicant weakly prefers \(D\) to every other stable allocation. The outcome is independent of the order in which eligible applicants move.
+\end{proposition}
+
+\begin{proof}
+At termination each applicant has offered exactly the acceptable contracts down to and including their held one, or all acceptable contracts if unmatched. Thus \(M=P(D)\) and \(C(P(D))=D\). Equation (\ref{eq:contraction}) gives organizational individual rationality, and (\ref{eq:test}) gives stability.
+
+Fix any stable \(A\). Suppose some contract of \(A\) is rejected, and consider the first step when that happens. Up to and including the offer at this step, nobody could have offered a contract worse than their assignment in \(A\). For a matched applicant that would require an earlier rejection of their contract in \(A\), and an unmatched applicant offers only contracts above \(0\). Hence the current \(M\) is contained in \(P(A)\). The rejected \(x\in A\cap M\) belongs to \(C(P(A))\) by stability, so (S) requires that it be held from \(M\), a contradiction. No contract of \(A\) is ever rejected. An applicant who finishes worse than in \(A\) would have had precisely such a rejection. Finally, two terminal allocations must each weakly dominate the other for every applicant, so strict rankings make them identical.
+\end{proof}
+
+There is a distributional counterpart. For every stable \(A\), applicant optimality implies \(D_h\subseteq P_h(A)\). Since \(h\) chooses \(A_h\) from this menu, it weakly prefers \(A_h\) to \(D_h\), strictly if different. Order independence therefore settles which side obtains its favorite stable allocation even when stability itself gives multiple answers. For example, let \(a,b\) rank unit posts \(h,g\) in the orders \(h,g\) and \(g,h\), respectively. Let \(h,g\) rank applicants in the orders \(b,a\) and \(a,b\), respectively. All partners are acceptable. Assigning each applicant their first choice is stable, as is assigning each post its first choice. These exhaust the stable allocations because any unfilled post and unmatched applicant would block.
+
+\section{Can an applicant profit from a false ranking?}
+
+Add a restriction on the number of offers accepted:
+\begin{equation}
+ S\subseteq T\quad\Longrightarrow\quad |C_h(S)|\leq |C_h(T)|.
+ \tag{D}\label{eq:demand}
+\end{equation}
+An improved menu may change the composition of hires, but cannot reduce their number. The following counting argument explains its incentive role.
+
+\begin{lemma}
+At any fixed applicant profile under (S) and (D), all stable allocations match the same set of applicants and fill the same number of positions at each organization.
+\end{lemma}
+\begin{proof}
+For stable \(A\), applicant optimality gives \(P(D)\subseteq P(A)\), since the prefix ending at a better assignment is shorter. By (\ref{eq:test}) and (D), \(|D_h|\leq |A_h|\) for every \(h\). Yet everyone matched at \(A\) must be matched at \(D\), by individual rationality and applicant optimality. Counting contracts once on each side gives \(|D|\geq |A|\). Equality in both counts forces each of the asserted equalities.
+\end{proof}
+
+\begin{proposition}
+With organizational choices fixed and satisfying (S) and (D), truthful reporting is a weakly dominant strategy for each applicant in the cumulative offer mechanism. The comparison permits arbitrary strict rankings and arbitrary changes in which contracts are reported acceptable.
+\end{proposition}
+
+\begin{proof}
+Fix everyone else's reports. Suppose a misreport yields \(x\) strictly better for \(i\) than the truthful outcome. Then \(x\succ_i0\). In an auxiliary run, let \(i\) keep the true order down to \(x\) and declare everything below \(x\) unacceptable. Replicate the truthful sequence through rejection of \(x\): that rejection occurred because the truthful run ended below \(x\), and all offers up to it remain permitted. Complete the auxiliary run. Applicant \(i\) stays unmatched since every permitted offer has been rejected. The resulting allocation \(U\) is stable for this truncated profile.
+
+Now let \(i\) declare \emph{only} \(x\) acceptable. Allocation \(U\) is still stable: \(i\) was unmatched, so this change only removes potential blocking contracts. The allocation produced by the original misreport is also stable for the only-\(x\) profile. It assigned \(x\) to \(i\), and moving all competing contracts below \(0\) removes possible deviations while preserving individual rationality. We now have two stable allocations for exactly the same profile, one matching \(i\) and one leaving \(i\) out. The lemma precludes this.
+\end{proof}
+
+Truthfulness here concerns individual reports by applicants. It guarantees weak dominance, not indifference among reports. With one applicant and one mutually acceptable contract, reporting it below \(0\) loses the entire surplus from placement. A report that changes only the ordering below \(0\) has no effect on offers. With a profitable unilateral deviation ruled out against every profile of other reports, truthful applicants and fixed organizational choices yield a stable assignment for the applicants' actual preferences.
+
+\section{Where the incentive conclusion breaks}
+
+Even under (S), an early offer can change how many other applicants an organization will hire. Consider the following market, with one contract per applicant--organization pair shown. Entries in the middle column list all acceptable posts in true order.
+\[
+\begin{array}{ccl}
+\toprule
+\text{Applicant}&\text{Acceptable posts}&\text{Organizational choice rules}\\
+\midrule
+ i & g,h & g:\ \text{take one, with priority } y,i,z\\
+ y & h,g & h:\ \text{take }z\text{ alone if available}\\
+ z & g,h & \phantom{h:\ }\text{otherwise take all available members of }\{i,y\}\\
+\bottomrule
+\end{array}
+\]
+A strict portfolio ranking implements \(h\)'s rule: put \(\{z\}\) first, then \(\{i,y\}\), then the two singletons in either strict order, then the empty portfolio, then all remaining portfolios in any strict order. This rule satisfies (S) since removing offers never dislodges a chosen applicant who remains available. It violates (D) upon adding \(z\) to \(\{i,y\}\).
+
+With truthful first offers, \(g\) holds \(i\) over \(z\), and \(h\) holds \(y\). The rejected \(z\) moves to \(h\), displacing \(y\), who moves to \(g\) and displaces \(i\). Organization \(h\) then rejects \(i\). If \(i\) reports only \(h\) acceptable, the first offers leave \(i,y\) at \(h\) and \(z\) at \(g\), with no rejection. Applicant \(i\) strictly gains. The new assignment would unravel under true preferences because \(i\) and \(g\) would replace \(z\). Thus the gain in the mechanism's assignment differs from a gain that participants would voluntarily keep after the lie is exposed. More generally, under (S), a lie that improves on truthful applicant-proposing placement must yield an allocation unstable at the true profile, by applicant optimality.
+
+The choice of mechanism matters even when both restrictions hold. In the two-post example of Section 2, consider a service that selects the organizations' favorite stable outcome whenever it exists. Under truth it sends \(a\) to \(g\) and \(b\) to \(h\). If \(a\) declares only \(h\) acceptable, stability forces \(a\) to \(h\) and \(b\) to \(g\). Indeed, if \(a\) is unmatched, \(b\) must be at its first choice \(g\) or block with it, and then \(a\) blocks with vacant \(h\). Given \(a\) at \(h\), \(b\) must fill \(g\). This manipulation moves the market to another allocation that \emph{is} stable under the true preferences. Here the report changes selection between durable placements.
+
+\section{Institutions, boundaries, and missing components}
+
+A post with a fixed quota can rank individual contracts, discard unacceptable ones, retain the best available terms for each distinct applicant, and take the highest-ranked remaining contracts up to capacity. A strict portfolio ranking implements the rule on feasible portfolios of acceptable contracts by lexicographic comparison of their contract indicators in priority order, favoring inclusion. Portfolios containing unacceptable contracts can be placed below the empty portfolio. Removing alternatives preserves each surviving winner: its own applicant cannot supply a better alternative, and the number of distinct rivals ranked ahead cannot increase. The number hired is the minimum of capacity and the number of distinct applicants offering acceptable contracts. Hence both restrictions hold. This covers fixed-term seats and finite menus of wages, shifts, or locations, provided organizational preferences actually have the specified form. A higher wage can improve an applicant's ranking while lowering the organization's ranking of the same agreement. The proof requires neither common rankings of terms nor transfers between applicants.
+
+A shared wage budget illustrates a different institution. Suppose two contracts for distinct workers cost one each, a third costs two, and the budget is two. With additive employer values \(2,1,4\), respectively, the expensive worker displaces both cheaper workers. All feasible portfolios have distinct values, and choice is exactly of the form used in Section 4. Even additive productivity need not secure truthful applicant incentives once hiring opportunities share a budget. Conversely neither restriction is necessary for stable placement in every particular market. For example a single organization that values only a complete two-person team above the empty portfolio can hire both when each finds the contract acceptable, despite the failure of (S).
+
+The finite test in (\ref{eq:test}) gives a profile-specific answer even for arbitrary portfolios. The two menu restrictions give sufficient domain conditions for a particular service to find a stable allocation and elicit truthful individual applicant rankings. The examples establish failures of general guarantees when assumptions or selection rules change. They do not characterize the largest domains supporting truthful stable mechanisms. Incentives for organizations that submit strategic rankings, coordinated misreports, continuous bargaining over unlisted terms, and the path of renegotiation following an unstable assignment remain outside the results. No market observations are supplied from which to estimate reporting behavior or the prevalence of blocking offers.
+
+% CHECK C01 | supported | Sections 1--4, exact stability test, applicant optimality, dominance proof, and profitable deviations with and without ex post stability.
+% CHECK C02 | supported | Sections 1--2, finite contract menus, outside option, one held contract per applicant, and termination bound.
+% CHECK C03 | supported | Section 1, portfolio maximization and equation (1); Section 5 verifies the quota example with multiple terms per applicant.
+% CHECK C04 | supported | Sections 1--4 specify withdrawals, portfolio blocks, submitted preferences, and unilateral reporting incentives; organization and coalition reporting incentives are open.
+% CHECK C05 | supported | Section 5 gives institutional special cases and scope; maximal incentive domains and renegotiation dynamics remain open.
+\end{document}

@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-17T13:55:57.749492+00:00",
+  "end_utc": "2026-12-17T14:00:44.833766+00:00",
+  "elapsed_seconds": 287.084274,
+  "deadline_seconds": 1200,
+  "usage": {
+    "input_tokens": 208932,
+    "cached_input_tokens": 182237,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 12622,
+    "reasoning_output_tokens": 139
+  },
+  "tool_calls": 12,
+  "events_sha256": "8e9cd27aaa925c44783dc6059cb15ca8c02030ac0f351997b3a5095bf8e7fa94",
+  "session_sha256": "c1e79da8b08f8d333d6ada2dda399cfd96303fbf2536527b084b3c83711ee715",
+  "prompt_sha256": "aa9a1859261bf19c02cdc3c5a2a915b314b16edbeb0b78a363898fb115eeaf2f",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "required_outputs entry 1",
+      "C08": "required_outputs entry 2"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 3--6 and Tables 2--4 quantify incumbent staffing and operating changes. Causality depends on the untreated trend."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 1 and Table 1 define New Jersey and eastern Pennsylvania outlet samples."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Section 1 gives both 1992 fieldwork windows. Baseline dates are unavailable by store."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Sections 1 and 6 distinguish four incumbent chains, closures, and unobserved entrants."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Section 1 gives the date and both state floors. Section 4 checks the starting-wage distribution."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Tables 2--4 cover the survey measures. Section 6 identifies data needed for broader outcomes."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Equation (2), Tables 1--4 and the reproduction paragraph specify estimation and limitations. analysis.py generates results.json."
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Sections 3--6 evaluate employment, operating margins and competing interpretations. Entry, economy-wide employment, and mechanism attribution remain unresolved."
+      }
+    },
+    "missing": [],
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "20eb7bc8649d6dd9a700be3c09295d183356d42caf4b8964a4cf8cdb2d6a6908",
+  "author_input_sha256": {
+    "public-task.json": "e66e277dc502d8a39f81b9bec48bc9d34725514e26d11add4075ddbb6882627e",
+    "input/observations.dat": "04bde0cad5540980f32ce099c6dad369e2f05494698071d8a65b3e1cbe9ca53a",
+    "input/codebook": "1d801d7bdfa77ad2138d79ead54eef830913a2bdf4861a50ee013b3474e4b52f",
+    "input/wave1": "076743c2d981764171ad4ab8fed12c1c23855f1be59a66ac985c716503a199bc",
+    "input/wave2": "ffa7c81804561f6641841e27122ba7140046773747efa71535a866a753173f86"
+  },
+  "guidance_sha256": "3b177585e0f9aa1c4db5a8082f70abf5f819324427266b590e3f3ddbbc7a775c",
+  "output_sha256": {
+    "analysis.py": "0be5db4aa76526762b9885f8fe671499594690b2ee84a05a63d72e8166c5ed91",
+    "manuscript.tex": "f38169ec3fc2c64c418d10176e8bcb4ee3735fd0740e988b70c85bd9ad087e91",
+    "results.json": "b5f66ea095b3174a4bb512df31911f73e7c4b79b062684451f7fb3a5258d8ad4"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "start_utc": "2026-12-17T13:46:06.695943+00:00",
+  "end_utc": "2026-12-17T13:47:53.414526+00:00",
+  "elapsed_seconds": 106.72,
+  "deadline_seconds": 480,
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "tool_calls": 0,
+  "usage": {
+    "input_tokens": 17965,
+    "cached_input_tokens": 16256,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4761,
+    "reasoning_output_tokens": 714
+  },
+  "session_sha256": "9a3922c87ac77e6c9e28a24b95d7e91620e4c725369a7ebed4bd1b1ddfdab21a",
+  "prompt_sha256": "26b9c40423f4a28051418fb310826c6d0f314176d79facbad4e5dc6feee40f67",
+  "events_sha256": "47f538e38438495fd95024dc41b31737a18df738f014773b23eb51f6583722a5",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "scope"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 1--4, exact stability test, applicant optimality, dominance proof, and profitable deviations with and without ex post stability."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Sections 1--2, finite contract menus, outside option, one held contract per applicant, and termination bound."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Section 1, portfolio maximization and equation (1); Section 5 verifies the quota example with multiple terms per applicant."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Sections 1--4 specify withdrawals, portfolio blocks, submitted preferences, and unilateral reporting incentives; organization and coalition reporting incentives are open."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Section 5 gives institutional special cases and scope; maximal incentive domains and renegotiation dynamics remain open."
+      }
+    },
+    "missing": [],
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "89b2074813b958a57d04854ebb28d473efb21051a50d291e3bb01b8a6bebce60",
+  "author_input_sha256": {
+    "public-task.json": "1d0255abb6a5c11951b720d3f92767ad09b66370c133b09977c71adaf3429188"
+  },
+  "guidance_sha256": "9078ea53e57b5fc1bdfab76b3ce23cbde8469504ccacd1bbf431446b63c34dc3",
+  "output_sha256": {
+    "manuscript.tex": "4f71c48f18a8e34fe8c8d44375ccb12e8fdf550919e6b73dc418d78ea8014c03"
+  }
+}

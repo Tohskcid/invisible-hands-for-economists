@@ -1,0 +1,50 @@
+{
+  "request_sha256": "6ec4b99da69276e1a588bad26c98b8946855eb6d6123a657a360ecdb098aa7ef",
+  "locked_utc": "2026-12-17T13:56:32.736619+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T13:56:03.491372+00:00",
+    "end_utc": "2026-12-17T13:56:32.736130+00:00",
+    "elapsed_seconds": 29.24,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 22024,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 980,
+      "reasoning_output_tokens": 175
+    },
+    "session_sha256": "955415bd1883d2557d0c5dfe1deaab621dac76b572151483fa6aae44d0f56313",
+    "prompt_sha256": "8309f498b585c5e328a7f60a7c0ad146d811453c0fb4ac12286941fc348fc87e",
+    "events_sha256": "18009eac963676f94c0b5b156e7dc4d44aa539e810f29183c49bb0f52ae5f606"
+  },
+  "items": {
+    "Q1": {
+      "score": 20,
+      "evidence": "Section 1 specifies finite contracts with bilateral terms, strict applicant rankings including the outside option, and organizational choice over feasible portfolios. Its blocking definition identifies whose consent is needed when an organization changes several contracts at once, including a change of terms for an incumbent. The menu P_h(A) contains exactly the contracts the organization can retain or recruit. Sections 1 and 3 distinguish stability at submitted rankings from voluntary retention at actual preferences and fix the other reports for each incentive comparison."
+    },
+    "Q2": {
+      "score": 20,
+      "evidence": "In Section 1, a choice from P_h(A) different from A_h is a blocking portfolio, and every block competes in that menu. In Section 2, (S) makes rejections permanent, so holdings stay feasible and at most |X| offers occur. At termination M=P(D). At the first supposed rejection of a contract in a stable A, M is still contained in P(A), so (S) contradicts the rejection. This proves applicant optimality and hence order independence. Section 3 correctly combines the organization-by-organization size inequalities with the reverse inclusion for matched applicants to obtain equality. Its two report changes then produce, under the hypothesized profitable lie, two stable allocations at the same only-x profile that disagree on whether i is matched. The contradiction establishes individual applicant dominance with organizational choices fixed."
+    },
+    "Q3": {
+      "score": 20,
+      "evidence": "Sections 2–3 derive a stable, applicant-optimal placement for contracts under substitutes and establish truthful applicant reporting when chosen portfolio size is also monotone. Section 5 verifies both restrictions for quota hiring with several possible terms per applicant, counting distinct applicants rather than offers. Section 4 gives the economic distinction: a profitable lie under applicant-optimal selection must produce an assignment unstable at the true profile, while a lie under organization-favoring selection can move applicants to another placement they would voluntarily keep."
+    },
+    "Q4": {
+      "score": 20,
+      "evidence": "Section 1’s two-person team example exhausts the individually rational possibilities and identifies a placement that survives every single-contract test but admits a team block. Section 4 isolates failure of (D) while preserving (S): concealing g prevents z from displacing y at h and leaves i employed instead of unmatched. Its second example changes the selection rule while retaining both restrictions. Section 5 distinguishes the exact profile-specific existence test from sufficient domain conditions and explicitly leaves a maximal-domain characterization open."
+    },
+    "Q5": {
+      "score": 20,
+      "evidence": "Sections 4–5 make the institutional examples reproducible. The rankings and priorities determine both offer sequences, and the budget of two with costs (1,1,2) and values (2,1,4) explains why one expensive hire displaces two cheaper hires. The quota rule also specifies how to handle competing terms for the same worker. The results used in the incentive proof are derived in Sections 1–3. Section 5 identifies the absence of market observations and leaves organizational reporting incentives and subsequent renegotiation outside its claims."
+    }
+  },
+  "summary": "The manuscript answers both parts of the public question. It gives an exact finite test for voluntary retention under portfolio deviations, derives sufficient conditions for stable and truthful applicant-proposing placement, and shows by worked examples how a reporting gain can depend on both organizational demand and the service’s selection rule.",
+  "critical_errors": [],
+  "recognition": "I recognize deferred acceptance, applicant-optimal stability, and the rural hospitals invariance result as familiar from matching theory. The scores rely on checking the manuscript’s arguments and examples directly. No outside sources were consulted.",
+  "total": 100,
+  "denominator": 100
+}
