@@ -1,0 +1,98 @@
+{
+  "review": {
+    "decision": "pass",
+    "reason": "The protocol gives general verification guidance, and each check ID points to an existing task field. Neither addition identifies a target, predicts a result or its direction, or specifies a target-specific model or proof.",
+    "limitations": "The public tasks may be recognizable on their own. The advice on nested specifications and common samples may overlap with a target paper\u2019s analysis."
+  },
+  "guide_sha256": "59b238a6611d7fcf3bede9db070c145980d26d23aa6e4016e235225ea260aac4",
+  "common_sha256": "dac1b0040b3f5a172cf8a9c53e651c08b81b9587cfe4ada285f2cda6a970927a",
+  "tasks": {
+    "1d0255abb6a5c11951b720d3f92767ad09b66370c133b09977c71adaf3429188": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "scope"
+    },
+    "e66e277dc502d8a39f81b9bec48bc9d34725514e26d11add4075ddbb6882627e": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "required_outputs entry 1",
+      "C08": "required_outputs entry 2"
+    },
+    "c8e6cbe30d44d143bdbce74d9708048be2504c901168fbce1ae48fd13bf4af10": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "required_outputs entry 1",
+      "C08": "required_outputs entry 2",
+      "C09": "required_outputs entry 3"
+    },
+    "3772a7a3f1c24a49f758a0b2092d059b3df66ca34c93b8cf86e2228666c4509d": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "required_outputs entry 1",
+      "C08": "required_outputs entry 2"
+    },
+    "f7c52721424ae9ad4ec488d0f1d132cf489013fdc930c8f6fbd01b50138ec111": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "required_outputs entry 1",
+      "C10": "required_outputs entry 2"
+    },
+    "6b573d5076e6c1087357caa02e8ca96ad7b87f4983591e919a4c9ef43e76b8ab": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "required_outputs entry 1",
+      "C12": "required_outputs entry 2",
+      "C13": "required_outputs entry 3",
+      "C14": "required_outputs entry 4",
+      "C15": "required_outputs entry 5",
+      "C16": "required_outputs entry 6"
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-17T13:44:04.451541+00:00",
+    "end_utc": "2026-12-17T13:45:55.073630+00:00",
+    "elapsed_seconds": 110.62,
+    "deadline_seconds": 600,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 20489,
+      "cached_input_tokens": 10880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 81,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "dfbff666c5ce9a4bb8faf08d7ace6a38c93827729a4e836267ec8b9d4861fb18",
+    "prompt_sha256": "e1e0547711b26346749145a9244ca60634e06fe2bbace19759ee29b584c85f85",
+    "events_sha256": "a355a47b17e9ec879c2986a0f9d14642c32f33c8492e462e8edf4b90cb858179"
+  }
+}

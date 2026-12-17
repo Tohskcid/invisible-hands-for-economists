@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 import tempfile
 
-from blind_agent_turn import run_turn
+from blind_agent_turn import evidence_turn
 from curate_benchmarks import read_record, require, sha, verify_freeze
 
 
@@ -51,7 +51,7 @@ def adjudicate(prompt, rows, dest, model, context, images=()):
         require(saved.get('request_sha256')==request_id,'saved score was for different evidence')
         return saved
     with tempfile.TemporaryDirectory() as tmp:
-        text, receipt = run_turn(req,Path(tmp),images=images,model=model)
+        text, receipt = evidence_turn(req,Path(tmp),images=images,model=model,stage='judge')
     if text.startswith('```') and text.endswith('```'):
         text='\n'.join(text.splitlines()[1:-1])
     response=json.loads(text)
@@ -71,6 +71,11 @@ def adjudicate(prompt, rows, dest, model, context, images=()):
     return saved
 
 
+def anonymize(text):
+    """Keep the signed source intact, excluding full-line author comments from evaluation."""
+    return ''.join(line for line in text.splitlines(keepends=True) if not line.lstrip().startswith('%'))
+
+
 def score(frozen, submission, output, quality_file=None, model='gpt-6.2-astra', phase='both'):
     _, commitment, _ = verify_freeze(frozen, frozen.name)
     author=read_record(submission/'receipt.json')
@@ -80,6 +85,8 @@ def score(frozen, submission, output, quality_file=None, model='gpt-6.2-astra', 
         require(name in ('manuscript.tex','analysis.py','results.json') and val==sha(submission/name),
                 'unexpected or changed author deliverable')
     context={'task':read_record(frozen/'public/public-task.json'),'manuscript':(submission/'manuscript.tex').read_text()}
+    if author.get('condition') == 'audit':
+        context['manuscript'] = anonymize(context['manuscript'])
     for name in ['analysis.py','results.json']:
         if name in author['output_sha256']:
             context[name]=(submission/name).read_text()

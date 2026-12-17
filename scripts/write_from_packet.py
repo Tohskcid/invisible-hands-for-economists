@@ -4,28 +4,70 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
+import re
+import signal
 import shutil
 import subprocess
 import tempfile
 
-from blind_agent_turn import account_environment, check_completion, run_turn
+from blind_agent_turn import account_environment, check_completion, model_slot, run_turn
 from curate_benchmarks import inventory, require, sha, verify_freeze
 
 
 GUIDANCE = Path(__file__).resolve().parents[1] / 'references/reconstruction_coverage.md'
+AUDIT = GUIDANCE.with_name('reconstruction_audit.md')
+CONDITIONS = ('standard', 'coverage', 'audit')
 COMMON = """Write a complete, self-contained economics working paper in English addressing the released task. Include substantive arguments and derivations, assumptions and boundaries, and an honest statement of missing components. Put a brief disclosure of recognition or recollection at the top as a LaTeX comment, and do not use recollection of the target as evidence. Use only the supplied task and permitted inputs. No external literature, network, additional agents or search for a target. Do not mention a treatment assignment. Return one compilable LaTeX article delimited by \\documentclass and \\end{document}, without Markdown. Place the recognition comment immediately after the documentclass line."""
 
 
+def research_checks(task):
+    """Only refer to locations already visible to the author. Never consult the answer key."""
+    checks = ['question']
+    for key in ('conditions', 'scope', 'required_outputs'):
+        fields = task.get(key)
+        if isinstance(fields, (dict, list)):
+            checks.extend(f'{key} entry {i+1}' for i in range(len(fields)))
+        elif fields:
+            checks.append(key)
+    return {f'C{i:02}': name for i, name in enumerate(checks, 1)}
+
+
+def check_ledger(manuscript, checks):
+    markers = re.findall(r'^\s*%\s*CHECK\s+(C\d+)\s*\|\s*(supported|partial|open)\s*\|\s*(.+)$',
+                         manuscript, re.MULTILINE)
+    records = {key: {'status': status, 'locator': locator.strip()} for key, status, locator in markers
+               if key in checks and locator.strip()}
+    return {'checks': checks, 'reported': records, 'missing': sorted(set(checks) - records.keys()),
+            'unexpected_or_duplicate': len(markers) - len(records)}
+
+
+@model_slot()
 def data_turn(prompt, work, model, timeout):
     """Data authors use a fresh writable directory and the existing research CLI sandbox."""
     args = ['codex', 'exec', '--ephemeral', '--ignore-user-config', '--skip-git-repo-check', '--json',
             '-s', 'workspace-write', '--disable', 'multi_agent', '-m', model, '-C', str(work),
             '-c', 'web_search="disabled"', '-c', 'model_reasoning_effort="medium"', '-']
+    env = account_environment()
     start = datetime.now(timezone.utc)
-    result = subprocess.run(args, cwd=work, input=prompt, text=True, capture_output=True, timeout=timeout, env=account_environment())
+    with subprocess.Popen(args, cwd=work, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, env=env, start_new_session=True) as proc:
+        try:
+            stdout, stderr = proc.communicate(prompt, timeout=timeout)
+        except (subprocess.TimeoutExpired, KeyboardInterrupt):
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait()
+            raise
+        result = subprocess.CompletedProcess(args, proc.returncode, stdout, stderr)
     check_completion(result)
     events = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
+    require(not any(e['type']=='turn.failed' or
+                    (e['type']=='error' and not str(e.get('message','')).startswith('Reconnecting'))
+                    for e in events), 'data author did not complete cleanly')
     done = [e for e in events if e['type'] == 'turn.completed']
     sessions = [e['thread_id'] for e in events if e['type'] == 'thread.started']
     require(len(done) == len(sessions) == 1, 'missing completed data author session')
@@ -44,10 +86,19 @@ def data_turn(prompt, work, model, timeout):
 def write(frozen, packet, output, condition, model, timeout):
     receipt, commitment, files = verify_freeze(frozen, packet.name)
     expected = {n:receipt['files']['public/' + n] for n in files}
+    return write_checked_packet(packet, expected, commitment, output, condition, model, timeout)
+
+
+def write_checked_packet(packet, expected, commitment, output, condition, model, timeout):
+    files = sorted(expected)
+    require(condition in CONDITIONS and timeout > 0, 'invalid condition or deadline')
     require(not packet.is_symlink() and inventory(packet, files) == expected, 'export differs from freeze')
     require(not output.exists() and not output.is_symlink(), 'use a fresh output directory')
     task = (packet/'public-task.json').read_text()
     guide = GUIDANCE.read_text() if condition == 'coverage' else ''
+    if condition == 'audit':
+        checks = research_checks(json.loads(task))
+        guide = AUDIT.read_text() + '\nPublic fields in display order (one-based):\n' + json.dumps(checks)
     prompt = COMMON + '\n\n' + guide + '\n\nReleased task:\n' + task
     output.parent.mkdir(exist_ok=True, parents=True)
     output.mkdir(mode=0o700)
@@ -86,6 +137,8 @@ def write(frozen, packet, output, condition, model, timeout):
                 require(path.is_file() and not path.is_symlink() and path.stat().st_size, f'missing {name}')
                 shutil.copyfile(path, output/name)
             json.loads((output/'results.json').read_text())
+    if condition == 'audit':
+        run['scope_audit'] = check_ledger((output/'manuscript.tex').read_text(), checks)
     run.update({'condition':condition, 'release_receipt_sha256':commitment, 'author_input_sha256':expected,
                 'guidance_sha256':hashlib.sha256(guide.encode()).hexdigest() if guide else None,
                 'output_sha256':{p.name:sha(p) for p in sorted(output.iterdir()) if p.name!='events.private.jsonl'}})
@@ -97,7 +150,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('frozen','packet','output'):
         p.add_argument(n,type=Path)
-    p.add_argument('--condition',choices=('standard','coverage'),default='standard')
+    p.add_argument('--condition',choices=CONDITIONS,default='standard')
     p.add_argument('--model',default='gpt-6.2-astra')
     p.add_argument('--timeout',type=int,default=480)
     a=p.parse_args()

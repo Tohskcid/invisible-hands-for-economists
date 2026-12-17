@@ -16,8 +16,15 @@ from run_replication import run_replication
 
 def verify(frozen, submission, output):
     _, commitment, names = verify_freeze(frozen, frozen.name)
+    return verify_inputs(frozen / 'public', names, commitment, submission, output)
+
+
+def verify_inputs(public, names, commitment, submission, output):
+    """Build and replay only against the inputs checked by the caller's release adapter."""
     receipt = read_record(submission / 'receipt.json')
     require(receipt['release_receipt_sha256'] == commitment, 'wrong frozen packet')
+    if names:
+        require(receipt['author_input_sha256'] == {n: sha(public / n) for n in names}, 'author inputs changed')
     require('manuscript.tex' in receipt['output_sha256'], 'missing manuscript commitment')
     output.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -29,7 +36,7 @@ def verify(frozen, submission, output):
         for name in names:
             dest = root / name
             dest.parent.mkdir(exist_ok=True, parents=True)
-            shutil.copyfile(frozen / 'public' / name, dest)
+            shutil.copyfile(public / name, dest)
         if 'analysis.py' in receipt['output_sha256']:
             replay = run_replication(root, [['codex', 'sandbox', '-P', ':workspace', '--',
                                             sys.executable, '-I', 'analysis.py']],

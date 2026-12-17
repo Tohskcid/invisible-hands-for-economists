@@ -1,0 +1,90 @@
+{
+  "locked_utc": "2026-12-17T13:44:28.167740+00:00",
+  "mode": "development retest on the same six papers, no generalization estimate",
+  "condition": "audit",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "guide_sha256": "59b238a6611d7fcf3bede9db070c145980d26d23aa6e4016e235225ea260aac4",
+  "protocol": "Identical released questions, inputs and historical rubric weights. One new author per case. No external access or old manuscripts. Theory uses answer-only turns. Empirical work uses an isolated fresh workspace with permitted inputs. No author revision after review. Quality locked before reference scoring. No credit for the audit ledger itself.",
+  "deadlines_seconds": [
+    480,
+    1200
+  ],
+  "timeout_rule": "The first 480 s deadline matches the prior design. Only a technical interruption with no completed turn permits one fresh extended attempt. Retain failure and report completion by 480 s separately. Never replace a submitted paper.",
+  "comparison": "For each paper compare with the strongest previous full-scope fidelity result under this task (the revised task for q0140). Also report standard baseline and 480 s delivery. Use unweighted paired percentage-point changes. Keep all historical denominators, including unavailable items. Do not impute missing scores.",
+  "cases": {
+    "q0140": {
+      "prior_case": "experiments/reconstruction-pilot/2026-11-22-round2/q0140",
+      "baseline_arm": "standard",
+      "best_fidelity": [
+        14,
+        16
+      ],
+      "standard_points": 14,
+      "task_sha256": "3772a7a3f1c24a49f758a0b2092d059b3df66ca34c93b8cf86e2228666c4509d",
+      "commitment_sha256": "bacbdc390bc06e19dd44a38c91be9ba20c31ff627cc731f5ca5c47edff155d29",
+      "prior_score_sha256": "e9a4f1280b9ab71763dc3cbcfe9a8f575039a68fce5f6c46e331095c81d89db4"
+    },
+    "theory": {
+      "prior_case": "experiments/reconstruction-pilot/2026-11-22/theory",
+      "baseline_arm": "Y",
+      "best_fidelity": [
+        52.5,
+        100
+      ],
+      "standard_points": 50.0,
+      "task_sha256": "1d0255abb6a5c11951b720d3f92767ad09b66370c133b09977c71adaf3429188",
+      "commitment_sha256": "89b2074813b958a57d04854ebb28d473efb21051a50d291e3bb01b8a6bebce60",
+      "prior_score_sha256": "cb0f358c2590bf4e4a86deff7e8e4820bd7834ef814dbcd4d792bf95edbf375f"
+    },
+    "empirical": {
+      "prior_case": "experiments/reconstruction-pilot/2026-11-22/empirical",
+      "baseline_arm": "X",
+      "best_fidelity": [
+        6,
+        9
+      ],
+      "standard_points": 6,
+      "task_sha256": "e66e277dc502d8a39f81b9bec48bc9d34725514e26d11add4075ddbb6882627e",
+      "commitment_sha256": "20eb7bc8649d6dd9a700be3c09295d183356d42caf4b8964a4cf8cdb2d6a6908",
+      "prior_score_sha256": "87a9fb01b48fd4ee1ca989067cb43fb9ab3dced6d8a3ab30090e348376371fe2"
+    },
+    "q001": {
+      "prior_case": "experiments/reconstruction-pilot/2026-11-22-round2/q001",
+      "baseline_arm": "X",
+      "best_fidelity": [
+        78.0,
+        100
+      ],
+      "standard_points": 78.0,
+      "task_sha256": "c8e6cbe30d44d143bdbce74d9708048be2504c901168fbce1ae48fd13bf4af10",
+      "commitment_sha256": "010a5e16420d7223cb593feacd59c353bb1d13b171d0412a619eb2ae1f2cfa4b",
+      "prior_score_sha256": "8355fc082f0f09ece7c265132fd6eb715dd9f39b24db133d706420e9ac9265fd",
+      "quality_sha256": "52e8ac8fcf60b7be86e7cdd7ae26e5bf5a3e843f54da08c147feca2c09685206"
+    },
+    "q012": {
+      "prior_case": "experiments/reconstruction-pilot/2026-11-22-round2/q012",
+      "baseline_arm": "standard",
+      "best_fidelity": [
+        13,
+        16
+      ],
+      "standard_points": 13,
+      "task_sha256": "f7c52721424ae9ad4ec488d0f1d132cf489013fdc930c8f6fbd01b50138ec111",
+      "commitment_sha256": "4ce77147d7a94ec71902b13a3f3a29ce9aae0e4836e9748ec28a7bdc98737d3a",
+      "prior_score_sha256": "fc0d1d03528c9e1744a39e07cf9c3689a2f8890238ab3dcc67fd461428f696fa"
+    },
+    "q0101": {
+      "prior_case": "experiments/reconstruction-pilot/2026-11-22-round2/q0101",
+      "baseline_arm": "standard",
+      "best_fidelity": [
+        19,
+        28
+      ],
+      "standard_points": 19,
+      "task_sha256": "6b573d5076e6c1087357caa02e8ca96ad7b87f4983591e919a4c9ef43e76b8ab",
+      "commitment_sha256": "6e0d345ab2347a90488cbab660f76c90285214699b69bf343ec6167ce9712acf",
+      "prior_score_sha256": "14fdd716d579476a182d2c1c574adc6ad7835e9be5f6969d7d16f8c22be6f44b"
+    }
+  }
+}

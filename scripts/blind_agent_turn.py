@@ -1,10 +1,13 @@
 """Run one answer-only Codex turn for a reconstruction experiment."""
 from datetime import datetime, timezone
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import threading
 import time
 
@@ -13,6 +16,54 @@ RESERVE_LIMIT = 'account reserve reached; pause reconstruction before starting a
 UNKNOWN_LIMIT = 'account usage unavailable; pause reconstruction until it can be checked'
 PAUSE_REASONS = (PLAN_LIMIT, RESERVE_LIMIT, UNKNOWN_LIMIT)
 STOP_AT_USED_PERCENT = 80  # Leave 15% plus headroom for parallel turns and reporting lag.
+READER_DEADLINES = (600, 900)
+JUDGE_DEADLINES = (720, 1080)
+
+
+@contextmanager
+def model_slot():
+    """Share two local slots across reconstruction commands. Queue time is not model time."""
+    while True:
+        for number in range(2):
+            path = Path(tempfile.gettempdir()) / f'econ-reconstruction-{os.getuid()}-{number}.lock'
+            with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600), 'w') as lock:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    continue
+                yield
+                return
+        time.sleep(1)
+
+
+class TurnTimeout(RuntimeError):
+    """A transport timeout with no prompt, command line, local paths or partial output."""
+
+
+def timeout_reason(exc):
+    raw = exc.stdout or ''
+    if isinstance(raw, bytes):
+        raw = raw.decode('utf-8', 'replace')
+    return 'reconnect-timeout' if 'Reconnecting' in raw else 'deadline'
+
+
+def evidence_turn(prompt, cwd, *, model, images=(), stage='reader'):
+    """Retry only interrupted evidence processing. Never retry a judgment or author answer."""
+    deadlines = {'reader': READER_DEADLINES, 'judge': JUDGE_DEADLINES,
+                 'large_group': READER_DEADLINES[:1]}[stage]
+    failed = []
+    for seconds in deadlines:
+        try:
+            answer, receipt = run_turn(prompt, cwd, images=images, model=model, timeout=seconds)
+        except subprocess.TimeoutExpired as exc:
+            failed.append({'reason': timeout_reason(exc), 'seconds': seconds})
+            if len(failed) < len(deadlines):
+                time.sleep(5)
+            continue
+        if failed:
+            receipt['interrupted_attempts'] = failed
+        return answer, receipt
+    raise TurnTimeout(f'{stage} timed out after {len(failed)} attempts; retained completed checkpoints')
 
 
 def read_limits(env):
@@ -91,10 +142,12 @@ def run_turn(prompt, cwd, *, images=(), model='gpt-6.2-astra', timeout=480):
             '-m', model, '-C', str(cwd)]
     for source in images:
         args.extend(['-i', str(Path(source).resolve())])
-    started = datetime.now(timezone.utc).isoformat()
-    initial = time.monotonic()
-    result = subprocess.run([*args, '-'], input=prompt, cwd=cwd, capture_output=True,
-                            text=True, timeout=timeout, env=account_environment())
+    with model_slot():
+        env = account_environment()
+        started = datetime.now(timezone.utc).isoformat()
+        initial = time.monotonic()
+        result = subprocess.run([*args, '-'], input=prompt, cwd=cwd, capture_output=True,
+                                text=True, timeout=timeout, env=env)
     check_completion(result)
     events = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
     messages = []

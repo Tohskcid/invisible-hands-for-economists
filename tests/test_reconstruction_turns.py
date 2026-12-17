@@ -7,15 +7,63 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from blind_agent_turn import PLAN_LIMIT, RESERVE_LIMIT, UNKNOWN_LIMIT, check_reserve, run_turn
+from blind_agent_turn import (PLAN_LIMIT, RESERVE_LIMIT, UNKNOWN_LIMIT, TurnTimeout,
+                              check_reserve, evidence_turn, run_turn)
+from read_benchmarks import page_turns
 from run_reconstruction_batch import run as run_batch
-from score_reconstruction import adjudicate, rubric_rows
+from score_reconstruction import adjudicate, anonymize, rubric_rows
 from curate_benchmarks import sha
 from verify_reconstruction_output import verify
-from write_from_packet import write
+from write_from_packet import check_ledger, research_checks, write
 
 
 class ReconstructionTurns(unittest.TestCase):
+    def test_evidence_timeout_retries_but_never_rolls_a_new_verdict(self):
+        interrupted = subprocess.TimeoutExpired(['sensitive-path'], 720, output=b'Reconnecting...')
+        with patch('blind_agent_turn.time.sleep'), patch('blind_agent_turn.run_turn',
+                side_effect=[interrupted, ('hold', {'session': 2})]) as turn:
+            answer, receipt = evidence_turn('input', '.', model='demo', stage='judge')
+        self.assertEqual(answer, 'hold')
+        self.assertEqual([c.kwargs['timeout'] for c in turn.call_args_list], [720, 1080])
+        self.assertEqual(receipt['interrupted_attempts'], [{'reason':'reconnect-timeout', 'seconds':720}])
+        for exc in (RuntimeError(RESERVE_LIMIT), ValueError('unexpected tool activity')):
+            with patch('blind_agent_turn.run_turn', side_effect=exc) as client:
+                with self.assertRaises(type(exc)):
+                    evidence_turn('input', '.', model='demo')
+                self.assertEqual(client.call_count, 1)
+
+    def test_image_timeout_splits_once_and_reuses_signed_page_results(self):
+        with TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            images = [work / f'{i}.jpg' for i in range(6)]
+            for i, path in enumerate(images):
+                path.write_bytes(str(i).encode())
+            groups = [('main', {i: str(i) for i in range(1, 7)}, images)]
+            def ask():
+                return list(page_turns(work, 'review', 'assessment', groups, 'model'))
+            answers = [TurnTimeout('timeout'), ('{"decision":"hold"}', {'id':1}),
+                       ('{"decision":"pass"}', {'id':2})]
+            with patch('blind_agent_turn.evidence_turn', side_effect=answers) as client:
+                saved = ask()
+                self.assertEqual(ask(), saved)
+                self.assertEqual(client.call_count, 3)
+                self.assertEqual([len(c.kwargs['images']) for c in client.call_args_list], [6,3,3])
+            self.assertEqual([list(part[1]) for part in saved], [[1,2,3],[4,5,6]])
+            self.assertEqual([part[2]['decision'] for part in saved], ['hold','pass'])
+            images[0].write_bytes(b'changed')
+            with patch('blind_agent_turn.evidence_turn', return_value=('{}', {})) as client:
+                self.assertEqual(len(ask()), 1)
+                self.assertEqual(client.call_count, 1)
+
+    def test_hidden_fields_cannot_change_the_author_map_or_vote_in_review(self):
+        task = {'question': 'task', 'conditions': {'a':'a', 'b':'b'}, 'required_outputs':['x']}
+        checks = research_checks(task)
+        self.assertEqual(len(checks), 4)
+        self.assertEqual(research_checks({**task,'rubric': ['answer'], 'withheld': 'secret'}), checks)
+        source = '% CHECK C01 | open | appendix\nResult at 5\\%\n  % CHECK C02 | supported | Result\n'
+        self.assertEqual(check_ledger(source, checks)['missing'], ['C03','C04'])
+        self.assertEqual(anonymize(source), 'Result at 5\\%\n')
+
     def test_usage_checks_both_windows_and_requires_a_valid_reading(self):
         limits = {'primary': {'usedPercent': 79}, 'secondary': None}
         report = {'ordinaryUsageAllowed': True, 'rateLimits': limits}
@@ -132,7 +180,7 @@ class ReconstructionTurns(unittest.TestCase):
         result={'items':{'T.1':{'score':1.5,'evidence':'Proof covers the restricted domain in Section 2.'},
                          'T.2':{'score':0,'evidence':'Boundary absent.'}},
                 'summary':'Partial treatment','critical_errors':[]}
-        with TemporaryDirectory() as tmp, patch('score_reconstruction.run_turn',return_value=(json.dumps(result),{})) as client:
+        with TemporaryDirectory() as tmp, patch('score_reconstruction.evidence_turn',return_value=(json.dumps(result),{})) as client:
             dest=Path(tmp)/'locked.json'
             saved=adjudicate('grade',rows,dest,'model',{'manuscript':'a'})
             self.assertEqual((saved['total'],saved['denominator']),(1.5,4))
