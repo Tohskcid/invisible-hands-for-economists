@@ -1,0 +1,31 @@
+{
+  "guides": {
+    "reconstruction_revision.md": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+    "reconstruction_second_draft.md": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea",
+    "reconstruction_coverage.md": "ab654b2e6689cf2f8a146dafd4606a964f4c44c8689584b304a2e3bdb90013e8",
+    "reconstruction_audit.md": "59b238a6611d7fcf3bede9db070c145980d26d23aa6e4016e235225ea260aac4"
+  },
+  "review": {
+    "decision": "pass",
+    "reason": "The guidelines suggest ways to test claims against the released packet. Referee 1 may use a discrepancy to propose a test while withholding the second draft’s findings. The sample check ID specifies a reporting format and reveals no historical solution or hidden evaluation target."
+  },
+  "receipt": {
+    "start_utc": "2026-12-17T16:53:01.066936+00:00",
+    "end_utc": "2026-12-17T16:53:08.887629+00:00",
+    "elapsed_seconds": 7.82,
+    "deadline_seconds": 600,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 18243,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 76,
+      "reasoning_output_tokens": 12
+    },
+    "session_sha256": "357a186f22d1a7240d8cdf70a1aa99f0d4a627bfdd5d4eb2cdaf1941eeaad222",
+    "prompt_sha256": "92fce94faabbbe2f30f4e34a866bcbd61edcb43608d2ae0107e24ff03a736576",
+    "events_sha256": "572f9a6cc4f854249609fbd55c032292c8ead7fb39862e4049f6be671788bcfa"
+  }
+}

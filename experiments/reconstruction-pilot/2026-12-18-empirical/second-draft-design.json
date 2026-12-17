@@ -1,0 +1,32 @@
+{
+  "locked_utc": "2026-12-17T16:53:08.128986+00:00",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "guide_sha256": {
+    "audit": "59b238a6611d7fcf3bede9db070c145980d26d23aa6e4016e235225ea260aac4",
+    "coverage": "ab654b2e6689cf2f8a146dafd4606a964f4c44c8689584b304a2e3bdb90013e8",
+    "revision": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+    "second_draft": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea"
+  },
+  "selection": "First independent releases in each of the job training (q038), fuzzy cutoff (q017) and reporting-bias (q020) cases. Keep every decision and all feasibility limits. Use earlier empirical development cases for robustness checks separately from new cases. No screening on reconstruction score.",
+  "arms": [
+    "A: public question plus audit guide.",
+    "B: two ordinary blind rounds starting from A.",
+    "C: start from the exact same A. The first referee also reads an anonymous second manuscript independently produced from the same inputs with the coverage guide. Second referee sees only the revised manuscript, task and its analysis."
+  ],
+  "primary_change": "C minus B historical coverage in percentage points on the same full rubric within case. Also report A, B minus A, C minus A, quality and critical flags. Inspect changed items against the manuscripts. Do not select drafts by grade.",
+  "protocol": "Lock A, B and C before scoring. Lock all standalone quality reviews first. Separate sessions. Independent clean replay required. Keep failed or partial runs in the record. No imputation. No claim that additional computation or random variation has been isolated.",
+  "training_check": "Independently recompute n per arm and raw employment difference in the randomized groups. Inspect that simulated counterfactuals are not used in fitting, sampling, tuning or trimming. Report reduced simulations explicitly.",
+  "limits": {
+    "used_stop_pct": 55,
+    "reserve_pct": 40,
+    "initial_author_seconds": [
+      1500,
+      2100
+    ],
+    "revision_seconds": [
+      900,
+      1500
+    ]
+  }
+}

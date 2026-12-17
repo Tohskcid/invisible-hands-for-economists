@@ -13,6 +13,9 @@ flowchart TD
   H --> R
   R -->|pass| F["Freeze public question, constraints and permitted data"]
   F --> D["Author writes initial draft"]
+  F -. optional second draft .-> I["Independent author starts from the same packet"]
+  I --> IV["Compile and replay the independent submission"]
+  IV -. compare once .-> B1
   D --> B1["Blind referee 1 identifies two paths and tests"]
   B1 --> A1["Author pursues both paths and compares evidence"]
   A1 --> V1["Compile and replay revision 1"]
@@ -31,7 +34,7 @@ Run a paired study through the team entry point. A new private output directory 
 python3 scripts/run_research_team.py reconstruct output/study/candidates.json output/study/revisions --compare-drafts
 ```
 
-The editor sees the public problem and the current paper with its supporting work. Neither the reference nor historical grades go back to the author. See the [research paths and review instructions](references/reconstruction_revision.md) and [execution guide](references/benchmark_curation.md).
+Add `--second-draft` to this command to test independent drafting. The ordinary and experimental branches start with the same primary draft. Only the first experimental referee sees the additional anonymized paper, code and results. The revision author sees that referee’s report. Both branches complete two rounds before grading. See the [comparison instructions](references/reconstruction_second_draft.md) and [execution guide](references/benchmark_curation.md).
 
 ## Original research flow
 

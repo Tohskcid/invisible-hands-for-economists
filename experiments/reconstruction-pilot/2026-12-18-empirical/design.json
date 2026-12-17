@@ -1,0 +1,24 @@
+{
+  "locked_utc": "2026-12-17T16:45:40.558426+00:00",
+  "baseline_commit": "bc9ab1a998ef8afc5389cf63aa29b7322d551828",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "guide_sha256": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+  "candidate": "q036",
+  "selection": "One previously unauthored experimental economics article with seven linked protocols. Enroll the first independently approved correction of its previously held task. No outcome-based exclusions, replay selection or choice of best draft.",
+  "condition": "audit",
+  "rounds": 2,
+  "author_deadlines": [
+    1200,
+    1800
+  ],
+  "revision_deadlines": [
+    900,
+    1500
+  ],
+  "procedure": "Use run_reconstruction_batch.py --compare-drafts. A fresh referee and revision author for each round. Freeze draft and second revision, then lock both standalone grades before historical scoring. Keep interrupted attempts. No historical scores or original files in author or referee materials.",
+  "primary": "Final minus initial historical score in percentage points using all 20 two-point criteria. Preserve any ambiguity and all four unavailable second points (r4, r12, r18, r19). Report independent quality separately. Check the changed items against actual text before interpreting the score difference.",
+  "numeric": "Check number of decision makers in each of seven protocols and raw event rates against published precision for protocols 1–6 (interior, high certainty, low certainty). For study 7 reconstruct assignment from boxes, then compare shown aligned, shown unaligned and hidden rates for each payoff pair to the approximate printed percentages within one percentage point. Count missing estimates separately. Require identical clean replay of each submitted analysis. No credit for imputing missing records.",
+  "reserve_pct": 40,
+  "extra_buffer_pp": 5
+}

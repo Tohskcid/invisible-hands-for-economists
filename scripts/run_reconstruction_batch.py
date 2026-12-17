@@ -28,7 +28,8 @@ def paired_change(first, last):
                              for key, row in before['items'].items() if row['score'] != after['items'][key]['score']}}
 
 
-def process(root, candidate, folder, model, author_timeout, condition='audit', retry_timeout=None, rounds=2, compare_drafts=False):
+def process(root, candidate, folder, model, author_timeout, condition='audit', retry_timeout=None,
+            rounds=2, compare_drafts=False, *, second_draft=False):
     key = candidate['id']
     with tempfile.TemporaryDirectory() as export, tempfile.NamedTemporaryFile(
         mode='w+', dir=root, suffix='.json'
@@ -55,21 +56,50 @@ def process(root, candidate, folder, model, author_timeout, condition='audit', r
         limits = [author_timeout] if retry_timeout is None else [author_timeout, retry_timeout]
         receipt = submit(Path(export) / key, expected, commitment, folder, condition, model, limits)
         original = verify(frozen, submitted, safe_path(folder, 'verification'))
-        target = folder
-        if rounds:
-            target = editorial_loop(Path(export)/key, expected, commitment, submitted, folder, model)
-            submitted = target/'author'
+        target, control = folder, None
+        packet = Path(export)/key
+        if second_draft:
+            # A scored ordinary run cannot be extended into a prospective experiment.
+            scored_arms = [folder, folder/'round2', folder/'comparison/round2']
+            if any((arm/'review/quality.json').exists() for arm in scored_arms):
+                required = scored_arms if compare_drafts else [scored_arms[-1]]
+                require(all((arm/'author/receipt.json').exists() for arm in required)
+                        and (folder/'independent/author/receipt.json').exists(),
+                        'grading already started before all comparison drafts were fixed')
+            require(original.get('pdf_sha256') and (len(files) == 1 or original['clean_data_replay']),
+                    'primary draft failed verification')
+            independent = folder/'independent'
+            independent.mkdir(exist_ok=True, mode=0o700)
+            alternative = 'audit' if condition == 'coverage' else 'coverage'
+            submit(packet, expected, commitment, independent, alternative, model, limits)
+            other = verify(frozen, independent/'author', independent/'verification')
+            require(other.get('pdf_sha256') and (len(files) == 1 or other['clean_data_replay']),
+                    'independent draft failed verification')
+            # Keep the intervention separate from the ordinary two-round control.
+            if compare_drafts:
+                control = editorial_loop(packet, expected, commitment, submitted, folder, model)
+            target = editorial_loop(packet, expected, commitment, submitted, folder/'comparison', model,
+                                    second=independent/'author')
+        elif rounds:
+            target = editorial_loop(packet, expected, commitment, submitted, folder, model)
+        submitted = target/'author'
         checks = read_record(target/'verification/verification.json') if rounds else original
         paired = {}
         if compare_drafts:
             require(rounds == 2, 'paired scoring requires two revision rounds')
-            # Both manuscripts are fixed. Lock both reference-free reviews before opening either key.
-            for path in (folder, target):
+            # Fix every manuscript and lock all reference-free reviews before opening the key.
+            arms = (folder, control, target) if control else (folder, target)
+            for path in arms:
                 score(frozen, path/'author', path/'review', model=model, phase='quality')
             score(frozen, folder/'author', folder/'review', model=model)
+            if control:
+                score(frozen, control/'author', control/'review', model=model)
         scores = score(frozen, submitted, safe_path(target, 'review'), model=model)
         if compare_drafts:
             paired['comparison'] = paired_change(folder/'review', target/'review')
+            if control:
+                paired['ordinary_revision'] = paired_change(folder/'review', control/'review')
+                paired['comparison_vs_ordinary'] = paired_change(control/'review', target/'review')
         complete = (scores['met_frozen_rubric'] and bool(checks.get('pdf_sha256'))
                     and ('analysis.py' not in receipt['output_sha256'] or checks['clean_data_replay'] is True))
         return {**paired, 'status': 'scored', 'rounds': rounds, 'final_submission': str(submitted.relative_to(folder)),
@@ -77,8 +107,10 @@ def process(root, candidate, folder, model, author_timeout, condition='audit', r
                 'verified_full_rubric_and_artifacts': complete}
 
 
-def run(manifest, results, model, author_timeout=480, condition='audit', retry_timeout=None, rounds=2, compare_drafts=False):
+def run(manifest, results, model, author_timeout=480, condition='audit', retry_timeout=None,
+        rounds=2, compare_drafts=False, *, second_draft=False):
     require(not compare_drafts or rounds == 2, 'paired scoring requires two revision rounds')
+    require(not second_draft or rounds == 2, 'second draft requires two revision rounds')
     require(rounds in (0, 2), 'use two rounds or the zero-round control')
     root = manifest.resolve().parent
     candidates = read_record(manifest)['cases']
@@ -98,7 +130,8 @@ def run(manifest, results, model, author_timeout=480, condition='audit', retry_t
                 statuses[key] = {'status': 'already_running'}
                 continue
             try:
-                status = process(root, candidate, folder, model, author_timeout, condition, retry_timeout, rounds, compare_drafts)
+                status = process(root, candidate, folder, model, author_timeout, condition, retry_timeout,
+                                 rounds, compare_drafts, second_draft=second_draft)
             except subprocess.TimeoutExpired as exc:
                 status = {'status': 'blocked', 'reason': timeout_reason(exc), 'timeout_seconds': exc.timeout}
             except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as exc:
@@ -121,11 +154,13 @@ def main(argv=None):
     parser.add_argument('--author-timeout', type=int, default=480, help='Prespecified seconds per author session')
     parser.add_argument('--retry-author-timeout', type=int, help='Allow one fresh attempt only after a timeout')
     parser.add_argument('--compare-drafts', action='store_true', help='Also score the starting draft after both revisions')
+    parser.add_argument('--second-draft', action='store_true',
+                        help='Let referee 1 compare independent drafts. With --compare-drafts also run the ordinary control.')
     args = parser.parse_args(argv)
-    if args.compare_drafts and not args.rounds:
-        parser.error('--compare-drafts requires two rounds')
+    if (args.compare_drafts or args.second_draft) and not args.rounds:
+        parser.error('draft comparison requires two rounds')
     result = run(args.manifest, args.results, args.model, args.author_timeout, args.condition, args.retry_author_timeout,
-                 args.rounds, args.compare_drafts)
+                 args.rounds, args.compare_drafts, second_draft=args.second_draft)
     return int(any(item['status'] != 'scored' for item in result.values()))
 
 

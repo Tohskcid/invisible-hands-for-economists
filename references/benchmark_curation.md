@@ -145,6 +145,18 @@ Each `round1/` and `round2/` stores a referee report, request, original response
 
 Use `python3 scripts/run_research_team.py reconstruct MANIFEST RESULTS --compare-drafts` to run the same pipeline from the team entry point. The paired option also grades the initial submission after the second revision is fixed. It locks both quality reviews before historical grading and records item changes and the percentage-point difference in `status.json`. It requires two additional evaluation sessions for a fresh case. A benchmark never uses the original-research literature or writing agents.
 
+#### Comparing two independent drafts
+
+Use a fresh results directory for a new experiment.
+
+```bash
+python3 scripts/run_research_team.py reconstruct MANIFEST RESULTS --compare-drafts --second-draft
+```
+
+Both authors start in separate temporary directories with the identical frozen packet. The second author uses the coverage guide, or the audit guide if the primary author already uses coverage. Both manuscripts must compile and both empirical programs must replay cleanly. The first experimental referee compares anonymized submissions, identifies a consequential disagreement or shared assumption, and asks for distinguishing checks. The author receives only the critique alongside their own research. The second referee sees only the latest revision and its supporting work. The source manuscript, rubric, scores, full-line comments, previous reports and private execution traces are excluded from the review evidence.
+
+The ordinary branch uses `round1/` and `round2/`. The extra manuscript is under `independent/` and the experimental branch under `comparison/`. All three scored manuscripts are fixed before any quality review. All three quality grades are locked before opening historical evidence. The status reports both changes relative to the initial paper, plus the experimental minus ordinary final score. The extra manuscript is never selected by grade. It costs an additional author session, and the comparison branch adds two referee and two revision sessions plus two evaluations. With `--second-draft` alone, only the experimental branch runs and only its final paper is graded.
+
 To revise a separately committed draft from a standard frozen case, use a private empty output directory and pass the exact matching export.
 
 ```bash

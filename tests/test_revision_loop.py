@@ -68,6 +68,51 @@ class EditorialTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'unexpected file'):
             loop.editorial_loop(*self.args)
 
+    def independent_draft(self, session='other', end='0'):
+        folder = self.root/'alternative'
+        folder.mkdir()
+        paper = folder/'manuscript.tex'
+        paper.write_text('% Recognition: hidden author comment\nAlternative analysis.\n')
+        (folder/'fidelity.json').write_text('sealed grade')
+        receipt = dict(read_record(self.source/'receipt.json'), model='test-model',
+                       session_sha256=session, end_utc=end, output_sha256={'manuscript.tex':sha(paper)})
+        loop.record(folder/'receipt.json',receipt)
+        return folder
+
+    def test_comparison_reaches_only_first_referee_and_is_committed(self):
+        other = self.independent_draft()
+        with patch.object(loop,'run_turn',self.reply), patch.object(loop,'evidence_turn',self.reply), \
+                patch.object(loop,'verify_inputs',self.verify):
+            final = loop.editorial_loop(*self.args,second=other)
+            self.assertEqual(final,loop.editorial_loop(*self.args,second=other))
+            self.assertEqual(['Alternative analysis.' in p for p in self.prompts],[True,False,False,False])
+            self.assertFalse(any('hidden author comment' in p or 'sealed grade' in p for p in self.prompts))
+            report = read_record(final.parent/'round1/referee.json')
+            self.assertEqual(report['second_parent'],sha(other/'receipt.json'))
+            self.assertEqual(report['comparison_guide'],sha(loop.COMPARISON_GUIDE))
+            self.assertNotIn('second_parent',read_record(final/'referee.json'))
+            with self.assertRaisesRegex(ValueError,'invalid referee evidence'):
+                loop.editorial_loop(*self.args)
+            (other/'manuscript.tex').write_text('modified')
+            with self.assertRaisesRegex(ValueError,'changed draft'):
+                loop.editorial_loop(*self.args,second=other)
+            self.assertEqual(len(self.prompts),4)
+
+    def test_second_author_must_be_independent(self):
+        other = self.independent_draft(session='s0')
+        with self.assertRaisesRegex(ValueError,'session reused'):
+            loop.editorial_loop(*self.args,second=other)
+        with self.assertRaisesRegex(ValueError,'only the first referee'):
+            loop.referee_prompt(self.packet,self.source,2,{'manuscript.tex'},other)
+        with self.assertRaisesRegex(ValueError,'unexpected review material'):
+            loop.blind_evidence(self.source,{'manuscript.tex','fidelity.json'})
+
+    def test_comparison_waits_for_both_drafts(self):
+        other = self.independent_draft(end='9')
+        with patch.object(loop,'evidence_turn',self.reply):
+            with self.assertRaisesRegex(ValueError,'invalid referee evidence'):
+                loop.editorial_loop(*self.args,second=other)
+
     def test_reject_overlapping_or_truncated_patches(self):
         original = 'intro\ntext\n\\end{document}\n'
         for changes in ('@@ 2 2 @@\nx', '@@ 2 2 @@\nx\n@@ END @@\n@@ 2 2 @@\ny\n@@ END @@'):
@@ -102,6 +147,49 @@ class EditorialTest(unittest.TestCase):
         f.write_text(json.dumps(dict(read_record(f),denominator=5)))
         with self.assertRaises(ValueError):
             paired_change(self.packet,self.source)
+
+    def test_second_draft_locks_all_three_quality_grades_before_source_access(self):
+        import run_reconstruction_batch as batch
+        from contextlib import ExitStack
+        runs, events = self.root/'runs', []
+        runs.mkdir()
+        checks = {'pdf_sha256':'verified','clean_data_replay':True}
+        def write(packet, expected, commitment, folder, condition, model, limits):
+            events.append(('write',condition))
+            return {'output_sha256':{'analysis.py':'a'}}
+        def edit(packet, expected, commitment, submitted, folder, model, *, second=None):
+            events.append(('edit',folder.name))
+            self.assertEqual(submitted,runs/'author')
+            if folder != runs:
+                self.assertEqual(second,runs/'independent/author')
+            else:
+                self.assertIsNone(second)
+            final = folder/'round2'
+            (final/'verification').mkdir(parents=True)
+            loop.record(final/'verification/verification.json',checks)
+            return final
+        def grade(frozen, submitted, output, *, model, phase='both'):
+            events.append((phase,str(submitted.parent.relative_to(runs))))
+            return {'met_frozen_rubric':False}
+        entry = {'q01':{'status':'review-pass'}}
+        stamp = {'files':{'public/public-task.json':'hash'}}
+        with ExitStack() as stack:
+            for name, result in [('batch',entry),('read_candidates',entry),('verify', checks),
+                                 ('verify_freeze',(stamp,'seal',['public-task.json'])),('paired_change',{})]:
+                stack.enter_context(patch.object(batch,name,return_value=result))
+            for name, func in [('submit',write),('editorial_loop',edit),('score',grade)]:
+                stack.enter_context(patch.object(batch,name,side_effect=func))
+            args = self.root, {'id':'q01'}, runs, 'model', 1200
+            result = batch.process(*args,compare_drafts=True,second_draft=True)
+            self.assertEqual(result['final_submission'],'comparison/round2/author')
+            self.assertIn('comparison_vs_ordinary',result)
+            self.assertEqual(events,[('write','audit'),('write','coverage'),('edit','runs'),('edit','comparison')]
+                             + [(phase,arm) for phase in ('quality','both')
+                                for arm in ('.','round2','comparison/round2')])
+            (runs/'review').mkdir()
+            loop.record(runs/'review/quality.json',{})
+            with self.assertRaisesRegex(ValueError,'grading already started'):
+                batch.process(*args,compare_drafts=True,second_draft=True)
 
     def test_jsonl_does_not_split_unicode_newlines_in_results(self):
         from blind_agent_turn import json_events

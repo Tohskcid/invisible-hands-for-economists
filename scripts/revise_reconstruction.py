@@ -16,6 +16,7 @@ from verify_reconstruction_output import verify_inputs
 from write_from_packet import data_turn
 
 GUIDE = Path(__file__).resolve().parents[1] / 'references/reconstruction_revision.md'
+COMPARISON_GUIDE = GUIDE.with_name('reconstruction_second_draft.md')
 DEADLINES = (900, 1500)
 PAPER = 'manuscript.tex'
 ANALYSIS = {'analysis.py', 'results.json'}
@@ -40,13 +41,24 @@ def checked_draft(directory, expected, commitment):
     return receipt
 
 
-def referee_prompt(packet, draft, number, files):
-    require(number in (1, 2), 'unknown round')
-    # Only the paper, public problem and author's research artifacts cross this boundary.
+def blind_evidence(draft, files):
+    # Only the verified manuscript, code and results cross this boundary.
+    require(set(files) in ({PAPER}, {PAPER} | ANALYSIS), 'unexpected review material')
     evidence = {name: (draft / name).read_text() for name in sorted(files)}
     evidence[PAPER] = anonymize(evidence[PAPER])
+    return evidence
+
+
+def referee_prompt(packet, draft, number, files, second=None):
+    require(number in (1, 2), 'unknown round')
+    evidence = blind_evidence(draft, files)
     evidence['task'] = read_record(packet / 'public-task.json')
-    return (GUIDE.read_text() + f'\nYou are the independent round {number} referee. No tools. '
+    instructions = GUIDE.read_text()
+    if second is not None:
+        require(number == 1, 'only the first referee can compare drafts')
+        evidence['independent_draft'] = blind_evidence(second, files)
+        instructions += '\n' + COMPARISON_GUIDE.read_text()
+    return (instructions + f'\nYou are the independent round {number} referee. No tools. '
             'Return a compact report under 480 words. Two different paths are mandatory. '
             'Use the exact headings PATH A, PATH B, and CHECKS on lines by themselves. '
             'Ask for tests grounded in the supplied question. Do not give away solutions, name sources or '
@@ -54,18 +66,27 @@ def referee_prompt(packet, draft, number, files):
             json.dumps(evidence, ensure_ascii=False))
 
 
-def review(packet, draft, folder, number, prior, model):
+def review(packet, draft, folder, number, prior, model, second=None):
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-    prompt = referee_prompt(packet, draft, number, prior['output_sha256'])
+    prompt = referee_prompt(packet, draft, number, prior['output_sha256'], second)
+    parents = {'parent': sha(draft / 'receipt.json')}
+    earliest = prior['end_utc']
+    if second is not None:
+        other = checked_draft(second, prior['author_input_sha256'], prior['release_receipt_sha256'])
+        require(other['session_sha256'] != prior['session_sha256'] and other['model'] == model
+                and 'revision' not in other, 'expected an independent initial draft')
+        earliest = max(earliest, other['end_utc'])
+        parents.update(second_parent=sha(second/'receipt.json'), comparison_guide=sha(COMPARISON_GUIDE))
     dest = folder / 'referee.json'
     if not dest.exists():
         with tempfile.TemporaryDirectory() as tmp:
             report, receipt = evidence_turn(prompt, tmp, model=model, stage='judge')
-        record(dest, {'report': report, 'receipt': receipt, 'parent': sha(draft / 'receipt.json')})
+        record(dest, {'report': report, 'receipt': receipt, **parents})
     saved = read_record(dest)
     r, report = saved['receipt'], saved['report']
     require(r['model'] == model and r['tool_calls'] == 0 and r['prompt_sha256'] == digest(prompt)
-            and saved['parent'] == sha(draft / 'receipt.json') and r['start_utc'] >= prior['end_utc']
+            and {k:v for k,v in saved.items() if k not in ('report','receipt')} == parents
+            and r['start_utc'] >= earliest
             and r['session_sha256'] != prior['session_sha256'], 'invalid referee evidence')
     require(all(h in report for h in ('PATH A', 'PATH B', 'CHECKS')) and not re.search(
         r'https?://|10\.\d{4,}/|\b(?:sealed|historical rubric|target paper|published estimate)\b', report, re.I),
@@ -242,14 +263,17 @@ def revise(packet, expected, commitment, draft, folder, number, report, model):
     return receipt
 
 
-def editorial_loop(packet, expected, commitment, draft, output, model, stop_after='revise2'):
+def editorial_loop(packet, expected, commitment, draft, output, model, stop_after='revise2', *, second=None):
     """Common driver for new batches and studies starting from a previous locked submission."""
     require(inventory(packet, expected) == expected, 'changed release')
     sessions = {checked_draft(draft, expected, commitment)['session_sha256']}
+    if second is not None:
+        sessions.add(checked_draft(second, expected, commitment)['session_sha256'])
+        require(len(sessions) == 2, 'second author session reused')
     for number in (1, 2):
         folder = output / f'round{number}'
         prior = checked_draft(draft, expected, commitment)
-        report = review(packet, draft, folder, number, prior, model)
+        report = review(packet, draft, folder, number, prior, model, second if number == 1 else None)
         session = read_record(folder/'referee.json')['receipt']['session_sha256']
         require(session not in sessions, 'referee session reused')
         sessions.add(session)
