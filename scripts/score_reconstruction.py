@@ -16,6 +16,42 @@ QUALITY = ['Clarity of model, estimand and scope', 'Validity of central derivati
            'Boundary cases and uncertainty', 'Economic interpretation and transparent limitations']
 
 
+def results_evidence(path, limit=200_000):
+    """Bound review context while keeping the signed file intact for authors and replay."""
+    raw = path.read_text()
+    if len(raw.encode()) <= limit:
+        return raw
+    data = read_record(path)
+
+    def compact(value):
+        return json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+
+    def excerpt(value, cap):
+        if isinstance(value, (dict, list)):
+            if len(value) > cap:
+                keys = list(value) if isinstance(value, dict) else range(len(value))
+                sample = [keys[i] for i in (0, len(keys)//2, len(keys)-1)]
+                return {'_excerpt_of':type(value).__name__, 'entries':len(value),
+                        'selected':{str(k):excerpt(value[k],cap) for k in sample}}
+            if isinstance(value, dict):
+                return {k:excerpt(v,cap) for k,v in value.items()}
+            return [excerpt(v,cap) for v in value]
+        return value
+
+    full = compact(data)
+    if len(full.encode()) <= limit:
+        return full
+    for cap in (512,128,64,32,16,8,4):
+        text = compact({
+            'review_notice':'Partial results. Long collections show first, middle and last entries only. '
+                            'Array indices are zero-based. Do not assume omitted entries are absent or verified. '
+                            'Consult the complete code and manuscript. Mark unsupported checks unresolved.',
+            'full_file_sha256':sha(path), 'collection_limit':cap, 'data':excerpt(data,cap)})
+        if len(text.encode()) <= limit:
+            return text
+    raise ValueError('results exceed review context after sampling. Inspect the signed file before review')
+
+
 def rubric_rows(rows):
     items = {}
     for i, row in enumerate(rows, 1):
@@ -93,7 +129,7 @@ def score(frozen, submission, output, quality_file=None, model='gpt-6.2-astra', 
         context['manuscript'] = anonymize(context['manuscript'], author)
     for name in ['analysis.py','results.json']:
         if name in author['output_sha256']:
-            context[name]=(submission/name).read_text()
+            context[name]=results_evidence(submission/name) if name=='results.json' else (submission/name).read_text()
     output.mkdir(exist_ok=True,parents=True)
     rules=read_record(quality_file) if quality_file else {'rows':QUALITY,'anchors':'0 absent or incorrect, 1 incomplete, 2 sound.'}
     quality=adjudicate('Assess the paper as an answer to the public question. No reference comparison. '+

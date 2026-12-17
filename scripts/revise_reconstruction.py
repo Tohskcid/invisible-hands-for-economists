@@ -11,7 +11,7 @@ import tempfile
 
 from blind_agent_turn import evidence_turn, run_turn, timeout_reason, TurnTimeout
 from curate_benchmarks import require, sha, read_record, inventory, verify_freeze
-from score_reconstruction import anonymize
+from score_reconstruction import anonymize, results_evidence
 from verify_reconstruction_output import verify_inputs
 from write_from_packet import data_turn
 
@@ -44,7 +44,8 @@ def checked_draft(directory, expected, commitment):
 def blind_evidence(draft, files):
     # Only the verified manuscript, code and results cross this boundary.
     require(set(files) in ({PAPER}, {PAPER} | ANALYSIS), 'unexpected review material')
-    evidence = {name: (draft / name).read_text() for name in sorted(files)}
+    evidence = {name: results_evidence(draft/name) if name=='results.json' else (draft/name).read_text()
+                for name in sorted(files)}
     evidence[PAPER] = anonymize(evidence[PAPER])
     return evidence
 

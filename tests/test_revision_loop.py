@@ -107,6 +107,26 @@ class EditorialTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'unexpected review material'):
             loop.blind_evidence(self.source,{'manuscript.tex','fidelity.json'})
 
+    def test_bulk_diagnostics_are_disclosed_without_dropping_grid_cells(self):
+        path = self.source/'results.json'
+        experiment = [{'id':n, 'rate':0.37, 'widths':list(range(800))} for n in range(36)]
+        loop.record(path,{'simulation':experiment,'estimate':0.02})
+        original = sha(path)
+        text = loop.results_evidence(path,limit=10000)
+        self.assertLessEqual(len(text.encode()),10000)
+        self.assertEqual(sha(path),original)
+        preview = json.loads(text)
+        self.assertEqual(preview['full_file_sha256'],original)
+        self.assertIn('Partial',preview['review_notice'])
+        self.assertEqual(preview['data']['estimate'],0.02)
+        self.assertEqual([row['id'] for row in preview['data']['simulation']],list(range(36)))
+        self.assertEqual(preview['data']['simulation'][0]['widths']['selected'],
+                         {'0':0,'400':400,'799':799})
+        with self.assertRaisesRegex(ValueError,'exceed review context'):
+            loop.results_evidence(path,limit=5)
+        path.write_text(' { "tiny": 1 } ')
+        self.assertEqual(loop.results_evidence(path),path.read_text())
+
     def test_comparison_waits_for_both_drafts(self):
         other = self.independent_draft(end='9')
         with patch.object(loop,'evidence_turn',self.reply):
