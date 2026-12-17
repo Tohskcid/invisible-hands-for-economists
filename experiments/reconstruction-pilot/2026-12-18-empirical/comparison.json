@@ -12,12 +12,9 @@
     "grades": {}
   },
   "q0202": {
-    "completed_submissions": 5,
-    "not_released": [
-      "comparison/round2"
-    ],
-    "status": "awaiting submissions",
-    "grades": {}
+    "completed_submissions": 6,
+    "grades": {},
+    "status": "awaiting grades"
   },
   "q0365": {
     "completed_submissions": 3,
@@ -95,9 +92,8 @@
     }
   },
   "q0382": {
-    "completed_submissions": 3,
+    "completed_submissions": 4,
     "not_released": [
-      "round2",
       "comparison/round1",
       "comparison/round2"
     ],

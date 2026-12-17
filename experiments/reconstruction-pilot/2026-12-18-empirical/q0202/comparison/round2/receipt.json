@@ -1,0 +1,43 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-17T18:19:27.605552+00:00",
+  "end_utc": "2026-12-17T18:22:15.476810+00:00",
+  "elapsed_seconds": 167.871258,
+  "deadline_seconds": 900,
+  "usage": {
+    "input_tokens": 611913,
+    "cached_input_tokens": 570821,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5817,
+    "reasoning_output_tokens": 740
+  },
+  "tool_calls": 14,
+  "events_sha256": "a4e177157febd6cc6ce156db85dcaa91376eedb300c72d6e52710414d6a99be8",
+  "session_sha256": "10fb0c6567ff4595278acd6fcd634197422721eed9f6111071ece04964ec8587",
+  "prompt_sha256": "2fd18794c4bcf3da47b0b59d2fbfffe14ac8133125e7d40b082da89bb3810946",
+  "condition": "audit",
+  "release_receipt_sha256": "8f9a6cfac378521dd9de554c2ac70a84d22228121728133e91f45de8564e3c61",
+  "author_input_sha256": {
+    "public-task.json": "b84ce3fb48203bdbd517f8c44efd776ebcefe5b9658443a4bd6c2bc27857f93b",
+    "inputs/input-1.csv": "b57c711c39734568d55ec898537c36b603c4dd8d92de3e07bcd4f39db8e35d09",
+    "inputs/input-2.txt": "23537ce40aed8d28f0de18b3e37f3a83482fb6d56a1854f88e2c23c86d21ac71",
+    "inputs/input-3.csv": "8d5b4509bb94e15538250988c424f069e63c78b04b5511ce467a6a5a0ea28499",
+    "inputs/input-4.csv": "454fa3d06e57a2076e05234a6cef5ca98032d06f6512f90b0af2e33c8cc5eeef",
+    "inputs/input-5.csv": "f7a9777491d1f3d484fb14381a5e208bff45573a27bb931bc0c1576c66095cd1"
+  },
+  "output_sha256": {
+    "analysis.py": "76915e5a93cf55feeba5a50886ffabdea0f6bf66e04f4bb33192cba5b11c71da",
+    "manuscript.tex": "f69f6b4c48a3d82dca7e3e9f469f17ac55ee311b415cfd851e13c5b7fb7bf528",
+    "results.json": "4fb3b9862ca9427c884113818e06c1cef68e4c7238556e0180b53dda14598306"
+  },
+  "revision": {
+    "round": 2,
+    "parent_sha256": "53619aa44811000f2cc11ffc02ac2c81e9915cc81abd02cc42ca954eedb7b3e8",
+    "report_sha256": "cf04d89bfb2e6b785c0a26a049c2c3b09cf8758882db9515e2e31abaf746dff2",
+    "protocol_sha256": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33"
+  },
+  "scope_audit": {
+    "recognition_comment_present": true
+  }
+}

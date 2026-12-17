@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+% Recognition: No source identification or outside material used.
+% PATH A: Fixed arm counts in Section 1 derives the ratio variance. The dual-target coverage table in Paired-truth evaluation uses results.json coverage_targets.
+% PATH B: Changing the trim one decision at a time gives the fixed-fit decomposition and deletion effects. Effects on the added workers compares paired absolute errors.
+% CHECKS: Other outcomes and policy margins gives the infinite-variance example. The paragraph after Table 1 reports independent endpoint integrations from worker_endpoint_check.
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Pn}{\mathbb P_n}
+\newcommand{\barm}{\overline m}
+\title{Training, employment, and the workers over whom an effect is averaged}
+\author{Working paper}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The randomized comparison gives an employment gain of 11.1 percentage points, with a 95\% interval from 2.6 to 19.5. Combining the trained workers with external controls gives a different population. A Bayesian estimate using both a participation direction in the prior and an outcome pilot in the reported contrast is 14.7 points when estimated participation probabilities are restricted to $[.10,.90]$, 5.2 points on $[.01,.99]$, and $-7.4$ points without trimming. I derive the conditions under which posterior uncertainty measures repeated-sample uncertainty, including a correction which removes a draw-dependent regression error. Removing the last trim adds two trained workers and 1,785 controls. Holding the broad fit fixed, the added workers lower the mean fitted two-arm contrast by 16.4 points. The change in the assignment-dependent correction offsets 1.7 points of that decline. A paired-outcome simulation measures coverage for the workers kept by each rule. Its coverage depends on the within-worker association of the two potential responses, which the observed likelihood does not identify.
+\end{abstract}
+
+\section{Target and information}
+Write $P$ for the true observed-data law, $F$ for its covariate margin, $m_d(x)=\E[Y\mid D=d,X=x]$, $\barm(x)=m_1(x)-m_0(x)$, and $v_d=m_d(1-m_d)$. Consistency and conditional independence give $\E[Y(d)\mid X]=m_d(X)$ on the support of arm $d$. Overlap therefore identifies $T=F\barm$, where a measure applied to a function denotes integration. Neither the probability that a particular worker benefits nor the joint law of the two potential responses follows. Even two equal Bernoulli marginals can describe identical or opposite responses. Outside common support an unobserved arm mean can range from zero to one without changing the observations.
+
+Set $h(d,x)=d/\pi(x)-(1-d)/(1-\pi(x))$. For every square-integrable pair $u$, $P[hu]=F\bar u$. Along an outcome logit perturbation $t u_d$, the score is $(Y-m_D)u_D$ and the mean derivative is $v_du_d$. A covariate density tilt with centered score $b$ contributes $F[\barm b]$. A treatment logit perturbation contributes zero to the derivative. These three score spaces are mutually orthogonal by conditioning. Thus the canonical gradient and per-worker variance bound are
+\begin{align}
+ \phi&=h(D,X)(Y-m_D(X))+\barm(X)-T,\label{if}\\
+ V&=F\{v_1/\pi+v_0/(1-\pi)\}+\V_F(\barm).\label{bound}
+\end{align}
+Indeed the inner product with each score gives the derivative, and $\phi$ itself is a score: move the logits along $h$, exponentially tilt $F$ along $\barm-T$, and keep $\pi$ fixed. Dividing this direction by $V>0$ gives a path of unit effect derivative and information $1/V$. Cauchy--Schwarz gives the bound and the orthogonal decomposition gives uniqueness in the tangent space. Knowing the participation law leaves the bound unchanged because the gradient already has zero projection on its score space. At deterministic responses use the score closure on the actual support. Conditional on fixed observed $X_i$, the target $n^{-1}\sum_i\barm(X_i)$ has no sampling contribution from worker composition. The last term also vanishes for a constant conditional effect. In contrast, adding workers with very low participation can increase the first term even when it increases sample size.
+
+\paragraph{Two targets on the same workers.}
+Consider first a fixed eligibility rule depending only on $X$, possibly learned on independent data. Work under its retained law with $n$ retained workers. Write $g=\barm$, $e_d=Y(d)-m_d(X)$, $L=e_1-e_0$, $H=h(D,X)e_D$ and $c(X)=\E[e_1e_0\mid X]$. The realized paired effect $T_S=\Pn(g+L)$ and conditional mean effect $T_X=\Pn g$ differ even after conditioning on $X_1,\ldots,X_n$. For an estimator with expansion (\ref{if}) the two errors are $\Pn H$ and $\Pn(H-L)$, respectively for $T_X$ and $T_S$, up to $o_P(n^{-1/2})$. The observed response enters both the estimator and $T_S$. In fact, averaging first over $D$ under exchangeability gives
+\begin{equation}
+ \E[H\mid X,Y(0),Y(1)]=L,\qquad
+ \E[HL\mid X]=\E[L^2\mid X]=v_1+v_0-2c=:w(X). \label{shared}
+\end{equation}
+Put $I(X)=v_1/\pi+v_0/(1-\pi)$. Conditional on the covariates, the leading scaled variances for the two targets are
+\begin{equation}
+ n\V(\Pn H\mid X_{1:n})=\Pn I,\qquad
+ n\V(\Pn(H-L)\mid X_{1:n})=\Pn(I-w). \label{pairvar}
+\end{equation}
+The shared outcome thus subtracts the variance of the unobserved contrast residual. For the population mean $T$ the additional term in (\ref{bound}) comes from $T_X-T$.
+
+For a concrete pair of laws take constant $X$, keep everyone, and randomize independently with probability $1/2$. Give both potential responses success probability $1/2$. In law A let the probabilities of $(0,0)$ and $(1,1)$ each be $3/8$ and the discordant cells each $1/8$; in law B interchange these masses. All four response types occur. Both observed experiments are identical, down to the likelihood of every data set. Here $T_X=T=0$, $I=1$ and $w$ is the probability of discordance, $1/4$ or $3/4$. The oracle center $\Pn H$ has exact scaled variance one about zero, while about $T_S$ its scaled variance is $3/4$ or $1/4$. The same observed-data interval with efficient half-width $z_{.975}/\sqrt n$ has limiting paired coverage $2\Phi(z_{.975}/\sqrt{1-w})-1$ by the CLT. Changing only the coupling changes that coverage while leaving all posterior summaries equal in distribution. The observable marginals give sharp limits: if $q=\Pr\{Y(1)=Y(0)=1\mid X\}$, then $\max(0,m_1+m_0-1)\le q\le\min(m_1,m_0)$ and $w=m_1+m_0-2q-g^2$. Each endpoint is attained by filling the four cells at the given marginals. Thus under the efficient fixed-rule experiment, the population variance exceeds the paired-error variance by $\V_F(g)+Fw\ge0$. Undercoverage in a fitted-trim experiment cannot be explained by that ideal variance difference alone.
+
+\paragraph{Fixed arm counts.}
+Freeze the eligibility indicator $A(X)$, the functions defining $U=H-L$, and the finite pool of paired records. Draw $n_d$ of $N_d$ records uniformly without replacement, independently in the two stored arms. Let $n=\sum n_d$, $a_d=n_d/n$, $f_d=n_d/N_d$, and write $P_d$ for the uniform law on pool arm $d$. The design mixture has retention probability $q=\sum_d a_d P_d A>0$. The retained mean of $U$ estimates $u=\sum_d a_d P_d(AU)/q$. For $J=A(U-u)$, algebra gives
+\[
+ \widehat u-u=\frac{\sum_d a_d(\widehat P_d-P_d)J}
+                        {\sum_d a_d\widehat P_d A}.
+\]
+If $q$ stays bounded below, with bounded $U$ and growing proportional strata, the denominator differs from $q$ by $O_P(n^{-1/2})$. The leading variance is
+\begin{equation}
+ \frac{1}{n q^2}\sum_d a_d(1-f_d) S_d^2(J),\qquad
+ S_d^2(J)=\frac{N_d}{N_d-1}P_d[(J-P_dJ)^2].
+ \label{stratified}
+\end{equation}
+The armwise sample-mean variance follows by summing the inclusion-indicator covariances, whose off-diagonal correlation is $-1/(N_d-1)$. Centering $U$ inside $A$ accounts for the random retained count. This is variation about the design mean $u$, which need not vanish for a fixed pool. The same ratio argument applies to the paired effect itself by substituting $Y(1)-Y(0)$ for $U$.
+
+For independent draws from the mixture the corresponding numerator variance includes $\V_{a}(P_dJ)$ in addition to the average within-arm variance. Fixed counts remove precisely this between-arm term. With negligible sampling fractions and equal arm means of $J$, the i.i.d. leading variance is recovered; randomizing the counts with mixture probabilities also restores the between-arm term in the with-replacement experiment. When exchangeability and the stated regressions hold under that mixture, $u=0$ and $P_d(AU)=0$ in each arm by conditioning on $X,D$. Then the i.i.d. expression per initial draw reduces to $\E[I-w\mid A=1]/q$ in $n$-scaled units. A fitted boundary and finite-pool imbalances preclude substituting (\ref{pairvar}) directly into the simulation.
+
+\section{Posterior construction and calibration}
+Use independent priors for participation, the outcome logits $\eta$, and $F$. The likelihood factors, so the participation likelihood drops out of the marginal effect calculation. From independent auxiliary data obtain $\hat h$ by substituting a bounded-inverse propensity fit, and arm predictions $b$. Three procedures use the same population draw $F^*=\sum_i W_i\delta_{X_i}$, $W_i=E_i/\sum_jE_j$, $E_i$ independent unit exponentials. These are the posterior Dirichlet weights from taking the base mass to zero after observing the workers, including aggregation at repeated values. Let $m^*=\operatorname{expit}(\eta)$ and $g^*=\overline{m^*}$. Procedure U draws $\eta=W$, a continuous random function, and reports $F^*g^*$. Procedure B draws $\eta=W+\lambda\hat h$ with $\lambda\sim N(0,\sigma_n^2)$ independent of $W$, then reports the same functional. Procedure C uses B's very same draws and reports
+\begin{equation}
+ F^*g^*-R_b(m^*),\qquad
+ R_b(m)=\Pn\{\overline{m-b}-\hat h(D,X)(m_D-b_D)\}.\label{cor}
+\end{equation}
+The correction changes the distribution reported for the effect, not the fitted probabilities. An observable efficient center is $T_b=\Pn[\bar b+\hat h(Y-b_D)]$. Its difference from $T+\Pn\phi$ is a centered empirical error of order $o_P(n^{-1/2})$ by independence and $L^2$ consistency, plus $P[(h-\hat h)(b_D-m_D)]$. Thus $\sqrt n r_n\epsilon_n=o(1)$ suffices when $r_n,\epsilon_n$ bound the two pilot errors. Bounded inverse probabilities convert propensity error into weight error. Product control matters: two aligned errors of size $n^{-1/4}$ can leave a nonzero local shift.
+
+\paragraph{Conditional normal approximation.}
+Use $m^0$ for the true regression below. Suppose posterior draws concentrate on sets on which both population and empirical armwise mean-square errors vanish, the logits admit the shifts below, and the shifted prior is locally stable. Sufficient scalar stability is posterior $|\lambda|/(\sqrt n\sigma_n^2)=o_P(1)$ on localization sets with negligible tilted tails, and $n\sigma_n^2\to\infty$. All posterior limits below are in sampling probability, in bounded-Lipschitz distance. The oracle statement for B is
+\begin{equation}
+ \sqrt n\{F^*g^*-R_{m^0}(m^*)-T-\Pn\phi\}\ \Longrightarrow\ N(0,V).
+ \label{oracle}
+\end{equation}
+The correction in (\ref{oracle}) is unobservable. For C, $\sqrt n(F^*g^*-R_b(m^*)-T_b)$ has the same limit, since subtracting $T_b$ leaves exactly $(F^*-\Pn)g^*-\Pn\hat h(Y-m_D^*)$. Efficient frequentist centering then requires the pilot remainder condition above. Alternatively B alone is calibrated if $\sqrt n R_{m^0}(m^*)=o_P(1)$ in posterior probability. Its population part is bounded by the weight error times the posterior contraction rate; its empirical part needs stochastic equicontinuity for the draw-indexed differences. Independent pilots do not make posterior draws independent of the observations. U further needs stability under a least favorable shift of its own prior. A field restricted to constant functions, for example, can assign no mass to the shifted functions. Posterior consistency without local stability does not establish (\ref{oracle}).
+
+To see the distributional step, expand the conditional log likelihood at $\eta$ in direction $t\hat h/\sqrt n$. The increment is
+\[
+ t\sqrt n\Pn\hat h(Y-m_D^*)-\tfrac12t^2\Pn\hat h^2m_D^*(1-m_D^*)+O_P(n^{-1/2})
+\]
+for fixed $t$, by the bounded third derivative and bounded weights. The quadratic term converges to $I=P[h^2v_D]$ by concentration, pilot independence and a law of large numbers. Integrating the likelihood ratio and translating $\lambda$ gives one plus a vanishing error by local stability: the log Gaussian density ratio is bounded in absolute value by $|t\lambda|/(\sqrt n\sigma_n^2)+t^2/(2n\sigma_n^2)$. Translation in either direction for each fixed $t$ gives the normal Laplace transform $\exp(t^2I/2)$ for the residual term. Localization can equivalently be done on sets and their fixed translates of posterior probability tending to one. A lower marginal likelihood bound $\exp(-Cn e_n^2)$ and Gaussian tails give localization at $|\lambda|\lesssim\sqrt n e_n\sigma_n$ with high probability (use the mean-one likelihood ratio outside the sieve). Then $e_n=o(\sigma_n)$ suffices. The variance and divergence restrictions on $\sigma_n$ alone do not supply this argument. For example, let $W=0$, $\pi=1/2$, and the true logit equal $c h$ for fixed $c\ne0$. If $\sigma_n^2=n^{-3/4}$, the posterior is consistent, but its mode has shrinkage displacement of order $c/(n\sigma_n^2)$ from the maximum likelihood estimate, by the scalar score equation and positive Fisher information. This exceeds $n^{-1/2}$.
+
+Conditionally on a regression draw, the centered bootstrap of $g^*-\overline{m^0}$ has scaled variance at most $\Pn(g^*-\overline{m^0})^2$. For the fixed true contrast, the independent-exponential central limit theorem and the law of large numbers for the weight sum give variance $\V_F(\overline{m^0})$. Independence adds the two variances. For the oracle center the only further term is $\sqrt n\Pn[(\hat h-h)(Y-m_D^0)]$, negligible conditionally on the pilots. This proves (\ref{oracle}) under the stated localization. For $V>0$ normal quantiles are unique and continuous, so equal-tailed intervals have endpoints efficient center $+\ n^{-1/2}\sqrt V z_q+o_P(n^{-1/2})$ and limiting nominal coverage by the sampling CLT. For the posterior mean one additionally needs uniform integrability of the scaled centered draws, for example tight posterior second moments. Weak convergence alone permits tiny masses at diverging scaled distances. Conditioning the weights at $1/n$ instead gives the residual variance for the fixed-worker target.
+
+\section{Smoothness, scales and prediction}
+On the unit cube assume the probabilities are separated from the logit boundaries, with bounded H\"older norms. Write the field as $W(A_n x)$, independently by arm, with squared-exponential base covariance. Its length scale is $1/A_n$. The following sufficient rate calculation distinguishes logarithmic slack from polynomial restrictions. Taking $A_n\asymp n^{1/(2s_m+p)}$ up to log factors gives outcome rate $e_n=n^{-s_m/(2s_m+p)}$ up to log factors. A conservative balance is $A_n=(n/\log^{p+1}n)^{1/(2s_m+p)}$, $e_n=A_n^{-s_m}$ with extra log slack allowed. To see the balance, extend the logit smoothly off the cube and convolve with a smooth Fourier cutoff at $A_n$. The uniform approximation error is $O(A_n^{-s_m})$ by the vanishing higher moments of the kernel. Dividing squared Fourier coefficients by the Gaussian spectral density on the cutoff ball costs $O(A_n^p)$ in squared reproducing-kernel norm. Local analytic expansions on $O(A_n^p)$ boxes, retaining degree $O(\log n)$ and quantizing coefficients, give log covering cost of order $A_n^p\log^{p+1}n$ for polynomial radii and inverse accuracy. These are the approximation and complexity terms balanced against $ne_n^2$. A bounded extra scalar times a bounded pilot costs only a scalar covering factor and logarithmic small-neighborhood mass.
+
+Here is a small-ball and testing justification for a fixed rescaling. Project the Gaussian field on its derivatives through order $L$ at box centers. In rescaled coordinates the kernel factorizes around a center as $e^{-\|u\|^2} e^{-\|v\|^2}e^{2u^\top v}$. The last exponential has features $2^{|k|/2}u^k/\sqrt{k!}$; on a bounded box the sum of their suprema beyond $L=C\log n$ is smaller than any prescribed inverse polynomial. The corresponding local series uses independent standard normals. Conditioning on all box derivatives leaves a residual whose pointwise and increment variances are bounded by those of the local tail. Equivalently, subtract the conditional expectation of that tail; its expected supremum is bounded by twice the original expected supremum. Summing over boxes still gives polynomially small error. The projection has rank $M=O(A_n^p\log^p n)$ and each evaluation has feature norm at most one. Requiring each independent projection coordinate to be within $e_n/(2\sqrt M)$ of zero costs at most $O(M\log n)$ in negative log probability. The independent residual lies in the remaining ball with probability tending to one. Gaussian translation by the approximating kernel element costs at most half its squared norm in the negative log mass of a symmetric ball. For B also require $|\lambda|\,\|\hat h\|_\infty\lesssim e_n$. Thus a logit neighborhood with Bernoulli KL divergence and log-likelihood-ratio second moment $O(e_n^2)$ has mass at least $e^{-Cne_n^2}$.
+
+For a sieve, bound the projection norm by a sufficiently large multiple of $\sqrt n e_n+\sqrt M$. Gaussian norm tails make the complement exponentially small in $ne_n^2$; Gaussian supremum concentration does the same for the residual above any fixed polynomial resolution, by increasing $L$. Cover the projection ball in Euclidean norm, and the scalar interval separately. This costs $O(M\log n)$ log points even at polynomial resolution. Likelihood tests between separated Hellinger balls have errors exponentially small in squared distance times $n$ (the square-root likelihood ratio has expectation equal to the product affinity for simple alternatives; convex Hellinger neighborhoods admit the same separating test). A union bound at a sufficiently large multiple of $e_n$ dominates the covering cost. With the local KL denominator bound this yields posterior contraction. One may hold the true design law fixed in these tests since the conditional likelihood is unchanged. Hellinger distance bounds squared mean error, and overlap transfers joint-design loss to the two armwise losses. On the local net the squared mean errors have variance $O(e_n^2)$ and are bounded; Bernstein's inequality and the same covering cost give empirical armwise squared errors $O_P(e_n^2)$. This argument uses bounded independent pilot weights, a fixed finite dimension and a uniformly interior truth. Pilot reuse or unconstrained empirical choice of bandwidth requires a separate argument.
+
+With the pilot rates in the question the strict sufficient polynomial product condition is
+\[
+ \frac{s_\pi}{2s_\pi+p}+\frac{s_m}{2s_m+p}>\frac12
+ \quad\Longleftrightarrow\quad 4s_\pi s_m>p^2.
+\]
+It absorbs fixed logarithmic losses. A constant positive scalar scale works for stability, as does $\sigma_n=n^{-a}$ with $0<a<s_m/(2s_m+p)$ under the localization bound above. C needs no root-$n$ empirical equicontinuity for $R_{m^0}$ and hence allows $s_m\le p/2$ when participation is sufficiently smooth. For B, localized entropy of order $ne_n^2$ at polynomial resolution gives an empirical-process bound of order $\sqrt n e_n^2$ up to logs (variance $O(e_n^2)$, bounded envelope, and a polynomially fine uniform net). Thus $s_m>p/2$ plus the product condition is a sufficient route on such sieves. For U one can also approximate a smooth $h$ by a cutoff shift with error $O(A_n^{-s_\pi})$ and kernel norm $O(A_n^{p/2})$. Sufficient inequalities are $\sqrt n e_n A_n^{-s_\pi}=o(1)$ for the linearization bias and $e_n A_n^{p/2}=o(1)$ for Gaussian translation on a concentrated sieve. The latter follows by localizing the Gaussian prior coordinate along the shift as for $\lambda$. Both orders above $p/2$ suffice with log slack and the empirical controls. These are sufficient regimes, not smoothness impossibility frontiers. Constant known participation can erase the product bias exactly.
+
+A numerical covariance may use amplitude $\tau^2$ and lengths $\ell_D,\ell_1,\ldots,\ell_p$, exponentiating minus the sum of squared coordinate differences divided by squared lengths. One may maximize the Bernoulli marginal likelihood integrated over latent logits (numerically), or use held-out predictive log loss within a prescribed scale grid. Prediction-optimal lengths need not satisfy a directional approximation bound; the isotropic rate calculation does not prove contraction or coverage at unconstrained estimated anisotropic lengths. Prescribing a rate band and proving the bounds uniformly over it would justify data selection within the band. For exact joint prediction in a Gaussian model, form the covariance at the stacked two-arm sites, including $\sigma_n^2\hat h\hat h^\top$ for B. Draw observed logits from their likelihood-weighted Gaussian law, then condition the remaining Gaussian coordinates on these same logits using the covariance cross-block and Schur complement. Merge duplicate sites or work on the Gaussian support. Transform each common draw, bootstrap the paired differences and apply (\ref{cor}) if indicated. Independent arm-site error bars discard these covariances.
+
+\section{Other outcomes and policy margins}
+Write $\eta=q(m)$, $K=A\circ q^{-1}$ and $v=\V(Y\mid D,X)$. Normalization gives $K'=am$, $K''=a^2v$. The same gradient (\ref{if}) applies, replacing Bernoulli variance in (\ref{bound}) by $v$. A natural-parameter change $t h/a$ has score $h(Y-m)$, so the same scalar prior and correction use this direction on the $q$ scale. A conditional normal limit requires valid shifted parameters, bounded $K'',K'''$ on the relevant neighborhoods, moment and empirical bootstrap conditions and prior stability. Information calculations require only differentiability in quadratic mean and finite gradient variance.
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+Family ($a=1$)&$q(m)$&$K(\eta)$&Domain for uniform Taylor control\\\midrule
+Bernoulli&log odds&$\log(1+e^\eta)$&all real logits\\
+Poisson&$\log m$&$e^\eta$&bounded above\\
+Exponential&$-1/m$&$-\log(-\eta)$&negative, bounded away from zero\\
+Normal, variance $v$&$m/v$&$v\eta^2/2$&all real parameters\\\bottomrule
+\end{tabular}
+\end{center}
+The respective variances are $m(1-m),m,m^2,v$. The exponential density is on $y\ge0$. An unrestricted Gaussian natural parameter can leave its domain. Use an interior prior or a valid link and verify the induced local shifts. Poisson or exponential means without upper control require tail arguments; normal outcomes still require a square-integrable contrast for random $F$.
+
+For scores $0,\ldots,J$, write $p_j=e^{\eta_j}/(1+\sum_{k=1}^J e^{\eta_k})$, $p_0=1/(1+\sum e^{\eta_k})$, $m=\sum j p_j$. The vector score is $(1_{Y=j}-p_j)_{j=1}^J$, with covariance $\operatorname{diag}(p)-pp^\top$ for the nonbase vector. Shifting logit $j$ by $t jh$ produces exactly $h(Y-m)$. At interior category probabilities the score covariance is nonsingular. With structurally absent categories use the tangent space on their support. For fixed finite $J$ the log normalizer has bounded higher derivatives since it is generated by bounded category indicators. Thus one shared scalar along $(j\hat h)_j$ suffices; $v=\sum j^2p_j-m^2$. Draw all logits together through the common denominator, average both arms' scores with the same weights, and correct the score contrast as above. Identification of the expected score does not identify individual transitions.
+
+More generally put $Z=(D,X)$ and let $L(u)=P\psi(Z,u)$ be continuous linear in $L^2(P_Z)$, with representer $k$ satisfying $Pku=L(u)$. For binary outcomes, also require $P[\psi(Z,m)^2]<\infty$. The outcome component $k(Z)(Y-m(Z))$ is square integrable since $k\in L^2$ and $v\le1/4$. The separate design component $\psi(Z,m)-T$ pairs with each centered design score. Their orthogonality gives the canonical gradient as their sum and the bound $P[k^2v]+\V(\psi(Z,m))$. Logit shifts along $k$ and joint-design tilts along $\psi-T$ give the local directions, by bounded approximation in the tangent space when necessary.
+
+For example let $X$ be uniform on $(0,1)$, $m\equiv1/2$, and $\psi(Z,u)=X^{-2/3}\ell(u)$ with $\ell$ integration against the fixed uniform covariate and fair-coin treatment law, equal to the design at this example. Then $L=3\ell$ is bounded on $L^2(P_Z)$ but $\E X^{-4/3}=\infty$. Pairing the centered design component with its centered truncations normalized to unit variance gives unbounded derivatives by monotone truncation. No finite-variance gradient represents them. For bootstrap inference require the finite design second moment and empirical mean-square convergence of $\psi(Z,m^*)-\psi(Z,m)$, as well as local stability and the pilot remainder controls. The fixed true design contribution then satisfies the exponential-weight CLT and the centered bootstrap difference has negligible scaled variance. Use a scalar times a pilot representer, bootstrap $\psi(Z_i,m^*)$, and subtract $\Pn[\psi(Z,m^*-b)-\hat k(m^*-b)]$. This covers the training contrast by taking $\psi=\bar m(X)$.
+
+For the distinct fixed-law target $\int m\,d(Q_1-Q_0)$ the signed density ratio $k=d(Q_1-Q_0)/dP_Z$ represents its derivative. Its gradient is only $k(Y-m)$, with bound $P k^2 v$ and no design tilt; integrate draws against the known laws. For fixed laws of $X$ and specified arms, put the corresponding masses on the arm-covariate space. Domination alone does not ensure finite information variance. For continuous $d$ with conditional density $f(d\mid x)$, $\psi=\partial_d m$, integration by parts gives $k=-\partial_d\log f(d\mid x)$. Require absolutely continuous paths, integrable derivatives and vanishing endpoint terms $[u f]$ for every admissible perturbation, including tail limits. Require $Pk^2v<\infty$ and $P[(\partial_d m)^2]<\infty$. The design tilt is now $\partial_d m-T$, with bound $P[k^2v]+\V(\partial_d m)$. Without boundary control, endpoint evaluations remain and need not be continuous in $L^2$. Prediction consistency alone gives no derivative consistency. A posterior argument additionally needs differentiable draws and control of derivatives, the density-score pilot and the design tilt. Causal interpretation as a marginal response to dosage needs dose-specific exchangeability and consistency.
+
+\section{Worker comparisons}
+Employment is strictly positive observed 1978 earnings. The three sources contain respectively 140 employed of 185 trained, 2,204 of 2,490 external controls, and 168 of 260 randomized controls. All required entries are present. The randomized difference $140/185-168/260=.1106$ has independent-arm Wald interval $[.0257,.1955]$ using $\sum_d\hat p_d(1-\hat p_d)/n_d$ as variance. Randomization supports this contrast for the trial population. The external-control analysis instead averages over the covariate mix of sources 1 and 2 after selection. Its causal reading requires comparable untreated prospects conditional on the recorded characteristics across sources. Similarity to the trial estimate cannot establish this assumption.
+
+Use age, education, Black, Hispanic, married, both pre-program earnings and their two zero indicators. Scale earnings by 10,000 and standardize the nine columns on the pilot sample. Use a unit ridge penalty on each logit coefficient including the intercept for participation and separate arm pilots; cap participation probabilities at $[.001,.999]$. Retain both arms by the same inclusive score rule. For numerical Bayes use a finite-rank continuous Gaussian field, independent unit normal coefficients on the intercept and these columns in each arm. Its covariance within an arm is the inner product of the augmented covariate vectors. This explicit working-model choice allows misspecification; the squared-exponential contraction result does not apply to it. For B and C set the baseline scalar standard deviation to $1/\max_{d,i}|\hat h(d,X_i)|$ over retained workers and both states. This assigns at most one prior standard deviation of one log-odds unit to the participation component at any site. It uses no effect or evaluation truth. The cap bounds the baseline between .001 and one, ensuring the scalar divergence condition asymptotically, without establishing local prior stability for the fitted regression.
+
+For each Bayesian calculation use 5,000 importance proposals and 5,000 posterior resamples. Propose from the Gaussian at the penalized likelihood mode with covariance the inverse negative Hessian; for several scalar scales mix their proposals equally. Weight by the actual Bernoulli likelihood times Gaussian prior divided by proposal density. Attach independent Dirichlet weights to each proposal, calculate the two-arm contrast and its correction, then resample with the normalized weights appropriate to each prior. This integrates nonlinear predictions with common coefficients and preserves dependence even at identical sites. Report the draw mean and central 95\% quantiles. Importance resampling is approximate; the number of distinct effective draws can be appreciably smaller than 5,000.
+
+NN matches each retained worker to one worker of the opposite arm by absolute propensity distance with replacement. NN+ adds the pilot-predicted difference in the missing arm between the target and matched worker to the imputation. Its working variance, also used for NN, is $[\Pn(1+K_i)^2\hat v_i+\V_n(\bar b)]/n$, where $K_i$ counts reuse and $\hat v_i=b_{D_i}(1-b_{D_i})$. The factor follows by collecting residual coefficients. This approximation omits matching discrepancy and score estimation. Targeted likelihood (TL) fluctuates pilot logits by $t\hat h$ until $\Pn\hat h(Y-m_t)=0$ and averages the updated contrasts. Orthogonal scoring (OS) averages $\bar b+\hat h(Y-b_D)$ with stratified two-fold out-of-fold ridge fits within the retained set. TL and OS use empirical influence standard errors. All intervals treat the selected rule as given; they do not propagate re-estimation of a population trimming boundary.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+Trim & Trained & Controls & Raw & Pilot adj. & Mean 1975 earnings & Zero 1974 (\%)\\\midrule
+.10&114&154&15.77&11.97&3,112&47.4\\
+.05&157&304&9.64&13.25&3,559&47.3\\
+.01&183&705&1.93&7.61&6,014&35.7\\
+None&185&2,490&$-12.84$&$-6.79$&17,851&12.9\\\bottomrule
+\end{tabular}
+\end{center}
+Raw and standardized pilot differences are in employment percentage points on identical retained samples; the pilot coefficients here use the pre-trim samples. Retaining more high-earning external controls changes the covariate distribution substantially. The full-sample score ranges from the .001 floor to .974. Extrapolation, shrinkage and control reuse can now dominate precision: a narrower interval without trimming need not indicate more comparable workers.
+
+\begin{table}[ht]\centering\scriptsize
+\caption{Employment effects in the external comparison. Each cell gives the mean or point estimate, 95\% endpoints in brackets, and interval length, all in percentage points.}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}\toprule
+&.10 ($n=268$)&.05 ($n=461$)&.01 ($n=888$)&None ($n=2675$)\\\midrule
+U&$13.2\,[1.3,24.6]\;23.3$&$9.5\,[-0.2,19.3]\;19.4$&$4.4\,[-7.0,14.0]\;21.0$&$-8.7\,[-32.5,5.4]\;37.9$\\
+B&$12.7\,[-0.7,25.4]\;26.1$&$8.3\,[-3.4,19.7]\;23.1$&$3.5\,[-9.3,14.6]\;23.9$&$-9.5\,[-37.8,6.2]\;44.0$\\
+C&$14.7\,[3.5,25.3]\;21.8$&$10.5\,[0.7,19.1]\;18.4$&$5.2\,[-4.3,13.4]\;17.7$&$-7.4\,[-15.2,-1.8]\;13.4$\\
+NN&$11.2\,[-5.1,27.5]\;32.7$&$7.4\,[-6.9,21.7]\;28.6$&$5.7\,[-14.1,25.6]\;39.7$&$5.6\,[-47.7,58.9]\;106.7$\\
+NN+&$14.5\,[-1.8,30.9]\;32.7$&$9.1\,[-5.2,23.5]\;28.6$&$7.6\,[-12.2,27.5]\;39.7$&$10.9\,[-42.4,64.3]\;106.7$\\
+TL&$15.5\,[2.5,28.5]\;26.0$&$7.9\,[-2.7,18.5]\;21.2$&$-0.3\,[-15.9,15.3]\;31.1$&$4.0\,[-2.4,10.5]\;12.9$\\
+OS&$8.5\,[-4.9,21.8]\;26.8$&$6.7\,[-3.0,16.4]\;19.4$&$1.4\,[-9.4,12.2]\;21.6$&$-13.5\,[-20.5,-6.6]\;13.8$\\
+\bottomrule\end{tabular}\end{table}
+For the worker fits the importance effective sample sizes $1/\sum w_j^2$ range from 599 to 1,573. An independent repeat changes the reported means or endpoints by at most 0.77, 1.15, 0.49 and 0.90 points at .10, .05, .01 and no trim, respectively. At .10, B's lower endpoint moves from $-0.66$ to $+0.11$ points on the repeat, changing whether the interval contains zero. In 24 further independent integrations on the same data (seeds 7200--7223), the lower endpoint averages $+0.01$ points with between-run SD 0.79 and range $[-2.08,1.70]$. The upper endpoint averages 25.88 points with SD 1.01. The respective Monte Carlo standard errors of the endpoint averages are 0.16 and 0.21 points. Eleven of the 24 intervals include zero. These repetitions quantify numerical variation conditional on the worker data; even the averaged lower endpoint leaves the sign unresolved. At the strictest trim all seven point estimates are positive. At the weakest trim the estimates span $-0.3$ to 7.6 points and every interval includes zero. Untrimmed NN can reuse a few trained workers many times; its interval exceeds 100 points in length. Untrimmed C instead yields a negative, relatively narrow interval. With poor overlap this degree of precision relies heavily on fitted outcome shapes and the prior scale.
+
+\paragraph{Changing the trim one decision at a time.}
+Let $A\subset B$ denote adjacent retained sets, with baseline scales $s_A,s_B$. Denote by $M(S;s;E)$ the posterior mean fitted on $S$ at scale $s$ and averaged on $E$. The pilots and covariate standardization stay fixed. For procedure B the integrand on $E$ is the fitted contrast. For C subtract (\ref{cor}) computed on $E$ itself. We integrate the independent Dirichlet weights exactly for the mean, then average coefficient proposals with their normalized importance weights. The endpoints of the following comparison therefore differ slightly from posterior resample means in Table 1. Traverse
+\[
+ M(A;s_A;A)\ \to\ M(A;s_B;A)\ \to\ M(B;s_B;A)\ \to\ M(B;s_B;B).
+\]
+The first change reweights the same narrow-fit proposals by the ratio of the two scalar prior densities. The second changes the likelihood at fixed scale and population. The third evaluates identical broad-fit draws on nested populations. For either method it equals $|B\setminus A|/|B|$ times the difference between the added and old workers' broad-fit means. For C, changing $E$ changes the average of $\bar b+\hat h(D,X)(m_D^*-b_D)$, so both its $X$ composition and its observed arm assignments enter this last step. These are path-specific attributions; interactions can give a different breakdown in another order.
+
+\begin{center}\small
+\begin{tabular}{llrrrrrrr}\toprule
+Trim change & Method & Added T/C & Start & Scale & Fit & Population & End & Added effect\\\midrule
+.10 to .05 & B & 43/150 &12.86&$-0.03$&$-4.09$&$-0.15$&8.59&8.39\\
+           & C & &14.75&$-0.15$&$-2.74$&$-1.05$&10.81&9.35\\
+.05 to .01 & B & 26/401 &8.59&1.16&$-0.19$&$-6.16$&3.41&$-3.23$\\
+           & C & &10.81&0.74&$-1.08$&$-5.33$&5.14&$-0.61$\\
+.01 to none & B & 2/1,785 &3.41&1.61&1.94&$-16.41$&$-9.44$&$-17.60$\\
+           & C & &5.14&1.12&1.11&$-14.69$&$-7.32$&$-14.62$\\
+\bottomrule\end{tabular}
+\end{center}
+Effects and changes are in percentage points. At the first relaxation, refitting accounts for the largest drop. At the second, the C effect falls mainly because the broad fit predicts a smaller corrected contrast on the added workers. Removing the last trim adds just two trained workers alongside 1,785 controls. Write $c_i=-\E[R_{b,i}(m^*)\mid\mathrm{data}]$ for worker $i$'s additive correction, where $R_{b,i}$ is the summand in (\ref{cor}). Using the same full-fit draws, the mean two-arm contrast falls from 6.96 to $-9.44$ points ($-16.41$ before rounding). The mean additive correction rises from 0.41 to 2.13 ($+1.72$). Their sum gives the $-14.69$ change in C. To isolate the influence of the two added trained observations on the correction, delete each separately from its evaluation average, keeping the pilots, draws and importance weights fixed. Each deletion changes that average by $(\bar c-c_i)/(|B|-1)$, giving increases of 0.05 and 0.38 points. Neither alone accounts for the decline. These are sensitivities of the reported mean, not observed causal effects of training on the added group. The added group's treated response is highly dependent on extrapolation. The broad fits evaluated on the narrower populations give corrected means of 11.87, 10.48 and 7.37 points, respectively. Narrow-fit effective sizes after scale reweighting are 917, 230 and 211, respectively.
+
+\section{Paired-truth evaluation}
+Draw without replacement within each stored arm from the separate million-row pool, independently across 1,000 replications. Start with 185 trained and 2,490 controls. Use only observed responses and the nine covariates for every fit and selection. In the reuse design both pilots see the entire sample before trimming. In the split design randomly send 92 trained and 1,245 controls to the pilots, apply their score to the other 93 trained and 1,245 controls, and fit and average only in that retained half. Use the same masks for all methods and multipliers within a design. Conditional on retained indices $S$, evaluate against
+\[
+ T_S=|S|^{-1}\sum_{i\in S}(2D_i-1)
+ \{1[E^{\rm obs}_{78,i}>0]-1[E^{\rm opp}_{78,i}>0]\}.
+\]
+A control's opposite-state response is its trained response. Using the overall pool effect, or the same truth after changing the mask, would confound error with population change. This is a realized finite-worker effect; the intervals are constructed for a population mean. Coverage against realized pairs need not coincide with coverage for a fixed superpopulation parameter. Equations (\ref{shared})--(\ref{pairvar}) concern an efficient estimator under independent sampling with a fixed eligibility rule. They do not furnish a numerical variance correction for the experiment here. Its coverage counts apply to this pool's particular coupling. We also score the same endpoints against the mean paired effect of everyone eligible in the pool under that replication's fitted rule. If $G=Y(1)-Y(0)$, this target is $\sum_d a_dP_d(AG)/\sum_d a_dP_d A$, with initial arm shares $185/2675$ or $93/1338$ for treatment. Thus the pool arm means receive weights proportional to their design shares times their eligible fractions. The reference frame is the complete released pool in both designs, including records selected for the pilot half. Conditioning instead on those records being unavailable for a subsequent draw would give a slightly different finite frame. Opposite-state earnings are used only after fitting, and only for scoring. The target follows the realized boundary; under reuse the boundary is dependent on the sample. This diagnostic does not measure coverage for an externally prespecified rule.
+
+For each replication record retained size, estimate minus $T_S$, indicator of an interval containing $T_S$, and endpoint difference. Their sample means summarize performance. Monte Carlo standard errors are sample standard deviations divided by $\sqrt{1000}$, including numerical and sampling variation. Shared samples induce dependence between methods; marginal Monte Carlo errors do not give the error of a paired comparison.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Design and quantity&.10&.05&.01\\\midrule
+full Retained&272.12 (0.68)&416.08 (0.99)&820.50 (1.52)\\
+full Truth (points)&8.12 (0.13)&8.77 (0.11)&6.46 (0.06)\\
+split Retained&147.92 (0.50)&226.92 (0.76)&467.43 (1.15)\\
+split Truth (points)&7.97 (0.18)&8.93 (0.14)&5.31 (0.08)\\
+\bottomrule\end{tabular}\end{center}
+Parentheses give Monte Carlo standard errors. Table 2 reports percentage-point bias, percent coverage and percentage-point length in that order. In the full-reuse design C reduces absolute bias relative to B at all three baseline trims. At .01 both the center and the endpoints change. Intervals shorten and paired-truth coverage falls from 85.4\% to 67.7\%. Matching intervals widen substantially there, and their very high coverage comes at a cost in precision. The split avoids reusing pilot responses, though sampling without replacement within arms induces finite-pool dependence. It cuts the number of trained outcomes available for fitting; it yields longer intervals and larger negative baseline biases.
+
+\begin{table}[ht]\centering\small
+\caption{Performance against paired truth. Within each cell: bias / coverage / length. The scalar multiplier applies to the baseline prior standard deviation.}
+\begin{tabular}{llrrr}\toprule
+Design&Method or multiplier&.10&.05&.01\\\midrule
+full&NN&3.6 / 96.4 / 34.7&3.6 / 94.1 / 34.3&3.2 / 99.3 / 46.2\\
+&NN+&2.2 / 96.9 / 34.7&2.0 / 96.6 / 34.3&3.8 / 99.5 / 46.2\\
+&TL&2.4 / 90.3 / 21.9&3.0 / 85.6 / 21.5&3.3 / 65.1 / 16.1\\
+&OS&-5.0 / 91.4 / 27.8&-2.5 / 91.9 / 24.4&-1.9 / 92.4 / 25.2\\
+&U&-6.8 / 85.5 / 23.3&-5.9 / 85.2 / 21.3&-8.7 / 65.3 / 20.8\\
+&B 0.2&-6.7 / 85.3 / 23.4&-5.8 / 85.5 / 21.4&-8.6 / 66.1 / 20.9\\
+&B 0.5&-5.9 / 89.9 / 24.0&-5.1 / 89.6 / 22.0&-8.3 / 71.5 / 21.3\\
+&B 1&-3.9 / 95.8 / 25.1&-3.6 / 94.4 / 23.2&-7.2 / 85.4 / 22.5\\
+&B 2&-0.7 / 98.1 / 26.1&-1.0 / 97.4 / 24.3&-4.7 / 96.2 / 23.9\\
+&B 5&2.4 / 93.9 / 26.2&1.5 / 94.0 / 24.6&-0.4 / 98.3 / 23.6\\
+&C 0.2&-4.0 / 90.8 / 19.8&-3.6 / 89.8 / 18.6&-7.6 / 55.9 / 17.1\\
+&C 0.5&-3.6 / 92.5 / 19.9&-3.2 / 91.5 / 18.8&-7.3 / 59.3 / 17.3\\
+&C 1&-2.7 / 94.2 / 20.0&-2.2 / 93.9 / 19.2&-6.4 / 67.7 / 17.8\\
+&C 2&-1.3 / 96.3 / 20.1&-0.6 / 95.9 / 19.6&-4.6 / 77.4 / 18.1\\
+&C 5&0.1 / 95.8 / 20.1&1.0 / 93.4 / 19.5&-1.6 / 86.3 / 17.1\\
+\midrule
+split&U&-8.4 / 87.3 / 30.9&-9.0 / 82.4 / 28.1&-13.9 / 45.4 / 27.6\\
+&B 0.2&-8.4 / 87.9 / 30.9&-8.9 / 82.8 / 28.1&-13.9 / 46.6 / 27.7\\
+&B 0.5&-7.9 / 89.8 / 31.5&-8.5 / 85.8 / 28.7&-13.6 / 50.3 / 28.2\\
+&B 1&-6.7 / 93.7 / 32.7&-7.4 / 91.3 / 30.1&-12.8 / 61.5 / 29.5\\
+&B 2&-4.0 / 96.7 / 34.5&-4.9 / 95.4 / 32.3&-10.8 / 83.3 / 32.1\\
+&B 5&-0.4 / 96.5 / 35.5&-1.2 / 96.1 / 33.3&-6.0 / 95.6 / 34.2\\
+&C 0.2&-5.0 / 91.4 / 26.7&-5.9 / 84.8 / 24.3&-11.0 / 46.0 / 22.9\\
+&C 0.5&-4.8 / 91.9 / 26.8&-5.7 / 85.6 / 24.5&-10.8 / 46.4 / 23.1\\
+&C 1&-4.2 / 92.9 / 27.0&-5.0 / 88.8 / 24.9&-10.1 / 50.1 / 23.5\\
+&C 2&-3.0 / 95.0 / 27.2&-3.6 / 91.5 / 25.3&-8.5 / 56.2 / 24.1\\
+&C 5&-1.3 / 95.0 / 27.2&-1.6 / 93.6 / 25.2&-5.4 / 64.9 / 23.4\\
+\bottomrule\end{tabular}\end{table}
+
+For each interval $[l_j,u_j]$ in replication $j$, subtract its indicator of covering the realized pairs from its indicator of covering the eligible pool mean. Table~\ref{dual} averages these differences and uses their sample SD divided by $\sqrt{1000}$. Concordant coverage decisions contribute zero to each paired difference. At .01 in full reuse, baseline C covers 67.7\% of realized effects and 65.4\% of eligible pool means. In the split the corresponding figures are 50.1\% and 48.0\%. Both targets give coverage well below 95\% at this trim.
+
+\begin{table}[htbp]\centering\small
+\caption{Change in coverage when the target moves from the retained workers' paired effect to the eligible pool mean. Entries are percentage-point differences with paired Monte Carlo standard errors.}\label{dual}
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{3}{c}{Full reuse}&\multicolumn{3}{c}{Split}\\
+Method&.10&.05&.01&.10&.05&.01\\\midrule
+NN & -3.6 (0.7) & -1.9 (0.6) & -0.3 (0.2) & -- & -- & --\\
+NN+ & -2.8 (0.6) & -1.3 (0.5) & -0.4 (0.2) & -- & -- & --\\
+TL & -5.6 (1.0) & -3.7 (1.0) & 0.5 (1.0) & -- & -- & --\\
+OS & -4.4 (1.0) & -2.9 (0.8) & -1.5 (0.6) & -- & -- & --\\
+U & -6.0 (1.2) & -3.8 (1.1) & -3.6 (1.2) & -6.8 (1.2) & -6.7 (1.3) & 0.0 (1.3)\\
+B 0.2 & -3.7 (1.1) & -3.6 (1.1) & -3.0 (1.2) & -6.9 (1.2) & -7.7 (1.3) & -0.7 (1.3)\\
+B 0.5 & -4.8 (1.0) & -3.5 (1.0) & -2.7 (1.2) & -6.1 (1.1) & -6.1 (1.2) & -1.2 (1.4)\\
+B 1 & -3.7 (0.8) & -2.6 (0.8) & -3.8 (1.1) & -5.0 (0.9) & -5.3 (1.1) & -1.5 (1.3)\\
+B 2 & -2.9 (0.6) & -2.2 (0.6) & -1.7 (0.6) & -2.7 (0.6) & -1.5 (0.7) & -3.8 (1.0)\\
+B 5 & -3.0 (0.8) & -2.9 (0.7) & -0.2 (0.4) & -3.4 (0.7) & -2.9 (0.7) & -1.3 (0.6)\\
+C 0.2 & -5.4 (1.1) & -4.6 (1.0) & -1.4 (1.2) & -6.0 (1.1) & -2.9 (1.2) & -2.7 (1.1)\\
+C 0.5 & -5.5 (1.0) & -4.6 (1.0) & -2.5 (1.2) & -6.3 (1.1) & -2.5 (1.2) & -1.8 (1.1)\\
+C 1 & -5.7 (1.0) & -3.5 (0.8) & -2.3 (1.1) & -5.5 (1.1) & -3.1 (1.1) & -2.1 (1.1)\\
+C 2 & -5.3 (0.9) & -4.3 (0.8) & -1.5 (1.0) & -5.2 (1.0) & -2.0 (0.9) & 0.8 (1.1)\\
+C 5 & -5.0 (0.9) & -4.4 (0.8) & -0.9 (0.9) & -5.9 (0.9) & -3.6 (0.9) & -0.5 (1.1)\\
+\bottomrule\end{tabular}\end{table}
+
+Multiplying the scalar scale by five moves B's mean error across zero at the two stricter full-sample trims. The largest multiplier brings C's full-sample bias to within 1.6 points of zero across trims, yet its .01 coverage is only 86.3\%. In the split .01 design even this multiplier leaves a 5.4-point negative C bias. These differences cannot be attributed solely to posterior variance: the logit shift changes the fitted regression and the split changes the rule and population. Across all cells the Monte Carlo errors are 0.12--0.31 points for bias, 0.22--1.58 percentage points for coverage, and 0.04--0.59 points for length. Median importance effective sizes by cell range from 316 to 2,418; the lowest individual effective size is 1.23. Individual tail quantiles can consequently be unstable. Replication errors describe the implemented algorithm and do not bound its systematic integration error.
+
+\paragraph{Effects on the added workers.}
+Table~\ref{nestedpool} follows the same scale, refit and population steps within each synthetic sample. The last step's error relative to the change in truth equals the added share times the difference between the broad fit's errors on the added and old workers. A broad fit can therefore predict the added group's level accurately while misestimating the change across groups. For example, in full reuse from .10 to .05, B's added-group error averages 0.31 points (Monte Carlo SE 0.24), yet its population change exceeds the true change by 2.09 (0.08).
+
+Under full reuse from .05 to .01, the added group averages 22 trained and 382 controls. Its mean paired effect is positive, 4.02 points, while its fitted C effect is $-5.51$. The paired discrepancy is $-9.53$ (0.16). On the old workers refitting at the new scale moves C by only 0.21 (0.05). With split pilots, the same relaxation adds about ten trained workers and the added-group error reaches $-14.00$ (0.35). These errors concern this synthetic population; the empirical added workers have no observed paired truth. Each Monte Carlo standard error for a difference uses the sample standard deviation of the 1,000 differences divided by $\sqrt{1000}$.
+
+\begin{table}[htbp]\centering\small
+\caption{Nested synthetic samples. Means and paired Monte Carlo standard errors over 1,000 replications. Counts are workers; effects and differences are employment percentage points.}\label{nestedpool}
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{Full reuse}&\multicolumn{2}{c}{Split}\\
+&.10 to .05&.05 to .01&.10 to .05&.05 to .01\\\midrule
+Added trained & 44.68 (0.28) & 22.06 (0.37) & 20.93 (0.20) & 10.21 (0.23)\\
+Added controls & 99.28 (0.53) & 382.37 (1.17) & 58.07 (0.42) & 230.30 (0.86)\\
+Truth change & 0.65 (0.08) & -2.31 (0.08) & 0.96 (0.11) & -3.62 (0.10)\\
+Added truth & 10.08 (0.20) & 4.02 (0.09) & 10.88 (0.25) & 1.83 (0.10)\\
+\midrule
+B scale & -1.96 (0.03) & -2.21 (0.04) & -1.24 (0.03) & -1.52 (0.04)\\
+B refit & 0.27 (0.09) & 1.63 (0.06) & -0.45 (0.11) & 1.07 (0.08)\\
+B population change & 2.74 (0.06) & -5.37 (0.09) & 1.95 (0.08) & -8.64 (0.13)\\
+B population change minus truth change & 2.09 (0.08) & -3.06 (0.08) & 0.99 (0.10) & -5.02 (0.11)\\
+B added effect & 10.40 (0.23) & -6.31 (0.17) & 5.25 (0.29) & -15.71 (0.22)\\
+B added effect minus added truth & 0.31 (0.24) & -10.33 (0.16) & -5.62 (0.29) & -17.54 (0.22)\\
+\midrule
+C scale & -0.87 (0.02) & -1.42 (0.03) & -0.58 (0.02) & -0.90 (0.03)\\
+C refit & -0.42 (0.06) & 0.21 (0.05) & -1.22 (0.08) & -0.05 (0.06)\\
+C population change & 2.49 (0.06) & -5.33 (0.09) & 1.96 (0.12) & -7.78 (0.19)\\
+C population change minus truth change & 1.83 (0.08) & -3.02 (0.08) & 0.99 (0.12) & -4.15 (0.19)\\
+C added effect & 11.27 (0.23) & -5.51 (0.16) & 7.66 (0.34) & -12.17 (0.35)\\
+C added effect minus added truth & 1.19 (0.24) & -9.53 (0.16) & -3.21 (0.34) & -14.00 (0.35)\\
+\midrule
+Correction in population change & -0.25 (0.03) & 0.04 (0.02) & 0.00 (0.09) & 0.87 (0.15)\\
+Correction on added group & 0.88 (0.08) & 0.80 (0.05) & 2.41 (0.24) & 3.54 (0.28)\\
+Change in added absolute error & 0.12 (0.08) & -0.76 (0.05) & 0.33 (0.22) & -2.01 (0.25)\\
+\bottomrule\end{tabular}\end{table}
+
+For each broad fit, the change in C across evaluation sets is B's population change plus the change in its additive correction. The last three rows of Table~\ref{nestedpool} report that correction change, the correction level on the added workers, and $|\widehat T_C-T_S|-|\widehat T_B-T_S|$ on those workers. For the .05 to .01 relaxation, the correction reduces mean absolute error on the added workers by 0.76 points (paired SE 0.05) under reuse and 2.01 (0.25) in the split. From .10 to .05 the changes in absolute error are instead small increases, 0.12 (0.08) and 0.33 (0.22). In the latter split comparison the correction reduces the magnitude of the average signed error but does not improve average absolute accuracy.
+
+At .01 in full reuse, C minus B at baseline changes mean signed error by $+0.76$ points (paired SE 0.03), coverage by $-17.7$ percentage points (1.3), and length by $-4.72$ points (0.15). For C at that trim, multiplying the full-reuse scale by five increases coverage by 18.6 points (1.3) while shortening intervals by 0.65 points (0.09). Splitting instead at the baseline scale lowers C coverage by 17.6 points (1.8) and increases length by 5.77 points (0.23), comparing each estimate to the truth for its own retained sample.
+
+\paragraph{Repeated integration.}
+Rank all 36,000 distinct synthetic prior fits by effective sample size, counting B and C once because they use the same weights. The selection rule takes the minimum, upper median and maximum. Replay the original sample, pilots, split and trim, check the original fit against its saved summary, and then use an independent integration seed on those records with the same proposal mixture and draw counts. Signed repeat-minus-original changes below are percentage points.
+\begin{center}\small
+\begin{tabular}{llrrrrr}\toprule
+Selection and trim & Method & Original ESS & Repeat ESS & Mean & Lower & Upper\\\midrule
+Minimum, full .10 & B $\times2$ &1.23&238&$-7.56$&$-9.27$&5.12\\
+& C $\times2$ &1.23&238&$-6.06$&$-6.69$&4.21\\
+Median, split .10 & U &799&201&$-0.36$&0.47&$-1.13$\\
+Maximum, full .01 & U &3,829&3,975&0.10&0.51&$-0.52$\\
+\bottomrule\end{tabular}
+\end{center}
+In the most concentrated fit, repeating integration moves both endpoints outward and the mean downward. A single tail interval in this regime has substantial numerical uncertainty even with 5,000 resamples. Selection by the original weights diagnoses vulnerability to concentration; these three repeats cannot estimate average integration bias across fits.
+
+\section{Reproduction and limitations}
+Run \texttt{python3 -I analysis.py} with NumPy and pandas in the directory containing \texttt{inputs}. The script reads \texttt{input-001.csv} for workers and \texttt{input-002.csv} for evaluation experiments, with fields interpreted according to \texttt{input-003.txt}. Worker seed 382 and replication seeds $10000,\ldots,10999$ fix all selections, proposals and resampling. In \texttt{results.json}, \texttt{groups} gives counts and employed totals, \texttt{randomized} the trial difference and endpoints, and \texttt{workers} the retained sizes, diagnostics and method-specific points and endpoints. \texttt{simulation} gives, by design, trim and method, the four performance means and their four Monte Carlo errors in the order defined above, then minimum, median and maximum effective size for Bayesian fits. \texttt{truth\_mean\_se} gives truth and its error. Effects and lengths in the file use probability units. U, B and C at baseline map to \texttt{B0}, \texttt{B1} and \texttt{C1}. Fitted models, reference code, trimming masks and reference results were unavailable. All masks and estimates reported here come from the specified fits to the released files. The independent worker rerun uses seed 483. The 24 strict-trim integrations and endpoint summaries are in \texttt{worker\_endpoint\_check}. The full worker fit stores its ordered correction deletion changes under \texttt{nested}. The \texttt{coverage\_targets} entries give realized-pair coverage, eligible-pool coverage, their difference (pool minus realized), and the corresponding Monte Carlo errors. The entries in \texttt{worker\_decomposition} give each adjacent trim comparison. In \texttt{paired}, each entry is a replication mean and its Monte Carlo standard error. In \texttt{paired\_performance}, each comparison gives four within-replication differences in the same order as \texttt{simulation}, followed by their Monte Carlo standard errors. The \texttt{simulation\_mc\_repeat} entries record the original and repeat effective sizes and the signed changes in point estimate, lower endpoint and upper endpoint.
+
+The trial establishes a benchmark with considerable sampling uncertainty. The external data cannot test conditional exchangeability, and the synthetic pool evaluates one sampling design. The calculations neither estimate individual causal responses in the worker data nor verify smoothness of their unknown regression. The numerical linear field, ridge pilots, estimated trimming sets and full-sample reuse do not come with the nonparametric coverage guarantee derived for independent pilots and controlled priors. No exact integration error bound, calibrated data-adaptive length-scale theorem or empirical evaluation for the other outcome families is available here.
+
+\end{document}

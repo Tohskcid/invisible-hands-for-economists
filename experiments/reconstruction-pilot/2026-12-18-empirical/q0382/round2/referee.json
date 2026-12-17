@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nIn “Two targets on the same workers,” the paired-variance calculation survives a direct check. In the two binary examples, \\(I=1\\), and subtracting the discordance probabilities gives the stated scaled variances of \\(3/4\\) and \\(1/4\\). The consequential gap is the connection to Table 2, where arm counts are fixed before trimming. Derive the leading variance of the stratified sample mean of \\(H-L\\) for a frozen eligibility rule, accounting for the random retained denominator and sampling without replacement. Identify which between-arm variation disappears and when the i.i.d. expression is recovered. Then score the same fitted intervals against both realized pairs and the eligible pool mean, using the sampling design’s arm weights. Report the paired difference in coverage and its Monte Carlo error. This would show how much the choice of truth matters in the released simulation.\n\nPATH B\n\nIn “Changing the trim one decision at a time,” the final C population step is arithmetically consistent: the full fit gives 7.37 points on the narrower set and −7.32 on everyone. The abstract omits a distinction the body recognizes. C’s corrected average depends on observed treatment assignments as well as worker characteristics. With only two trained workers added, how much of the 14.69-point decline comes from the fitted two-arm contrast, and how much from changing the average correction? Report both contributions using the same broad-fit draws, then assess the influence of each added trained worker on the correction with the fit held fixed. Repeat the decomposition on the synthetic added groups, where paired truth permits checking whether the correction improves their estimated effect. The existing order of scale change and refitting is a reasonable choice. Its arithmetic alone cannot establish a causal effect for the added workers.\n\nCHECKS\n\n“Other outcomes and policy margins,” in the paragraph introducing \\(L(u)\\), overstates the general gradient result. Continuity of \\(u\\mapsto P\\psi(Z,u)\\) controls the regression derivative. It does not ensure finite variance for the design score \\(\\psi(Z,m)-T\\). Test the claim with an integrable, infinite-variance design multiplier times a bounded linear functional of \\(u\\). State the separate moment condition wherever the efficiency bound and bootstrap limit are asserted.\n\nIn Table 1, the supplied independent repeat moves B’s lower endpoint at trim .10 from −0.66 to +0.11 percentage points. Flag that change in whether the interval includes zero, and quantify endpoint uncertainty with further independent integrations before interpreting that cell. These checks use the supplied equations and summaries. The row-level files were unavailable for an independent rerun.",
+  "receipt": {
+    "start_utc": "2026-12-17T17:59:02.866575+00:00",
+    "end_utc": "2026-12-17T17:59:38.209734+00:00",
+    "elapsed_seconds": 35.34,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 70352,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1153,
+      "reasoning_output_tokens": 604
+    },
+    "session_sha256": "402752b048eab286994e063c4f06ab24bbd4879be9dfd4fd2355965b261ce9b3",
+    "prompt_sha256": "7c46147c7827d88a9667587141e1dd8e1cb50b30bb6a490e2572b009bded0691",
+    "events_sha256": "fae2c145ff079526d2398ad73cbffee90c86cf11796eb17501fce7d42ffb1be8"
+  },
+  "parent": "2cb47e659d75e0089ea617b901a86fc76c8a5ca22862a19b2839ed320313c89b"
+}

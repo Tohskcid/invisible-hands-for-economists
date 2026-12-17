@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nThe counts in “Distributions and local balances” support the headline quarter-window IV–trial gap: 423 of 778 IV tests and 457 of 935 trial tests fall on the rejecting side. The abstract’s next claim needs a scope correction. Equal article weights raise rejection rates in every design over the full sample. Within the quarter-window, the weighting table shows lower right-side shares for difference-in-differences, IV and trials.\n\nIn “Which papers determine the local balance?”, the two article-weighting rules answer different questions, and the paired interval for their difference spans zero. Retain both. To test the claim that the gap narrows near the cutoff, estimate the full and local IV–trial gaps on the same contributing papers, then take their difference in each joint title resample. Compare that result with the narrowing obtained when all papers enter the full-sample estimate. The existing fixed-paper comparison holds membership constant across local widths only.\n\nPATH B\n\nIn “What identifies the inclusion weights?”, the fixed-dispersion argument holds: the within-region likelihood contribution adds a term independent of the inclusion weights. The reported reversal therefore depends on the dispersion each criterion selects. The all-format censored binary IV ratio of 1.01 makes its ranking particularly sensitive to the dispersion grid. Refine the grid around that maximum and compare the resulting ratio with parity. Validate the one-step bootstrap approximation against fully optimized fits on the same subset of title resamples.\n\nThe selection model also implies observable shares immediately to either side of each cutoff. On the same coefficient rows, compare those predictions with observed left/right counts by design, integrating over the fitted distribution at each recorded precision. Report article-clustered uncertainty for the discrepancies. This directly tests whether either ranking can reproduce the threshold pattern it is used to interpret. The nonuniqueness argument for publication chances remains valid regardless of that test.\n\nCHECKS\n\nIn “Drafts and eventual publications,” the IV rejection rate rises from 51.4% to 53.6% in the pooled columns, while the paired-title estimate falls by 1.99 points. Both directions can be correct. Recalculate the pooled change on the 58 IV titles observed in both versions, then give those same titles equal weight. This would show how much of the sign change comes from eligibility and how much from weighting. Check missing version statistics before thresholding, since the comparison in the script would count a missing numeric value as a nonrejection. The supplied aggregates support arithmetic checks, while row-level missingness and the proposed refits remain unverified.",
+  "receipt": {
+    "start_utc": "2026-12-17T18:19:02.150501+00:00",
+    "end_utc": "2026-12-17T18:19:26.593823+00:00",
+    "elapsed_seconds": 24.44,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 241063,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 638,
+      "reasoning_output_tokens": 110
+    },
+    "session_sha256": "4ff1540f7c80aebd8a2011fdc2222bdd252dca5f8b3b46b88c63ec17daeb8e60",
+    "prompt_sha256": "afa1f5b766a0c6ea7922f5c00e84261c290ca19c96ba490d4a7ae211a04c084a",
+    "events_sha256": "e20d1ea32d25e8aad8ead20410e95a35a8c1b03b6184b763e888984995769a62"
+  },
+  "parent": "53619aa44811000f2cc11ffc02ac2c81e9915cc81abd02cc42ca954eedb7b3e8"
+}
