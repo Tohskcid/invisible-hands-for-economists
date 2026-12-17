@@ -15,7 +15,9 @@ PLAN_LIMIT = 'existing account usage limit reached; preserve progress without pu
 RESERVE_LIMIT = 'account reserve reached; pause reconstruction before starting another turn'
 UNKNOWN_LIMIT = 'account usage unavailable; pause reconstruction until it can be checked'
 PAUSE_REASONS = (PLAN_LIMIT, RESERVE_LIMIT, UNKNOWN_LIMIT)
-STOP_AT_USED_PERCENT = 80  # Leave 15% plus headroom for parallel turns and reporting lag.
+RESERVE_PERCENT = 40
+IN_FLIGHT_BUFFER_PERCENT = 5
+STOP_AT_USED_PERCENT = 100 - RESERVE_PERCENT - IN_FLIGHT_BUFFER_PERCENT
 READER_DEADLINES = (600, 900)
 JUDGE_DEADLINES = (720, 1080)
 

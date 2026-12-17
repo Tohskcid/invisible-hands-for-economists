@@ -106,10 +106,10 @@ class ReconstructionTurns(unittest.TestCase):
         self.assertEqual(anonymize(declared, {}), anonymize(source))
 
     def test_usage_checks_both_windows_and_requires_a_valid_reading(self):
-        limits = {'primary': {'usedPercent': 79}, 'secondary': None}
+        limits = {'primary': {'usedPercent': 54.99}, 'secondary': None}
         report = {'ordinaryUsageAllowed': True, 'rateLimits': limits}
         check_reserve(report)
-        limits['secondary'] = {'usedPercent': 80}
+        limits['secondary'] = {'usedPercent': 55}
         with self.assertRaisesRegex(RuntimeError, RESERVE_LIMIT):
             check_reserve(report)
         limits['primary'], limits['secondary'] = limits['secondary'], None
