@@ -1,0 +1,26 @@
+{
+  "guide_sha256": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+  "review": {
+    "decision": "pass",
+    "reason": "The protocol gives general review instructions and provides no historical solutions, target-specific hints, evaluator scoring criteria, source identities, or privileged information."
+  },
+  "receipt": {
+    "start_utc": "2026-12-17T14:46:53.251914+00:00",
+    "end_utc": "2026-12-17T14:47:04.230510+00:00",
+    "elapsed_seconds": 10.98,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 17438,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 39,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "e7f1e9c88dd987d59a18423cb86fedc1124d81d69d0910e601ad3281912a7338",
+    "prompt_sha256": "e93a4e6c0f6cb5873def94456d8ddc17d0d560584a7d0fe32b8ec6770a1703bb",
+    "events_sha256": "85ed7fcdfa959f5fd56e40359620fe2e64415e2751eb2574d9e8cddd0846c466"
+  }
+}

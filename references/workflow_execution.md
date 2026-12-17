@@ -1,5 +1,7 @@
 # One-shot research execution
 
+For a blind published-paper reconstruction, use the [two-round reconstruction workflow](benchmark_curation.md#two-blind-editorial-rounds). It keeps literature searches, the original, prior scores and reference answers out of author and referee sessions. The following sequence applies to original research.
+
 Use this sequence when a researcher delegates a complete paper from an initial question. The agent authors and investigates; `run_research_workflow.py` records and checks supplied artifacts. No deterministic gate can certify novelty, identification, a proof, or publication quality by itself.
 
 For a bounded manuscript run on a machine with the Codex CLI, use the real-agent entry point after writing `research/contract-input.json`:

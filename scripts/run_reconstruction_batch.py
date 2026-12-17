@@ -12,11 +12,12 @@ from collect_papers import save
 from curate_benchmarks import CASE_ID, batch, read_record, require, safe_path, verify_freeze
 from read_benchmarks import run as read_candidates
 from score_reconstruction import score
+from revise_reconstruction import editorial_loop
 from verify_reconstruction_output import verify
 from write_from_packet import CONDITIONS, submit
 
 
-def process(root, candidate, folder, model, author_timeout, condition='standard', retry_timeout=None):
+def process(root, candidate, folder, model, author_timeout, condition='audit', retry_timeout=None, rounds=2):
     key = candidate['id']
     with tempfile.TemporaryDirectory() as export, tempfile.NamedTemporaryFile(
         mode='w+', dir=root, suffix='.json'
@@ -42,15 +43,22 @@ def process(root, candidate, folder, model, author_timeout, condition='standard'
         expected = {n: stamp['files']['public/' + n] for n in files}
         limits = [author_timeout] if retry_timeout is None else [author_timeout, retry_timeout]
         receipt = submit(Path(export) / key, expected, commitment, folder, condition, model, limits)
-        checks = verify(frozen, submitted, safe_path(folder, 'verification'))
-        scores = score(frozen, submitted, safe_path(folder, 'review'), model=model)
+        original = verify(frozen, submitted, safe_path(folder, 'verification'))
+        target = folder
+        if rounds:
+            target = editorial_loop(Path(export)/key, expected, commitment, submitted, folder, model)
+            submitted = target/'author'
+        checks = read_record(target/'verification/verification.json') if rounds else original
+        scores = score(frozen, submitted, safe_path(target, 'review'), model=model)
         complete = (scores['met_frozen_rubric'] and bool(checks.get('pdf_sha256'))
                     and ('analysis.py' not in receipt['output_sha256'] or checks['clean_data_replay'] is True))
-        return {'status': 'scored', 'scores': scores, 'verification': checks,
+        return {'status': 'scored', 'rounds': rounds, 'final_submission': str(submitted.relative_to(folder)),
+                'scores': scores, 'verification': checks,
                 'verified_full_rubric_and_artifacts': complete}
 
 
-def run(manifest, results, model, author_timeout=480, condition='standard', retry_timeout=None):
+def run(manifest, results, model, author_timeout=480, condition='audit', retry_timeout=None, rounds=2):
+    require(rounds in (0, 2), 'use two rounds or the zero-round control')
     root = manifest.resolve().parent
     candidates = read_record(manifest)['cases']
     require(author_timeout > 0 and (retry_timeout is None or retry_timeout > 0), 'author time limit must be positive')
@@ -69,7 +77,7 @@ def run(manifest, results, model, author_timeout=480, condition='standard', retr
                 statuses[key] = {'status': 'already_running'}
                 continue
             try:
-                status = process(root, candidate, folder, model, author_timeout, condition, retry_timeout)
+                status = process(root, candidate, folder, model, author_timeout, condition, retry_timeout, rounds)
             except subprocess.TimeoutExpired as exc:
                 status = {'status': 'blocked', 'reason': timeout_reason(exc), 'timeout_seconds': exc.timeout}
             except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as exc:
@@ -87,9 +95,10 @@ if __name__ == '__main__':
     parser.add_argument('manifest', type=Path, help='private verified candidate manifest')
     parser.add_argument('results', type=Path, help='private working directory')
     parser.add_argument('--model', default='gpt-6.2-astra')
-    parser.add_argument('--condition', choices=CONDITIONS, default='standard')
+    parser.add_argument('--condition', choices=CONDITIONS, default='audit')
+    parser.add_argument('--rounds', type=int, choices=(0, 2), default=2, help='Two blind rounds, or 0 for control')
     parser.add_argument('--author-timeout', type=int, default=480, help='Prespecified seconds per author session')
     parser.add_argument('--retry-author-timeout', type=int, help='Allow one fresh attempt only after a timeout')
     args = parser.parse_args()
-    result = run(args.manifest, args.results, args.model, args.author_timeout, args.condition, args.retry_author_timeout)
+    result = run(args.manifest, args.results, args.model, args.author_timeout, args.condition, args.retry_author_timeout, args.rounds)
     raise SystemExit(any(item['status'] != 'scored' for item in result.values()))

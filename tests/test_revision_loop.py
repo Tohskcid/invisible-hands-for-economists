@@ -1,0 +1,82 @@
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
+import revise_reconstruction as loop
+from curate_benchmarks import sha, read_record
+
+
+class EditorialTest(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.packet = self.root/'packet'
+        self.packet.mkdir()
+        loop.record(self.packet/'public-task.json', {'question':'public problem'})
+        self.expected = {'public-task.json':sha(self.packet/'public-task.json')}
+        self.source = self.root/'source'
+        self.source.mkdir()
+        (self.source/'manuscript.tex').write_text(
+            '\\documentclass{article}\n% Private target identity\n\\begin{document}\nInitial draft.\n\\end{document}\n')
+        loop.record(self.source/'receipt.json', {'author_input_sha256':self.expected, 'condition':'audit',
+                    'release_receipt_sha256':'frozen', 'session_sha256':'s0','end_utc':'0',
+                    'output_sha256':{'manuscript.tex':sha(self.source/'manuscript.tex')}})
+        for name in ('quality.json','fidelity.json','referee.json','reference.txt'):
+            (self.source/name).write_text('private scoring sentinel')
+        self.prompts = []
+        self.args = (self.packet,self.expected,'frozen',self.source,self.root/'edits','test-model')
+
+    def reply(self, prompt, work, **kwargs):
+        self.prompts.append(prompt)
+        self.assertFalse(list(Path(work).iterdir()))
+        index = len(self.prompts)
+        receipt = {'start_utc':str(index), 'end_utc':str(index), 'tool_calls':0, 'model':'test-model',
+                   'prompt_sha256':loop.digest(prompt), 'session_sha256':f's{index}'}
+        if index%2:
+            return f'PATH A\nConsider test {index}\nPATH B\nAnother case\nCHECKS\nPrivileged-to-round-{index}', receipt
+        return ('% Recognition: none\n% PATH A: proof\n% PATH B: example\n% CHECKS: done\n'
+                f'@@ 3 3 @@\nRevised claim {index}.\n@@ END @@'), receipt
+
+    def verify(self, packet, names, commitment, submission, target):
+        target.mkdir()
+        (target/'manuscript.pdf').write_text('render')
+        loop.record(target/'verification.json', {'pdf_sha256':sha(target/'manuscript.pdf')})
+
+    def test_fresh_reviewers_receive_latest_draft_only_and_restart_is_inert(self):
+        with patch.object(loop,'run_turn',self.reply), patch.object(loop,'evidence_turn',self.reply), \
+                patch.object(loop,'verify_inputs',self.verify):
+            final = loop.editorial_loop(*self.args)
+            self.assertEqual(final, loop.editorial_loop(*self.args))
+            self.assertEqual(len(self.prompts),4)
+            self.assertIn('Revised claim 2',self.prompts[2])
+            self.assertIn('Privileged-to-round-1',self.prompts[1])
+            self.assertNotIn('Privileged-to-round-1',self.prompts[2]+self.prompts[3])
+            self.assertTrue(all('public problem' in p and 'scoring sentinel' not in p
+                                and 'Private target identity' not in p for p in self.prompts))
+            self.assertIn('Revised claim 4',(final/'author/manuscript.tex').read_text())
+            (self.root/'edits/round1/author/manuscript.tex').write_text('tampered')
+            with self.assertRaisesRegex(ValueError,'changed draft'):
+                loop.editorial_loop(*self.args)
+
+    def test_no_cross_packet_or_extra_inputs(self):
+        (self.packet/'fidelity.json').write_text('{}')
+        with self.assertRaisesRegex(ValueError,'unexpected file'):
+            loop.editorial_loop(*self.args)
+
+    def test_reject_overlapping_or_truncated_patches(self):
+        original = 'intro\ntext\n\\end{document}\n'
+        for changes in ('@@ 2 2 @@\nx', '@@ 2 2 @@\nx\n@@ END @@\n@@ 2 2 @@\ny\n@@ END @@'):
+            with self.assertRaises(ValueError):
+                loop.apply_edits(original,changes)
+
+    def test_no_repeat_on_an_incomplete_referee_report(self):
+        with patch.object(loop,'evidence_turn',side_effect=lambda *a,**kw: ('missing paths',self.reply(*a,**kw)[1])):
+            for _ in range(2):
+                with self.assertRaisesRegex(ValueError, 'inspect referee'):
+                    loop.editorial_loop(*self.args)
+            self.assertEqual(len(self.prompts),1)

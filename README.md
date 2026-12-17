@@ -2,7 +2,32 @@
 
 An auditable economics-research skill that turns a research question into an evidence-backed empirical, theoretical, or structural manuscript. It uses tool-acquired literature and data, a provenance graph, design-specific validity checks, competing-mechanism tests, reproducible result bindings, and adversarial review. A failed hard gate returns the research process to the relevant stage instead of allowing unsupported prose.
 
-## Research flow
+## Blind reconstruction workflow
+
+For published-paper tasks, the [batch runner](scripts/run_reconstruction_batch.py) now uses two independent editorial rounds by default. The [editorial loop](scripts/revise_reconstruction.py) stores each report, revision and replay check. Use `--rounds 0` with a separate output directory to run a one-draft control.
+
+```mermaid
+flowchart TD
+  S["Original article and supplements"] --> R["Full reading and independent leakage review"]
+  R -->|hold| H["Repair and review a new version"]
+  H --> R
+  R -->|pass| F["Freeze public question, constraints and permitted data"]
+  F --> D["Author writes initial draft"]
+  D --> B1["Blind referee 1 identifies two paths and tests"]
+  B1 --> A1["Author pursues both paths and compares evidence"]
+  A1 --> V1["Compile and replay revision 1"]
+  V1 -->|pass| B2["New blind referee challenges the revised paper"]
+  B2 --> A2["Author tests objections and revises again"]
+  A2 --> V2["Compile and replay revision 2"]
+  V2 -->|pass| Q["Lock final paper and independent quality score"]
+  Q --> G["Separate evaluator scores historical coverage"]
+  R --> P[("Sealed reference and rubric")]
+  P --> G
+```
+
+The editor sees the public problem and the current paper with its supporting work. Neither the reference nor historical grades go back to the author. See the [research paths and review instructions](references/reconstruction_revision.md) and [execution guide](references/benchmark_curation.md).
+
+## Original research flow
 
 ```mermaid
 flowchart TD

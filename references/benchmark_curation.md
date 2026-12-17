@@ -127,7 +127,7 @@ Freeze stores a timestamped receipt, originals, private records and public bytes
 
 ## Write, compare, and revise
 
-When the user also asks for a manuscript and comparison, use the verified candidate manifest as the entry point. Keep all working directories private. This runs the reader, independent review, immutable freeze and export, author, then two distinct evaluation sessions for each eligible case.
+When the user also asks for a manuscript and comparison, use the verified candidate manifest as the entry point. Keep all working directories private. This runs the reader, independent review, immutable freeze and export, an initial author, two rounds of independent blind review and revision, then separate quality and historical evaluations for each eligible case.
 
 ```bash
 python3 scripts/run_reconstruction_batch.py output/study/candidates.json output/study/results
@@ -135,7 +135,19 @@ python3 scripts/run_reconstruction_batch.py output/study/candidates.json output/
 
 The model stages use the existing ChatGPT account. They check its login status and remove API-key environment variables for the subprocess. A blocked run preserves its private checkpoints. The default author sees the task and released files. A paper with no data files gets a single tool-free session in an empty directory. A data-backed paper uses a workspace-write session to run analysis against copies of its inputs. Mount only the exported case on a separate worker for technical read isolation when using research tools. Review the private execution trace and independently replay numerical results before making a replication claim. Finished submissions include their exact inputs and outputs by hash. Repeat the command after remedying a source or resource failure. Existing signed submissions and scores are checked before reuse.
 
-For an experiment, use `scripts/write_from_packet.py FROZEN_CASE EXPORTED_CASE OUTPUT --condition coverage` to add the [coverage instructions](reconstruction_coverage.md). Keep ordinary authoring as the default. In the paired November trial, these instructions alone yielded lower or equal historical coverage on both new tasks. Use a fresh held-out paper to test any proposed author change.
+For an experiment, use `scripts/write_from_packet.py FROZEN_CASE EXPORTED_CASE OUTPUT --condition coverage` to add the [coverage instructions](reconstruction_coverage.md). Use `--rounds 0 --condition standard` to reproduce the original control in a fresh result directory. In the paired November trial, these instructions alone yielded lower or equal historical coverage on both new tasks. Use a fresh held-out paper to test any proposed author change.
+
+### Two blind editorial rounds
+
+The batch default is `--rounds 2 --condition audit`. A signed initial draft is preserved under `author/`. The [editorial protocol](reconstruction_revision.md) asks for two distinct approaches and a concrete comparison. A new referee then stress-tests the revised work. Each referee receives only the public task, the current paper without full-line comments, and its analysis and results if available. A fresh author receives that report and the current work. The second referee cannot see the first report. No referee can use tools. No quality or historical evaluation enters this loop.
+
+Each `round1/` and `round2/` stores a referee report, request, original response, author receipt, manuscript and verification results. Treat them as private until reviewed for release. The paper must compile and data-backed results must replay before the next handoff. Interrupted revisions allow one bounded retry. A completed response with a malformed format, changed inputs or a failed build stops for inspection. Repeating the command checks stored evidence before reusing completed stages. Each batch status names the final submission. The reference judge runs only after final submission.
+
+To revise a separately committed draft from a standard frozen case, use a private empty output directory and pass the exact matching export.
+
+```bash
+python3 scripts/revise_reconstruction.py FROZEN_CASE EXPORTED_CASE SIGNED_DRAFT PRIVATE_OUTPUT
+```
 
 ### Testing changes without giving authors the reference
 

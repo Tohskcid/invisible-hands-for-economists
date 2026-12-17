@@ -1,0 +1,59 @@
+{
+  "locked_utc": "2026-12-17T14:43:52.852185+00:00",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "guide_sha256": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+  "baseline_commit": "b2a7fdb0c201a565365b2d562590b4baa06f6375",
+  "previous": {
+    "q0140": {
+      "receipt": "0caf442372c496a63e60e27bfa9fb899d8d7a2ebdbb9fa3b9da6c16660e5e9a8",
+      "fidelity": "0c3b08135b16ee90c8b8370752eacf591d5009bd10158153f17ba434ef0c642d",
+      "quality": "049db05032c314afd14a966c56ab6a6ef8b83c36b06324aa5c42d6e247c30bd0"
+    },
+    "theory": {
+      "receipt": "09d165337013ac120086995e2499d9cdb0da23bf4ea641119c0363de35393908",
+      "fidelity": "2becc145dd8cb6c1de0e4750ca8db689bbda5dd33317498786c54a600e37a7f3",
+      "quality": "4a3d5161eb587e34c78dde9bc9f2f73ba4392fdf973abd848aa664bdb49030dd"
+    },
+    "empirical": {
+      "receipt": "d841cef30b01d40a6bb681a1b685b3a6a0b8478eef28f3bf82f4494451f6d3ca",
+      "fidelity": "63b3aa8a1c5ae97ca323a9638602355cabcc32a4a323c2867534168e65cb0c48",
+      "quality": "62d1eb8c7c644784c80e900352649ab05435038d54a172779c2c16a31ffaa7fa"
+    },
+    "q001": {
+      "receipt": "874f0badf46160bc5af754c305d88fd782e332cd28449b92216d4420928e2672",
+      "fidelity": "1638bb241a8fafa266b87bf401185167a11a004280089cfea1582dea0d1860f6",
+      "quality": "8e969b17301726bfaea8d2e139f5071bf48f714d03264172405425222af10967"
+    },
+    "q012": {
+      "receipt": "8869cb5983aeeaeba5ade4f23d9e401aff21dc6c5770a04ccb6f4153ce0a5f68",
+      "fidelity": "6aae4e58c92772a7611125904bad94c93bf37b3ac6c3784d64098f733c4ff547",
+      "quality": "5ffe55aaae7e6dfd8101ff3bc675f413c974911a6d657aa59dd3725c451044a2"
+    },
+    "q0101": {
+      "receipt": "afd9daa3b72001132b67fade4be8a2d0d2b0c5f99571c911f46d997dacadad91",
+      "fidelity": "3684fa4a1d6d5e6bd0aed1997206a6b7b0c46372ca242f44329840d4c76fa784",
+      "quality": "7fd35c22239df04b2fad132af16cc519dc74777277ace820649fff6ce1f2897a"
+    }
+  },
+  "eligible_new": [
+    "q0142",
+    "q0143",
+    "q0231",
+    "q0232",
+    "q0233",
+    "q0362",
+    "q0363"
+  ],
+  "new_selection": "First independently approved full-task release per previously unauthored source, in order binary choice, observed consumption and decisions under uncertainty as a fallback. Aim for two new papers. Preserve held reviews. Resolve demonstrable inconsistencies only before freezing a new version. Do not select by scores.",
+  "new_draft_deadlines": [
+    480,
+    1200
+  ],
+  "revision_deadlines": [
+    900,
+    1500
+  ],
+  "treatment": "Start from the latest audit draft with no score or prior feedback. For new papers generate an audit draft first. Two independent referees each critique the current work, followed by a fresh author. Pursue and compare two research paths, then stress-test and revise. Only interrupted attempts may be retried once. Preserve every intermediate manuscript. No early selection. Fix final version before grading. Technical corrections only, log any.",
+  "outcome": "Compare final to initial audit draft on identical released packet, same full rubric including missing items. Lock independent quality before historical grading. Old baseline scores are already locked. New scores only after both papers in a pair are final. No feedback from any scores into revisions. One pair per paper. Report separate unweighted mean percentage point changes for six development papers and new papers, failures and completion. Nominal model scores, no causal claim or imputation. No external lookups."
+}
