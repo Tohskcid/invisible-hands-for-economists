@@ -1,0 +1,25 @@
+{
+  "report": "PATH A\n\nWhat evidence determines the estimated relative chance that a test appears in print? In “Reference distributions and relative publication,” the primary draft shows that the fitted weights change when extreme statistics are censored. Both fits still use magnitudes within significance regions. The missing comparison is whether region membership and variation in precision support the same ordering of weights on the same observations.\n\nWithin each design, start with coefficient-format rows having a finite estimate and a finite positive standard error. Fit the binary and four-region models using region membership alone, then using the censored magnitudes. Hold the reconstructed statistic, precision scale, dispersion grid, tie rule and reference category fixed. Repeat on all formats with usable pairs to isolate the effect of eligibility. If changing the information used changes the ordering on identical rows, the ordering depends on assumptions about magnitudes within regions. A flat dispersion profile would leave the relative weights weakly determined even within the model.\n\nPATH B\n\nDoes the local design contrast describe a typical paper with a nearby test, or does it depend on which papers supply a large fraction of their tests near the cutoff? “Weighting and composition” assigns equal paper weights after restricting the sample to the window. It does not quantify how that choice affects the abstract’s instrumental-variables versus trial comparison.\n\nFor each paper and design, record the total eligible tests, the tests inside each window and the local tests on the rejecting side. Compare the mean local right-side share across contributing papers with the share obtained by giving papers equal weight before applying the window. The latter gives more local influence to papers with a larger fraction of tests near the cutoff. Repeat across widths, first using all contributing papers and then fixing the paper set to those represented in the narrowest window. This distinguishes changes in influence from entry of additional papers. Sparse paper coverage could leave that distinction inconclusive.\n\nCHECKS\n\nFor Path A, extend `select` in `analysis.py`. Report row, paper and region counts, dispersion profiles and relative weights under a common normalization. Compare observed and predicted region shares within precision strata, since the fitting equations already enforce agreement in aggregate. Resample whole papers to assess uncertainty. Even a good fit leaves submission and editorial decisions unobserved.\n\nFor Path B, extend the `weights` and `bootstrap` blocks. Report paper coverage at each width and jointly resample papers across designs, preserving shared titles. Give intervals for the instrumental-variables versus trial contrast and for its change under reweighting. The existing bootstrap contrast uses trials versus difference-in-differences, so it answers a different comparison from the abstract’s.",
+  "receipt": {
+    "start_utc": "2026-12-17T18:13:58.349129+00:00",
+    "end_utc": "2026-12-17T18:14:17.202970+00:00",
+    "elapsed_seconds": 18.85,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 176765,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 524,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "4d36925a9c9bf028beccd59acdb92e525f402ca21e65cbdd8b91612051553eac",
+    "prompt_sha256": "0014cc373c737556f84e7e66fe0366df3adf4f1cad528d6569710a84a1cf928f",
+    "events_sha256": "e8eb77cd4fa47968c60972833df1a42367200810eeecb27b7ed4cd9ea7f088bb"
+  },
+  "parent": "651d806df8b6300b2bb0cba84c05337644eac576bf6f86ab4e52ca593e17c962",
+  "second_parent": "56349b916929f4f8ef8cb111aa512c50ea99c0678ed6c6f0289521ed6900ef76",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea"
+}

@@ -12,9 +12,8 @@
     "grades": {}
   },
   "q0202": {
-    "completed_submissions": 4,
+    "completed_submissions": 5,
     "not_released": [
-      "comparison/round1",
       "comparison/round2"
     ],
     "status": "awaiting submissions",
@@ -50,8 +49,37 @@
     },
     "status": "scored",
     "development": {
-      "status": "awaiting grades",
-      "grades": {}
+      "status": "scored",
+      "grades": {
+        "contrasts": {
+          "quality": [
+            8,
+            8
+          ],
+          "quality_flags": 0,
+          "fidelity": [
+            33,
+            40
+          ],
+          "fidelity_flags": 1
+        }
+      },
+      "vs_baseline": {
+        "initial": 31,
+        "final": 33,
+        "maximum": 40,
+        "change_pp": 5.0,
+        "item_changes": {
+          "r6": [
+            1,
+            2
+          ],
+          "r11": [
+            1,
+            2
+          ]
+        }
+      }
     },
     "ordinary_vs_baseline": {
       "initial": 31,

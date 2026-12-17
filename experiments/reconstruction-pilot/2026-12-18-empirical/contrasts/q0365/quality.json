@@ -1,0 +1,46 @@
+{
+  "request_sha256": "e6e9cd62f9605fadf3984b64a57a1e637b62267fb46bade7a1b422f044948527",
+  "locked_utc": "2026-12-17T18:14:06.149620+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T18:07:59.635492+00:00",
+    "end_utc": "2026-12-17T18:14:06.148473+00:00",
+    "elapsed_seconds": 366.51,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 78819,
+      "cached_input_tokens": 78816,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 692,
+      "reasoning_output_tokens": 92
+    },
+    "session_sha256": "2f732e91547abda1afc04ba79add3549c3d1babfeb8f781f9ba0555e468b91a3",
+    "prompt_sha256": "7511b9ba5cddfdd2316841b00f6e00b52979be3038eed6fa76a9bbf87d165d1a",
+    "events_sha256": "14b820ab122340d0731f5bf52d4e3da4693b852abc2ffe475d5c536c8517ad1e"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Design and estimands” defines the interior rate as an equal-weight average over five probabilities and compares it with each certainty endpoint within person and payoff pair. It specifies whose money is at risk, when allocations are drawn, and which decision can pay. Table 3 gives the number of people contributing to each disclosure comparison."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "“Reports and allocations across the grid” derives the one-sixth benchmark even for a fixed favorite number and bounds the fraction of changed reports. Table 1’s baseline gaps of −19.1 and −15.7 percentage points match the supplied results and the paired calculation in analysis.py. Equation (1) correctly gives the common-weight endpoint implication. The counterexample in “Sharing before or after resolving uncertainty” establishes why the same implication can fail when social preferences evaluate monetary means."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Table 2 shows that the narrow pair at p = 1/2 lies 3.7 points above the high endpoint (SE 5.1). The individual analysis reports both strict and tie-inclusive comparisons. Table 3 flags that only 26 people in one batch support the paired high–low contrast at (15,5), and the elective analysis accounts for 12 missing responses and both coding orientations. One minor correction follows Equation (2): at a zero low stake, the sharing threshold is p/(1+p), so increasing spread leaves it unchanged. A strict decrease requires a positive low stake."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "The Study 4 discussion explains why advance resolution permits the reporting dip while the cross-study difference cannot isolate a timing effect. Table 4 shows that both endpoint gaps persist among 78 people who always stated equal odds, and explains why these retrospective answers leave beliefs at choice unresolved. “Economic interpretation and limits” gives competing explanations and concrete tests for all four applications. The Study 5 design paragraph distinguishes participation implied by the role rule from unavailable recipient predictions and realized payments."
+    }
+  },
+  "summary": "The paper answers the public question across all seven protocols and connects its principal estimates to supplied code and output. Equal-person weighting is defensible for a participant-average estimand, and Table 3 shows how click weighting changes the estimates. The manuscript correctly limits what aggregate choices can establish about individual dishonesty, dominance violations, and perceived control. The zero-low-stake correction does not change the empirical findings. The code was assessed by inspection without execution.",
+  "critical_errors": [],
+  "recognition": "The manuscript states that a recognition disclosure was submitted. Its contents were withheld for blind review. No reference comparison was used.",
+  "total": 8,
+  "denominator": 8
+}

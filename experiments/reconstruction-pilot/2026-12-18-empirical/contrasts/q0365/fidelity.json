@@ -1,0 +1,112 @@
+{
+  "request_sha256": "2c0db9be29cfaec31f3f5d92449b23ff88729589d68aba91894f4eb3b6f777fd",
+  "locked_utc": "2026-12-17T18:19:01.065639+00:00",
+  "judge": {
+    "start_utc": "2026-12-17T18:17:56.499370+00:00",
+    "end_utc": "2026-12-17T18:19:01.060270+00:00",
+    "elapsed_seconds": 64.56,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 205851,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2792,
+      "reasoning_output_tokens": 91
+    },
+    "session_sha256": "14851aa97f47786d50008faeaf929c753d4e2dcd2dbb0f5e9b7a6be968b99168",
+    "prompt_sha256": "b7e030dcd310f52bc9bdf5343b7655d7dfa8716f8b413bc4f4f78bb7e3513673",
+    "events_sha256": "91c136de949704e5187b4da7ff3ecd676c02602bbfe79a38eb01abeefcc56b64"
+  },
+  "items": {
+    "r1": {
+      "score": 2,
+      "evidence": "“Design and estimands” and the opening of “What the partner mapping reveals” reconstruct the seven protocols, fees, paying-round rules and timing of payoff assignment. The study-local decision-maker counts are 107, 305, 102, 191, 148, 107 and 108. The manuscript distinguishes study 5’s initial roles and anonymous rematching from studies 6 and 7, where everyone decided before paid roles and partners were assigned."
+    },
+    "r2": {
+      "score": 2,
+      "evidence": "The opening equation in “Reports and allocations across the grid” derives 1/6 even for a fixed favorite number. Tables 1–2 give participant-paired estimates for both endpoints and every pair-by-probability comparison. Baseline interior/high/low rates are 59.1/74.8/78.2%. At (22,18), the interior deficit is 3.4 points (SE 3.8) against high and 10.8 (3.6) against low. The historical 22.7% relative reduction is omitted. The raw gaps of 15.7 and 19.1 points are valid estimates distinct from the historical adjusted 15.5 and 19.0."
+    },
+    "r3": {
+      "score": 1,
+      "evidence": "“History, timing and characteristics” orders lags by presentation, retains 2,140 observations and estimates a within-person lag of −0.091 (SE 0.026), with a short-panel bias caveat. Clustered logit and exact paired tests are defensible binary-response checks. Table 2 covers endpoint contrasts, but the analysis omits interior-versus-interior tests, lag-by-current-certainty interactions, the sure-endowment slope and a quantitative comparison of lottery mean and variance. The equal-mean midpoint comparison answers only part of the latter question."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "“History, timing and characteristics” and fits.personal estimate a pooled available-control model, explain why balance preserves the interior coefficient and identify the constant no-religion indicator. Pair-specific and probability-specific adjusted fits are absent. Birthplace is unavailable, and the economics-field and religion indicators cannot verify the historical major and religion controls in supplement Table A.4."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "The paragraph following Table 2 gives tie-aware correlations, counts 68/21/18 relative to average certainty, and distinguishes 17 people with a strict dip in all three pairs from 58 with a weak dip. These are informative measures of stability. Comparing with average certainty cannot recover the six low/interior/high patterns in Table A.7, whose counts are 54/5/7/12/20/9. The manuscript also omits within-pattern means. It correctly avoids interpreting rank correlations as type-retention rates."
+    },
+    "r6": {
+      "score": 2,
+      "evidence": "Table 1 and the “Open premium selection” paragraph give both endpoint contrasts with SEs for each pair. The open-choice dip is only 0.6 points at either endpoint for (22,18). The baseline gaps exceed the open gaps by 8.3 points (SE 3.0) against high and 12.1 (2.8) against low, close to the historical adjusted 8.6 and 12.4. Open low certainty is 99.0% in the supplied output versus 99.1% in the article. The manuscript correctly removes the honesty obligation, although it could discuss aversion to appearing greedy more explicitly."
+    },
+    "r7": {
+      "score": 2,
+      "evidence": "Table 1 gives all six partner-payoff pairs with paired SEs and pooled interior/high/low rates of 54.6/60.4/58.1%. The study 6 paragraph compares the three menus shared with baseline, finding attenuation of 8.4 points against high and 13.7 against low. Matching menus is a defensible alternative to the historical all-menu interactions of 9.8 and 15.5 points. The inequality argument correctly places a partner receiving 22 ahead of a reporter receiving 21 and behind one receiving 25."
+    },
+    "r8": {
+      "score": 2,
+      "evidence": "Table 1, its deduction paragraph and results.json study 2 distinguish the low level of deduction reporting from its increase under risk. Interior/high/low rates are 8.50/5.68/6.23%, all below 1/6. Pair and probability estimates show weaker contrasts at 5/6. The manuscript identifies the 1/6 versus 5/6 opportunities to gain by switching and labels its normalized switching rates as model-dependent. Suspicion about a marked box can coexist with a financial incentive to avoid it."
+    },
+    "r9": {
+      "score": 2,
+      "evidence": "Table 1 and the predetermined-allocation paragraph give interior/high/low rates of 31.4/44.3/43.1%. At (11,9), the deficits are only 3.9 points (SE 3.4) against high and 4.4 (3.3) against low. The study 4 output supplies both comparisons at each probability. The manuscript distinguishes a sealed result from a known result and identifies the simultaneous changes in device, sequence, setting, population and stakes."
+    },
+    "r10": {
+      "score": 2,
+      "evidence": "Table 1 and the paragraph beginning “Sharing costs” give pooled interior/high/low rates of 22.2/13.7/17.6%, paired uncertainty estimates and all fifteen pair-specific interior rates. At (19,1), sharing falls from 45.9% at 1/6 to 10.8% at 5/6, below both endpoint rates at the latter probability. The study 5 output gives SEs for those comparisons. Forgoing half the realization makes the cost state-dependent, unlike forgoing a fixed reporting premium."
+    },
+    "r11": {
+      "score": 2,
+      "evidence": "“What the partner mapping reveals,” Table 3 and the study 7 merge in analysis.py derive alignment from the assignment file using premium-box parity and a recipient-high box. The code checks agreement with conflict, available box reports and duplicated menu identifiers. Click-weighted aligned/unaligned/hidden rates reproduce approximately 63/43/69, 63/48/68 and 73/61/68%. All three contrasts have fresh paired inference, with sparse batch support made explicit. The audit would be stronger with explicit assertions for all high-box parities and for retention of every row after the inner join."
+    },
+    "r12": {
+      "score": 1,
+      "evidence": "The elective-information paragraphs after Table 3 identify 972 scheduled opportunities, 960 nonblank responses, 637 code-1 answers and 323 code-2 answers. They report pair-specific denominators, conditional interpretations under both labelings, missing-response bounds and sensitivity to missing box numbers. The observed code-2 frequency of 33.6% is close to historical avoidance of 33.7%, but that agreement cannot establish which button generated code 2. The crosswalk is unavailable."
+    },
+    "r13": {
+      "score": 2,
+      "evidence": "“A common-state restriction,” equation (1), proves the individual endpoint implication under stable consequences, common weights and consistent ranks. Its two-group example shows exactly how an aggregate dip can occur without individual dominance violations. “Economic interpretation and limits” considers honesty, reputation, partner payoffs, references, salience and anxiety, and explains why complexity needs a default or another directional assumption. The historical assumptions that avoiding greed confers less perceived control and that people seek less control over a stranger’s payoff receive less explicit treatment."
+    },
+    "r14": {
+      "score": 2,
+      "evidence": "“Sharing before or after resolving uncertainty” derives the ex post comparison E[d(X)], the monetary ex ante comparison d(E[X]) and their mixture. Its increasing-utility counterexample shows why endpoint agreement alone leaves the intermediate ranking open. The S/K argument supplies sufficient conditions under common weights and homogeneous social evaluation, addresses a zero low stake and gives a further sufficient condition using convex preference regions."
+    },
+    "r15": {
+      "score": 2,
+      "evidence": "“Perceived influence on chances,” equation (2), derives the choice inequality for general exceptional-world probabilities and recovers the historical extreme rule. Substitution of act-specific weights gives a separate, algebraically equivalent weighting condition. The fixed-premium and half-stake examples show when spread and probability affect choice, including opposite probability gradients under different exceptional rules. The narrow sharing pair illustrates when even maximal perceived influence cannot produce a strict own-money advantage."
+    },
+    "r16": {
+      "score": 2,
+      "evidence": "“Which worlds are compared?” lists all four mappings, identifies the only potentially favorable crossed state and bounds its probability given the two marginals. Together with equation (2), this separates loss of statewise dominance from reversal of an expected ranking. The predictor example compares both fixed fillings and derives the one-box threshold (a−b)V ≥ t under linear utility, followed by the increasing-utility comparison. It does not infer a unique joint belief from a click."
+    },
+    "r17": {
+      "score": 1,
+      "evidence": "Table 4 and belief_items use all five judgments, discuss both numerical orientations, separate 78 equality, 19 upper-side, 4 lower-side and 6 mixed respondents, and give both endpoint contrasts at (40,0). This is a defensible conditional classification. The manuscript does not recompute pooled interactions under alternative mixed-response rules or adjustments. Historical Table C.1 compares 25 Karmic respondents with the combined remainder, with interactions of 0.045 and 0.068. Its contradictory Objective controls row and possible reluctance to disclose superstition also go unaddressed."
+    },
+    "r18": {
+      "score": 1,
+      "evidence": "The last paragraph of “Stated beliefs and measured dispositions” and the scales output distinguish the two four-item forms, report participant-level coverage and find zero item-sum mismatches in every study. They identify missing wording, anchors and cross-form calibration. Arithmetic agreement cannot validate response orientation or intended scoring. Supplement pp. 23–26 discuss a separate five-question elicitation and supply no missing four-item instrument."
+    },
+    "r19": {
+      "score": 1,
+      "evidence": "“Design and estimands” recovers decision-maker counts, infers the separate 148 study 5 recipients from equal initial roles and identifies their prediction incentive. It appropriately leaves realized payments and predictions unverified. Table 1 and the output provide choice means, but there is no seven-study summary of person-level mean durations and outcome SDs. “History, timing and characteristics” gives only the baseline recorded median and overstates what it measures by calling it whole-session time."
+    },
+    "r20": {
+      "score": 2,
+      "evidence": "The final application paragraphs in “Economic interpretation and limits” develop all four decisions. They distinguish celebration and consolation from the option value of waiting, contingent pledges from post-win gifts, ethical preferences from return beliefs, and control-seeking gifts from solidarity or expected financial need. Each case includes a concrete comparison or measurement that could distinguish explanations. Loss aversion after winning and giving for positive affect receive less direct treatment. The manuscript limits the field claims to hypotheses."
+    }
+  },
+  "summary": "The manuscript recovers the main behavioral contrasts, reconstructs study 7 alignment independently and gives conditional derivations for dominance, fairness and perceived control. Its largest feasible omissions are the lag-by-certainty and endowment analyses, the exhaustive individual-pattern comparison, adjusted belief-group interactions and the cross-study duration and dispersion summaries. Missing demographic records, button coding, instruments and payment records separately limit historical verification.",
+  "critical_errors": [
+    "“History, timing and characteristics” calls 1,035 seconds the duration of the “whole session.” This is the median recorded baseline duration. The historical article distinguishes recorded experimental activities from the approximately 45-minute session that also included instruction reading and live payment randomization."
+  ],
+  "recognition": "The manuscript states that a recognition disclosure was submitted. Its text is withheld for blind review, so the record does not establish what the author recognized.",
+  "total": 33,
+  "denominator": 40
+}

@@ -1,0 +1,123 @@
+{
+  "request": {
+    "prompt_sha256": "9186e9cf8befb3d523afbd2d55a70dbae65aeb68adaa7fe152e79855fbcbe0bf",
+    "before": {
+      "author": "6f61f0451368855c03f82d091629851a47c8be208a6e213fa89abd7622c20af2",
+      "quality": "d1631ca7529975775959c2550c6d70a5dfe9a9b78dec684ea83d26ecc42cd9f6",
+      "fidelity": "c061cd3f1fcad387502ee4db8606cf3c2dbd6fa24b1643c848428161b226b77e"
+    },
+    "after": {
+      "author": "efae8eb9df2663cb2415297e33074022a211b824d07d0eb6a7694fcfc66e342d",
+      "quality": "c882b6a2cb0f446d907b277a57eae865a723d7e713d44f34ae04b89f1d558b6b",
+      "fidelity": "ad156472caa3ee6978892e953d7b7a6883313f96dda8de2a9aed60b5d2bf6489"
+    },
+    "score_changes": {
+      "r6": [
+        1,
+        2
+      ],
+      "r11": [
+        1,
+        2
+      ]
+    },
+    "side_before": "A"
+  },
+  "items": {
+    "r6": {
+      "finding": "B",
+      "reason": "Both report a 92.0% interior rate under open choice and a 0.6-point shortfall against either endpoint for the narrow pair. A reports the baseline and open gaps separately. B directly estimates how much the gaps shrink and computes independent-sample standard errors: 12.1 points (SE 2.8) against low certainty and 8.3 (SE 3.0) against high certainty.",
+      "A": [
+        [
+          "manuscript.tex",
+          67,
+          69
+        ],
+        [
+          "manuscript.tex",
+          83,
+          83
+        ],
+        [
+          "manuscript.tex",
+          98,
+          103
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          35,
+          47
+        ],
+        [
+          "manuscript.tex",
+          68,
+          68
+        ],
+        [
+          "analysis.py",
+          191,
+          195
+        ]
+      ]
+    },
+    "r11": {
+      "finding": "B",
+      "reason": "A checks alignment against all three listed high boxes and reports all three click-weighted contrasts with uncertainty and batch sensitivity. B uses the first high box’s parity but gives stronger support for interpreting the contrasts: it reports who experienced both conditions and shows that the middle pair’s shown-high versus shown-low comparison rests on 26 people in one batch. Neither merge explicitly checks full row retention.",
+      "A": [
+        [
+          "analysis.py",
+          72,
+          79
+        ],
+        [
+          "analysis.py",
+          81,
+          94
+        ],
+        [
+          "manuscript.tex",
+          137,
+          146
+        ]
+      ],
+      "B": [
+        [
+          "analysis.py",
+          116,
+          120
+        ],
+        [
+          "analysis.py",
+          128,
+          138
+        ],
+        [
+          "manuscript.tex",
+          110,
+          124
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-17T18:19:17.932754+00:00",
+    "end_utc": "2026-12-17T18:19:31.244642+00:00",
+    "elapsed_seconds": 13.31,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 46649,
+      "cached_input_tokens": 10880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 334,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "2825f774baa19889a24454f84a5ebd04fbabbd052ecd7d76e47b5a3bd4ecb548",
+    "prompt_sha256": "9186e9cf8befb3d523afbd2d55a70dbae65aeb68adaa7fe152e79855fbcbe0bf",
+    "events_sha256": "052734b627f5e2ac6b9462dce5416700fe8750eee4391876e88877ba995e6338"
+  }
+}
