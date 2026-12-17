@@ -106,6 +106,26 @@ class ReconstructionTurns(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'unexpected tool activity'):
                 run_turn('task',Path(tmp))
 
+    def test_reconnect_requires_one_successful_tool_free_turn(self):
+        start = {'type':'thread.started','thread_id':'test'}
+        retry = {'type':'error','message':'Reconnecting... 1/5 (retrying)'}
+        reply = {'type':'item.completed','item':{'type':'agent_message','text':'answer'}}
+        done = {'type':'turn.completed','usage':{'input_tokens':5}}
+        def submit(events):
+            result = subprocess.CompletedProcess([], 0, '\n'.join(map(json.dumps, events)), '')
+            with TemporaryDirectory() as tmp, patch('blind_agent_turn.account_environment', return_value={}), \
+                    patch('blind_agent_turn.subprocess.run', return_value=result):
+                return run_turn('task', Path(tmp))
+        answer, receipt = submit([start, retry, reply, done])
+        self.assertEqual((answer, receipt['reconnects']), ('answer', 1))
+        for events in ([start, retry, reply], [start, reply, done, retry],
+                       [start, retry, {'type':'turn.failed'}, reply, done],
+                       [start, {'type':'error','message':'bad input'}, reply, done],
+                       [start, retry, {'type':'item.started','item':{'type':'command_execution'}}, reply, done],
+                       [start, retry, start, reply, done], [start, retry, reply, done, done]):
+            with self.assertRaises(ValueError):
+                submit(events)
+
     def test_committed_scores_cannot_be_reused_on_revised_manuscript(self):
         rows=rubric_rows([{'id':'T','max_points':4,'criteria':[{'points':3,'criterion':'general proof'},
                                                               {'points':1,'criterion':'boundary'}]}])

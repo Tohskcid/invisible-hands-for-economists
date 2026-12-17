@@ -99,13 +99,24 @@ def run_turn(prompt, cwd, *, images=(), model='gpt-6.2-astra', timeout=480):
     events = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
     messages = []
     usage = session = None
+    reconnects = 0
     for event in events:
         typ = event['type']
+        # The CLI emits a retry notice as an error event even when the same turn
+        # subsequently finishes. Require the completed turn and all usual checks.
+        if (typ == 'error' and usage is None and isinstance(event.get('message'), str)
+                and event['message'].startswith('Reconnecting') and 'item' not in event):
+            reconnects += 1
+            continue
         if typ in ('turn.failed', 'error'):
             raise ValueError('agent turn failed')
         if typ == 'thread.started':
+            if session is not None:
+                raise ValueError('multiple agent sessions')
             session = event['thread_id']
         if typ == 'turn.completed':
+            if usage is not None or not session or not messages:
+                raise ValueError('unexpected completion event')
             usage = event['usage']
         item = event.get('item')
         if item and item['type'] not in ('reasoning', 'agent_message'):
@@ -120,4 +131,6 @@ def run_turn(prompt, cwd, *, images=(), model='gpt-6.2-astra', timeout=480):
                'session_sha256': hashlib.sha256(session.encode()).hexdigest(),
                'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest(),
                'events_sha256': hashlib.sha256(result.stdout.encode()).hexdigest()}
+    if reconnects:
+        receipt['reconnects'] = reconnects
     return messages[-1].strip(), receipt
