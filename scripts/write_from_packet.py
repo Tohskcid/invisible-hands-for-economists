@@ -18,7 +18,9 @@ from curate_benchmarks import inventory, read_record, require, sha, verify_freez
 
 GUIDANCE = Path(__file__).resolve().parents[1] / 'references/reconstruction_coverage.md'
 AUDIT = GUIDANCE.with_name('reconstruction_audit.md')
-CONDITIONS = ('standard', 'coverage', 'audit')
+CONTRASTS = GUIDANCE.with_name('reconstruction_contrasts.md')
+AUDITED = ('audit', 'contrasts')
+CONDITIONS = ('standard', 'coverage', *AUDITED)
 COMMON = """Write a complete, self-contained economics working paper in English addressing the released task. Include substantive arguments and derivations, assumptions and boundaries, and an honest statement of missing components. Put a brief disclosure of recognition or recollection at the top as a LaTeX comment, and do not use recollection of the target as evidence. Use only the supplied task and permitted inputs. No external literature, network, additional agents or search for a target. Do not mention a treatment assignment. Return one compilable LaTeX article delimited by \\documentclass and \\end{document}, without Markdown. Place the recognition comment immediately after the documentclass line."""
 
 
@@ -34,8 +36,9 @@ def research_checks(task):
     return {f'C{i:02}': name for i, name in enumerate(checks, 1)}
 
 
-def check_ledger(manuscript, checks):
-    markers = re.findall(r'^\s*%\s*CHECK\s+(C\d+)\s*\|\s*(supported|partial|open)\s*\|\s*(.+)$',
+def check_ledger(manuscript, checks, *, design=False):
+    marker = r'DESIGN[ \t]+([a-z]+)' if design else r'CHECK[ \t]+(C\d+)'
+    markers = re.findall(r'^[ \t]*%[ \t]*'+marker+r'[ \t]*\|[ \t]*(supported|partial|open)[ \t]*\|[ \t]*(.+)$',
                          manuscript, re.MULTILINE)
     records = {key: {'status': status, 'locator': locator.strip()} for key, status, locator in markers
                if key in checks and locator.strip()}
@@ -145,9 +148,13 @@ def write_checked_packet(packet, expected, commitment, output, condition, model,
     require(not output.exists() and not output.is_symlink(), 'use a fresh output directory')
     task = (packet/'public-task.json').read_text()
     guide = GUIDANCE.read_text() if condition == 'coverage' else ''
-    if condition == 'audit':
+    if condition in AUDITED:
         checks = research_checks(json.loads(task))
         guide = AUDIT.read_text() + '\nPublic fields in display order (one-based):\n' + json.dumps(checks)
+        if condition == 'contrasts':
+            require(len(files)>1 and json.loads(task).get('mode')=='empirical',
+                    'contrasts requires an empirical task with observation files')
+            guide += '\n\n' + CONTRASTS.read_text()
     prompt = COMMON + '\n\n' + guide + '\n\nReleased task:\n' + task
     output.parent.mkdir(exist_ok=True, parents=True)
     output.mkdir(mode=0o700)
@@ -186,8 +193,11 @@ def write_checked_packet(packet, expected, commitment, output, condition, model,
                 require(path.is_file() and not path.is_symlink() and path.stat().st_size, f'missing {name}')
                 shutil.copyfile(path, output/name)
             json.loads((output/'results.json').read_text())
-    if condition == 'audit':
-        run['scope_audit'] = check_ledger((output/'manuscript.tex').read_text(), checks)
+    if condition in AUDITED:
+        manuscript = (output/'manuscript.tex').read_text()
+        run['scope_audit'] = check_ledger(manuscript, checks)
+        if condition == 'contrasts':
+            run['design_audit'] = check_ledger(manuscript, ['units','composition','specification'], design=True)
     run.update({'condition':condition, 'release_receipt_sha256':commitment, 'author_input_sha256':expected,
                 'guidance_sha256':hashlib.sha256(guide.encode()).hexdigest() if guide else None,
                 'output_sha256':{p.name:sha(p) for p in sorted(output.iterdir()) if p.name!='events.private.jsonl'}})

@@ -125,7 +125,7 @@ def score(frozen, submission, output, quality_file=None, model='gpt-6.2-astra', 
         require(name in ('manuscript.tex','analysis.py','results.json') and val==sha(submission/name),
                 'unexpected or changed author deliverable')
     context={'task':read_record(frozen/'public/public-task.json'),'manuscript':(submission/'manuscript.tex').read_text()}
-    if author.get('condition') == 'audit':
+    if author.get('condition') in ('audit', 'contrasts'):
         context['manuscript'] = anonymize(context['manuscript'], author)
     for name in ['analysis.py','results.json']:
         if name in author['output_sha256']:

@@ -174,6 +174,38 @@ class ReconstructionTurns(unittest.TestCase):
             self.assertEqual(run.call_count, 1)
             self.assertEqual(run.call_args.args[0], ['codex', 'login', 'status'])
 
+    def test_contrast_author_uses_only_public_files_and_hides_design_comments(self):
+        from write_from_packet import write_checked_packet
+        with TemporaryDirectory() as tmp:
+            packet = Path(tmp)/'q001'
+            packet.mkdir()
+            (packet/'public-task.json').write_text('{"mode":"empirical","question":"Compare groups."}')
+            names = {'public-task.json':sha(packet/'public-task.json')}
+            with self.assertRaisesRegex(ValueError, 'observation files'):
+                write_checked_packet(packet,names,'id',Path(tmp)/'out','contrasts','model',60)
+            (packet/'inputs').mkdir()
+            (packet/'inputs/x.csv').write_text('x\n1\n')
+            names['inputs/x.csv'] = sha(packet/'inputs/x.csv')
+            def write_draft(prompt, work, model, timeout):
+                self.assertIn('Empirical design checks', prompt)
+                self.assertIn('Compare groups.',prompt)
+                self.assertEqual({str(p.relative_to(work)) for p in work.rglob('*') if p.is_file()},set(names))
+                (work/'manuscript.tex').write_text(
+                    '% Recognition: none\n% CHECK C01 | supported | table 1\n'
+                    '% DESIGN units | partial | table 1\n% DESIGN composition | open | no weights\nPaper')
+                (work/'results.json').write_text('{}')
+                (work/'analysis.py').write_text('pass')
+                return {}, 'trace'
+            dest = Path(tmp)/'out'
+            with patch('write_from_packet.data_turn',side_effect=write_draft):
+                receipt = write_checked_packet(packet,names,'id',dest,'contrasts','model',60)
+            self.assertEqual(receipt['design_audit']['missing'],['specification'])
+            self.assertEqual(receipt['design_audit']['reported']['units']['status'],'partial')
+            self.assertEqual(receipt['scope_audit']['missing'],[])
+            visible = anonymize((dest/'manuscript.tex').read_text(),receipt)
+            self.assertNotIn('DESIGN',visible)
+            self.assertIn('disclosure submitted',visible)
+
     def test_incomplete_data_author_keeps_work_without_a_submission(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
