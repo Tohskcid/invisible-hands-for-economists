@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nIn “One-sided densities,” the 5% trial window contains 383 tests below and 372 above, yet its fitted density jump is positive. The boundary estimator gives greater weight to observations close to the cutoff, so both findings can hold. The harder question is whether the cutoff itself explains the jump. For trials, the estimated jump at the comparison point 2.25 is almost the same as at the 5% cutoff (.093 versus .097 at width .20). Estimate their difference using the same article draws, then repeat at a width that excludes the mass at exactly 2. Report test and article counts on each side so readers can judge the precision cost. Retain the finite-window balances regardless of the outcome. In that subsection’s peak-deletion paragraph, the archived trial estimate is −.05483, which rounds to −.05 at the displayed precision.\n\nPATH B\n\nIn “Threshold regions within the same articles,” the mapped-table local share at 5% falls from 58.3% to 53.3%. Each article receives equal weight before conditioning, but its influence on the local share then depends on how many of its weighted tests lie near the cutoff. That influence can change between versions even if each contributing article’s own local balance stays fixed. Test this explanation on articles with nearby evidence in both versions, using common article weights for the paired local balances. Report how many articles have nearby evidence only in the draft or only in print. Repeat on the common table–design groups for which the final paragraph currently gives coverage alone. These restrictions answer narrower questions. Individual test crossings and editorial intervention remain unresolved.\n\nCHECKS\n\nThe mapped-table changes in the near-above and far-above shares sum to approximately −3.00 points, consistent with the separately reported change in overall rejection. The −5.03-point local change uses a different denominator. Before interpreting either result, tabulate missing or invalid `version_abs_test` by stage. In `analysis.py`, a missing value evaluates as a nonrejection in the binary comparison but enters the far-above category through `searchsorted`. Verify the regional and binary totals against the same valid rows within each article and version.\n\nFor the abstract’s claim that the IV–trial gap narrows, report an interval for the full gap minus the local gap using common draws from the full article frame. The two existing intervals describe each gap separately. This additional contrast would quantify uncertainty in the narrowing itself.",
+  "receipt": {
+    "start_utc": "2026-12-17T17:55:06.509874+00:00",
+    "end_utc": "2026-12-17T17:55:33.769414+00:00",
+    "elapsed_seconds": 27.26,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 110048,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 897,
+      "reasoning_output_tokens": 392
+    },
+    "session_sha256": "c183a2b9974ec9065b316054bfec6e55e305b596efa04de4b9d1a6538ba90ff6",
+    "prompt_sha256": "76eaf1f5acf96fa53eea19e72c51724bb18ae4b30f3ea11808b433f6d35ee2d1",
+    "events_sha256": "6781332c9b34891a8e02b6026f9c306bf01d9e47bae253b151900d2aad99ccdd"
+  },
+  "parent": "4fc5f53a66a744d832e2dee2f40f720e409484c787e903045036527338d440ba"
+}

@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nWhich effect does the coverage calculation assess? “Target and information” gives a variance bound for a population mean and removes the composition term when conditioning on observed characteristics. “Paired-truth evaluation” scores intervals against the realized effects of retained workers. The draft acknowledges the distinction but leaves open whether conditioning on characteristics can justify that coverage comparison.\n\nConstruct two admissible laws with identical arm-specific employment probabilities and different dependence between each worker’s potential outcomes. Hold the sampling and retention rule fixed. Derive the estimation error around both the conditional mean effect and the realized paired effect, accounting for the observed response shared by the estimator and the paired truth. Identify which variance terms can change across the laws while the observed-data posterior stays the same. A construction using deterministic responses could conceal the distinction. State what the simulation can establish about coverage under its particular pairing and what evidence would support the population-mean claim.\n\nPATH B\n\nHow much of the change across trims comes from averaging over different workers, and how much comes from refitting the analysis? In “Worker comparisons,” the raw and pilot-adjusted columns document changes in composition. The Bayesian columns also change the outcome-fitting sample and the baseline prior scale, which depends on the most extreme retained inverse probability. The table cannot attribute the change in the corrected estimate to any one of these choices.\n\nUse the nested retained sets for a paired comparison. Fit on the broader set, freeze the pilots, prior scale and coefficient draws, and evaluate the reported contrast on both populations, including its correction on each. Then hold the narrower evaluation set fixed and vary the fitting sample and prior scale separately. Report arm counts and fitted contrasts for the workers added by loosening the trim. Sparse treated support there could make the composition comparison depend heavily on extrapolation. In the synthetic pool, compare the fitted change with the paired-truth change on those same sets after fitting. A discrepancy on the added workers and a shift from refitting on a fixed population have different interpretations.\n\nCHECKS\n\nReport Monte Carlo errors from within-replication differences for the paired comparisons. Repeat posterior integration on identical records for a prespecified selection of fits spanning the observed range of importance-weight concentration, and report endpoint movement. Keep opposite-state earnings confined to evaluation. The record-level files are unavailable in the supplied text, so these empirical checks remain requests.",
+  "receipt": {
+    "start_utc": "2026-12-17T17:41:42.175663+00:00",
+    "end_utc": "2026-12-17T17:42:00.107140+00:00",
+    "elapsed_seconds": 17.93,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 47026,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 473,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "67822cb40b5a7216bf3d848c74b9cf92a7119923bdd0b01461944c4c2b13e08c",
+    "prompt_sha256": "447fbd86cd511bb331881a26d2b527802f8f901d6793d1e1b73cf61ad882c6ce",
+    "events_sha256": "cf861f02431cc22b85924d3a1421607f21a87f905beaf7dfc95eea3c2220dc36"
+  },
+  "parent": "00d32a603cd824ee9d15824e53c7694e291a16def19ca1f010882827dc7a1417"
+}

@@ -12,9 +12,8 @@
     "grades": {}
   },
   "q0202": {
-    "completed_submissions": 3,
+    "completed_submissions": 4,
     "not_released": [
-      "round2",
       "comparison/round1",
       "comparison/round2"
     ],
@@ -64,9 +63,8 @@
     }
   },
   "q0382": {
-    "completed_submissions": 2,
+    "completed_submissions": 3,
     "not_released": [
-      "round1",
       "round2",
       "comparison/round1",
       "comparison/round2"

@@ -1,0 +1,10 @@
+{
+  "clean_data_replay": true,
+  "replay_errors": [],
+  "replay_deadline_seconds": 1200,
+  "replay_elapsed_seconds": 12.911,
+  "replay_timed_out": false,
+  "regenerated_results_sha256": "b22a91c4f2e25d8284cdaa401f8e1a2f68bb8ba4d6de88999e930a1be663332b",
+  "tex_exit": 0,
+  "pdf_sha256": "70fb9c04d53ff22306cc040892d996d3b8c35e4f96611ac1f41ffc7ff806eb70"
+}
