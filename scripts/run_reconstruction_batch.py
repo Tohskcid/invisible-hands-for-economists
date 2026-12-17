@@ -107,6 +107,50 @@ def process(root, candidate, folder, model, author_timeout, condition='audit', r
                 'verified_full_rubric_and_artifacts': complete}
 
 
+def progress(folder):
+    """Read existing checkpoints without opening manuscripts, scores, or the reference."""
+    def snapshot(path):
+        if not path.is_file():
+            return {}
+        try:
+            return read_record(path)
+        except (OSError, ValueError):
+            return {}  # A concurrent writer may not have finished its JSON.
+
+    if not folder.exists():
+        return {'status':'not_started'}
+    lock = folder/'.dispatch.lock'
+    running = False
+    if lock.exists():
+        with lock.open('r') as f:
+            try:
+                fcntl.flock(f, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            except BlockingIOError:
+                running = True
+    previous = {} if running else snapshot(folder/'status.json')
+    state = 'running' if running else previous.get('status','interrupted')
+    if previous.get('reason') in PAUSE_REASONS:
+        state = 'paused'
+    arms = {}
+    for name in ('baseline','independent','round1','round2','comparison/round1','comparison/round2'):
+        arm = folder if name=='baseline' else folder/name
+        if not arm.is_dir():
+            continue
+        stage = 'pending'
+        if (arm/'referee.json').is_file():
+            stage = 'referee_recorded'
+        if (arm/'author/receipt.json').is_file():
+            stage = 'submitted'
+            check = snapshot(arm/'verification/verification.json')
+            if check:
+                passed = (check.get('tex_exit')==0 and bool(check.get('pdf_sha256'))
+                          and (not (arm/'author/analysis.py').exists() or check.get('clean_data_replay') is True))
+                stage = 'verification_passed' if passed else 'verification_failed'
+        arms[name] = {'last_checkpoint':stage, 'timeouts':len(list(arm.glob('timeout-*.json'))),
+                      'review_files':[k for k in ('quality','fidelity') if (arm/'review'/f'{k}.json').is_file()]}
+    return {'status':state,'arms':arms}
+
+
 def run(manifest, results, model, author_timeout=480, condition='audit', retry_timeout=None,
         rounds=2, compare_drafts=False, *, second_draft=False):
     require(not compare_drafts or rounds == 2, 'paired scoring requires two revision rounds')
@@ -148,6 +192,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('manifest', type=Path, help='private verified candidate manifest')
     parser.add_argument('results', type=Path, help='private working directory')
+    parser.add_argument('--status', action='store_true',
+                        help='Read current worker locks and checkpoints only. No model calls or file changes.')
     parser.add_argument('--model', default='gpt-6.2-astra')
     parser.add_argument('--condition', choices=CONDITIONS, default='audit')
     parser.add_argument('--rounds', type=int, choices=(0, 2), default=2, help='Two blind rounds, or 0 for control')
@@ -157,6 +203,11 @@ def main(argv=None):
     parser.add_argument('--second-draft', action='store_true',
                         help='Let referee 1 compare independent drafts. With --compare-drafts also run the ordinary control.')
     args = parser.parse_args(argv)
+    if args.status:
+        keys = [entry['id'] for entry in read_record(args.manifest)['cases']]
+        require(keys and len(keys)==len(set(keys)) and all(CASE_ID.fullmatch(k) for k in keys),'invalid case IDs')
+        print(json.dumps({k:progress(safe_path(args.results,k)) for k in keys},indent=2))
+        return 0
     if (args.compare_drafts or args.second_draft) and not args.rounds:
         parser.error('draft comparison requires two rounds')
     result = run(args.manifest, args.results, args.model, args.author_timeout, args.condition, args.retry_author_timeout,

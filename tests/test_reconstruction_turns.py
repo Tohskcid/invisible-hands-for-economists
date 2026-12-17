@@ -18,6 +18,36 @@ from write_from_packet import check_ledger, research_checks, submit, write
 
 
 class ReconstructionTurns(unittest.TestCase):
+    def test_progress_uses_the_live_lock_and_keeps_private_text_out(self):
+        import fcntl
+        from run_reconstruction_batch import progress
+        with TemporaryDirectory() as tmp:
+            folder=Path(tmp)/'q002'
+            self.assertEqual(progress(folder)['status'],'not_started')
+            self.assertFalse(folder.exists())
+            (folder/'author').mkdir(parents=True)
+            (folder/'author/analysis.py').touch()
+            (folder/'author/receipt.json').write_text('{}')
+            (folder/'verification').mkdir()
+            path=folder/'verification/verification.json'
+            path.write_text('{"tex_exit":0,"pdf_sha256":"hash","clean_data_replay":false}')
+            (folder/'status.json').write_text('{"status":"blocked","reason":"private text"}')
+            (folder/'independent').mkdir()
+            (folder/'independent/timeout-1.json').touch()
+            report=progress(folder)
+            self.assertEqual(report['status'],'blocked')
+            self.assertNotIn('private text',str(report))
+            self.assertEqual(report['arms']['baseline']['last_checkpoint'],'verification_failed')
+            with (folder/'.dispatch.lock').open('a') as lock:
+                fcntl.flock(lock,fcntl.LOCK_EX)
+                path.write_text('{"tex_exit":0,"pdf_sha256":"hash","clean_data_replay":true}')
+                report=progress(folder)
+                self.assertEqual(report['status'],'running')
+                self.assertEqual(report['arms']['baseline']['last_checkpoint'],'verification_passed')
+                self.assertEqual(report['arms']['independent']['timeouts'],1)
+                path.write_text('{')
+                self.assertEqual(progress(folder)['arms']['baseline']['last_checkpoint'],'submitted')
+
     def test_json_replay_preserves_numeric_tokens_array_order_and_types(self):
         from run_replication import run_replication
         with TemporaryDirectory() as tmp:
