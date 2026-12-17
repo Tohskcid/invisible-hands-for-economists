@@ -102,3 +102,26 @@ class EditorialTest(unittest.TestCase):
         f.write_text(json.dumps(dict(read_record(f),denominator=5)))
         with self.assertRaises(ValueError):
             paired_change(self.packet,self.source)
+
+    def test_jsonl_does_not_split_unicode_newlines_in_results(self):
+        from blind_agent_turn import json_events
+        message = {'type':'item.completed','text':'lines\u2028continued\u0085and\u2029complete'}
+        events = json_events(json.dumps(message,ensure_ascii=False)+'\n{"type":"turn.completed"}\n')
+        self.assertEqual(events, [message, {'type':'turn.completed'}])
+        with self.assertRaises(json.JSONDecodeError):
+            json_events('{"text":"truncated')
+
+    def test_extra_slot_is_opt_in_and_for_text_reviews_only(self):
+        import blind_agent_turn as agent
+        with patch('blind_agent_turn.tempfile.gettempdir',return_value=str(self.root)), \
+                patch('blind_agent_turn.time.sleep',side_effect=RuntimeError('queued')), \
+                patch.dict('os.environ', {'ECON_TEXT_REVIEW_LANE':'0'}), \
+                agent.model_slot(), agent.model_slot():
+            with self.assertRaisesRegex(RuntimeError, 'queued'), agent.model_slot(text_review=True):
+                self.fail('third slot should be off')
+            with patch.dict('os.environ', {'ECON_TEXT_REVIEW_LANE':'1'}):
+                with self.assertRaisesRegex(RuntimeError,'queued'), agent.model_slot():
+                    self.fail('general worker used review slot')
+                with agent.model_slot(text_review=True):
+                    with self.assertRaisesRegex(RuntimeError,'queued'), agent.model_slot(text_review=True):
+                        self.fail('unbounded text jobs')

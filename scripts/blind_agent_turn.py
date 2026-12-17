@@ -21,10 +21,11 @@ JUDGE_DEADLINES = (720, 1080)
 
 
 @contextmanager
-def model_slot():
-    """Share two local slots across reconstruction commands. Queue time is not model time."""
+def model_slot(*, text_review=False):
+    """Two shared slots, plus one opt-in lane for tool-free text referees and judges."""
+    slots = (2, 0, 1) if text_review and os.environ.get('ECON_TEXT_REVIEW_LANE') == '1' else (0, 1)
     while True:
-        for number in range(2):
+        for number in slots:
             path = Path(tempfile.gettempdir()) / f'econ-reconstruction-{os.getuid()}-{number}.lock'
             with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600), 'w') as lock:
                 try:
@@ -44,7 +45,7 @@ def timeout_reason(exc):
     raw = exc.stdout or ''
     if isinstance(raw, bytes):
         raw = raw.decode('utf-8', 'replace')
-    for line in raw.splitlines():
+    for line in raw.split('\n'):
         try:
             event = json.loads(line)
         except ValueError:
@@ -61,7 +62,8 @@ def evidence_turn(prompt, cwd, *, model, images=(), stage='reader'):
     failed = []
     for seconds in deadlines:
         try:
-            answer, receipt = run_turn(prompt, cwd, images=images, model=model, timeout=seconds)
+            answer, receipt = run_turn(prompt, cwd, images=images, model=model, timeout=seconds,
+                                       judge=stage == 'judge')
         except subprocess.TimeoutExpired as exc:
             failed.append({'reason': timeout_reason(exc), 'seconds': seconds})
             if len(failed) < len(deadlines):
@@ -128,6 +130,11 @@ def account_environment():
     return env
 
 
+def json_events(stdout):
+    # JSONL records end at LF. U+2028, U+2029 and U+0085 are legal within a JSON string.
+    return [json.loads(line) for line in stdout.split('\n') if line.strip()]
+
+
 def check_completion(result):
     if result.returncode:
         failure = (result.stdout + result.stderr).lower()
@@ -138,7 +145,7 @@ def check_completion(result):
         raise RuntimeError(f'Codex exited {result.returncode}; no usable submission')
 
 
-def run_turn(prompt, cwd, *, images=(), model='gpt-6.2-astra', timeout=480):
+def run_turn(prompt, cwd, *, images=(), model='gpt-6.2-astra', timeout=480, judge=False):
     """Return the final text and a receipt. Reject tool activity or incomplete turns."""
     cwd = Path(cwd).resolve()
     if any(cwd.iterdir()):
@@ -149,14 +156,14 @@ def run_turn(prompt, cwd, *, images=(), model='gpt-6.2-astra', timeout=480):
             '-m', model, '-C', str(cwd)]
     for source in images:
         args.extend(['-i', str(Path(source).resolve())])
-    with model_slot():
+    with model_slot(text_review=judge and not images):
         env = account_environment()
         started = datetime.now(timezone.utc).isoformat()
         initial = time.monotonic()
         result = subprocess.run([*args, '-'], input=prompt, cwd=cwd, capture_output=True,
                                 text=True, timeout=timeout, env=env)
     check_completion(result)
-    events = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
+    events = json_events(result.stdout)
     messages = []
     usage = session = None
     reconnects = 0

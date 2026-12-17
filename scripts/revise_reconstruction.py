@@ -157,7 +157,14 @@ def produce(prompt, packet, expected, draft, folder, model, seconds):
             (work/PAPER).write_text(anonymize((draft/PAPER).read_text()))
             for name in ANALYSIS:
                 shutil.copyfile(draft/name, work/name)
-            run, trace = data_turn(prompt, work, model, seconds)
+            try:
+                run, trace = data_turn(prompt, work, model, seconds)
+            except json.JSONDecodeError:
+                raw.mkdir(mode=0o700)
+                for name in {PAPER, 'malformed.private.jsonl'} | ANALYSIS:
+                    if (work/name).is_file() and not (work/name).is_symlink():
+                        shutil.copyfile(work/name, raw/name)
+                raise
             raw.mkdir(mode=0o700)
             (raw/'events.private.jsonl').write_text(trace)
             require(all(not (work/n).is_symlink() and sha(work/n) == h for n,h in expected.items()),

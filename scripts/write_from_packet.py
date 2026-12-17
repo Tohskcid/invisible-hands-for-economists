@@ -12,7 +12,7 @@ import shutil
 import subprocess
 import tempfile
 
-from blind_agent_turn import TurnTimeout, account_environment, check_completion, model_slot, run_turn, timeout_reason
+from blind_agent_turn import TurnTimeout, account_environment, check_completion, json_events, model_slot, run_turn, timeout_reason
 from curate_benchmarks import inventory, read_record, require, sha, verify_freeze
 
 
@@ -68,7 +68,12 @@ def data_turn(prompt, work, model, timeout):
             raise
         result = subprocess.CompletedProcess(args, proc.returncode, stdout, stderr)
     check_completion(result)
-    events = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
+    try:
+        events = json_events(result.stdout)
+    except json.JSONDecodeError:
+        # Preserve the exact stream for inspection in the caller's private workspace.
+        (work/'malformed.private.jsonl').write_text(result.stdout)
+        raise
     require(not any(e['type']=='turn.failed' or
                     (e['type']=='error' and not str(e.get('message','')).startswith('Reconnecting'))
                     for e in events), 'data author did not complete cleanly')
