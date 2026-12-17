@@ -1,0 +1,252 @@
+{
+  "q0365": {
+    "decision_rows": 25323,
+    "decision_makers_by_study": [
+      107,
+      305,
+      102,
+      191,
+      148,
+      107,
+      108
+    ],
+    "matched": 26,
+    "rates": {
+      "1_interior": {
+        "events": 948,
+        "n": 1605,
+        "pct": 59.06542056074766,
+        "reference_pct": "59.1",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "1_high": {
+        "events": 240,
+        "n": 321,
+        "pct": 74.76635514018692,
+        "reference_pct": "74.8",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "1_low": {
+        "events": 251,
+        "n": 321,
+        "pct": 78.19314641744548,
+        "reference_pct": "78.2",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "2_interior": {
+        "events": 389,
+        "n": 4575,
+        "pct": 8.502732240437158,
+        "reference_pct": "8.50",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "2_high": {
+        "events": 52,
+        "n": 915,
+        "pct": 5.683060109289618,
+        "reference_pct": "5.68",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "2_low": {
+        "events": 57,
+        "n": 915,
+        "pct": 6.229508196721311,
+        "reference_pct": "6.23",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "3_interior": {
+        "events": 1407,
+        "n": 1530,
+        "pct": 91.96078431372548,
+        "reference_pct": "92.0",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "3_high": {
+        "events": 304,
+        "n": 306,
+        "pct": 99.34640522875817,
+        "reference_pct": "99.3",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "3_low": {
+        "events": 303,
+        "n": 306,
+        "pct": 99.01960784313725,
+        "reference_pct": "99.1",
+        "approximate_graph": false,
+        "within_tolerance": false
+      },
+      "4_interior": {
+        "events": 900,
+        "n": 2865,
+        "pct": 31.413612565445025,
+        "reference_pct": "31.4",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "4_high": {
+        "events": 254,
+        "n": 573,
+        "pct": 44.32809773123909,
+        "reference_pct": "44.3",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "4_low": {
+        "events": 247,
+        "n": 573,
+        "pct": 43.1064572425829,
+        "reference_pct": "43.1",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "5_interior": {
+        "events": 493,
+        "n": 2220,
+        "pct": 22.207207207207208,
+        "reference_pct": "22.2",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "5_high": {
+        "events": 61,
+        "n": 444,
+        "pct": 13.73873873873874,
+        "reference_pct": "13.7",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "5_low": {
+        "events": 78,
+        "n": 444,
+        "pct": 17.56756756756757,
+        "reference_pct": "17.6",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "6_interior": {
+        "events": 1753,
+        "n": 3210,
+        "pct": 54.610591900311526,
+        "reference_pct": "54.6",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "6_high": {
+        "events": 388,
+        "n": 642,
+        "pct": 60.43613707165109,
+        "reference_pct": "60.4",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "6_low": {
+        "events": 373,
+        "n": 642,
+        "pct": 58.099688473520246,
+        "reference_pct": "58.1",
+        "approximate_graph": false,
+        "within_tolerance": true
+      },
+      "7_20_aligned": {
+        "events": 106,
+        "n": 168,
+        "pct": 63.095238095238095,
+        "reference_pct": "63",
+        "approximate_graph": true,
+        "within_tolerance": true
+      },
+      "7_20_unaligned": {
+        "events": 67,
+        "n": 156,
+        "pct": 42.94871794871795,
+        "reference_pct": "43",
+        "approximate_graph": true,
+        "within_tolerance": true
+      },
+      "7_20_hidden": {
+        "events": 223,
+        "n": 324,
+        "pct": 68.82716049382717,
+        "reference_pct": "69",
+        "approximate_graph": true,
+        "within_tolerance": true
+      },
+      "7_15_aligned": {
+        "events": 129,
+        "n": 206,
+        "pct": 62.62135922330097,
+        "reference_pct": "63",
+        "approximate_graph": true,
+        "within_tolerance": true
+      },
+      "7_15_unaligned": {
+        "events": 57,
+        "n": 118,
+        "pct": 48.30508474576271,
+        "reference_pct": "48",
+        "approximate_graph": true,
+        "within_tolerance": true
+      },
+      "7_15_hidden": {
+        "events": 220,
+        "n": 324,
+        "pct": 67.90123456790124,
+        "reference_pct": "68",
+        "approximate_graph": true,
+        "within_tolerance": true
+      },
+      "7_11_aligned": {
+        "events": 176,
+        "n": 242,
+        "pct": 72.72727272727273,
+        "reference_pct": "73",
+        "approximate_graph": true,
+        "within_tolerance": true
+      },
+      "7_11_unaligned": {
+        "events": 50,
+        "n": 82,
+        "pct": 60.97560975609756,
+        "reference_pct": "61",
+        "approximate_graph": true,
+        "within_tolerance": true
+      },
+      "7_11_hidden": {
+        "events": 219,
+        "n": 324,
+        "pct": 67.5925925925926,
+        "reference_pct": "68",
+        "approximate_graph": true,
+        "within_tolerance": true
+      }
+    }
+  },
+  "q0382": {
+    "arms": {
+      "1": {
+        "n": 185,
+        "employed": 140
+      },
+      "2": {
+        "n": 2490,
+        "employed": 2204
+      },
+      "3": {
+        "n": 260,
+        "employed": 168
+      }
+    },
+    "randomized_difference": 0.11060291060291061,
+    "published": 0.111,
+    "agrees_to_three_decimals": true
+  }
+}

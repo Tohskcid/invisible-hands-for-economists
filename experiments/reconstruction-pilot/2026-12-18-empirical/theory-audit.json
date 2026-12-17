@@ -1,0 +1,71 @@
+{
+  "request": {
+    "prompt_sha256": "854e084faf182a1d75daf8ea4f2e739ccff8e0e0c57605440aa7416efbafc866",
+    "before": {
+      "author": "09d165337013ac120086995e2499d9cdb0da23bf4ea641119c0363de35393908",
+      "quality": "4a3d5161eb587e34c78dde9bc9f2f73ba4392fdf973abd848aa664bdb49030dd",
+      "fidelity": "2becc145dd8cb6c1de0e4750ca8db689bbda5dd33317498786c54a600e37a7f3"
+    },
+    "after": {
+      "author": "91b09d3a716ad481b6ac10100446c4d04f9bf62de6d76ddccf895198af5a5aeb",
+      "quality": "42f1859c2488cf5ce2eeb52d49206068b484ac9abc0c94e582eab52a95b5d6bf",
+      "fidelity": "d93a9a8ed161a72612181aa1e6af3983424b7214df96101d3029a546eb67ccf3"
+    },
+    "score_changes": {
+      "F10.1": [
+        5,
+        2.5
+      ]
+    },
+    "side_before": "A"
+  },
+  "items": {
+    "F10.1": {
+      "finding": "equivalent",
+      "reason": "A line 51 and B line 75 give the same cumulative update, rejection-persistence argument, and finite bound. Since only the new offer can become newly held, contraction at line 20 in both manuscripts implies that choosing from prior holdings plus that offer gives the same holdings at each step under a common offer schedule. Both leave this comparison implicit.",
+      "A": [
+        [
+          "manuscript.tex",
+          18,
+          23
+        ],
+        [
+          "manuscript.tex",
+          51,
+          51
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          18,
+          23
+        ],
+        [
+          "manuscript.tex",
+          75,
+          75
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-17T16:59:26.545535+00:00",
+    "end_utc": "2026-12-17T16:59:35.540510+00:00",
+    "elapsed_seconds": 8.99,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 28916,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 155,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "fc5d1c9561f1b3c3f434e2bc0b1a5655e84fb79fd6872963f4e362af5fc93177",
+    "prompt_sha256": "854e084faf182a1d75daf8ea4f2e739ccff8e0e0c57605440aa7416efbafc866",
+    "events_sha256": "87aab3ca3cd7346a4fb0ea5e482e73b0a90f627081f403e305acb7ae1bc2fbad"
+  }
+}

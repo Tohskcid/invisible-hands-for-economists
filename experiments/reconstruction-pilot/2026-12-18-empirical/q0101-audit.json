@@ -1,0 +1,61 @@
+{
+  "request": {
+    "prompt_sha256": "e7a1e6fb7fe1c9224d5282070a250a3297420fc88ab443a5f4f0cd189af9604f",
+    "before": {
+      "author": "afd9daa3b72001132b67fade4be8a2d0d2b0c5f99571c911f46d997dacadad91",
+      "quality": "7fd35c22239df04b2fad132af16cc519dc74777277ace820649fff6ce1f2897a",
+      "fidelity": "3684fa4a1d6d5e6bd0aed1997206a6b7b0c46372ca242f44329840d4c76fa784"
+    },
+    "after": {
+      "author": "646f8cd5f91538c3bf87f8a946cd686f3a76f5809729e9fed098ee8d1c4414f6",
+      "quality": "07845075f30e6fae92c6dc4c7178bb24237eac7c89951b9279f21a00afe54e10",
+      "fidelity": "e455fd1b5ae1ab32b477257f58a6ce6a36cce60aa729cdd40ba640ea6fafef35"
+    },
+    "score_changes": {
+      "r1": [
+        1,
+        2
+      ]
+    },
+    "side_before": "B"
+  },
+  "items": {
+    "r1": {
+      "finding": "equivalent",
+      "reason": "In both manuscripts, lines 15–23 give the same stationary stocks, income elasticities, and proof of global convergence. Line 25 in each states the fixed-h investment elasticity α/(1−α). The coefficient β/(1−α) on log h follows from lines 15 and 18 in both manuscripts and remains implicit in each.",
+      "A": [
+        [
+          "manuscript.tex",
+          15,
+          25
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          15,
+          25
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-17T16:59:17.879634+00:00",
+    "end_utc": "2026-12-17T16:59:25.789068+00:00",
+    "elapsed_seconds": 7.91,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 49036,
+      "cached_input_tokens": 16256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 129,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "9e5318c92b2604859923ce169216ab822571abab511f4f0769e2397bacea55f1",
+    "prompt_sha256": "e7a1e6fb7fe1c9224d5282070a250a3297420fc88ab443a5f4f0cd189af9604f",
+    "events_sha256": "56d66ff5bbfbe56fe34415fe52c516f17f30db17cd688c3555a6adc763eddc30"
+  }
+}

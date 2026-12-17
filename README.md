@@ -215,6 +215,8 @@ The [six-paper blind retest](experiments/reconstruction-pilot/2026-12-17-retest/
 
 The [two-round study](experiments/reconstruction-pilot/2026-12-17-revisions/README.md) follows six earlier drafts and two first-time tasks through both blind rounds. It links the reports, manuscripts, item scores and a sensitivity check for different judgments of retained arguments.
 
+The [empirical experiments](experiments/reconstruction-pilot/2026-12-18-empirical/README.md) test a second independent draft, distinguish reproducible data comparisons from manuscript scores, and trace disputed judgments to numbered passages.
+
 ## Research roadmap
 
 See the [harness optimization research plan](docs/research/harness-optimization-plan.md) (Traditional Chinese) for the proposed implementation work packages, controlled evaluation, milestones, and acceptance criteria grounded in the reconstruction pilot.
