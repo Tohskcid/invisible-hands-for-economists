@@ -1,0 +1,11 @@
+{
+  "baseline": {
+    "author_sha256": "6f61f0451368855c03f82d091629851a47c8be208a6e213fa89abd7622c20af2",
+    "samples_matching": 7,
+    "reported_rates": 27,
+    "matching_independent_counts": 27,
+    "max_abs_proportion_difference": 1.1102230246251565e-16,
+    "matches_independent_and_publication": 26,
+    "differences_from_data": {}
+  }
+}

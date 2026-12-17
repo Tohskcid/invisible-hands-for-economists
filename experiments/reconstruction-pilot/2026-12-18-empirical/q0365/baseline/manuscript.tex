@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+% Recognition disclosure: I do not recall a specific target paper or its results. The analysis uses only the released design and files.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\title{Private Reports, Sharing, and Choice Between Unresolved Payoffs}
+\author{Economics Working Paper}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Across 107 baseline participants, the premium box accounts for 78.2 percent of reports at the certain low payoff, 74.8 percent at the certain high payoff, and 59.1 percent when either payoff is possible. The interior decline persists when taking the premium is explicitly permitted and when the allocation has already been drawn. A deduction reverses the direction of the marked-box contrast. Sharing a risky stake is more frequent on average than sharing at either endpoint, especially at low positive chances of a large stake. Moving risk to a partner attenuates the reporting contrast. Revealing that the premium costs the partner money reduces its appeal, particularly for large partner stakes. These comparisons distinguish behavioral regularities from the preferences or beliefs needed to rationalize them. Private entries, counterfactual payoffs, and beliefs used at the moment of choice are unobserved.
+\end{abstract}
+
+\section{Design and estimands}
+An unresolved payoff can change the attractiveness of a sure private advantage, even when the advantage leaves the objective distribution of the underlying stake unchanged. Three questions organize the analysis. Does behavior under uncertainty lie between behavior at the two certain amounts? Does a similar contrast survive changes in who bears risk, what constitutes a permissible choice, and when chance is resolved? Finally, what restrictions on acts, states, and preferences would turn a contrast in frequencies into a test of how an individual reasons?
+
+In study 1, online university students in China in September--October 2022 saw how many of six boxes paid \(h\) rather than \(l\), mentally picked a number and recorded it privately, then saw which box added RMB4. They clicked their purported original box. The paper never entered the data. If \(J\) is the original number and \(M\) the independent uniform mark, truthful reporting implies
+\[
+ \Pr(J=M)=\sum_{j=1}^6\Pr(J=j)\Pr(M=j\mid J=j)=1/6.                 \tag{1}
+\]
+The benchmark is over the design draw. It permits a strong preference for a number. Excess coincidences indicate a failure of the joint truthful, independent-selection benchmark. They cannot classify a particular click. Even exact equality could mask offsetting switches. With an accurate indicator, the ex ante fraction changing numbers is at least \(|\Pr(\mathrm{click}=M)-1/6|\), by bounding the change in a binary indicator by the event of a switch. Under one-way switching onto the mark the excess divided by \(5/6\) estimates the fraction switching \emph{among initially unmarked choices}. That interpretation needs the one-way restriction.
+
+Studies 1, 2, 3 and 6 used online student samples in China and drew the mark uniformly before the session. After decisions, a uniform draw selected one paying round per person (21 rounds) or per pair (42 in study 6), and a uniform subset of the specified size received the high base amount. Each paid participant received RMB20 plus the applicable bonus. A known chance of payment scales a round's expected utility difference by a positive constant under separable expected utility over the final draw. Narrow evaluation round by round is an assumption for more general preferences. The baseline randomized presentation, withheld outcome feedback, administered eight comprehension questions with feedback, and ended with a survey. These features limit experiential learning about realizations but allow practice, fatigue, stable response styles, and history dependence.
+
+Let \(n=6p\), \(I=1\{0<n<6\}\), and \(H=1\{n=6\}\). The outcome is the recorded premium indicator in studies 1, 3, 4, 6 and 7, deduction indicator in 2, and equal-split choice in 5. The private initial number is never substituted for the submitted choice. For studies 1--6 each person contributes one observation per pair and grid point. For each person and pair take the mean of the five interior decisions and subtract the decision at \(n=0\) or \(6\). Average these differences across persons, averaging pairs first for a pooled estimate. Parentheses throughout give standard errors unless indicated. For paired differences these are the sample standard deviation of person differences divided by the square root of the person count. Multiplying by 1.96 gives approximate pointwise 95 percent margins. Inference treats participants as independent conditional on the implemented designs. It does not quantify uncertainty from drawing new session layouts. No familywise significance criterion is imposed.
+
+\section{Reports and allocations across the grid}
+Table~\ref{grid} displays every cell, so an endpoint comparison at any probability can be read by subtracting the first or last grid column. Table~\ref{gaps} reports the paired comparisons. Averaging endpoint rates into one control would obscure differences, particularly when sharing is costly at the high stake.
+
+\begin{table}[htbp]\centering\small
+\caption{Percent selecting the designated action by number of high boxes}\label{grid}
+\begin{tabular}{llrrrrrrr}
+\toprule Study & $(h,l)$ &0&1&2&3&4&5&6\\\midrule
+1&(40,0)&78.5&57.9&48.6&61.7&54.2&47.7&72.9\\
+ &(30,10)&74.8&57.0&48.6&43.9&57.0&57.0&77.6\\
+ &(22,18)&81.3&69.2&68.2&77.6&69.2&68.2&73.8\\
+ &Pooled&78.2&61.4&55.1&61.1&60.1&57.6&74.8\\\midrule
+2&(44,4)&6.6&10.2&7.9&10.2&10.2&5.9&5.9\\
+ &(34,14)&6.9&11.5&11.5&10.2&10.2&8.2&7.2\\
+ &(26,22)&5.2&6.9&6.9&4.9&6.2&6.9&3.9\\
+ &Pooled&6.2&9.5&8.7&8.4&8.9&7.0&5.7\\\midrule
+3&(40,0)&99.0&97.1&90.2&91.2&88.2&83.3&100.0\\
+ &(30,10)&99.0&93.1&86.3&82.4&90.2&85.3&99.0\\
+ &(22,18)&99.0&99.0&98.0&98.0&99.0&98.0&99.0\\
+ &Pooled&99.0&96.4&91.5&90.5&92.5&88.9&99.3\\\midrule
+4&(20,0)&42.9&30.9&27.7&24.6&29.8&31.9&44.0\\
+ &(15,5)&42.9&22.5&29.8&27.7&23.0&27.7&46.1\\
+ &(11,9)&43.5&40.8&36.1&42.9&36.6&38.7&42.9\\
+ &Pooled&43.1&31.4&31.2&31.8&29.8&32.8&44.3\\\midrule
+5&(19,1)&22.3&45.9&37.2&27.7&23.0&10.8&14.9\\
+ &(15,5)&18.9&35.8&23.0&21.6&16.2&12.2&13.5\\
+ &(11,9)&11.5&17.6&14.9&15.5&16.9&14.9&12.8\\
+ &Pooled&17.6&33.1&25.0&21.6&18.7&12.6&13.7\\\midrule
+6&(40,0)&54.2&53.3&55.1&56.1&56.1&53.3&60.7\\
+ &(30,10)&69.2&52.3&57.0&57.0&54.2&51.4&62.6\\
+ &(22,18)&55.1&54.2&52.3&54.2&51.4&53.3&60.7\\
+ &(20,0)&63.6&58.9&58.9&54.2&56.1&51.4&57.0\\
+ &(15,5)&51.4&52.3&58.9&51.4&56.1&51.4&63.6\\
+ &(11,9)&55.1&56.1&56.1&51.4&61.7&52.3&57.9\\
+ &Pooled&58.1&54.5&56.4&54.0&55.9&52.2&60.4\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Interior minus low and high certainty, percentage points}\label{gaps}
+\begin{tabular}{llrrrr}
+\toprule Study & Persons/rows & Pair 1: low, high & Pair 2: low, high & Pair 3: low, high\\\midrule
+1&107/2247&$-24.5(4.1),-18.9(4.3)$&$-22.1(3.9),-24.9(4.1)$&$-10.8(3.6),-3.4(3.8)$\\
+2&305/6405&$2.3(1.7),3.0(1.6)$&$3.4(1.7),3.1(1.6)$&$1.1(1.3),2.4(1.2)$\\
+3&102/2142&$-9.0(2.1),-10.0(1.9)$&$-11.6(2.1),-11.6(2.2)$&$-0.6(1.2),-0.6(0.8)$\\
+4&191/4011&$-13.9(3.6),-15.0(3.5)$&$-16.8(3.4),-19.9(3.7)$&$-4.4(3.3),-3.9(3.4)$\\
+5&148/3108&$6.6(3.4),14.1(3.2)$&$2.8(3.1),8.2(2.9)$&$4.5(2.3),3.1(2.4)$\\
+6&107/4494&$0.6(3.7),-6.0(3.9)$&$-14.8(4.1),-8.2(4.1)$&$-2.1(3.6),-7.7(4.0)$\\
+6&pairs 4--6&$-7.7(4.2),-1.1(4.0)$&$2.6(3.4),-9.5(3.7)$&$0.4(3.2),-2.4(3.4)$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Own risk.}
+Baseline reports exceed \(1/6\) even at the minimum cell rate of 43.9 percent. The overall rate is 64.0 (2.7) percent. The pooled interior shortfalls relative to low and high certainty are 19.1 (2.5) and 15.7 (2.8) points. The five separate low-endpoint gaps range from \(-23.1\) to \(-16.8\) points (paired SEs 2.9--3.5), the high-endpoint gaps from \(-19.7\) to \(-13.4\) (3.0--3.7). Neither monotonicity in \(p\) nor a universal interior decline describes every pair: 77.6 exceeds 73.8 at the midpoint of the narrow pair. The two wider pairs' interior rates differ by only 1.3 (2.3) points, whereas the narrow pair exceeds them by 16.4 (2.7) and 17.8 (2.7). At \(p=1/2\) all three means equal 20 and spreads differ. The average over the symmetric grid also holds mean money fixed. At other fixed \(p\), increasing the spread around 20 changes the mean by \((p-1/2)\Delta(h-l)\). In a linear projection on mean money, an interior indicator, and payoff standard deviation, the mean slope per RMB10 is \(-1.1(0.9)\) points and the standard-deviation slope per RMB10 is \(-9.5(1.7)\) points. On the 642 certain decisions alone the mean slope is \(-1.0(1.0)\). This separates two descriptive gradients under linearity. Risk, extreme amounts, and distribution shape cannot be separately assigned unrestricted effects.
+
+\paragraph{Avoiding a deduction and taking a premium openly.}
+In study 2 the loss box gives exactly the baseline unmarked monetary prospect and the other five give the baseline premium prospect. Only an original match (chance \(1/6\)) needs a financially advantageous misreport, versus \(5/6\) initially missing the premium in study 1. The overall deduction rate is 7.8 (0.5) percent, below chance at every grid cell. It rises to 8.5 percent in the interior from 6.2 and 5.7 at certainty. Less avoidance and less premium taking thus point in the same monetary direction. The marked option might draw attention, connote bad luck or impose a reference loss. Avoiding it also allows five possible reports. The available opportunities, labels, and reference payoffs preclude reading the size difference as a pure loss-aversion coefficient.
+
+Study 3 shows the counts and premium together and expressly permits any selection. The overall premium rate is 94.0 (0.9) percent. Its interior rate of 92.0 falls below both near-unanimous certainty choices. As in private reporting, the narrow pair exceeds the wider pairs in the interior, by 8.4 (1.9) and 11.0 (1.9) points. The decline survives removing the need to misreport. This weakens an exclusively honesty-based explanation, while the large level difference leaves room for honesty costs. Separate samples and changed procedures prevent identifying the fraction motivated by honesty.
+
+\paragraph{A completed draw.}
+Study 4 in a Singapore laboratory used half the baseline nominal stakes and an SGD2 premium. Both allocations had been independently drawn, the paying round and base allocation were concealed in sealed records, and the participant saw the premium before privately rolling a physical die once. The submitted face selected the box. A fair independent roll truthfully reported again implies \(1/6\). Overall 34.9 (1.7) percent reported the premium. Interior reporting falls below both endpoints for each pair on average, most clearly for the wider pairs. A yet-to-occur base draw is unnecessary. Differences from study 1 also involve the physical randomizer, timing of the mark relative to the private choice, currency, sample and laboratory setting; neither the lower level nor the smaller pooled gap isolates early resolution.
+
+\paragraph{Sharing a stake.}
+Study 5 in Singapore assigned equal numbers to the two roles in advance and anonymously rematched them. One known box splits its stake equally and each of five alternatives pays all to the chooser. The independent base allocation, matching and payment plan were predetermined and concealed as specified. Like study 4 it pays an SGD10 fee plus the applicable bonus. At \(n=1\), 45.9 percent split the widest stake, versus 22.3 and 14.9 at its endpoints. At \(n=5\), just 10.8 percent do so. The narrowest pair has little probability gradient. Interior sharing for the widest pair exceeds the narrowest by 13.0 (2.3) points. Expected private cost is \([l+p(h-l)]/2\), rising with \(p\), versus a fixed premium forgone in the reporting tasks. At \(p=1/2\) all three expected costs are SGD5 yet sharing ranges from 15.5 to 27.7 percent. The file identifies 148 choosers and their decisions. Equal role counts imply 148 recipients and 296 participants under the stated balanced protocol. Separately rewarded predictions could measure recipients' expectations, but recipient-level records, forecast scores, selected matches, draws and actual transfers are unavailable. One cannot infer forecast accuracy or realized earnings from chooser rates.
+
+\paragraph{Only the partner bears base risk.}
+In study 6 everyone privately chose as reporter before random paid-role assignment and pairing. The partner received the clicked box's base amount; the reporter received 25 at the mark, 21 elsewhere. Reporter money is certain conditional on the click. The pooled interior shortfalls are 3.5 (1.8) and 5.8 (1.9) points, smaller than in study 1. For its three matched pairs the corresponding average gaps are 5.4 and 7.3 points. When partner highs are 40 or 30, the partner can finish ahead under either report. At 22 the ordering in the high state depends on the reporter taking the premium. For highs of 20 or less the reporter always earns more. Common fees cancel. Interior rates occupy a tight 53.1--55.9 percent range, with mixed low-endpoint contrasts. No consistent spread gradient emerges. Independent allocation leaves the partner's marginal prospect unchanged across clicks, so other-regarding preferences alone with correct common probabilities need additional structure to explain a special effect of unresolved partner money. The samples do not identify a causal effect of transferring risk holding all else fixed.
+
+\section{History, heterogeneity, and measurement}
+For each protocol on the grid, regress the binary outcome on \(I,H\) and an intercept. The contrasts are \(\hat\beta_I\) and \(\hat\beta_I-\hat\beta_H\). Add pair indicators, presentation position, previous selection of the designated action, and previous interior status. Then add \(\log(1+t)\) for decision time and total session seconds separately, comprehension total, female indicator, age, economics (school indicator in Singapore), no-religion indicator when variable, and the just-world total for that protocol. Decision time uses task 2 except in study 5, which has one task field. The logarithm retains zero times. Lags use presentation order within participant. Constant covariates are omitted. Lagged choice and time may reflect preferences. Regression SEs use participant-clustered score sums with variance multiplier \(G(N-1)/[(G-1)(N-K)]\) for \(G\) people, \(N\) rows and \(K\) coefficients.
+
+\begin{table}[htbp]\centering\small
+\caption{Interior minus certainty estimates in points (low, high)}\label{adjust}
+\begin{tabular}{crrrrr}
+\toprule Study & Raw, all & Raw, common & History & Fully adjusted & Common rows\\\midrule
+1&$-19.1,-15.7$&$-18.5,-16.7$&$-17.7,-16.1$&$-17.7,-16.0$&2140\\
+2&$2.3,2.8$&$2.4,3.2$&$2.4,3.2$&$2.3,3.1$&6100\\
+3&$-7.1,-7.4$&$-7.3,-7.3$&$-7.6,-7.2$&$-6.4,-6.4$&2040\\
+4&$-11.7,-12.9$&$-12.2,-13.3$&$-11.4,-13.5$&$-11.3,-13.7$&3820\\
+5&$4.6,8.5$&$5.2,8.9$&$4.9,7.0$&$5.0,7.0$&2960\\
+6&$-3.5,-5.8$&$-3.7,-6.4$&$-3.3,-6.5$&$-3.3,-6.6$&4387\\\bottomrule
+\end{tabular}
+\end{table}
+
+The history and fully adjusted samples coincide because the first decision per person is the only row lost. Both endpoint contrasts retain their signs in a binary logit with pair indicators on all rounds. The estimates below are log odds differences; the final column gives the fully adjusted linear-model SEs in percentage points.
+\begin{center}\small
+\begin{tabular}{crrr}
+\toprule Study & Logit: interior minus low & Logit: interior minus high & Linear SEs: low, high\\\midrule
+1&$-0.92(0.14)$&$-0.73(0.15)$&2.7, 3.0\\
+2&$0.34(0.17)$&$0.43(0.15)$&1.1, 0.9\\
+3&$-2.20(0.58)$&$-2.61(0.67)$&1.2, 1.1\\
+4&$-0.51(0.10)$&$-0.56(0.09)$&2.4, 2.3\\
+5&$0.30(0.15)$&$0.59(0.17)$&2.3, 2.3\\
+6&$-0.14(0.07)$&$-0.24(0.08)$&2.0, 2.0\\\bottomrule
+\end{tabular}
+\end{center}
+Pooling avoids estimating a separate log odds for the all-premium cell in study 3.
+
+In the full baseline model the previous premium click predicts 26.0 (3.6) points more premium reporting, previous interior status 10.3 (2.0) more, and one later position 0.11 (0.12) more. A separate all-round model with pair, position, first-round interior status and count of previous interiors gives gaps of \(-17.5(2.9)\) and \(-14.0(3.1)\). Median baseline session duration is 1,035 seconds versus 1.53 and 2.37 seconds for the two task fields. Adding log first-task time gives slopes of \(-10.6(2.7)\), \(-0.1(2.9)\) and \(-16.6(7.3)\) points per log unit for first task, second task, and session respectively. The gaps remain \(-17.4(2.7)\) and \(-15.5(3.0)\). Session duration includes nondecision activity. The clocks do not measure deliberative content. Regressing each person's gaps on comprehension, age, sex, field and just-world score yields no slope exceeding twice its SE. For example the age slopes are \(-2.0(1.4)\) and \(1.0(1.6)\) points per year. No-religion is constant here.
+
+Across baseline pairs 1--2, 1--3 and 2--3, correlations of personal interior rates are .77, .63 and .64. Counts with the first rate lower/equal/higher are \(27/47/33,\ 53/41/13,\ 53/43/11\). All three tie for 29 people, and 65 weakly increase from widest to narrowest. Against low certainty 23 have a strictly negative gap on all three pairs and 68 a weakly negative gap; against high certainty the counts are 21 and 68. Each weak count includes 21 with all three gaps zero. Pooling each person's pairs gives 54 below both endpoints and five above both. Within the widest pair, 48 took the premium at both endpoints and skipped it at least once inside. These are five interior trials and single endpoint trials per pair. Different original numbers, random error or indifference can change clicks while rankings remain unchanged.
+
+\paragraph{Stated probabilities.}
+For the five baseline questions at \((40,0)\), partition respondents by all five raw codes. With 4 the midpoint, 78 always chose equality, 19 used only codes at or above 4 with at least one above, four used only codes at or below with at least one below, and six crossed sides. Under left-to-right numbering, above 4 favors other reporters' high chances; reversing the file orientation swaps directional labels and leaves equality and mixed membership intact. The illustrated endpoints establish the conceptual order but the dictionary gives no independent numeric key. At the elicited pair the two gaps in points are \((-25.6,-17.9)\) for equality, \((-28.4,-28.4)\) for above, \((20.0,-5.0)\) for below and \((-26.7,-10.0)\) for mixed, with SE pairs \((4.6,4.9),(10.2,11.8),(27.1,5.0),(16.1,17.7)\). Pooled across pairs the equality group's gaps remain \(-19.1(2.9)\) and \(-15.2(3.4)\). Among the 86 scoring eight on comprehension they are \(-19.6(2.7)\) and \(-15.7(3.2)\). Feedback and a correct survey response do not certify integration of contingencies during choice. A retrospective, unincentivized group comparison may differ from a personal conditional forecast.
+
+Each recorded just-world total equals the sum of its four items for every person on the applicable form. Mean totals in studies 1--3, 6 and 7 are 20.74, 20.33, 20.48, 19.80 and 20.07; the alternative form averages 17.79 and 17.74 in 4 and 5. Totals summarize endorsements under the supplied scoring. Without wording, polarity validation or cross-form calibration, a unit difference cannot establish belief that an honest click changes a physical draw.
+
+\section{Seeing the partner's outcome}
+Study 7 separates seeing stakes from knowing which parity pays the recipient high. Everyone first records a private number, sees the independent uniform RMB25 mark (RMB21 elsewhere), and learns the pair. An independent fair advance draw makes either all odd or all even boxes high. Mapping information is supplied, withheld or offered at zero monetary cost before submission. Each regime and pair occurs three times per chooser. Paid roles and partners are assigned after choice, and one of 27 rounds per pair pays both bonuses plus RMB20 each. In 2,916 rows from 108 people, match the parameter file many-to-one by batch and design round (\texttt{round}). The recoded design ID, pair and regime agree. Membership of the mark among the three listed high boxes exactly reproduces the complement of recorded conflict. Every observed click reproduces the premium indicator.
+
+\begin{table}[htbp]\centering\small
+\caption{Premium clicks and optional information by recipient pair}\label{info}
+\begin{tabular}{lrrrrrr}
+\toprule Pair & Shown high & Shown low & Withheld & High minus low & Elective clicks & Code 1/valid\\\midrule
+(20,0)&106/168&67/156&223/324&20.1 (6.7)&175/320&235/320\\
+(15,5)&129/206&57/118&220/324&14.3 (7.5)&185/321&219/321\\
+(11,9)&176/242&50/82 &219/324&11.8 (5.7)&231/319&183/319\\\bottomrule
+\end{tabular}
+\end{table}
+
+Shown high means the premium pays the partner high. Against withheld, the shown-high differences in table order are \(-5.7(3.9),\allowbreak -5.3(4.5),\allowbreak 5.1(2.9)\) points; shown-low differences are \(-25.9(5.1),\allowbreak -19.6(6.5),\allowbreak -6.6(4.8)\). Hidden reporting can exceed both shown rates. With batch indicators the corresponding high/low differences from hidden are \(-5.1/-26.6,-6.0/-18.3,6.4/-10.4\). Inference conditions on three batches with shared assignments. A shift with visible conflict supports attention to the partner or the perceived permissibility of the click. It does not distinguish altruism from avoiding blame.
+
+Of 972 elective rounds, 960 have both a request code and a click. The other 12 carry a zero premium indicator. Keeping those zeros gives elective rates \(175/324,185/324,231/324\), in table order. Of 108 choosers, 98 have nine responses, eight have eight and two have seven. Raw codes 1 and 2 occur 637 and 323 times. If 1 means request, demand among observed decisions is 66.4 percent (person-weighted 66.2, SE 3.1 points); missing responses place full-grid demand between \(637/972\) and \(649/972\). If 2 means request, the observed rate is 33.6 percent with bounds \(323/972\) to \(335/972\). On valid rounds 29 always used 1 and nine always used 2. At \((20,0)\) the code-1 premium rates with underlying aligned/conflicting assignments are \(76/109\) and \(44/126\), compared with \(25/36\) and \(30/49\) for code 2. This difference is consistent with 1 denoting disclosure, but is not an instrument key. Elective behavior shows heterogeneous use of the option; selection into knowledge complicates causal comparisons, and declining free information need not indicate strategic ignorance.
+
+\section{What two certainty choices restrict}
+\paragraph{Common states and stable consequences.}
+Let \(d_s=U(A_s)-U(B_s)\) for \(s=L,H\), including in each consequence any honesty cost, reputation, or partner payoff experienced in that state. Under expected utility the advantage of \(A\) is
+\[
+ D(p)=(1-p)d_L+p d_H.                                               \tag{2}
+\]
+Thus agreement at the endpoints implies the same weak ranking throughout, strict inside if either inequality is strict. Conversely, agreement throughout a region containing both endpoints requires those inequalities. An interior preference alone does not imply them. If signs oppose, the unique indifference probability is \(-d_L/(d_H-d_L)\). If both differences vanish all mixtures tie. For common rank-dependent weights replace \(p\) by \(w(p)\) when high and low have the same rank across acts. A strictly increasing continuous weight spanning zero to one gives a unique transformed crossing; flat weights can create an interval of ties. Different rankings of rich consequences require checking which outcome receives which weight.
+
+This argument requires that the utilities being compared at certainty are the very utilities entering the unresolved choice. For example, keeping rather than sharing a known large sum could change how the chooser expects to be judged. A reference point that changes between certainty and a prospect can change the \(d_s\). A fixed increasing reference-dependent utility of own money with common weights still respects an endpoint advantage in money. Salience that shifts the relative weight of high versus low \emph{equally} for both acts also preserves a common sign. Act-specific attention can break the inference. Difficulty combining conditional reasons can create hesitation or use of a default; any such account must explain why that default favors foregoing a premium, accepting a deduction, or sharing, depending on the task. Anxiety and a desire for control can attach a benefit to restraint. The partner-risk result limits explanations confined to own financial anxiety, and predetermination limits explanations requiring physical influence on a future draw.
+
+To demonstrate a strict individual reversal one needs the same feasible acts and consequences, the person's strict preference at each endpoint, and a contrary strict interior preference. Repeated matched choices, known original entries, and small prices to break ties would help. Even aggregate rates outside both endpoints can arise from heterogeneity: half may favor \(A\) only at the low endpoint, half only at the high, with each group's disfavored endpoint loss larger than its favored endpoint gain. At equal probabilities everyone then chooses \(B\). Nor does a pattern produced by one reasoning rule identify the mental process that generated it.
+
+\paragraph{Fairness before or after risk.}
+Write \(F(a,b)\) for evaluation of chooser and recipient payoffs. At a known stake \(x\) the advantage of splitting is \(g(x)=F(x/2,x/2)-F(x,0)\). Evaluation of realized allocations gives \((1-p)g(l)+pg(h)\), so (2) applies. Evaluation of \emph{mean} payoffs gives \(g(m)\), \(m=l+p(h-l)\). Endpoints alone do not sign \(g\) between them. For example take \(F(a,b)=a+v(b)\), with \(v(0)=0,v(1)=0.5,v(2)=2.5,v(3)=2.8\) and increasing linear interpolation. At stakes 2 and 6 keeping wins, yet at their mean 4 splitting wins. If the chooser's ranking is also observed at the certain mean, that comparison exactly predicts ex ante choice at that \(p\). A mixture with fraction \(\lambda\) of ex post evaluation has advantage \(\lambda[(1-p)g(l)+pg(h)]+(1-\lambda)g(m)\). Disagreement allows a threshold in \(\lambda\); agreement extends to every mixture. A homogeneous evaluation, or more generally a gap that cannot change sign twice on the interval, suffices for common endpoint rankings to extend to mean prospects (with weak ties requiring the corresponding weak sign restriction throughout).
+
+For nonlinear increasing monetary utility \(u(0)=0\), measure prospects in utility units using the same weight \(w\). Write
+\[
+ K=(1-w)u(l)+wu(h),\quad S=(1-w)u(l/2)+wu(h/2).
+\]
+Ex ante compare \(F(S,S)\) to \(F(K,0)\). A sufficient restriction is homothetic social preferences, represented along these rays by a common increasing transform of a degree-one homogeneous index. If its values at \((1,1),(1,0)\) are \(a,b>0\), the sign is that of \(aS-bK\), a common-weight average of the transformed endpoint gaps. Equivalently \(S/K\), when defined, is an average of endpoint ratios \(u(x/2)/u(x)\) weighted in proportion to positive weighted \(u(x)\). A zero stake contributes zero. This proves sign preservation without assuming concavity or a particular curvature. It also covers any convex mixture with realized evaluation if both use the same endpoint ranking and positive state weights. Homotheticity is sufficient, not necessary: on the two-dimensional segment joining \((u(l),u(l/2))\) and \((u(h),u(h/2))\), containment in the appropriate weak preference region is exact. With unrestricted \(F\), even linear utility fails in the example above. If prospect values are converted back to monetary certainty equivalents before applying \(F\), the ray argument additionally requires the induced utility-space ranking to have the stated property.
+
+\section{Perceived control, coupling, and identification}
+Let \(C\) be costly and \(B\) privately advantageous, with \(C_s\le B_s\) in money. Define \(R_j=u(j_H)-u(j_L)\ge0\) for \(j=C,B\) and \(k_s=u(B_s)-u(C_s)\ge0\). Ordinary-world cost is \(k(p)=(1-p)k_L+pk_H\). In another world let \(q_C,q_B\) be the act-conditional high probabilities. With subjective probability \(\alpha\) on that world, common utility and ordinary expected utility within worlds, the full rule is
+\[
+ C\succeq B\quad\Longleftrightarrow\quad
+ \alpha[(q_C-p)R_C-(q_B-p)R_B]\ \ge\ k(p).                         \tag{3}
+\]
+Reverse the inequality for \(B\succeq C\); equality permits both. A further utility cost of \(C\) adds to the right, and a utility benefit subtracts. Equal \(q\)'s preserve endpoint dominance. Over all alternate-world rules the greatest attainable advantage of \(C\) is
+\(-(1-\alpha)k(p)+\alpha[u(C_H)-u(B_L)]\), attained at \((1,0)\); the smallest replaces the bracket by \(u(C_L)-u(B_H)\). All intermediate values are feasible by mixing. Thus even complete confidence in helpful control cannot give a strict monetary reason for \(C\) if \(C_H\le B_L\). When the best bracket is positive and \(k(p)>0\), the least \(\alpha\) permitting \(C\) is \(k(p)/[k(p)+u(C_H)-u(B_L)]\); most rules require more.
+
+For linear utility and a fixed forgone premium \(b\), put \(d=h-l\). Equation (3) reduces to \(\alpha d(q_C-q_B)\ge b\). A larger spread relaxes the requirement holding the rule fixed; a spread equal to the premium allows at best a tie. There is no intrinsic \(p\)-gradient here. If \(q_C=1,q_B=p\), the benefit is \(\alpha(1-p)d\); if \(q_C=p,q_B=0\), it is \(\alpha p d\). If the alternative world respects known endpoint counts, its special advantage disappears there. For sharing, \(C_s=x_s/2,B_s=x_s\). In the most favorable alternative world the gain is \(h/2-l\), against an ordinary cost \(m/2\). It takes \(\alpha\ge m/(m+h-2l)\) when \(h>2l\). This threshold rises with \(p\) for \(h>l\); at fixed midpoint a larger symmetric spread raises the best gain, but in general both cost and conditional rules matter. The narrow Singapore pair has \(h/2<l\), ruling out an own-money-only explanation for strict sharing even with arbitrary high chances. Nonlinear utility changes the magnitudes in (3); the sign of cross-endpoint monetary dominance remains.
+
+Alternatively assign each act an increasing weight \(w_j(p)\) from zero to one, keeping stated odds objective. Its value is \(u(j_L)+w_j(p)R_j\). Choose \(C\) weakly exactly when \(w_C R_C-w_B R_B\ge k_L\). For a fixed premium with linear utility this needs \(w_C-w_B\ge b/d\); for a split it needs \(d(w_C/2-w_B)\ge l/2\). Equal weights preserve the endpoint ordering. At an interior \(p\) any two interior weights can be reached by strictly increasing piecewise linear functions through that point and the endpoints. Several probabilities impose monotonicity on each function but need not impose monotonicity on their difference. Mixture beliefs in (3) induce effective weights \((1-\alpha)p+\alpha q_j\); monotone endpoint-preserving ones have exactly the weight representation. Conversely \(\alpha=1,q_j=w_j\) reproduces any such weights. Fixed small \(\alpha\) bounds how far these can depart from \(p\). Choices and the stated group beliefs do not separate this overlap, attention, or extra utility from acting ethically. Incentivized personal forecasts under each imposed act, common-state displays, and independent variation of control cues and consequences would supply different restrictions.
+
+\paragraph{Which states?}
+With two distinct boxes, potential base outcomes are pairs \(HH,HL,LH,LL\), first coordinate for \(C\). At given marginal high chances \(a,b'\), their probabilities are \(t,a-t,b'-t,1-a-b'+t\), with
+\(\max(0,a+b'-1)\le t\le\min(a,b')\). Marginal expected utility differences do not identify \(t\) at all. In the uniform fixed-count design for two specified distinct boxes, for example, \(t=n(n-1)/30\) and each off-diagonal probability is \(n(6-n)/30\). A common-state comparison instead couples equal ranks (\(t=p\) for equal marginals). It correctly compares marginal distributions for expected utility, but physical statewise dominance must hold on the actual support. Only \(HL\) can strictly favor the costly act in money, and only if \(C_H>B_L\). Excluding that pair suffices for dominance by \(B\); including it removes that dominance only when the strict cross-inequality holds. Observing \(C\) alone neither assigns probabilities to the four states nor proves that the person perceived \(HL\).
+
+Consider a predictor that fills a variable box with \(V>f>0\) on predicting one-box choice and with zero otherwise. Taking both adds a fixed \(f\). Holding the predetermined content fixed across acts, taking both strictly dominates for either content. Treating the choice as evidence about the prediction instead gives conditional full-box chances \(a\) for one and \(b'\) for both. A money maximizer chooses one weakly if \((a-b')V\ge f\). With symmetric conditional correctness \(r\) this becomes \(r\ge(1+f/V)/2\); a single unconditional accuracy number need not fix these two conditionals. Perfect tracking leaves only prize for one versus fixed sum for both in the act-contingent comparison. For increasing nonlinear utility compare \(a u(V)+(1-a)u(0)\) with \(b' u(V+f)+(1-b')u(f)\). A fixed past and informative choice can coexist. Which counterfactuals the chooser holds fixed determines the applicable comparison.
+
+\section{Economic implications and limits}
+A student might book a vacation after passing an exam to celebrate and after failing to recuperate, yet defer while the result is pending. With the same travel terms and strict endpoint preferences, (2) predicts booking. Delay may instead buy information about retakes or dates, change liquidity, or avoid an anxiety cost. Fix the dates and refund terms, remove the option value of waiting, and elicit both contingent plans and a binding pending-result choice.
+
+A pledge to donate from lottery winnings is cheaper in expected dollars before the draw than a certain donation after winning. If the pledge binds only on winning and costs nothing otherwise, however, expected utility simply scales the win-state advantage by the win probability. A strict preference for donating only before the draw needs another ingredient, such as commitment against future temptation, an immediate reputational benefit, different reference wealth, or a perceived improvement in the chance of winning. Compare binding private and public pledges with identical conditional transfers and elicit win probabilities before and after commitment.
+
+Ethical screening can change a portfolio's industry exposure and return distribution, confer utility from ownership, or encourage beliefs that ethical firms will prosper. Compare matched return lotteries with an independently assigned ethical consequence and measure beliefs under both portfolios. Giving under income or health threats can insure social support, express solidarity, relieve anxiety, or reflect perceived protection through generosity. Separate observable reciprocity from anonymous giving, vary whether the threat has been resolved but remains unknown, and elicit personal forecasts separately from willingness to give. None of these field mechanisms is estimated by the box choices.
+
+\paragraph{Reproduction and scope.}
+Run \texttt{python3 analysis.py} beside \texttt{inputs/} with NumPy and pandas. It reads the two CSVs using the supplied dictionary and writes \texttt{results.json}. Study keys are local to protocol. The \texttt{pairs} and \texttt{pooled} entries give Table~\ref{grid} and Table~\ref{gaps} in probability units; summary triples are count, mean and SE. The \texttt{models} entries give Table~\ref{adjust} and both coefficient contrasts; \texttt{info} contains event denominators and fits for Table~\ref{info}. In information cells the stored triple is rows, premium indicators summed, and observed box numbers. Calculations retain full precision before display. These are conditional descriptive estimates from the released decisions. Shared designs, repeated observations and different samples restrict causal comparisons. Exact screens, some time and survey fields, questionnaire keys, envelope handling after choice, and realized role-specific payments cannot be reconstructed. Neither private intentions nor unique structural parameters are recovered.
+
+% CHECK C01 | supported | Sections 2--6 compare endpoint choices and distinguish behavioral and structural conclusions.
+% CHECK C02 | supported | Section 1 equation (1) and Section 2 own-risk results; private switches remain latent.
+% CHECK C03 | supported | Sections 1 and 3 distinguish payment timing, repeated observations and clock fields.
+% CHECK C04 | supported | Tables 1--3 and Section 3 give grid, history, binary model and tie-sensitive comparisons.
+% CHECK C05 | supported | Section 2 deduction paragraph and Tables 1--2 compare both endpoints and opportunity rates.
+% CHECK C06 | supported | Section 2 open-choice results and Tables 1--2; comparison is across samples.
+% CHECK C07 | supported | Section 2 partner-risk paragraph and six rows in Table 1; earnings ranks refer to bonuses plus common fee.
+% CHECK C08 | supported | Section 2 completed-draw paragraph; co-varying design features limit attribution.
+% CHECK C09 | partial | Section 2 sharing paragraph and Tables 1--2; recipient forecasts and realized transfers unavailable.
+% CHECK C10 | partial | Section 4 and Table 4; request-code polarity unverified and twelve clicks missing.
+% CHECK C11 | partial | Section 3 stated probabilities; raw-code groups and totals verified, instrument keys unavailable.
+% CHECK C12 | supported | Section 5 equation (2) and Section 3 individual frequencies; strict rankings are unobserved.
+% CHECK C13 | supported | Section 5 fairness argument, increasing counterexample and common-weight proof.
+% CHECK C14 | supported | Section 6 equation (3), extremal rules, thresholds and decision-weight representation.
+% CHECK C15 | supported | Section 6 joint probability bounds and predictor comparison.
+% CHECK C16 | supported | Section 7 contrasts conditional predictions and empirical tests; field effects unmeasured.
+% CHECK C17 | supported | Sections 1--7 and Tables 1--4 provide the paper and explicit scope.
+% CHECK C18 | supported | Section 7 reproduction paragraph identifies analysis.py and results.json outputs.
+\end{document}

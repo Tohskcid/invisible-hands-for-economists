@@ -1,0 +1,59 @@
+{
+  "target": {
+    "doi": "10.3982/ecta20574",
+    "title": "People Are More Moral in Uncertain Environments",
+    "authors": [
+      "Yiting Chen",
+      "Songfa Zhong"
+    ]
+  },
+  "track": "calibration",
+  "decision": "pass",
+  "review_ended": "2026-12-17T16:52:59.650326+00:00",
+  "source_pages": {
+    "article": 24,
+    "appendix": 88
+  },
+  "sources": {
+    "article": "14a8b8d81c8a87f0f42ed28a02dd3864e4114931e439f2ab3cfc0f56acd37c28",
+    "appendix": "76d21924039f84f3a269aef0b9304d410eaa96c011d5eb5cbb1f56b7a9c4c709"
+  },
+  "rubric_maxima": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2,
+    "r4": 2,
+    "r5": 2,
+    "r6": 2,
+    "r7": 2,
+    "r8": 2,
+    "r9": 2,
+    "r10": 2,
+    "r11": 2,
+    "r12": 2,
+    "r13": 2,
+    "r14": 2,
+    "r15": 2,
+    "r16": 2,
+    "r17": 2,
+    "r18": 2,
+    "r19": 2,
+    "r20": 2
+  },
+  "missing_rows": [
+    "r1",
+    "r11",
+    "r12",
+    "r17",
+    "r18",
+    "r19",
+    "r3",
+    "r4"
+  ],
+  "receipt_sha256": "29278ab3ec77f38ff59bc72f7d39a3ae95daab369acf1d14e4edbba4ad2baaa5",
+  "frozen_at": "2026-12-17T16:52:59.847832+00:00",
+  "review_sha256": "aeae0bf317eef5a54c258e2e91081f639635e85f98781deadd1a850a893c81b5",
+  "review_sessions": [
+    "02ad6036fa48fa93c32c3a029b893139d958ffdea27e7b2d62ed0a550d331510"
+  ]
+}
