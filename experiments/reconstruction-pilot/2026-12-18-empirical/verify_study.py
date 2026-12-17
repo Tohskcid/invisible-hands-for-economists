@@ -1,5 +1,6 @@
 """Check released evidence and regenerate score changes offline. Never query a model."""
 import argparse
+import hashlib
 from pathlib import Path
 import json
 import sys
@@ -7,6 +8,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2]/'scripts'))
 from run_reconstruction_batch import paired_change
+from write_from_packet import research_checks
 from curate_benchmarks import read_record as read, require, sha
 
 
@@ -17,7 +19,10 @@ def verify(case, *, include_pending=False):
     design = read(HERE/('design.json' if case.name=='q0365' else 'second-draft-design.json'))
     guides = read(HERE/'guide-review.json')
     require(guides['review']['decision']=='pass', 'comparison guide not reviewed')
-    session_ids = set(screening['review_sessions'])
+    commitments = {'revision':design['guide_sha256']} if case.name=='q0365' else design['guide_sha256']
+    for name,digest in commitments.items():
+        require(guides['guides'][f'reconstruction_{name}.md']==digest, 'changed protocol')
+    session_ids = set(screening['review_sessions']) | {guides['receipt']['session_sha256']}
     start = max(design['locked_utc'],screening['frozen_at'],guides['receipt']['end_utc'])
     expected = read(case/'baseline/receipt.json')['author_input_sha256']
     require(sha(case/'public-task.json') == expected['public-task.json'], 'public task mismatch')
@@ -37,6 +42,18 @@ def verify(case, *, include_pending=False):
         session(receipt,earliest)
         require(receipt['release_receipt_sha256']==screening['receipt_sha256']
                 and receipt['author_input_sha256']==expected, 'changed release')
+        if 'revision' not in receipt:
+            name = receipt['condition']
+            require(name in ('coverage','audit'), 'unknown author condition')
+            filename = f'reconstruction_{name}.md'
+            guide = HERE.parents[2]/'references'/filename
+            require(sha(guide)==guides['guides'][filename],'guide changed since study')
+            instructions = guide.read_text()
+            if name=='audit':
+                fields = research_checks(read(case/'public-task.json'))
+                instructions += '\nPublic fields in display order (one-based):\n'+json.dumps(fields)
+            require(hashlib.sha256(instructions.encode()).hexdigest()==receipt['guidance_sha256'],
+                    'initial author instructions do not match')
         for name in ['analysis.py','manuscript.tex']:
             require(sha(path/name)==receipt['output_sha256'][name], 'changed submission')
         check = read(path/'verification.json')
@@ -135,5 +152,5 @@ if __name__=='__main__':
     parser.add_argument('--include-pending',action='store_true',help='Check a partial release without computing incomplete scores')
     args = parser.parse_args()
     cases = sorted(p.parent for p in HERE.glob('q*/screening.json'))
-    require(cases,'missing study')
+    require([p.name for p in cases]==['q0173','q0202','q0365','q0382'],'missing or unexpected study')
     print(json.dumps({p.name:verify(p,include_pending=args.include_pending) for p in cases}, indent=2))

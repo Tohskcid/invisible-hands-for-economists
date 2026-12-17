@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nDoes the reported density change abruptly at a conventional cutoff? “Distributions and local balances” shows how a smooth slope can produce unequal counts on either side. “Reference distributions and relative publication” nevertheless chains finite-window count ratios into relative inclusion weights without estimating how much of each ratio the slope could explain.\n\nFor each design, estimate the density approaching each cutoff from either side while allowing the slopes to differ. Compare the estimated jump with the finite-window ratio. Repeat at nearby comparison points chosen before inspecting the counts, using windows that exclude conventional cutoffs. On rows with both an archived statistic and a valid reported probability, track which observations change sides or leave the window when the measurement changes. A jump confined to a conventional cutoff and stable across measurements would support a threshold-specific feature of reported evidence. Comparable jumps elsewhere, or a jump concentrated at a repeated rounded value, would weaken that interpretation. Sparse support may leave the jump unresolved. Even a stable jump leaves its editorial origin open.\n\nPATH B\n\nAt what stage does the threshold pattern appear among eventual publications with eligible drafts? “Drafts and eventual publications” reports changes in overall rejection rates. Its mapped-table comparison also changes the set of articles and the weights assigned to tables. The difference between those estimates cannot establish whether the local pattern changed within retained tables.\n\nOn the same articles with mapped tables, compare draft and publication counts below, just above, and farther above each cutoff. First use all eligible rows. Then restrict both versions to corresponding tables, giving each table the same weight in both versions and each article the same total weight. Report each region as a share of all eligible tests alongside the conditional share above the cutoff within its window. This reveals whether a change in local balance accompanies more observations above the line or fewer below it. A shift already visible in drafts has a different timing from one emerging within mapped tables. Changes in the outcomes reported within a table can produce either pattern. Without unique test counterparts, individual crossings remain unresolved.\n\nCHECKS\n\nReport test and article counts on each side, identify empty windows, and resample whole articles jointly across designs or versions. Give uncertainty for the contrast itself. In particular, the abstract highlights instrumental variables versus trials, while the local table gives uncertainty for trials versus difference-in-differences. Estimate the abstract’s contrast directly. For the version analysis, retain unlabeled draft rows in the overall comparison and show how much coverage is lost when requiring design labels in both versions.",
+  "receipt": {
+    "start_utc": "2026-12-17T17:40:47.811202+00:00",
+    "end_utc": "2026-12-17T17:41:05.415165+00:00",
+    "elapsed_seconds": 17.6,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 79474,
+      "cached_input_tokens": 10880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 497,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "12b987b372b464f8cc8d019dd242d5e39ed284aa5a79423b0ac74fe390a2402f",
+    "prompt_sha256": "525c67d0f0c28244dfb42b0550d53ae700431ce82d5b92033e90569bea49effc",
+    "events_sha256": "ee74a35c330c9491e39e80c15da7a1d6f1b64a76f5a66b13edba8144ef691f65"
+  },
+  "parent": "651d806df8b6300b2bb0cba84c05337644eac576bf6f86ab4e52ca593e17c962"
+}
