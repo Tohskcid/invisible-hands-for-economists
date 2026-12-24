@@ -1,3 +1,5 @@
+import json
+import shlex
 from pathlib import Path
 import sys
 import tempfile
@@ -8,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 import compare_reconstruction as c
 from curate_benchmarks import review_case
 from read_benchmarks import REVIEW, reconcile_pages, review_instructions, review_packet
+from verify_reconstruction_output import recorded_template
 
 
 class Comparison(unittest.TestCase):
@@ -22,6 +25,20 @@ class Comparison(unittest.TestCase):
         self.trial.release = 'release'
         self.trial.sources = ['source']
         self.trial.verified = Mock()
+
+    def test_only_one_hash_bound_literal_template_is_recoverable(self):
+        trace = self.root/'events.private.jsonl'
+        cmd = "cat > paper.in <<'EOF'\n\\documentclass{article}\nEOF\ntouch do-not-run"
+        item = dict(type='command_execution',command=shlex.join(['zsh','-lc',cmd]),exit_code=0)
+        event = json.dumps(dict(type='item.completed',item=item))+'\n'
+        trace.write_text(event)
+        receipt = dict(events_sha256=c.sha(trace))
+        self.assertEqual(recorded_template(self.root,receipt),'\\documentclass{article}\n')
+        trace.write_text(2*event)
+        with self.assertRaisesRegex(ValueError,'changed'):
+            recorded_template(self.root,receipt)
+        with self.assertRaisesRegex(ValueError,'ambiguous'):
+            recorded_template(self.root,dict(events_sha256=c.sha(trace)))
 
     def test_reject_leaks_duplicate_paths_and_unknown_votes(self):
         for text,fields in [

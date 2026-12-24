@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -34,6 +35,28 @@ def verify(frozen, submission, output, *, resume=False):
     return verify_inputs(frozen / 'public', names, commitment, submission, output, resume=resume)
 
 
+def recorded_template(submission, receipt):
+    """Recover only a literal author-written heredoc. Never execute a recorded shell command."""
+    trace = submission/'events.private.jsonl'
+    require(sha(trace)==receipt['events_sha256'], 'template trace changed')
+    templates = []
+    for line in trace.read_text().split('\n'):
+        if not line.strip():
+            continue
+        event = json.loads(line)
+        item = event.get('item',{})
+        if (event['type']=='item.completed' and item.get('type')=='command_execution'
+                and 'cat > paper.in' in item['command'] and item['exit_code']==0):
+            _, flag, body = shlex.split(item['command'])
+            header, _, rest = body.partition('\n')
+            content, end, _ = rest.partition('\nEOF\n')
+            require(flag=='-lc' and header=="cat > paper.in <<'EOF'" and end and content,
+                    'not a literal paper template')
+            templates.append(content+'\n')
+    require(len(templates)==1,'missing or ambiguous template')
+    return templates[0]
+
+
 def verify_inputs(public, names, commitment, submission, output, *, resume=False):
     """Build and replay only against the inputs checked by the caller's release adapter."""
     receipt_hash = sha(submission / 'receipt.json')
@@ -46,6 +69,7 @@ def verify_inputs(public, names, commitment, submission, output, *, resume=False
         require(name in ('manuscript.tex', 'analysis.py', 'results.json') and sha(submission / name) == digest,
                 'unverified submission file')
     checkpoint = output / 'verification.json'
+    recover = False
     if resume and checkpoint.is_file():
         previous = read_record(checkpoint)
         if 'receipt_sha256' in previous and previous.get('pdf_sha256') and previous.get('tex_exit') == 0:
@@ -53,6 +77,8 @@ def verify_inputs(public, names, commitment, submission, output, *, resume=False
                     'verification checkpoint changed')
             if 'analysis.py' not in receipt['output_sha256'] or previous.get('clean_data_replay') is True:
                 return previous
+            recover = ('paper.in' in (submission/'analysis.py').read_text() and
+                       (submission/'events.private.jsonl').is_file())
     output.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -63,10 +89,17 @@ def verify_inputs(public, names, commitment, submission, output, *, resume=False
             dest.parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(public / name, dest)
         if 'analysis.py' in receipt['output_sha256']:
+            if recover:
+                first = output/'initial-failure.json'
+                if not first.exists():
+                    shutil.copyfile(checkpoint,first)
+                require(sha(first)==sha(checkpoint),'different failed replay')
+                (root/'paper.in').write_text(recorded_template(submission,receipt))
+            targets = ['results.json', 'manuscript.tex'] if recover else ['results.json']
             seconds = replay_deadline()
             replay = run_replication(root, [['codex', 'sandbox', '-P', ':workspace', '--',
                                             sys.executable, '-I', 'analysis.py']],
-                                     names, ['results.json'], Path('results.json'), timeout=seconds,
+                                     names, targets, Path('results.json'), timeout=seconds,
                                      exact_json_results=True)
             match = ('json-content' if 'results.json' in replay.get('equivalent_json_different_bytes', [])
                      else 'byte-identical')
@@ -76,6 +109,12 @@ def verify_inputs(public, names, commitment, submission, output, *, resume=False
                        'replay_elapsed_seconds': replay.get('execution_duration_seconds'),
                        'replay_timed_out': any(cmd['exit_code'] == -1 for cmd in replay['commands']),
                        'regenerated_results_sha256': replay.get('generated_sha256', {}).get('results.json')}
+            if recover:
+                require(checked['clean_data_replay'] and
+                        all(replay['generated_sha256'].get(n)==receipt['output_sha256'][n] for n in targets),
+                        'template replay did not reproduce all signed outputs')
+                checked.update(template_sha256=sha(root/'paper.in'),initial_failure_sha256=sha(first),
+                               regenerated_manuscript_sha256=replay['generated_sha256']['manuscript.tex'])
         else:
             checked = {'clean_data_replay': None, 'replay_errors': []}
         env = {**os.environ, 'openin_any': 'p', 'openout_any': 'p'}
