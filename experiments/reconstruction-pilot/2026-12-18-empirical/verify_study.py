@@ -83,6 +83,10 @@ def verify(case, *, include_pending=False):
     if case.name != 'q0365':
         stages.insert(1,'independent')
         stages.extend(['comparison/round1','comparison/round2'])
+    cross = case/'reconciled'
+    if cross.exists():
+        require(case.name=='q0202','unexpected development case')
+        stages.append('reconciled')
     released = {str(p.parent.relative_to(case)) for p in case.rglob('receipt.json')}
     require(released==set(stages[:len(released)]),'release out of order or unexpected submission')
     if len(released)<len(stages):
@@ -151,6 +155,40 @@ def verify(case, *, include_pending=False):
         return earliest
 
     last_lock = grade_sequence([(str(p.relative_to(case)),p) for p in arms],max(ends),result['grades'])
+    rejection = HERE/(case.name+'-rejection.json')
+    if rejection.exists():
+        failure = read(rejection)
+        branch = case/failure['branch']
+        require(failure['case']==case.name and set(failure['locked'])=={'referee.json','request.json'}
+                and all(sha(branch/name)==digest for name,digest in failure['locked'].items())
+                and failure['recorded_utc'] < read(branch/'receipt.json')['start_utc'],
+                'unlinked recovery')
+        result['status'] = 'exploratory after rejected revision'
+        result['rejection'] = rejection.name
+    if cross.exists():
+        plan = read(HERE/'reconcile-design.json')
+        check = read(HERE/'reconcile-review.json')
+        ref = read(cross/'referee.json')
+        require(plan['case']==case.name and plan['locked_utc'] >= last_lock
+                and check['guides']==plan['guides'] and json.loads(check['answer'])['decision']=='pass'
+                and check['example_sha256']==expected['public-task.json']
+                and plan['parents']=={k:sha(case/k/'receipt.json') for k in ('round2','comparison/round2')}
+                and ref['parent']==plan['parents']['round2']
+                and ref['second_parent']==plan['parents']['comparison/round2']
+                and ref['comparison_guide']==plan['guides']['reconcile']
+                and plan['guides']['revision']==commitments['revision'],'wrong cross-check design or parents')
+        session(check['receipt'],plan['locked_utc'],True)
+        session(ref['receipt'],check['receipt']['end_utc'],True)
+        rec = draft(cross,ref['receipt']['end_utc'])
+        chain = dict(round=1,parent_sha256=ref['parent'],report_sha256=sha(cross/'referee.json'),
+                     protocol_sha256=plan['guides']['revision'])
+        require(rec['revision']==chain and rec['deadline_seconds'] in plan['deadlines']
+                and read(cross/'request.json')==dict(chain,model=plan['model'],prompt_sha256=rec['prompt_sha256'])
+                and read(cross/'verification.json')['receipt_sha256']==sha(cross/'receipt.json'),
+                'cross-check revision mismatch')
+        extra = result['reconciliation'] = {'status':'development','grades':{}}
+        grade_sequence([('reconciled',cross)],rec['end_utc'],extra['grades'])
+        extra.update(vs_ordinary=paired_change(arms[1],cross),vs_comparison=paired_change(arms[2],cross))
     trial = HERE/'contrasts'/case.name
     if trial.exists():
         extra = read(HERE/'contrast-design.json')

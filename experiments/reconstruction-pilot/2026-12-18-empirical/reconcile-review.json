@@ -1,0 +1,27 @@
+{
+  "guides": {
+    "revision": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+    "reconcile": "7f70329ed2d6c352dc87e480ea53c91eb2669d1026f71b8b87d56000411c9045"
+  },
+  "example_sha256": "b84ce3fb48203bdbd517f8c44efd776ebcefe5b9658443a4bd6c2bc27857f93b",
+  "receipt": {
+    "start_utc": "2026-12-24T07:14:53.344531+00:00",
+    "end_utc": "2026-12-24T07:14:58.720844+00:00",
+    "elapsed_seconds": 5.38,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 16392,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 46,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "fb695576027dca0ac4c8e0944f4321d28635b0a27603e97c00cb53083b0f2c08",
+    "prompt_sha256": "b01e1932800f25089b74ca8cdc4d07b0a425c0222e324647c4d928c54979e68d",
+    "events_sha256": "f4775479c61c46abf233bfc91d81690aee1421a3a2c4f0b7faaaba7ce390870e"
+  },
+  "answer": "{\"decision\":\"pass\",\"reason\":\"Both guides ask reviewers to choose checks from the released question and drafts. Neither supplies a target result, prescribes a task-specific analysis, or reveals a hidden evaluation requirement.\"}"
+}

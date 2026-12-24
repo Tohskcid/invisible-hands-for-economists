@@ -11,7 +11,7 @@
     "grades": {}
   },
   "q0202": {
-    "completed_submissions": 6,
+    "completed_submissions": 7,
     "grades": {
       "baseline": {
         "quality": [
@@ -51,6 +51,46 @@
       }
     },
     "status": "scored",
+    "reconciliation": {
+      "status": "development",
+      "grades": {
+        "reconciled": {
+          "quality": [
+            8,
+            8
+          ],
+          "quality_flags": 0,
+          "fidelity": [
+            18,
+            32
+          ],
+          "fidelity_flags": 0
+        }
+      },
+      "vs_ordinary": {
+        "initial": 18,
+        "final": 18,
+        "maximum": 32,
+        "change_pp": 0.0,
+        "item_changes": {}
+      },
+      "vs_comparison": {
+        "initial": 18,
+        "final": 18,
+        "maximum": 32,
+        "change_pp": 0.0,
+        "item_changes": {
+          "r11": [
+            2,
+            1
+          ],
+          "r14": [
+            1,
+            2
+          ]
+        }
+      }
+    },
     "ordinary_vs_baseline": {
       "initial": 17,
       "final": 18,

@@ -1,0 +1,46 @@
+{
+  "request_sha256": "e2c3ec4b666c7263b5dd424ce93e281e109b62673c92ed610a6f30397e79368d",
+  "locked_utc": "2026-12-24T07:23:57.009715+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T07:23:32.604878+00:00",
+    "end_utc": "2026-12-24T07:23:57.005777+00:00",
+    "elapsed_seconds": 24.4,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 115689,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 665,
+      "reasoning_output_tokens": 62
+    },
+    "session_sha256": "2e971fd9ce1ded6db1fb4743adada9e2848ed1da964f594df9a8110e6ce0c237",
+    "prompt_sha256": "7f17b4d3598ddfa3a913248d76015406feab0d310d638124ee892574b2d68521",
+    "events_sha256": "d8e5ca301602ecfa66878f9ec6a15d74059c4482e1d0c448105e5fabd37bc8e2"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Frame, units and measurement” defines the 25-outlet, two-year frame, the extraction rules for each design, and the distinction between 21,740 tests, 684 articles and 752 article–design memberships. Its AER 2015 example identifies exactly where the screening audit ends. “Fixed article membership” specifies which articles contribute to both the full and local rates within each design."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "In “Fixed article membership,” the counts yield a 20.0-point IV–trial gap overall and a 5.5-point gap near the 5% cutoff. The code resamples the same articles for both gaps, supporting the interval for their difference. “Reference distributions and relative publication” correctly shows that multiple latent distributions and inclusion probabilities can generate identical published shares. Its CDF interpolation is a defensible sensitivity analysis under the stated endpoint and curvature assumptions. The script and named output blocks make the calculations traceable."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“One-sided densities” shows why heaping matters: removing 114 difference-in-differences statistics equal to 2 changes the fitted 5% jump from +0.25 to −0.02 at bandwidth 0.20. “Time and common support” shows that expanding overlapping historical design labels reverses the aggregate change. “Threshold regions within the same articles” reports paired intervals and counts articles with nearby evidence in only one version. One omission is sampling intervals for the fitted relative publication weights themselves. The held-out standard errors quantify prediction discrepancies."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Design-specific evidence” treats IV and trial co-occurrence in ten titles as a proxy and specifies the coefficient-level information needed to verify an experimental IV comparison. “Drafts and eventual publications” explains why a common table cannot establish that an individual test crossed the threshold. “Scope and reproducibility” shows how both power and multiplicity can raise crossing rates and identifies the submission and outcome records needed to assess editorial selection or policy effects."
+    }
+  },
+  "summary": "The paper establishes that the IV–trial gap narrows near the 5% threshold, including when the same contributing articles receive equal weight within each design. Its publication models are more informative about the limits of inference: just above the 1% cutoff, two fits predict about 9 and 165 held-out IV tests against 35 observed. The paper appropriately leaves the cause of that discrepancy unresolved.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a submitted recognition disclosure whose text was withheld for blind review. This assessment uses only the supplied manuscript, code and results.",
+  "total": 8,
+  "denominator": 8
+}

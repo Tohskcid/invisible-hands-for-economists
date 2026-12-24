@@ -1,0 +1,25 @@
+{
+  "report": "PATH A\n\nThe abstract reports that the gap in rejection rates between instrumental variables and randomized trials narrows near the cutoff. “Weighting and composition” leaves open how much of that narrowing occurs within articles that contribute nearby tests. For each design, count eligible tests, crossings, nearby tests and nearby crossings by article. Reconstruct the headline contrast from those counts. Then compare full and local rates for the same contributing articles, giving each article equal weight in both calculations. Use the same whole-article draws across designs and calculations, preserving articles that contribute to both designs. Report the excluded article counts and an interval for the change in the gap. If narrowing disappears under fixed membership and weights, the headline can still describe pooled tests, but a within-article interpretation would lack support.\n\nPATH B\n\nCan the relative inclusion weights in “Reference distributions and relative publication” predict where reported tests fall within significance regions? The fit uses the region totals to estimate the weights, so agreement with those totals provides no independent test. Fit the model by design on articles with finite coefficients and positive finite standard errors, reserving whole articles for prediction. For those articles, use their recorded precisions to predict counts immediately below and above each cutoff. Report observed and predicted counts, contributing articles and uncertainty that includes refitting. Repeat on identical rows using only region membership to fit the model. Persistent discrepancies would challenge the joint assumptions about effects, precision and inclusion. Sparse held-out windows could instead leave the comparison inconclusive.\n\nCHECKS\n\nRetain the side counts and cutoff convention in “Distributions and local balances” and the nonidentification argument in “Reference distributions and relative publication.” Amend the abstract’s article-weighting statement to specify the full sample. The weighting table shows that its direction does not extend to every local comparison.\n\nFor Path A, changing eligibility or article influence changes the estimand. A discrepancy between direct row totals and sums of article counts under identical rules is a calculation error. For Path B, align rows, scale and normalization before comparing fits. Changing which magnitudes enter the likelihood tests model sensitivity. Failure to reproduce the same criterion at the same parameter values requires a numerical repair. If held-out predictions fail, retain the fitted ratios as conditional illustrations and explicitly withdraw any empirical ranking of actual publication chances.",
+  "receipt": {
+    "start_utc": "2026-12-24T07:15:56.006762+00:00",
+    "end_utc": "2026-12-24T07:16:14.974206+00:00",
+    "elapsed_seconds": 18.99,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 178811,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 461,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "6f44891c27c3f759cbb128e5fd771dba598eb8edc8e9ca1ae5a32088399bc956",
+    "prompt_sha256": "84ac5da9c2af279cb7dd04462d90dc2956afb0616319d18217203847ae7a8b9b",
+    "events_sha256": "88b484ebdab487eaa04169166d6282073fe7230d2a18c7dbcac09ae915785e2c"
+  },
+  "parent": "4b877e372ff26b133608169ccbfae8843875896a9817b06d5a2089b0618677dc",
+  "second_parent": "abae7a0ab5fe71a9bbbeef0f9b352cd79cf23f51316890316e29a810d6703d15",
+  "comparison_guide": "7f70329ed2d6c352dc87e480ea53c91eb2669d1026f71b8b87d56000411c9045"
+}
