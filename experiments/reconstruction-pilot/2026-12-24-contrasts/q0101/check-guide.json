@@ -1,0 +1,27 @@
+{
+  "guides": {
+    "revision": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+    "replication_check": "84b4853cf524df6bca4a6a2a1192da993f01349392060c8f12b5cf79961a82b3"
+  },
+  "task_sha256": "6b573d5076e6c1087357caa02e8ca96ad7b87f4983591e919a4c9ef43e76b8ab",
+  "receipt": {
+    "start_utc": "2026-12-24T09:33:40.997414+00:00",
+    "end_utc": "2026-12-24T09:33:46.090344+00:00",
+    "elapsed_seconds": 5.09,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 16039,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 40,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "f8be129b242ade987bcb912c25bad58af4af246c86258402c02185585ec13a8c",
+    "prompt_sha256": "babce3feb0d01e7e9e124a9492347a0a0572e94ab09d616a0de7bd4fdecf3652",
+    "events_sha256": "84169da865afedb1382cb574d9af958c5c79782308174b604f867532f25e7da0"
+  },
+  "answer": "{\"decision\":\"pass\",\"reason\":\"The guides require independent derivation and replication without supplying answers, source identifiers, historical methods to reproduce, or research findings beyond the public task.\"}"
+}
