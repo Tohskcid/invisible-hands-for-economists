@@ -38,6 +38,17 @@ class ReconstructionTurns(unittest.TestCase):
             self.assertEqual(report['status'],'blocked')
             self.assertNotIn('private text',str(report))
             self.assertEqual(report['arms']['baseline']['last_checkpoint'],'verification_failed')
+            arm=folder/'comparison/round1'
+            (arm/'analysis-stage').mkdir(parents=True)
+            for name,checkpoint in [('inventory.json','inventory_recorded'),('referee.json','referee_recorded'),
+                                    ('analysis-stage/code.json','code_recorded'),
+                                    ('analysis-stage/failed.private.json','production_failed'),
+                                    ('analysis-stage/extension.json','code_recorded'),
+                                    ('analysis-stage/production.json','production_recorded')]:
+                (arm/name).write_text('private text')
+                report=progress(folder)
+                self.assertNotIn('private text',str(report))
+                self.assertEqual(report['arms']['comparison/round1']['last_checkpoint'],checkpoint)
             with (folder/'.dispatch.lock').open('a') as lock:
                 fcntl.flock(lock,fcntl.LOCK_EX)
                 path.write_text('{"tex_exit":0,"pdf_sha256":"hash","clean_data_replay":true}')

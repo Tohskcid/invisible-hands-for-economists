@@ -165,6 +165,8 @@ Both authors start in separate temporary directories with the identical frozen p
 
 The ordinary branch uses `round1/` and `round2/`. The extra manuscript is under `independent/` and the experimental branch under `comparison/`. All three scored manuscripts are fixed before any quality review. All three quality grades are locked before opening historical evidence. The status reports both changes relative to the initial paper, plus the experimental minus ordinary final score. The extra manuscript is never selected by grade. It costs an additional author session, and the comparison branch adds two referee and two revision sessions plus two evaluations. With `--second-draft` alone, only the experimental branch runs and only its final paper is graded.
 
+For a new batch, `--second-draft --inventory-first` adds a blind reader only to the first comparison review. The ordinary branch still receives one draft. With `--compute-seconds`, all revision branches use the same separate calculation budget. Use a manifest containing only data-backed cases for that option. Initial drafts retain their own author deadlines. Check progress with `--status` to see the last inventory, referee, code, production or manuscript checkpoint without displaying any private content.
+
 To revise a separately committed draft from a standard frozen case, use a private empty output directory and pass the exact matching export.
 
 ```bash

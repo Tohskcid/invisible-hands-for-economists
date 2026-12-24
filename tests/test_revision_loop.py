@@ -280,12 +280,22 @@ class EditorialTest(unittest.TestCase):
 
     def test_team_entrypoint_dispatches_blind_mode(self):
         import run_research_team
-        with patch.object(sys, 'argv', ['run_research_team.py','reconstruct','in','out','--compare-drafts']), \
+        with patch.object(sys, 'argv', ['run_research_team.py','reconstruct','in','out','--compare-drafts',
+                                        '--second-draft','--inventory-first','--compute-seconds','7200']), \
                 patch('run_reconstruction_batch.run', return_value={}) as launch, \
                 patch('run_research_team.run') as original:
             self.assertEqual(run_research_team.main(),0)
             original.assert_not_called()
             self.assertEqual(launch.call_args.args[-4:],('audit',None,2,True))
+            self.assertEqual(launch.call_args.kwargs,dict(second_draft=True,inventory_first=True,compute_seconds=7200))
+
+    def test_invalid_batch_variants_rejected_before_reading(self):
+        from run_reconstruction_batch import run
+        with self.assertRaisesRegex(ValueError,'second draft'):
+            run(None,None,'test',inventory_first=True)
+        for settings in [dict(compute_seconds=-1),dict(compute_seconds=100,rounds=0)]:
+            with self.assertRaisesRegex(ValueError,'staged analysis'):
+                run(None,None,'test',**settings)
 
     def test_paired_change_reports_regressions_and_rejects_unmatched_rubrics(self):
         from run_reconstruction_batch import paired_change
@@ -309,9 +319,12 @@ class EditorialTest(unittest.TestCase):
         def write(packet, expected, commitment, folder, condition, model, limits):
             events.append(('write',condition))
             return {'output_sha256':{'analysis.py':'a'}}
-        def edit(packet, expected, commitment, submitted, folder, model, *, second=None):
+        def edit(packet, expected, commitment, submitted, folder, model, *, second=None,
+                 inventory_first=False, compute_seconds=None):
             events.append(('edit',folder.name))
             self.assertEqual(submitted,runs/'author')
+            self.assertEqual(inventory_first,folder!=runs)
+            self.assertEqual(compute_seconds,7200)
             if folder != runs:
                 self.assertEqual(second,runs/'independent/author')
             else:
@@ -324,15 +337,15 @@ class EditorialTest(unittest.TestCase):
             events.append((phase,str(submitted.parent.relative_to(runs))))
             return {'met_frozen_rubric':False}
         entry = {'q01':{'status':'review-pass'}}
-        stamp = {'files':{'public/public-task.json':'hash'}}
+        stamp = {'files':{'public/public-task.json':'hash','public/inputs/input-1.csv':'hash2'}}
         with ExitStack() as stack:
             for name, result in [('batch',entry),('read_candidates',entry),('verify', checks),
-                                 ('verify_freeze',(stamp,'seal',['public-task.json'])),('paired_change',{})]:
+                                 ('verify_freeze',(stamp,'seal',['public-task.json','inputs/input-1.csv'])),('paired_change',{})]:
                 stack.enter_context(patch.object(batch,name,return_value=result))
             for name, func in [('submit',write),('editorial_loop',edit),('score',grade)]:
                 stack.enter_context(patch.object(batch,name,side_effect=func))
             args = self.root, {'id':'q01'}, runs, 'model', 1200
-            result = batch.process(*args,compare_drafts=True,second_draft=True)
+            result = batch.process(*args,compare_drafts=True,second_draft=True,inventory_first=True,compute_seconds=7200)
             self.assertEqual(result['final_submission'],'comparison/round2/author')
             self.assertIn('comparison_vs_ordinary',result)
             self.assertEqual(events,[('write','audit'),('write','coverage'),('edit','runs'),('edit','comparison')]
