@@ -178,6 +178,20 @@ class ReconstructionTurns(unittest.TestCase):
         self.assertNotIn('CHECK', anonymize(declared, receipt))
         self.assertEqual(anonymize(declared, {}), anonymize(source))
 
+    @patch.dict('os.environ', {'ECON_USE_FULL_PLAN':'1'})
+    def test_full_plan_allows_the_last_percent_but_requires_verified_quota(self):
+        limits = {'primary': {'usedPercent':99.9}, 'secondary': {'usedPercent':55}}
+        report = {'ordinaryUsageAllowed':True, 'rateLimits':limits}
+        check_reserve(report)
+        with self.assertRaisesRegex(RuntimeError, PLAN_LIMIT):
+            check_reserve(dict(report, ordinaryUsageAllowed=False))
+        for window in limits.values():
+            with patch.dict(window, usedPercent=100), self.assertRaisesRegex(RuntimeError, PLAN_LIMIT):
+                check_reserve(report)
+            with patch.dict(window, usedPercent=None), self.assertRaisesRegex(RuntimeError, UNKNOWN_LIMIT):
+                check_reserve(report)
+
+    @patch.dict('os.environ', {'ECON_USE_FULL_PLAN':'0'})
     def test_usage_checks_both_windows_and_requires_a_valid_reading(self):
         limits = {'primary': {'usedPercent': 54.99}, 'secondary': None}
         report = {'ordinaryUsageAllowed': True, 'rateLimits': limits}

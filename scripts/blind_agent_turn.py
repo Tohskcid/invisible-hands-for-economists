@@ -147,6 +147,8 @@ def read_limits(env):
 
 
 def check_reserve(report):
+    if isinstance(report, dict) and report.get('ordinaryUsageAllowed') is False:
+        raise RuntimeError(PLAN_LIMIT)
     if not isinstance(report, dict) or report.get('ordinaryUsageAllowed') is not True:
         raise RuntimeError(UNKNOWN_LIMIT)
     limits = report.get('rateLimits')
@@ -158,7 +160,9 @@ def check_reserve(report):
         used = window.get('usedPercent') if isinstance(window, dict) else None
         if type(used) not in (int, float) or not 0 <= used <= 100:
             raise RuntimeError(UNKNOWN_LIMIT)
-        if used >= STOP_AT_USED_PERCENT:
+        if used >= 100:
+            raise RuntimeError(PLAN_LIMIT)
+        if used >= STOP_AT_USED_PERCENT and os.environ.get('ECON_USE_FULL_PLAN') != '1':
             raise RuntimeError(RESERVE_LIMIT)
 
 
