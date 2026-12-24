@@ -1,0 +1,36 @@
+{
+  "locked_utc": "2026-12-24T07:30:22.833675+00:00",
+  "parent_sha256": "f7f9c57bed21645b9f28314a899afcda91597fb39b8e167575c35aefac98556f",
+  "reason": "Both first pairs lost an initial author to CLI event validation before a valid submission. Keep both pairs in the original denominator. This is a separate balanced replication with the updated event parser, registered before any first-block historical grades.",
+  "first_block_failures": {
+    "q0101/r1": "Initial audit author rejected. The legacy runner kept partial files without an inspectable event stream. No review or score.",
+    "q0202/r1": "Initial contrasts author rejected. The preserved stream later showed exec wrapper events, but the ephemeral input copies could not be checked after exit. No replacement, review or score."
+  },
+  "order": [
+    [
+      "q0101",
+      "r3",
+      "audit",
+      "contrasts"
+    ],
+    [
+      "q0202",
+      "r3",
+      "contrasts",
+      "audit"
+    ],
+    [
+      "q0101",
+      "r4",
+      "contrasts",
+      "audit"
+    ],
+    [
+      "q0202",
+      "r4",
+      "audit",
+      "contrasts"
+    ]
+  ],
+  "protocol": "Same public releases, guides, deadlines and model as the original block. Retain the two independent guide checks. Use fresh authors, clean replays, and independent quality reviews for both manuscripts before historical scoring within each pair. Report the two blocks separately. No grade-based choice or replacement. Withhold a block aggregate if any pair is incomplete."
+}
