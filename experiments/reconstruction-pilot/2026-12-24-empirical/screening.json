@@ -16,7 +16,9 @@
       ],
       "calculations": {
         "support-0": "930252cf534e9fc44ae65bab0d906360f8e99a5d6585a8c2b9a602bc9a6b7e20",
-        "support-0-retry": "9256358cb7bfaf30e03b0e17bba9f814659c8e336316fc1a2cc47b06769bf326"
+        "support-0-retry": "9256358cb7bfaf30e03b0e17bba9f814659c8e336316fc1a2cc47b06769bf326",
+        "support-1": "c5c5360518bdd171dcd45dc813e815f0a3f5e1fca2796e0013335b989f274ad9",
+        "support-1-retry": "766d2d7bf6ee81b57a0b4de969f5b4053aaae4b9f22f49c1f66d810878703c19"
       }
     },
     "q10671": {
