@@ -40,6 +40,10 @@ class ReconstructionTurns(unittest.TestCase):
             self.assertEqual(report['arms']['baseline']['last_checkpoint'],'verification_failed')
             arm=folder/'comparison/round1'
             (arm/'analysis-stage').mkdir(parents=True)
+            second=folder/'comparison/round2/replication'
+            second.mkdir(parents=True)
+            (second/'receipt.json').write_text('private text')
+            self.assertEqual(progress(folder)['arms']['comparison/round2']['last_checkpoint'],'replication_recorded')
             for name,checkpoint in [('inventory.json','inventory_recorded'),('referee.json','referee_recorded'),
                                     ('analysis-stage/code.json','code_recorded'),
                                     ('analysis-stage/failed.private.json','production_failed'),

@@ -23,6 +23,8 @@ flowchart TD
   B1 --> A1["Author pursues both paths and compares evidence"]
   A1 --> V1["Compile and replay revision 1"]
   V1 -->|pass| B2["New blind referee challenges the revised paper"]
+  V1 -. optional after replay .-> C["Independent analyst tests claims on the public data"]
+  C -->|clean rerun| B2
   B2 --> A2["Author tests objections and revises again"]
   A2 --> V2["Compile and replay revision 2"]
   V2 -->|pass| Q["Lock final paper and independent quality score"]
@@ -40,6 +42,8 @@ python3 scripts/run_research_team.py reconstruct output/study/candidates.json ou
 Add `--second-draft` to this command to test independent drafting. The ordinary and experimental branches start with the same primary draft. Only the first experimental referee sees the additional anonymized paper, code and results. The revision author sees that referee’s report. Both branches complete two rounds before grading. See the [comparison instructions](references/reconstruction_second_draft.md) and [execution guide](references/benchmark_curation.md).
 
 With `--second-draft --inventory-first`, a separate blind reader also inspects both initial submissions. Only the first experimental referee receives the reader’s inventory. For long empirical simulations, `--compute-seconds 10800` splits each revision in both branches into code preparation, a clean calculation and a tool-free manuscript edit. Set `ECON_REPLAY_SECONDS` separately for the independent rerun. These options are experimental. Use a fresh output directory for each design.
+
+Add `--replication-check` to a data-backed batch to have an independent analyst recompute two to four claims from the first revision in each branch. Only the second referee receives the findings after a clean rerun. With paired drafting, both branches get this check so that the comparison still measures the extra draft under a common review procedure.
 
 ## Original research flow
 

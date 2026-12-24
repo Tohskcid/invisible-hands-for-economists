@@ -29,7 +29,8 @@ def paired_change(first, last):
 
 
 def process(root, candidate, folder, model, author_timeout, condition='audit', retry_timeout=None,
-            rounds=2, compare_drafts=False, *, second_draft=False, inventory_first=False, compute_seconds=None):
+            rounds=2, compare_drafts=False, *, second_draft=False, inventory_first=False,
+            compute_seconds=None, replication_check=False):
     key = candidate['id']
     with tempfile.TemporaryDirectory() as export, tempfile.NamedTemporaryFile(
         mode='w+', dir=root, suffix='.json'
@@ -53,6 +54,8 @@ def process(root, candidate, folder, model, author_timeout, condition='audit', r
         submitted = safe_path(folder, 'author')
         stamp, commitment, files = verify_freeze(frozen, key)
         require(compute_seconds is None or len(files)>1, 'staged analysis needs supplied data')
+        require(not replication_check or (rounds==2 and len(files)>1),
+                'replication checks need two revision rounds and supplied data')
         expected = {n: stamp['files']['public/' + n] for n in files}
         limits = [author_timeout] if retry_timeout is None else [author_timeout, retry_timeout]
         receipt = submit(Path(export) / key, expected, commitment, folder, condition, model, limits)
@@ -61,6 +64,7 @@ def process(root, candidate, folder, model, author_timeout, condition='audit', r
                 'primary draft failed verification')
         target, control = folder, None
         packet = Path(export)/key
+        options = dict(compute_seconds=compute_seconds, replication_check=replication_check)
         if second_draft:
             # A scored ordinary run cannot be extended into a prospective experiment.
             scored_arms = [folder, folder/'round2', folder/'comparison/round2']
@@ -78,14 +82,11 @@ def process(root, candidate, folder, model, author_timeout, condition='audit', r
                     'independent draft failed verification')
             # Keep the intervention separate from the ordinary two-round control.
             if compare_drafts:
-                control = editorial_loop(packet, expected, commitment, submitted, folder, model,
-                                         compute_seconds=compute_seconds)
+                control = editorial_loop(packet, expected, commitment, submitted, folder, model, **options)
             target = editorial_loop(packet, expected, commitment, submitted, folder/'comparison', model,
-                                    second=independent/'author', inventory_first=inventory_first,
-                                    compute_seconds=compute_seconds)
+                                    second=independent/'author', inventory_first=inventory_first, **options)
         elif rounds:
-            target = editorial_loop(packet, expected, commitment, submitted, folder, model,
-                                    compute_seconds=compute_seconds)
+            target = editorial_loop(packet, expected, commitment, submitted, folder, model, **options)
         submitted = target/'author'
         checks = read_record(target/'verification/verification.json') if rounds else original
         paired = {}
@@ -143,6 +144,8 @@ def progress(folder):
         stage = 'pending'
         if (arm/'inventory.json').is_file():
             stage = 'inventory_recorded'
+        if (arm/'replication/receipt.json').is_file():
+            stage = 'replication_recorded'
         if (arm/'referee.json').is_file():
             stage = 'referee_recorded'
         analysis = arm/'analysis-stage'
@@ -166,10 +169,12 @@ def progress(folder):
 
 
 def run(manifest, results, model, author_timeout=480, condition='audit', retry_timeout=None,
-        rounds=2, compare_drafts=False, *, second_draft=False, inventory_first=False, compute_seconds=None):
+        rounds=2, compare_drafts=False, *, second_draft=False, inventory_first=False,
+        compute_seconds=None, replication_check=False):
     require(not compare_drafts or rounds == 2, 'paired scoring requires two revision rounds')
     require(not second_draft or rounds == 2, 'second draft requires two revision rounds')
     require(not inventory_first or second_draft, 'inventory requires a second draft')
+    require(not replication_check or rounds==2, 'replication checks require two revision rounds')
     require(compute_seconds is None or (rounds==2 and type(compute_seconds) is int and compute_seconds>0),
             'staged analysis requires two rounds and a positive deadline')
     require(rounds in (0, 2), 'use two rounds or the zero-round control')
@@ -193,7 +198,8 @@ def run(manifest, results, model, author_timeout=480, condition='audit', retry_t
             try:
                 status = process(root, candidate, folder, model, author_timeout, condition, retry_timeout,
                                  rounds, compare_drafts, second_draft=second_draft,
-                                 inventory_first=inventory_first, compute_seconds=compute_seconds)
+                                 inventory_first=inventory_first, compute_seconds=compute_seconds,
+                                 replication_check=replication_check)
             except subprocess.TimeoutExpired as exc:
                 status = {'status': 'blocked', 'reason': timeout_reason(exc), 'timeout_seconds': exc.timeout}
             except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as exc:
@@ -222,6 +228,8 @@ def main(argv=None):
                         help='Let referee 1 compare independent drafts. With --compare-drafts also run the ordinary control.')
     parser.add_argument('--inventory-first', action='store_true',
                         help='With --second-draft, give the first comparison referee a blind evidence inventory.')
+    parser.add_argument('--replication-check', action='store_true',
+                        help='Independently recompute claims before referee 2 in each data-backed revision arm.')
     parser.add_argument('--compute-seconds', type=int,
                         help='Stage data-backed revisions with separate code and writing turns in all arms.')
     args = parser.parse_args(argv)
@@ -234,11 +242,14 @@ def main(argv=None):
         parser.error('draft comparison requires two rounds')
     if args.inventory_first and not args.second_draft:
         parser.error('--inventory-first requires --second-draft')
+    if args.replication_check and not args.rounds:
+        parser.error('--replication-check requires two revision rounds')
     if args.compute_seconds is not None and (not args.rounds or args.compute_seconds<=0):
         parser.error('--compute-seconds requires two rounds and a positive deadline')
     result = run(args.manifest, args.results, args.model, args.author_timeout, args.condition, args.retry_author_timeout,
                  args.rounds, args.compare_drafts, second_draft=args.second_draft,
-                 inventory_first=args.inventory_first, compute_seconds=args.compute_seconds)
+                 inventory_first=args.inventory_first, compute_seconds=args.compute_seconds,
+                 replication_check=args.replication_check)
     return int(any(item['status'] != 'scored' for item in result.values()))
 
 
