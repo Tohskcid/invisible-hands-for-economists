@@ -1,0 +1,25 @@
+{
+  "report": "PATH A\n\nDoes the comparison with linearized inference survive a change in sample size or first-stage strength? The primary calibration fixes the number of observations per draw and anchors the final spline’s intercepts to the nearest observed ages. Neither choice follows from observing a cutoff jump. Use the same fitted curves, score law, covariance inputs and window rules for both procedures. First compare the primary sample size with draws the size of the released survey, using nested samples. Then hold sample size and the spending curve fixed while varying the propensity intercept contrast under the stated monotonicity and tail constraints. Recompute the generating ratio and curvature after each refit. Record the treatment-jump estimation error relative to the generating jump. A change in coverage at fixed curves measures sample-size sensitivity. If refitting also changes curvature substantially, the intercept experiment alone cannot attribute a coverage change to first-stage strength.\n\nPATH B\n\nDoes the bias-corrected survey interval depend mainly on the correction or on the window used to estimate it? The released question asks for an estimated **pointwise** mean-squared-error window. The primary comparator selects its window using a squared worst-case curvature allowance. On the same survey rows and admissible grid, compare that selector with one using an estimate of signed smoothing bias on each side. For each selected main window, hold the main and auxiliary weights fixed and compute both jumps before and after correction, their joint covariance, and the resulting ratio interval. Changes within a window isolate the correction. Changes across windows with the correction held fixed reveal tuning sensitivity. Check for cancellation of the estimated side biases and for a corrected denominator close to zero, either of which can make the pointwise comparison unstable.\n\nCHECKS\n\nFor Path A, the primary manuscript’s “Generating populations” and “Comparison design” specify the intercepts and variance information. In `analysis.py`, trace `fits`, `population` and `compare`. Report paired inclusion disagreements and their Monte Carlo uncertainty by curve pair and score law, alongside realized windows and first-stage errors. Keep reduced simulation counts explicit. The historical generator is unavailable.\n\nFor Path B, trace `compare` from `B=bounds[-1]` through `aux` to the corrected row of Table 1. Label windows by the candidate effect or ratio pilot that selected them. `ws[0]` records the first searched candidate, while `ss` records the pilot choice. Recompute the zero-null window explicitly and verify distinct positive-weight ages on each side after every window adjustment.",
+  "receipt": {
+    "start_utc": "2026-12-24T08:34:23.104400+00:00",
+    "end_utc": "2026-12-24T08:34:41.790623+00:00",
+    "elapsed_seconds": 18.68,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 135929,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 506,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "b528cb114c302f581731fa5dd4085aec1d82ac1692ed41fb4dacaa99ecfea277",
+    "prompt_sha256": "d0b6e184955f2f496bbb83bcd903ed8da1799ef60ee8c48a6568af9be01e26ee",
+    "events_sha256": "7e328dac733e3b5bbe0e46485d9609625503b8013f3a719df1238122db835e16"
+  },
+  "parent": "f48beabec5f22150f89de662d8203a8ff44a8a721d76a4987d24991e117d9944",
+  "second_parent": "e258f3b2a66ebbf77e2d049e51be706a118c73b4d7403fbb10f0f02c2f26b775",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea"
+}

@@ -1,0 +1,403 @@
+\documentclass[10pt]{article}
+% Recognition: No source identification or external findings used.
+% PATH A: Nested samples and propensity contrasts; analysis.py sensitivity; results.json sensitivity.
+% PATH B: Signed pointwise smoothing bias and Table 1; analysis.py compare and survey_selectors; point_app and survey_selectors.
+% CHECKS: Explicit zero-null fits in zero_aux; realized supports in point_support; paired indicators and relative first-stage errors in sensitivity.draws.
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sd}{\operatorname{sd}}
+\title{Retirement eligibility, spending, and inference on a ratio of discontinuities}
+\author{Independent working paper}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An eligibility threshold supplies two pieces of information: a change in take-up and a change in the outcome. Testing the jump in spending net of a hypothesized effect times retirement avoids division by a noisy first stage. A curvature allowance protects against extrapolation across missing ages. In 30,006 Italian survey records, the nearest-age retirement contrast is 0.376 and the log spending contrast is $-0.068$. Local inference admits zero under both polynomial curvature calibrations. Global models give substantially more negative and more precise estimates. A simulation varies the spending curve, retirement curve and distribution of scores, with a reduced replication budget for the survey-calibrated populations.
+\end{abstract}
+
+\section{The economic parameter and the information in the design}
+Write $m_{js}(x)=\E[j\mid X=x]$ for $j=Y,T$, $s=+,-$, assigning zero to the eligible side. Write $J_j=m_{j+}(0)-m_{j-}(0)$ for the difference of one-sided extension limits, and $\theta=J_Y/J_T$, $J_T\ne0$. In a gap this notation specifies a structural continuation. A conditional expectation observed only almost surely does not supply its value at an isolated unobserved age.
+
+Let $T_1,T_0$ denote retirement with and without eligibility, and $Y_1,Y_0$ spending under retirement and work. Suppose observed decisions and outcomes are consistent with these potential variables, eligibility affects spending only through retirement, there is no interference, and conditional means of $T_z$ and $Y_0+(Y_1-Y_0)T_z$ have common limits across the threshold for each $z$. Under a common limiting distribution there,
+\[
+ J_T=\E_0(T_1-T_0),\qquad J_Y=\E_0[(Y_1-Y_0)(T_1-T_0)].
+\]
+If eligibility weakly raises every person's retirement status, division gives the mean effect among people who retire because they become eligible. Reversing monotonicity selects switchers in the opposite direction. Always-retired and never-retired people receive zero weight. With switching in both directions the ratio is a signed contrast and can lie outside the range of individual effects. A direct pension-income effect on spending enters the numerator even for nonswitchers. Smooth observed curves alone impose none of these counterfactual restrictions. When ages are missing, the causal interpretation additionally concerns a population and potential means at the extrapolation point.
+
+\paragraph{Sharp compatibility test.}
+Reflect the left scores about zero and write $t=|x|$. For each response and side construct an interval $I_{js}$ by the following feasibility problem in a scalar $a$, a scalar $d$, and a function $g$:
+\begin{equation}
+ F(t)=a+dt+\int_0^t(t-u)g(u)\,du,\quad |g|\le B_j,\qquad
+ F=m_{js}\ \text{a.s. on that side}.                                      \tag{1}
+\end{equation}
+Keep $a$ if feasible. Impose $0\le F\le1$ throughout the specified side domain for $T$. For the literally twice-differentiable class require the primitive $d+\int_0^t g$ to be differentiable in the side interior with derivative bounded everywhere by $B_j$ (continuous second derivatives if that convention is imposed). A node at zero pins $a$ on the right when observed with positive probability. Formula (1) is also a linear integral feasibility description on an irregular or infinite support. It follows from the fundamental theorem applied to the Lipschitz first derivative. Conversely every feasible witness supplies an extension. Convex mixing proves interval-valuedness. Infima and suprema can be obtained by minimizing and maximizing $a$ in (1); retain a finite endpoint precisely when its equality problem is feasible. This last check avoids taking the closure of a stricter smoothness class.
+
+Let $D_j=I_{j+}-I_{j-}$ be the interval difference, with its inherited endpoints. The full answer is
+\begin{equation}
+ \mathcal I=\{c:\exists t\in D_T\setminus\{0\},\quad ct\in D_Y\}.          \tag{2}
+\end{equation}
+Necessity follows by substitution; sufficiency follows by choosing the four witnesses independently, keeping the observed conditional law on support. Unobserved outcomes can have any admissible mean and unobserved retirement can be Bernoulli. Equation (2) can be implemented by splitting $D_T$ at zero and intersecting each sign interval with $D_Y/c$ for $c\ne0$. Include zero exactly when $0\in D_Y$ and a nonzero denominator exists. An endpoint requiring division by zero is never obtained by that division. A denominator approaching zero and a numerator bounded away from it give an unbounded branch; two signs can give two disjoint branches. An exactly zero numerator gives only zero. If both jump intervals contain neighborhoods of zero every finite effect is compatible. An empty first-stage feasibility set after deleting zero gives no effect. With support accumulating on both sides all feasible intercepts are unique. Two distinct nodes per side identify linear continuations when $B_j=0$. In a gap of width $d_0$ a small smooth bump vanishing with its derivatives before the first node can move the intercept by order $B_j d_0^2$ when constraints are slack. Propensities touching zero or one can preclude one direction of this perturbation. Thus neither a single ratio nor the whole real line follows from a gap alone.
+
+For a practical check on (1), place candidate values and slopes at successive nodes. On a segment of length $l$ with endpoint slopes $d_0,d_1$, let $\Delta=d_1-d_0$. For $B>0$, necessarily
+\[
+ |\Delta|\le Bl,\qquad
+ |F(l)-F(0)-l(d_0+d_1)/2|\le (Bl^2-\Delta^2/B)/4.
+\]
+Indeed the residual is $\int_0^l(l/2-u)g(u)du$. For fixed integral $\Delta$, placing $+B$ first on length $(l+\Delta/B)/2$ and $-B$ afterwards maximizes it; reversal minimizes it. Convex mixing fills the interval in the absolutely continuous slope class. Saturation with an interior switch can violate everywhere twice differentiability. For retirement, feasibility throughout each connecting segment and at the outer tail still matters. With just two positive distances $t_1,t_2$, interpolation gives the particularly transparent unrestricted intercept error $B t_1 t_2/2$, attained by opposite quadratic curvatures around the interpolating line.
+
+\section{Conditional tests and their precision}
+Given scores, fit separate kernel-weighted lines in an admissible window $h$. Let $w_i$ be the eligible intercept weights and the negatives of the ineligible intercept weights. On each side unsigned-fit weights reproduce constants and annihilate the score. With $A_i(c)=Y_i-cT_i$, define
+\begin{equation}
+ U_c=\sum_i w_i A_i(c),\quad s_c^2=\sum_i w_i^2\{V_{Yi}-2cV_{YTi}+c^2 V_{Ti}\},
+ \quad b_c=(B_Y+|c|B_T)L,\quad
+ L=\sum_s\int_0^\infty\Big|\sum_{i\in s}w_i(|X_i|-u)_+\Big|du .       \tag{3}
+\end{equation}
+Here $V$ denotes conditional variances and covariance. Substitution of (1) proves the bias bound for estimating $J_Y-cJ_T$. For a local line, on a reflected side its intercept weights have the sign of $S_2-S_1 t_i$, where $S_k$ is the kernel-weighted sum of $t_i^k$. The integrated kernel starts at zero, is nonpositive for the unsigned intercept fit (the outer weights are negative, and the inner segment is convex), and ends at zero. Hence $L=\tfrac12\sum_s|\sum_{i\in s}w_i X_i^2|$. A node at zero adds no curvature term. Constant signed curvatures attain this bound without range constraints. The propensity restriction can make it conservative.
+
+Write $r(b,s)$ for the $1-\alpha$ quantile of $|b+sZ|$, $Z\sim N(0,1)$, with $r(b,0)=b$. For $s>0$ solve $\Phi((r-b)/s)-\Phi((-r-b)/s)=1-\alpha$. This central probability decreases with the magnitude of the mean shift. Invert
+\begin{equation}
+                    |U_c|\le r(b_c,\widehat s_c).                       \tag{4}
+\end{equation}
+Under a conditional normal approximation this covers the generating ratio regardless of its first-stage magnitude. With Gaussian errors and known scale the fixed-design test is directly valid. It controls error at the true value, without guaranteeing simultaneous inclusion of every observationally equivalent value.
+
+\paragraph{Choice of window.}
+Admit positive windows with full rank on each side, enough effectively weighted units for the chosen limit theorem, and curvature restrictions valid throughout the fitted range. Conditional oracle criteria include minimizing $s_c^2+b_c^2$ (upper mean squared error) or minimizing $r(b_c,s_c)$ (test radius). They can select different windows. On a finite admissible grid choose the smallest minimizer. A compact interval with nonsingular designs and a continuous objective also attains its minimum. An open interval can admit only an infimum; then use an approximate minimizer. Plug in a covariance estimate and retain the same admissibility checks. Consistency of an objective alone does not distinguish tied minimizers. Relative window consistency, relative scale consistency and stochastic equicontinuity of the standardized centered fit and bias on the selected neighborhood suffice to transfer fixed-oracle coverage. Alternatively select on independent observations, then condition on those observations and the inference scores. Minimizing a noisy estimated radius on the inference outcomes without selection control need not preserve coverage.
+
+\paragraph{Pointwise and uniform statements.}
+For a triangular sequence of laws and true values $c_n$, put $e_i=A_i(c_n)-\E[A_i(c_n)\mid X_i]$. A sufficient conditional normality check is
+\begin{equation}
+ \sum_i\E[|w_i e_i|^{2+\delta}\mid X]/s_{c_n}^{2+\delta}=o_P(1),
+ \qquad 0<\delta\le q-2 .                                               \tag{5}
+\end{equation}
+Together with uniform scale and selection control this gives $\liminf_n\inf_P P_P(\theta_P\in C_n)\ge1-\alpha$, by applying the centered CLT and the bias inequality on every sequence approximating the infimum. Relative scale errors perturb $r$ by $o_P(s)$ even for large $b/s$ (the derivative in $s$ is bounded for fixed $\alpha<1/2$). Coverage can exceed nominal at interior biases. Pointwise coverage fixes $P$ first. On a fixed finite grid with positive cell masses and stable full-rank fits, repeated observations make individual weights negligible. Under a regular continuous density, a regular local kernel design with $h\to0$, $nh\to\infty$ gives $\sum w_i^2\asymp(nh)^{-1}$ and $\max|w_i|=O_P((nh)^{-1})$. Uniform versions need uniform design control, including lower cell masses or equivalent leverage control. Pointwise density continuity does not provide a common modulus.
+
+The correlation bound gives $V_A\ge(1-|\rho|)(V_Y+c^2 V_T)$, also valid with deterministic $T$ using zero covariance. For fixed $c$, the outcome variance floor, bounded centered moments and diffuse weights suffice. For diverging $c$ and sparse retirement they need not. For example on a grid take retirement probabilities $0$ and $1/n$, independent outcome noise and a unit spending jump. Then $c_n=n$ and the eligible count has a Poisson limit, with positive probability of no retirees. Studentization may miss almost the entire variance. A uniform lower bound on $V_T$ on the fitting region suffices with diffuse weights; a weaker sufficient check controls $|c|\max|w_i|/s_c$ as well as the outcome part of (5). A degenerate first-stage sample does not certify a zero population variance.
+
+\paragraph{A uniformly safe feasible alternative.}
+For a design-only choice of weights, one can dispense altogether with Gaussian inference for retirement. If $\bar V$ is the class upper bound for $V_Y$, Chebyshev for the outcome and the bounded-variable exponential inequality for independent Bernoulli variables give the acceptance rule
+\begin{equation}
+ |U_c|\le b_c+\|w\|_2\left[\sqrt{2\bar V/\alpha}
+             +|c|\sqrt{\log(4/\alpha)/2}\right].                       \tag{6}
+\end{equation}
+Indeed each fluctuation exceeds its allowance with probability at most $\alpha/2$; dependence between $Y$ and $T$ within a row is allowed. The exponential inequality follows by multiplying centered mgf bounds $\exp(\lambda^2w_i^2/8)$ and optimizing $\lambda$ for each tail. If the common finite envelope is unknown, replace $\bar V$ by $\log(n+1)$; eventually it exceeds the envelope for the whole specified class. This gives a computable limiting infimal guarantee at a cost in precision. Each $c$ may have its own design-only weights; rank failure can return $\R$. One can also combine a separately valid outcome interval and a bounded-variable retirement interval. A data-dependent switch between two nominal tests requires justification, for example independent pilot selection with validity for either selected test. Equation (6) supplies protection even where (4) lacks a Gaussian justification.
+
+There is also a statistical limit to precision. Take a balanced two-sided grid with at least two nodes per side, independent unit Gaussian spending noise, retirement propensities $1/2$ and $1/2+1/n$, and outcome means zero and $c/n$. Every fixed $c$ is the ratio in one such sequence. Changing $c$ by $d$ changes the conditional Gaussian log likelihood by a term with variance at most $d^2/n$ and mean of order $d^2/n$. The laws become indistinguishable for $d=o(\sqrt n)$ (equivalently their Gaussian likelihood ratios converge to one in mean square). Uniform coverage forces high inclusion probability even for these false values. No universally short confidence interval can repair a disappearing first stage.
+
+\paragraph{Shape and existence.}
+For fixed weights, (4) is exactly a scalar sublevel set with left side $|\widehat J_Y-c\widehat J_T|$, a continuous radius and a closed acceptance inequality. It contains the estimated ratio whenever the estimated denominator is nonzero. By homogeneity, both tails are eventually accepted if $|\widehat J_T|<r(B_TL,\widehat s_T)$ and both are rejected under the strict reverse inequality. At equality use the actual inequality on each tail. With zero bias the squared inequality is quadratic and gives a bounded interval, exterior rays, a half-line, the whole line or a degeneracy according to its roots and leading coefficient. With bias, solve (4) on the real line; forcing two finite endpoints loses possible outcomes. When $\widehat J_T=0$, a positive limiting tail radius after division by $|c|$ gives accepted tails; a constant nonzero numerator and identically zero radius give the empty set. Zero numerator and denominator give the whole line for fixed weights. More precisely, even with the curvature term a fixed-window set has the interval or exterior-ray geometry, including boundary degeneracies, when the estimated covariance is positive semidefinite and $\alpha<1/2$. To see this put $q(t)=r(t,1)$ for $t\ge0$. Implicit differentiation gives $q'=\tanh(tq)$ and $q''=(q+tq')(1-\tanh^2(tq))\ge0$. Its perspective $s q(b/s)$ is convex and nondecreasing in both arguments ($q>t$, $q'<1$). Consequently $H(a,d)=r(L(B_Y|a|+B_T|d|),\sd(a\widehat J_Y+d\widehat J_T))$ is a continuous even sublinear function. It is the support function of a compact centrally symmetric convex body, by the supporting-hyperplane theorem. Translate the body by the fitted jump vector. Condition (4) says exactly that the line $y=ct$ meets this body. If it contains the origin all slopes qualify. Otherwise the slopes over each sign of $t$ form intervals by convexity; if both signs occur they extend to opposite infinities, since all points at $t=0$ have the same nonzero sign of $y$. With only one sign one obtains an interval, possibly a half-line or singleton; a body entirely on $t=0$ away from the origin gives the empty set. Finite limiting slopes are retained by compactness. This proof needs common fixed weights and a single covariance matrix.
+
+With continuous $h(c)$ and full rank the set stays closed. If $U_c$ crosses zero it is nonempty. In particular common limiting weights at both infinities with a nonzero fitted first stage force a crossing. Continuity alone supplies no crossing or interval theorem. Tail tests use the corresponding limiting weights at each end; where those limits or strict inequalities fail, inversion itself defines the answer. A discrete window search can introduce discontinuities, so a root finder that assumes one interval is unsafe.
+
+\paragraph{A separate grid experiment.}
+Suppose finitely many cell means are fixed, cell probabilities converge to positive limits $p_k$, and $V_{Yk}=n\sigma_k^2$, $\sigma_k^2>0$. Denote total weights at distinct scores by $a_k$. For bounded $c$ the treatment variance contributes $O(1/n)$ and the cross term $O(n^{-1/2})$ to $s_c^2$. Its limit is $\sum a_k^2\sigma_k^2/p_k$ for converging weights. Each normalized cell mean obeys Lyapunov by the scaled $q$th moment and growing cell count. The joint finite vector is asymptotically Gaussian, while retirement cell means become exact. The sample outcome variance divided by $n$ converges cellwise by uniform integrability of the scaled squares and a rowwise law of large numbers. Feasible oracle criteria therefore converge on a finite window grid. An isolated minimizer gives selection consistency; near ties require design-independent resolution or a joint selection argument. Sampling error persists alongside extrapolation error; an optimal window need not shrink. These are row-sequence results for the stipulated constants. They do not give uniformity over unrestricted cell masses, moment constants, or denominator sequences.
+
+\section{Linearization, implementation and extensions}
+A first-order ratio interval applies (3) to $Y-\theta T$ and divides bias and scale by $|J_T|$, centered at $\widehat J_Y/\widehat J_T$. This uses the identity
+\[
+ \widehat\theta-\theta=(\widehat J_Y-\theta\widehat J_T)/J_T
+  -(\widehat J_T-J_T)(\widehat J_Y-\theta\widehat J_T)/(J_T\widehat J_T).
+\]
+For positive curvature and nondegenerate variance on regular continuous designs, balancing $h^2$ with $(nh)^{-1/2}$ gives $h\asymp n^{-1/5}$ and error $n^{-2/5}$. If $|J_T|\ge d>0$, $\theta$ is bounded and local design, variance and smoothing constants are stable, consider $c=\theta+t n^{-2/5}$, bounded $t$. With common oracle weights (or relatively equivalent stable oracle windows), $U_c=U_\theta-(c-\theta)J_T+o_P(n^{-2/5})$. The residual scale and radius change by $o_P(n^{-2/5})$. The identity then makes the two acceptance boundaries equivalent up to that order. Gaussian anti-concentration at the boundaries implies an $o(1)$ difference in inclusion probabilities, uniformly for bounded $t$ under uniform versions of these premises. One need not have a unique limiting probability if standardized bias oscillates. A lower jump bound alone allows unbounded numerator jumps, vanishing curvature or changing variance conditions and does not imply this common scale unconditionally. Estimated jumps, covariances and tuning must satisfy the same equivalences. When the denominator is of the order of its estimation error the remainder is first order. With a fixed gap even an infinite sample can leave fixed extrapolation error; dividing a linear bias allowance by an estimated denominator then has no generic coverage guarantee.
+
+\paragraph{Estimating noise.}
+At repeated scores use unbiased within-cell covariance matrices and aggregate with squared observation weights. This removes arbitrary side slopes exactly. At unique scores one option is an independent pilot on each side: fit a line locally for each mean, then smooth outer products of cross-fitted residuals within side. Require growing local sample sizes, shrinking pilot neighborhoods, well-conditioned scaled local designs, and uniform pilot prediction errors $o_P(1)$ over the fitting region. Conditional fourth moments and Lipschitz covariance permit consistent local averaging (for uniform control use sufficiently populated bins or truncation and a maximal bound). For example, a union bound over $K$ bins with minimum pilot count $m$ gives an $O(K/m)$ probability bound at fixed tolerance for noise second moments. The squared mean approximation error vanishes by curvature and local linear reproduction. In a persistent gap use within-cell replicates at observed nodes. A uniform entrywise error $\epsilon$ gives absolute scale-squared error at most $\epsilon(1+|c|)^2\sum w_i^2$. Relative accuracy requires this to be $o_P(s_c^2)$ or a sharper direction-specific bound. Uniform estimates can be evaluated at selected windows, but do not by themselves validate selecting the contrast on the same outcomes. Inspect support counts, $\max w_i^2/\sum w_i^2$, and the largest variance share. Increasing a window can reduce leverage at a bias cost. Treat estimated curvature maxima as sensitivity parameters. Point estimation of second derivatives cannot certify a global upper bound over the posited class.
+
+\paragraph{Four windows and derivative jumps.}
+Allow separate weights $w_{js,i}$ already signed for the jump. For order $v$ in degree $p$, require $\sum_{i\in s}w_{js,i}X_i^k=\operatorname{sign}(s)v!1\{k=v\}$ for $0\le k\le p$. These are the weighted least-squares derivative weights when the side design has $p+1$ distinct positive-weight nodes. In reflected coordinates Taylor's integral remainder gives the kernel
+\[
+ K_{js}(u)=\sum_{i\in s} w_{js,i} (|X_i|-u)_+^p/p!,\qquad
+ b=\sum_s[B_{Ys}\|K_{Ys}\|_1+|c|B_{Ts}\|K_{Ts}\|_1].
+\]
+For $p=0$ interpret the truncated power as $1\{|X_i|>u\}$. Reflection changes the sign of odd-order derivatives and is already accounted for by using original scores in the reproduction equations. A node at zero affects reproduction and variance, with zero integral remainder. Sidewise absolute continuity of the $p$th derivative suffices. Choosing the highest derivative as the signed kernel sign attains the worst-case error on the unrestricted derivative balls. Under a propensity range restriction the exact constrained supremum is obtained by optimizing these same linear functionals over Taylor extensions with $0\le F_T\le1$; the displayed sum remains valid. It need not be sharp there or with other links between equations. Weights can have many sign changes, so a signed moment without the absolute kernel integral can understate bias.
+
+For $w_{ji}$ the appropriate signed side weight, the variance is $\sum(w_{Yi}^2V_{Yi}+c^2w_{Ti}^2V_{Ti}-2cw_{Yi}w_{Ti}V_{YTi})$. Even different windows overlap on the same units. Minimizing a joint radius or bias-squared plus variance over four admissible windows accounts for this covariance. Inverting the derivative contrast gives the same oracle and feasible coverage arguments subject to the corresponding normalized CLT and scale conditions. For $v=1$ the parameter measures the change in the spending slope per change in the retirement slope. It has a causal interpretation only with further restrictions on how marginal responses and potential outcomes vary with age. A jump-complier interpretation does not follow from derivative smoothness.
+
+\paragraph{Optimized weights.}
+For a common contrast minimize $w'V_cw+[(B_Y+|c|B_T)L(w)]^2$ under polynomial reproduction, using diagonal observation variances. This convex objective has a unique minimizer on the affine constraint set if variance is positive definite. A positive floor resolves singular precision designs for computing weights. Distinct covariance, range or curvature restrictions can alter the optimality problem. The minimax interpretation uses unrestricted derivative balls and linear estimators; the propensity restriction can improve on that risk envelope. One can optimize at each null or at a pilot for a ratio interval. For any chosen weights use their actual bias and variance. Our numerical optimizer iterates tangent lower bounds to $L$; between adjacent absolute scores its kernel is linear, so splitting at each zero integrates its absolute value exactly. The final inference uses that integral even if the optimizer stops early. A vector of weights has no scalar estimation window.
+
+\section{Italian household evidence}
+The dictionary gives an age difference, a retirement indicator and raw total household spending. We use all finite rows with positive spending and binary retirement. All 30,006 pass; 16,556 are ineligible. Take the individual natural logarithm before averaging. There are 88 observed ages from $-39$ to 49 and no zero. No survey weights, household identifiers, wave controls, income or eligibility exceptions are supplied. The i.i.d. standard errors below cannot adjust for within-household or survey-design dependence.
+
+\begin{center}
+\begin{tabular}{r|rrrrrrrr}
+age&$-4$&$-3$&$-2$&$-1$&1&2&3&4\\\midrule
+count&318&442&467&372&527&501&550&500\\
+mean log spending&9.815&9.827&9.855&9.850&9.782&9.763&9.772&9.752\\
+retired share&.135&.158&.152&.250&.626&.613&.653&.740
+\end{tabular}
+\end{center}
+At ages $-1$ and $+1$, the respective log-spending quartiles are $(9.496,9.850,10.203)$ and $(9.485,9.758,10.105)$; the upper quartile falls more than the lower. The raw adjacent-cell ratio is $-.180$ (delta standard error .092, 899 rows). Age trends enter this contrast. Table~1 instead extrapolates to zero. Its global regressions use a common quartic plus an eligibility indicator, or a line interacted fully with eligibility. Both fit each response on identical regressors and use heteroskedastic residual sandwich errors for the ratio. Their spending and retirement jumps are respectively $(-.118,.466)$ and $(-.203,.539)$. All specifications draw from the same complete-case pool. On a common sample of 5,018 people within five years, the unadjusted eligible/ineligible ratio is $-.151$ (SE .028), the common quartic gives $-.319$ (.191), and the separate lines give $-.178$ (.108). Wide-range precision depends on pooling more ages.
+
+\begin{table}[ht]\centering
+\caption{Log spending per induced retirement, nominal 95 percent}
+\begin{tabular}{lcc}\toprule
+Fit and calibration&Contrast inversion&Linearized ratio\\\midrule
+Local line, quartic&$[-.627,.074]$&$[-.523,.086]$\\
+Local line, twice quadratic&$[-.355,.108]$&$[-.302,.102]$\\
+Optimized, quartic&$[-.580,.082]$&$[-.520,.092]$\\
+Optimized, twice quadratic&$[-.316,.104]$&$[-.309,.099]$\\
+Ignore bias, worst-case MSE window&$[-.324,.072]$&$[-.267,.068]$\\
+Undersmooth&$[-.552,.027]$&$[-.493,.020]$\\
+Local quadratic bias estimate&$[-.496,.151]$&$[-.395,.138]$\\
+Pointwise MSE, ignore bias&$[-.183,.022]$&$[-.184,.021]$\\
+Pointwise MSE, undersmooth&$[-.301,.052]$&$[-.303,.064]$\\
+Pointwise MSE, bias corrected&$[-.140,.170]$&$[-.144,.157]$\\
+Global quartic&&$[-.317,-.187]$\\
+Global separate lines&&$[-.418,-.335]$\\\bottomrule
+\end{tabular}
+\end{table}
+Inversions report accepted grid runs within $[-1,1]$, mesh .001; for the two local curvature rows no outer tail is accepted. To verify this, split $|c|\ge1$ at pairwise intersections of the quadratic window objectives on each sign. Winning windows are 4.171 or 4.827 for quartics and 7.483 or 8.660 for quadratics. Each satisfies $|\widehat J_T|-B_TL-1.96\widehat s_T>|\widehat J_Y|+B_YL+1.96\widehat s_Y$, which suffices by the triangle inequality. Other rows report only the searched grid for inversion. The optimized application fixes common weights at the pilot ratio. The sidewise polynomial maxima (spending, retirement) are $(.004247,.008179)$ and $(.001733,.001515)$ per year squared. At the zero null the local windows are 5.587 and 8.660 years, with five and eight distinct ages on each side. The respective jump pairs are $(-.069,.317)$ and $(-.034,.338)$ on 5,018 and 8,047 rows, with spending standard errors .039 and .029. The largest individual squared-weight shares are .00119 and .00088, and the largest shares of estimated spending variance are .00123 and .00091. The first three conventional comparators minimize an estimated worst-case MSE using twice-quadratic bounds. The undersmoothed zero-null window is 5.172 (five ages per side); bias correction uses 8.660 and 12.990 (eight and twelve). Bias correction subtracts each fitted quadratic coefficient times the corresponding local-line second moment, recomputing the standard error of the resulting linear combination. This correction requires more smoothness for reliable bias removal. The global intervals exclude zero under maintained functional forms; both local calibrations allow a decline, no effect, or an increase. The survey identifies neither the causal exclusion restriction nor curvature inside the age gap.
+
+\paragraph{Signed pointwise smoothing bias.}
+As an alternative to the squared worst-case allowance, fit a frequency-weighted quadratic on each full side. For a candidate $c$, let $q_s$ be the fitted quadratic coefficient for $Y-cT$. Minimize $\widehat s_c^2+(\sum_s q_s\sum_{i\in s}w_i X_i^2)^2$ over the identical grid. The signed term is the exact smoothing bias for those pilot quadratics. Opposing side contributions could favor a wide window even when individual extrapolations are poor. At the ratio pilot $c=-.08035$ the two contributions at the selected window are $-.00995$ and $-.00390$, so cancellation does not explain this selection. Quadratic misspecification and estimating the selector on the inference sample remain sources of uncertainty.
+
+The zero null and ratio pilot happen to select the same main window within each criterion. At the signed choice the main and auxiliary windows are 13.424 and 20.136 years (13 and 20 ages on each side). Holding those windows fixed, the uncorrected and corrected jump pairs are $(-.03371,.41320)$ and $(.00246,.36375)$. At the worst-case choice they are $(-.03374,.33764)$ and $(-.03555,.27591)$. The estimated joint covariance triples $(V_Y,C_{YT},V_T)$ in units of $10^{-3}$ are $(.480,-.085,.320)$ and $(.779,-.139,.519)$ at the wider window, versus $(.857,-.157,.598)$ and $(1.460,-.261,1.001)$ at the narrower one. They use squared final weights, retaining covariance between the main fit and its correction. Corrected first stages exceed eight standard errors in both cases. Correction widens both pilot-selected ratio intervals. Switching to signed tuning with correction retained raises the lower endpoint from $-.395$ to $-.144$ and moves the point estimate from $-.129$ to $.007$. Thus the magnitude and even the sign of the corrected estimate depend on tuning, while all four intervals admit zero.
+
+\section{Independent calibration}
+For the curvature experiment draw 1,000 uniform scores in each sample, fit both sides by least squares, and take the larger side maximum. Use each side's observed score range, including interior extrema of the quartic second derivative. Common scores and normal noise draws couple the eleven noise variances within each mean model. The true maxima are 2 for $x^2$ and 10 for $x^2-x^4$. The population quartics reproduce both curves. The quadratic coefficient in the uniform $[0,1]$ projection of $x^4$ is $12/7$ (solve the degree-two moment equations with moments $1/(k+1)$). Thus twice the quadratic curvature gives 4 and $20/7$, respectively. Table~2 shows how sampling noise amplifies a maximum, especially for quartics. Even negligible noise leaves the quadratic rule well short of 10 in the second design.
+\begin{table}[ht]\centering\small
+\caption{Estimated curvature, mean (first and third quartiles), 10,000 replications per cell}
+\begin{tabular}{rcccc}\toprule
+&\multicolumn{2}{c}{$x^2$}&\multicolumn{2}{c}{$x^2-x^4$}\\
+Noise variance&Twice quadratic&Quartic&Twice quadratic&Quartic\\\midrule
+0&4.0 (4.0,4.0)&2.0 (2.0,2.0)&2.9 (2.9,3.0)&10.0 (10.0,10.0)\\
+.1&4.4 (4.0,4.8)&10.8 (7.2,13.8)&3.3 (2.9,3.7)&16.1 (12.0,19.5)\\
+.2&4.6 (4.0,5.2)&15.1 (10.1,19.2)&3.5 (2.9,4.1)&19.5 (14.1,24.1)\\
+.3&4.8 (4.0,5.5)&18.4 (12.4,23.5)&3.6 (2.9,4.3)&22.3 (15.8,27.8)\\
+.4&4.9 (4.0,5.7)&21.2 (14.2,27.0)&3.7 (2.9,4.6)&24.8 (17.3,30.9)\\
+.5&5.0 (4.0,5.9)&23.7 (15.9,30.2)&3.8 (2.9,4.8)&27.0 (18.8,33.9)\\
+.6&5.1 (4.0,6.1)&25.9 (17.3,33.0)&3.9 (2.9,5.0)&29.0 (20.1,36.5)\\
+.7&5.1 (4.0,6.2)&28.0 (18.7,35.6)&4.0 (2.9,5.1)&30.9 (21.3,39.0)\\
+.8&5.2 (4.0,6.4)&29.9 (20.0,38.1)&4.1 (2.9,5.3)&32.7 (22.5,41.3)\\
+.9&5.3 (4.0,6.5)&31.7 (21.2,40.3)&4.2 (2.9,5.4)&34.4 (23.6,43.5)\\
+1&5.4 (4.0,6.7)&33.4 (22.3,42.5)&4.3 (2.9,5.6)&36.0 (24.5,45.6)\\\bottomrule
+\end{tabular}
+\end{table}
+At zero noise the second quartic maximum averages 9.98 because the sample extremes fall inside the population range. Monte Carlo standard errors of the tabulated means are at most .16. Overshooting at high noise reflects variance of estimated derivatives and selection of the larger side and location. A bound that works on average is insufficient for honest coverage.
+
+\paragraph{Generating populations.}
+Fit separate least-squares quadratic splines to observed cell means with frequency weights. For $u=|x|/30$ use $1,u,u^2,(u-k/30)_+^2$ with interior break distances $(10,20,30)$ in fit 1 and $(5,15,30)$ in fits 2 and 3; zero is the side origin. For retirement impose the derivative sign at the knots and origin, the appropriate probability bound at the origin, and a constant tail at zero on the left and one on the right from distance 30. Piecewise linearity of the derivative gives monotonicity throughout each interval. Fit 3 fixes each intercept at its nearest observed cell mean. These choices specify the missing intercept and tail conventions independently. The splines have Lipschitz first derivative; at knots curvature is understood almost everywhere.
+\begin{center}
+\begin{tabular}{r|rrrr}\toprule
+Fit&$J_Y$&$J_T$&$B_Y$&$B_T$\\\midrule
+1& .01068&.32306&.002764&.005078\\
+2&$-.08418$&.23332&.007184&.015836\\
+3&$-.06766$&.37619&.005038&.007549\\\bottomrule
+\end{tabular}
+\end{center}
+Cross all three spending rows with all three retirement rows. Changing the spending curve can change the true effect, bias sign and magnitude as well as its bound; changing retirement also changes Bernoulli variance, first-stage strength and the complier scaling. The curves describe conditional means, without specifying an individual causal population.
+
+Draw 1,000 original ages with replacement per replication. Score law E keeps them; J adds independent $U[0,1]$; 3 and 6 round each absolute age to the nearest $1+kd$, preserving its sign and rounding midpoint ties outward. Evaluate the same fitted curves at the resulting score. Draw independent Bernoulli retirement and normal spending innovations given the original and final scores; use the original age's unbiased within-cell log spending variance. Conditional independence is a calibration choice. J is absolutely continuous, but has a right-hand gap $(0,1)$ and piecewise constant density. The continuous-design strong-stage theorem does not apply directly. The structural jumps stay fixed across score laws; spacing, cell frequencies, the means actually sampled, smoothing error and conditional variance composition all can change.
+
+\paragraph{Comparison design.}
+Use triangular weights. Search 25 geometrically spaced windows from 1.5 to the largest absolute observed age plus one (upper endpoint at least four), raising each to the support minimum when necessary and removing duplicates. For order requirement $k$, raise $h$ to at least .01 year above the larger of the two side-specific $k$th smallest distinct absolute scores. This strict margin gives positive kernel weight. Check $k=3$ after selecting the main window including multiplication by $n^{-1/20}$ for undersmoothing; use $k=4$ on the bias-estimation window $1.5h$. Select by conditional worst-case MSE, using population conditional noise variances in the calibration (conditioning also on the original age). The application uses within-cell estimates instead. The ratio selector evaluates the criterion at the ratio from the middle admissible grid entry. Local inversion evaluates it at each null. Compare population bounds, half, double, quartic and twice quadratic; the latter two are reestimated in each sample. Three conventional alternatives ignore bias at the twice-quadratic MSE window, undersmooth, or subtract a local quadratic bias estimate and studentize using both fits. The signed pointwise MSE alternative uses the two fitted side quadratics and the same three treatments of bias, including the same support checks. The optimized grid uses the five curvature pairs, weights optimized at the candidate for inversion and at the pilot for linearization. Both linearized procedures evaluate their final bias and scale at the estimated ratio. In particular a large estimated ratio can widen a linearized interval.
+
+\paragraph{Reporting precision.}
+Each local coverage cell uses 192 independent replications, each optimized cell the first 32 of the same population draws. These reduced counts apply to every curve pair and score law; none reached 50,000. For an estimated probability $p$ from $R$ replications the simulation standard error is $\sqrt{p(1-p)/R}$, at most .0361 or .0884 respectively (.0157 or .0385 at .95). For an all-success cell an exact one-sided 95 percent lower bound is $.05^{1/R}$. Comparisons within a row are paired. To interpret a difference precisely one needs the variance of the paired inclusion indicators. Across the curvature experiment all requested replication counts were completed.
+
+With equal weight per population, local coverage at the generating bounds is 96.4 percent for inversion and 99.0 percent for linearization. Half bounds give 95.1 and 97.9 percent, double bounds 97.4 and 99.8 percent. These averages conceal, for example, 91 percent inversion coverage at the true bounds in population 33-6. Ignoring bias at the estimated worst-case MSE window averages 90.5 percent for inversion; undersmoothing and bias correction raise this to 92.9 and 92.6 percent. On the six-year grid the third possible distance is 13, which forces a main window exceeding 13 even for a high-curvature fit. In the first replication of population 11-6 the original main window is 14.27 and the corrected fit uses 21.40 for bias estimation, with three and four ages per side. After undersmoothing the final main window is 13.01 with three per side. Across the entire run the verified minima are three and four on each side for the respective fits.
+
+With the signed pointwise selector, average coverage (inversion/linearization, percent) is 81.6/79.4 when ignoring bias, 86.2/85.7 after undersmoothing and 90.0/91.3 after correction. In the low-curvature jittered population the signed selector without correction includes a false effect one unit above the truth in only 2/0 percent of draws, but includes the truth in only 67/67 percent. Reading the false-value frequencies alone would overstate its precision.
+
+Optimized inversion averages 96.6 percent with true bounds and 93.7 percent with twice-quadratic estimates. Its small cell counts preclude a precise ranking relative to local lines. The largest residual supporting-plane violation at termination is .259 in contrast-bias units across simulated optimizations, versus .000037 and .0000052 in the two application fits. These are approximate risk minimizers; actual weight-specific bias is recomputed. The approximation error prevents attributing every performance difference to exact minimax optimization.
+
+\begin{table}[ht]\centering\small
+\caption{Inclusion probabilities in percent for the low-curvature pair, jittered ages}
+\begin{tabular}{lrrrrrrr}\toprule
+&\multicolumn{7}{c}{Candidate minus generating effect $(\theta=.0331)$}\\
+&0&$-1$&$-.5$&$-.25$&.25&.5&1\\\midrule
+\multicolumn{8}{l}{Contrast inversion}\\
+True bounds (common reference)&96&68&89&94&92&77&60\\
+Half&94&46&85&95&81&61&35\\
+Double&97&80&94&98&97&90&75\\
+Quartic&97&82&96&98&95&92&78\\
+Twice quadratic&92&42&87&96&81&59&37\\
+Ignore bias&90&31&79&90&71&51&25\\
+Undersmooth&95&60&86&93&85&71&53\\
+Correct bias&95&56&83&91&88&74&57\\
+Pointwise Ignore&67&5&72&87&36&16&2\\
+Pointwise Shrink&82&8&73&91&61&41&20\\
+Pointwise Correct&91&18&71&92&72&46&21\\
+\midrule
+\multicolumn{8}{l}{Linearized ratio}\\
+True bounds&100&35&88&98&95&69&32\\
+Half&99&21&79&96&80&43&9\\
+Double&100&53&94&100&99&84&52\\
+Quartic&100&69&98&100&99&93&65\\
+Twice quadratic&97&24&84&97&82&53&17\\
+Ignore bias&93&17&71&93&69&45&11\\
+Undersmooth&99&38&85&97&87&66&39\\
+Correct bias&99&33&83&96&90&69&42\\
+Pointwise Ignore&67&4&67&89&34&14&0\\
+Pointwise Shrink&78&8&69&92&55&37&6\\
+Pointwise Correct&94&10&64&92&68&41&9\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~3 gives all four groups (curvature and conventional methods for each statistic) on identical draws and the same candidate grid. The first row is the reference for all four. At one log point above the truth, local linearization at true bounds includes 32 percent against 60 percent for inversion, while its inclusion at the truth rounds to 100 percent. Ignoring bias with inversion includes only 25 percent there, but also reduces inclusion at the truth to 90 percent. These are finite-population-design comparisons at the stated sample size, without size adjustment. There is no general power ordering.
+
+\paragraph{Nested samples and propensity contrasts.}
+For each curve pair and score law, generate 16 independent samples of 30,006 observations and retain the first 1,000 as a nested comparison. Within each draw the two procedures use identical observations, population curvature bounds, conditional covariance inputs and admissible grid. Each retains its own null or pilot selector. The grid endpoints and the selected windows can change with sample size. Report the relative first-stage error $(\widehat J_T-J_T)/J_T$ using the weights actually selected for each procedure. The supplementary table gives its root mean square (RMS), average windows and paired inclusion disagreements. These 16 draws per cell resolve probabilities only in increments of 6.25 percentage points. A zero empirical standard error with no disagreements is inconclusive: a disagreement probability as large as $1-.05^{1/16}=.171$ is consistent with zero observed events at a one-sided five percent level.
+
+With equal weight on the 36 populations, coverage (inversion/linearization) is 96.9/98.8 percent at 1,000 and 97.0/95.3 percent at 30,006. These paired changes include the response of the selector to increased precision. On a fixed grid, more records at the same ages cannot remove extrapolation uncertainty.
+
+The paired size changes in percentage points (inversion/linearization) are 0.2/-3.5 with stratified Monte Carlo standard errors 1.0/1.0. Mean population-specific relative RMS first-stage errors fall from .46/.46 to .18/.18. Greater first-stage precision alone does not order the coverage probabilities.
+
+Holding spending fit 3, empirical scores and the intercept midpoint fixed, refit propensity 3 after multiplying the intercept contrast by one half or one quarter. Retain all shape constraints and couple samples with identical original ages, normal noise and Bernoulli uniforms across contrasts. The table reports the survey-sized results; each entry uses the same 16 draws.\par
+\begin{center}\small\begin{tabular}{rrrrrrr}\toprule
+Contrast factor&$J_T$&$\theta$&$B_T$&Coverage (\%)&Relative RMS&Mean window\\\midrule
+1.00&0.3762&-0.180&0.00755&100.0/93.8&0.12/0.12&5.6/5.6\\
+0.50&0.1881&-0.360&0.01749&93.8/93.8&0.37/0.46&4.2/5.2\\
+0.25&0.0940&-0.719&0.02246&100.0/68.8&0.80/1.05&3.6/5.0\\
+\bottomrule\end{tabular}\end{center}
+At one quarter of the original contrast, the survey-sized ratio fit has a first-stage RMS error as large as the jump itself. Linearization misses the truth in five of sixteen draws, all accepted by inversion (paired difference .313, Monte Carlo SE .120). At the original contrast only one such disagreement occurs. The curvature bound nearly triples. These refits alter local slopes, Bernoulli variances, curvature and the generating effect along with take-up. Differences across rows cannot isolate the effect of the denominator alone.
+
+\section{Replication and scope}
+Run \texttt{python3 -I analysis.py} in the supplied directory with NumPy 2.x. The script forms log spending and checks inputs, computes cell moments, estimates the splines, fits the survey specifications and generates the experiments. The curvature seed is 68; survey simulation seeds are $173+100i+10j+l$ for zero-based curve and law indices. In \texttt{results.json}, \texttt{cells} gives score, count, mean log spending, retirement share, both variances and covariance (last three ordered $Y,YT,T$). \texttt{curvature} stores mean, quartiles and Monte Carlo standard error; \texttt{simulation} stores unrounded inclusion frequencies, average windows, and realized windows and distinct counts. The first number in each appendix pair concerns contrast inversion at the generating effect; the second concerns the ratio fit. The two digits of a population label index spending and propensity. The fields \texttt{point\_local}, \texttt{point\_windows} and \texttt{point\_support} give the signed-selector results in ignore, shrink and correct order. In \texttt{sensitivity.draws} the indices are replication, sample size (small then survey-sized), method (inversion then linearization) and statistic (inclusion indicator, window, signed relative first-stage error). \texttt{zero\_aux} explicitly evaluates the zero null; the first candidate in \texttt{application\_aux} is $-1$. An average over selected windows measures how much of the age support is used, not the length of a confidence interval.
+
+Setting \texttt{LOCAL\_REPS} and \texttt{OPT\_REPS} changes the replication counts. This is an independent calibration with a specified within-row dependence choice, sample size, grid, pilot, intercepts and optimizer. The original joint generator and historical tuning choices are unavailable. Selection uncertainty, possible misspecification of the curvature restrictions and extrapolation through missing ages limit the empirical interpretation. The simulation establishes operating characteristics only to its reported precision and under its generator.
+
+\clearpage
+\def\populationrows{%
+\pop{11-E}{98/100&94/99&99/100&98/100&93/96&86/93&92/98&94/99}{13.2/12.0&17.6/15.9&10.1/9.2&7.7/7.2&17.0/15.6&17.0/15.6&12.0/11.1&17.0/15.6}{100/100&100/100&100/100&100/100&100/100}%
+\pop{11-J}{96/100&94/99&97/100&97/100&92/97&90/93&95/99&95/99}{13.3/11.9&17.7/15.6&10.1/9.1&7.6/7.2&16.2/14.7&16.2/14.7&11.5/10.4&16.2/14.7}{97/97&97/97&97/100&100/100&97/97}%
+\pop{11-3}{97/100&96/99&99/100&98/100&95/98&91/95&94/99&96/99}{13.5/12.6&17.7/16.6&10.6/9.8&8.1/7.8&16.4/15.5&16.4/15.5&11.6/11.0&16.4/15.5}{97/100&94/100&100/100&94/100&91/97}%
+\pop{11-6}{96/99&96/98&97/100&99/100&92/97&90/95&94/98&94/98}{13.6/13.4&18.1/17.1&13.0/13.0&13.0/13.0&17.1/16.0&17.1/16.0&13.6/13.1&17.1/16.0}{100/100&97/100&100/100&100/100&97/100}%
+\pop{12-E}{98/100&96/100&98/100&99/100&93/97&88/94&93/98&94/98}{13.0/10.4&17.0/13.7&9.8/7.9&7.5/7.2&17.0/15.8&17.0/15.8&12.0/11.2&17.0/15.8}{100/100&100/100&100/100&100/100&94/97}%
+\pop{12-J}{96/99&95/99&97/100&97/99&91/98&86/94&91/97&92/97}{13.0/9.9&16.7/12.9&9.9/7.6&7.6/7.2&16.5/15.0&16.5/15.0&11.7/10.6&16.5/15.0}{97/100&97/97&97/100&94/100&88/94}%
+\pop{12-3}{98/100&96/99&98/100&97/99&91/98&88/93&94/98&94/98}{12.8/10.9&17.0/14.2&9.8/8.4&8.0/7.7&16.6/15.7&16.6/15.7&11.7/11.1&16.6/15.7}{100/100&97/100&100/100&100/100&97/100}%
+\pop{12-6}{95/100&92/99&96/100&98/100&86/96&84/92&87/99&93/98}{13.5/13.1&18.0/14.4&13.0/13.0&13.0/13.0&17.5/15.9&17.5/15.9&13.8/13.2&17.5/15.9}{91/100&81/100&97/100&97/100&78/88}%
+\pop{13-E}{98/100&94/100&99/100&99/99&92/97&86/91&93/98&94/98}{13.2/11.8&17.5/15.4&10.0/9.0&7.5/7.2&16.9/15.9&16.9/15.9&12.0/11.3&16.9/15.9}{100/100&94/100&97/100&97/97&88/100}%
+\pop{13-J}{97/100&94/99&97/100&97/100&91/97&86/92&90/96&92/96}{13.3/11.5&17.7/15.0&10.0/8.8&7.7/7.3&16.7/15.2&16.7/15.2&11.8/10.8&16.7/15.2}{97/100&97/100&97/100&97/100&94/100}%
+\pop{13-3}{96/99&95/98&95/100&97/99&91/96&88/93&90/96&93/98}{13.4/12.1&17.7/15.8&10.4/9.4&8.0/7.8&16.6/15.9&16.6/15.9&11.8/11.2&16.6/15.9}{97/100&94/100&97/100&97/100&94/100}%
+\pop{13-6}{95/98&94/98&95/100&97/99&89/95&85/92&93/97&95/97}{13.5/13.3&18.1/16.2&13.0/13.0&13.0/13.0&17.2/16.1&17.2/16.1&13.6/13.2&17.2/16.1}{97/97&88/97&97/100&97/100&88/91}%
+\pop{21-E}{94/99&94/98&94/100&95/100&95/96&88/92&90/95&90/95}{8.9/9.0&11.4/11.6&6.7/6.8&7.0/7.0&15.2/15.2&15.2/15.2&10.8/10.7&15.2/15.2}{100/100&100/100&100/100&97/100&100/100}%
+\pop{21-J}{96/99&95/98&97/99&97/99&95/97&93/95&95/97&92/95}{9.0/9.0&11.6/11.6&7.2/7.0&7.1/7.0&15.5/15.1&15.5/15.1&10.9/10.7&15.5/15.1}{94/97&94/97&94/97&94/97&94/97}%
+\pop{21-3}{97/99&96/98&97/99&96/100&94/97&93/93&94/97&93/95}{9.5/9.5&11.8/11.9&7.2/7.2&7.8/7.9&15.8/15.8&15.8/15.8&11.2/11.2&15.8/15.8}{91/100&91/97&94/100&94/100&84/91}%
+\pop{21-6}{96/97&95/97&98/99&97/99&94/96&92/95&94/96&93/96}{13.0/13.0&13.3/13.3&13.0/13.0&13.0/13.0&17.0/16.9&17.0/16.9&13.4/13.3&17.0/16.9}{94/97&94/94&97/100&94/100&88/94}%
+\pop{22-E}{97/99&92/96&98/100&98/99&91/89&82/82&88/89&83/84}{7.5/8.3&9.9/10.9&5.7/6.3&6.9/7.0&15.0/15.4&15.0/15.4&10.6/10.9&15.0/15.4}{100/100&94/97&100/100&100/100&94/97}%
+\pop{22-J}{98/99&96/96&98/100&99/99&94/94&90/90&94/94&92/92}{7.8/8.0&9.9/10.4&6.3/6.2&7.2/7.3&15.1/15.3&15.1/15.3&10.7/10.8&15.1/15.3}{97/100&97/97&100/100&100/100&94/94}%
+\pop{22-3}{95/98&94/97&96/99&95/98&94/93&90/88&93/94&91/90}{7.7/8.6&10.1/11.3&7.0/7.1&7.8/8.0&15.8/16.5&15.8/16.5&11.2/11.6&15.8/16.5}{94/100&94/100&94/100&94/100&97/94}%
+\pop{22-6}{97/97&95/96&98/99&98/97&94/95&93/94&94/95&94/94}{13.0/13.0&13.0/13.1&13.0/13.0&13.0/13.0&16.4/16.6&16.4/16.6&13.3/13.4&16.4/16.6}{91/100&91/97&97/100&97/100&91/97}%
+\pop{23-E}{98/99&96/97&97/99&98/99&96/96&93/94&92/96&91/95}{8.7/9.0&11.4/11.6&6.5/6.7&7.3/7.4&16.1/16.0&16.1/16.0&11.4/11.3&16.1/16.0}{100/100&91/97&100/100&100/100&91/94}%
+\pop{23-J}{96/98&97/97&95/99&95/98&96/97&94/95&94/95&94/94}{8.6/8.8&11.4/11.4&6.8/6.7&7.1/7.0&15.8/15.5&15.8/15.5&11.2/10.9&15.8/15.5}{94/94&91/91&97/100&97/100&91/91}%
+\pop{23-3}{95/98&95/97&94/99&95/99&94/97&91/94&92/94&92/94}{9.3/9.3&11.5/11.8&7.1/7.2&7.8/7.9&16.2/16.1&16.2/16.1&11.4/11.4&16.2/16.1}{97/100&100/100&100/100&100/100&100/100}%
+\pop{23-6}{96/99&95/97&99/100&99/99&96/98&93/96&94/96&94/96}{13.0/13.0&13.1/13.2&13.0/13.0&13.0/13.0&17.0/16.5&17.0/16.5&13.6/13.4&17.0/16.5}{100/100&100/100&100/100&100/100&97/100}%
+\pop{31-E}{96/98&97/98&97/100&98/100&98/98&96/96&94/97&94/97}{9.9/10.2&13.1/13.3&7.7/7.8&7.1/7.0&15.7/15.5&15.7/15.5&11.1/11.0&15.7/15.5}{97/97&97/97&97/100&100/100&97/97}%
+\pop{31-J}{96/99&95/97&97/100&96/100&95/97&92/94&92/96&91/96}{10.0/10.2&13.3/13.2&7.9/7.8&7.3/7.2&15.8/15.3&15.8/15.3&11.2/10.8&15.8/15.3}{97/100&91/91&94/100&94/100&91/94}%
+\pop{31-3}{94/98&93/94&97/99&97/99&94/95&92/93&92/96&93/94}{10.4/10.5&13.2/13.7&7.9/7.9&7.7/7.8&15.9/15.9&15.9/15.9&11.3/11.2&15.9/15.9}{97/97&97/97&97/97&97/97&97/97}%
+\pop{31-6}{97/99&97/99&98/99&99/99&97/99&96/97&96/98&94/97}{13.0/13.0&13.5/13.8&13.0/13.0&13.0/13.0&17.1/16.7&17.1/16.7&13.6/13.4&17.1/16.7}{97/100&97/100&100/100&100/100&97/100}%
+\pop{32-E}{98/99&96/97&97/100&98/99&95/97&92/93&95/97&93/95}{8.5/9.1&11.3/11.9&6.4/6.9&7.0/7.1&15.2/15.3&15.2/15.3&10.8/10.9&15.2/15.3}{97/100&97/97&97/100&97/100&94/94}%
+\pop{32-J}{98/100&96/98&99/100&99/99&96/97&93/94&95/97&92/94}{8.5/8.6&11.4/11.2&6.5/6.6&7.2/7.2&15.1/14.9&15.1/14.9&10.7/10.5&15.1/14.9}{100/100&100/100&100/100&100/100&100/100}%
+\pop{32-3}{96/100&97/98&96/100&97/100&96/98&92/94&94/96&92/97}{8.7/9.4&11.4/12.1&7.0/7.4&7.7/7.9&15.4/15.7&15.4/15.7&10.9/11.1&15.4/15.7}{97/100&97/97&97/100&97/100&97/97}%
+\pop{32-6}{95/97&93/96&97/99&97/98&95/95&92/94&92/95&93/95}{13.0/13.0&13.0/13.3&13.0/13.0&13.0/13.0&16.4/16.3&16.4/16.3&13.3/13.2&16.4/16.3}{91/94&91/94&91/97&91/97&94/94}%
+\pop{33-E}{98/100&97/98&99/100&99/100&96/97&94/96&95/98&92/95}{9.9/10.0&13.1/13.0&7.5/7.7&7.3/7.3&15.8/15.6&15.8/15.6&11.2/11.0&15.8/15.6}{100/100&100/100&100/100&100/100&100/100}%
+\pop{33-J}{96/99&96/98&97/99&97/99&97/97&93/93&92/95&90/93}{9.9/9.7&13.2/12.7&7.5/7.5&7.4/7.3&15.8/15.2&15.8/15.2&11.2/10.7&15.8/15.2}{97/100&94/100&100/100&100/100&94/100}%
+\pop{33-3}{98/99&95/98&98/100&98/100&96/97&94/96&96/99&93/97}{9.9/10.4&13.1/13.3&7.6/7.8&8.0/8.0&16.2/16.0&16.2/16.0&11.5/11.3&16.2/16.0}{100/100&100/100&100/100&100/100&100/100}%
+\pop{33-6}{91/97&94/97&96/100&98/99&95/97&92/95&91/95&92/95}{13.0/13.0&13.5/13.6&13.0/13.0&13.0/13.0&17.0/16.4&17.0/16.4&13.5/13.2&17.0/16.4}{88/97&88/100&94/100&94/100&91/97}%
+}
+\begin{table}[p]\centering\small
+\caption{Local coverage in percent. Entries give inversion/linearization.}
+\def\pop#1#2#3#4{#1&#2\\}
+\begin{tabular}{l*{8}{c}}\toprule
+Pair-law&True&Half&Double&Quartic&Twice quad.&Ignore&Shrink&Correct\\\midrule
+\populationrows\bottomrule\end{tabular}\end{table}
+\begin{table}[p]\centering\small
+\caption{Average local window in years. Entries give inversion/linearization.}
+\def\pop#1#2#3#4{#1&#3\\}
+\begin{tabular}{l*{8}{c}}\toprule
+Pair-law&True&Half&Double&Quartic&Twice quad.&Ignore&Shrink&Correct\\\midrule
+\populationrows\bottomrule\end{tabular}\end{table}
+\begin{table}[p]\centering\small
+\caption{Optimized coverage in percent. Entries give inversion/linearization.}
+\def\pop#1#2#3#4{#1&#4\\}
+\begin{tabular}{l*{5}{c}}\toprule
+Pair-law&True&Half&Double&Quartic&Twice quad.\\\midrule
+\populationrows\bottomrule\end{tabular}\end{table}
+\clearpage
+\begin{table}[p]\centering\small
+\caption{Nested samples at generating bounds. Each block reports only-inversion/only-linearization counts out of 16, the standard error of their paired probability difference (percentage points), mean windows and relative first-stage RMS errors (inversion/linearization).}
+\begin{tabular}{lrrrrrrrr}\toprule
+&\multicolumn{4}{c}{1,000 observations}&\multicolumn{4}{c}{30,006 observations}\\
+Pair-law&Counts&SE&Window&RMS&Counts&SE&Window&RMS\\\midrule
+11-E&0/1&6.2&13.1/11.6&0.49/0.49&0/0&0.0&6.5/6.6&0.15/0.15\\
+11-J&0/0&0.0&13.3/12.0&0.56/0.58&0/0&0.0&7.5/7.0&0.11/0.11\\
+11-3&0/1&6.2&13.4/12.8&0.45/0.44&0/0&0.0&7.4/7.0&0.09/0.09\\
+11-6&0/0&0.0&13.7/13.2&0.49/0.47&0/0&0.0&13.0/13.0&0.10/0.10\\
+12-E&0/0&0.0&13.1/11.2&0.86/0.77&0/1&6.2&6.5/6.2&0.37/0.35\\
+12-J&0/2&8.5&12.9/9.8&0.77/0.72&0/0&0.0&6.5/6.1&0.28/0.26\\
+12-3&0/0&0.0&12.8/11.0&0.76/0.70&0/1&6.2&7.0/7.0&0.26/0.26\\
+12-6&0/1&6.2&13.6/13.1&0.56/0.54&0/0&0.0&13.0/13.0&0.36/0.36\\
+13-E&0/0&0.0&13.1/11.9&0.27/0.27&0/0&0.0&6.5/6.7&0.14/0.15\\
+13-J&1/0&6.2&13.3/10.9&0.28/0.33&0/0&0.0&7.0/6.8&0.09/0.09\\
+13-3&0/0&0.0&13.6/11.9&0.28/0.30&0/1&6.2&7.1/7.0&0.13/0.12\\
+13-6&0/1&6.2&13.5/13.4&0.24/0.25&0/0&0.0&13.0/13.0&0.10/0.10\\
+21-E&0/0&0.0&8.9/9.2&0.36/0.38&1/0&6.2&4.8/4.8&0.14/0.14\\
+21-J&0/1&6.2&8.9/8.9&0.28/0.26&0/0&0.0&4.9/4.9&0.11/0.11\\
+21-3&0/0&0.0&9.5/9.6&0.31/0.31&1/0&6.2&7.0/7.0&0.10/0.10\\
+21-6&0/2&8.5&13.0/13.0&0.41/0.41&0/0&0.0&13.0/13.0&0.11/0.11\\
+22-E&0/0&0.0&7.6/8.0&0.85/0.84&1/0&6.2&4.2/4.7&0.32/0.34\\
+22-J&0/0&0.0&7.7/7.9&0.76/0.75&1/0&6.2&4.2/4.7&0.30/0.31\\
+22-3&0/0&0.0&7.6/8.3&0.59/0.61&0/0&0.0&7.0/7.0&0.28/0.28\\
+22-6&0/0&0.0&13.0/13.0&0.47/0.47&0/0&0.0&13.0/13.0&0.34/0.34\\
+23-E&0/0&0.0&8.7/8.9&0.34/0.34&0/0&0.0&4.8/4.8&0.11/0.11\\
+23-J&1/0&6.2&8.7/8.8&0.44/0.45&0/0&0.0&4.9/4.9&0.12/0.12\\
+23-3&0/0&0.0&8.9/9.1&0.43/0.43&0/0&0.0&7.0/7.0&0.11/0.11\\
+23-6&0/0&0.0&13.0/13.0&0.21/0.21&0/0&0.0&13.0/13.0&0.11/0.11\\
+31-E&0/1&6.2&9.9/10.4&0.42/0.41&0/0&0.0&5.6/5.6&0.13/0.13\\
+31-J&0/0&0.0&10.0/10.1&0.40/0.40&1/0&6.2&5.6/5.6&0.10/0.10\\
+31-3&0/0&0.0&10.1/10.6&0.45/0.44&1/0&6.2&7.0/7.0&0.09/0.09\\
+31-6&0/0&0.0&13.0/13.0&0.36/0.36&0/0&0.0&13.0/13.0&0.09/0.09\\
+32-E&0/0&0.0&8.5/8.9&0.68/0.69&2/0&8.5&4.8/5.3&0.27/0.32\\
+32-J&0/0&0.0&8.6/8.5&0.42/0.45&1/0&6.2&4.9/5.1&0.23/0.25\\
+32-3&0/1&6.2&8.6/9.4&0.68/0.71&0/0&0.0&7.0/7.0&0.26/0.26\\
+32-6&0/0&0.0&13.0/13.0&0.51/0.51&3/0&10.1&13.0/13.0&0.37/0.37\\
+33-E&0/0&0.0&9.7/9.9&0.36/0.36&1/0&6.2&5.6/5.6&0.12/0.12\\
+33-J&0/0&0.0&9.8/9.9&0.37/0.35&0/0&0.0&5.6/5.6&0.13/0.13\\
+33-3&0/0&0.0&9.8/10.5&0.27/0.26&0/0&0.0&7.0/7.0&0.08/0.08\\
+33-6&0/2&8.5&13.0/13.0&0.30/0.30&0/0&0.0&13.0/13.0&0.11/0.11\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[p]\centering\small
+\caption{Signed pointwise MSE pilot. Coverage in percent and mean window at the truth in years, inversion/linearization, 192 draws per population.}
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{3}{c}{Coverage}&\multicolumn{3}{c}{Window}\\
+Pair-law&Ignore&Shrink&Correct&Ignore&Shrink&Correct\\\midrule
+11-E&62/60&80/75&90/93&27.8/30.1&19.7/21.3&27.8/30.1\\
+11-J&67/67&82/78&91/94&27.7/28.2&19.6/19.9&27.7/28.2\\
+11-3&74/70&84/82&95/95&26.9/28.7&19.0/20.3&26.9/28.7\\
+11-6&76/64&85/80&91/92&27.9/30.9&19.8/21.9&27.9/30.9\\
+12-E&63/56&78/72&92/93&28.2/30.8&20.0/21.8&28.2/30.8\\
+12-J&71/67&79/78&89/91&27.3/29.1&19.3/20.6&27.3/29.1\\
+12-3&68/60&79/70&90/92&27.4/31.2&19.4/22.1&27.4/31.2\\
+12-6&66/52&78/70&86/91&28.6/33.1&20.2/23.5&28.6/33.1\\
+13-E&67/64&79/77&89/92&28.0/29.4&19.8/20.8&28.0/29.4\\
+13-J&67/62&78/78&90/93&28.1/29.2&19.9/20.7&28.1/29.2\\
+13-3&68/62&81/79&90/92&27.2/29.9&19.3/21.1&27.2/29.9\\
+13-6&70/64&80/74&88/91&28.1/30.5&19.9/21.6&28.1/30.5\\
+21-E&88/86&88/89&86/88&32.2/29.5&22.8/20.9&32.2/29.5\\
+21-J&92/90&91/92&86/88&33.3/31.4&23.6/22.2&33.3/31.4\\
+21-3&91/90&89/90&86/87&32.3/30.5&22.9/21.6&32.3/30.5\\
+21-6&85/87&88/92&91/92&37.2/35.7&26.3/25.3&37.2/35.7\\
+22-E&87/83&85/81&83/80&34.2/29.0&24.2/20.5&34.2/29.0\\
+22-J&86/86&86/86&85/83&35.4/31.3&25.0/22.2&35.4/31.3\\
+22-3&92/88&88/87&86/85&36.2/32.5&25.6/23.0&36.2/32.5\\
+22-6&91/91&91/93&92/93&38.5/35.5&27.2/25.2&38.5/35.5\\
+23-E&86/86&88/91&91/90&32.0/30.2&22.6/21.4&32.0/30.2\\
+23-J&86/86&90/92&93/94&33.2/32.8&23.5/23.2&33.2/32.8\\
+23-3&87/86&89/91&90/91&33.3/32.5&23.6/23.0&33.3/32.5\\
+23-6&89/89&89/91&95/97&33.6/33.4&23.8/23.6&33.6/33.4\\
+31-E&88/90&94/94&94/94&30.7/30.0&21.7/21.3&30.7/30.0\\
+31-J&89/89&89/93&88/92&31.8/29.7&22.5/21.0&31.8/29.7\\
+31-3&85/84&86/88&89/91&31.0/30.0&21.9/21.3&31.0/30.0\\
+31-6&87/90&91/94&92/96&34.2/33.6&24.2/23.8&34.2/33.6\\
+32-E&92/92&92/93&92/91&33.0/29.6&23.4/20.9&33.0/29.6\\
+32-J&93/93&91/93&90/90&35.5/31.6&25.1/22.4&35.5/31.6\\
+32-3&90/90&91/93&92/90&34.3/32.0&24.3/22.7&34.3/32.0\\
+32-6&89/89&92/93&93/93&35.5/33.8&25.1/24.0&35.5/33.8\\
+33-E&86/88&88/90&92/94&30.2/28.7&21.4/20.3&30.2/28.7\\
+33-J&90/89&90/91&92/93&31.6/30.6&22.4/21.6&31.6/30.6\\
+33-3&89/86&93/93&94/95&31.7/31.0&22.4/21.9&31.7/31.0\\
+33-6&79/80&83/86&90/94&33.9/33.8&24.0/23.9&33.9/33.8\\
+\bottomrule\end{tabular}\end{table}\clearpage
+\end{document}

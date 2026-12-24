@@ -1,8 +1,7 @@
 {
   "q0173": {
-    "completed_submissions": 4,
+    "completed_submissions": 5,
     "not_released": [
-      "comparison/round1",
       "comparison/round2"
     ],
     "status": "awaiting submissions",

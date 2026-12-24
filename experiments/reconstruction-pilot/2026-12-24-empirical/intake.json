@@ -1,11 +1,11 @@
 {
   "queue_size": 50,
   "source_files": 84,
-  "intake_records": 8,
-  "readings": 8,
-  "pages": 406,
+  "intake_records": 11,
+  "readings": 11,
+  "pages": 581,
   "unresolved_pages": 3,
-  "wording_clear": 8,
+  "wording_clear": 11,
   "manifest_sha256": "13449dd7ec8da9977b2dd823239883883c8e9c06441a6b1600203291cad029b8",
   "stage": "Private intake only. A wording check does not approve author release. Unresolved pages still count as inspected.",
   "records": [
@@ -55,6 +55,15 @@
       "draft_sha256": "b386de3694fd0e7ffdb7c57d738930a1f1f429a7cfbfc1ea5cd528cd4d970b70"
     },
     {
+      "case": "q1044",
+      "doi": "10.3982/ecta17945",
+      "status": "source-read-awaiting-materials",
+      "pages": 67,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "8226303d079df2f27ca916bd19423212edf8c9a5efb7d113667aed9abe442e43"
+    },
+    {
       "case": "q1040",
       "doi": "10.3982/ecta17482",
       "status": "source-read-awaiting-materials",
@@ -73,6 +82,15 @@
       "draft_sha256": "d7e16e065e5d8f065d3575c527670ef5ef2d8af85e18c50b65933026a4c3ec69"
     },
     {
+      "case": "q1081",
+      "doi": "10.3982/ecta20942",
+      "status": "source-read-awaiting-materials",
+      "pages": 71,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "3a34babc1d0956058d716c9ebd68cc69e57a91a97458648762b478cae67db431"
+    },
+    {
       "case": "q1101",
       "doi": "10.3982/ecta22764",
       "status": "source-read-awaiting-materials",
@@ -80,6 +98,15 @@
       "unresolved_pages": 2,
       "wording_review": "clear",
       "draft_sha256": "62c20fa393421dfe0dd63d26f053c6b7f84e92bb0cacaf03a6ed11a3c4de2c59"
+    },
+    {
+      "case": "q1060",
+      "doi": "10.3982/ecta19221",
+      "status": "source-read-awaiting-materials",
+      "pages": 37,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "07499249a820f63a80af88e0e2cdc28b2bb9058d9a7b5d7f00e940002ca2a2b6"
     }
   ]
 }
