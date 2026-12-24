@@ -186,6 +186,12 @@ Add `--inventory-first` with a fresh output directory to test a separate [eviden
 
 The same comparison can start from two independent initial manuscripts. Use `--second-draft RUN/independent/author` in place of `--reconcile-with`, and supply the first author's original directory as the main draft. This runs two rounds. Only the first referee sees the alternative draft and any evidence inventory. To isolate the effect of the extra reader, run the same pair in separate output directories with and without `--inventory-first`. Lock both standalone grades before historical comparison.
 
+### Independent calculations for the second referee
+
+For an empirical study, add `--replication-check` to `scripts/revise_reconstruction.py` in a fresh directory. An independent analyst receives the first revision, its program, bounded results and the same public inputs. The [analyst](reconstruction_replication_check.md) has 900 seconds to check two to four claims with a separate program. A clean worker gets 120 seconds to rerun that program on the public inputs and must reproduce its JSON exactly. Both steps finish before referee 2 sees the findings. The revision author receives the referee report alone along with the usual draft and inputs.
+
+An interrupted, changed or irreproducible check blocks handoff. Keep the event log and unscreened material private. A successful replay establishes repeatability of the calculation. An evaluator must still decide whether the calculation measures the claimed object.
+
 ### Separating simulation from writing
 
 For a data-backed revision with long simulations, use a fresh directory. Example invocation

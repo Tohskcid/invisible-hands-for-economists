@@ -1,0 +1,49 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "commitments": {
+    "q0101": "6e0d345ab2347a90488cbab660f76c90285214699b69bf343ec6167ce9712acf",
+    "q0202": "8f9a6cfac378521dd9de554c2ac70a84d22228121728133e91f45de8564e3c61"
+  },
+  "revision_deadlines": [
+    900,
+    1500
+  ],
+  "locked_utc": "2026-12-24T09:19:32.136093+00:00",
+  "parent_sha256": "702d909f618f95800872874741af90ba7db883f9a12f472c58883ee84f7d4a20",
+  "order": [
+    [
+      "q0202",
+      "r2"
+    ],
+    [
+      "q0101",
+      "r2"
+    ],
+    [
+      "q0101",
+      "r3"
+    ],
+    [
+      "q0202",
+      "r3"
+    ],
+    [
+      "q0202",
+      "r4"
+    ],
+    [
+      "q0101",
+      "r4"
+    ]
+  ],
+  "checker_deadline": 900,
+  "replay_deadline": 120,
+  "guides": {
+    "revision": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+    "replication_check": "84b4853cf524df6bca4a6a2a1192da993f01349392060c8f12b5cf79961a82b3"
+  },
+  "purpose": "Test an independent numerical check before the second referee. Repeated cases only. The two r2 direct results are known, including a counting error on one study. Treat those pairs as development. The four r3 and r4 controls have no second reports yet. Use these for a separate paired follow-up with no substitution.",
+  "protocol": "Within each pair retain the same direct first revision from the evidence-reader experiment. Make a fresh blind second referee and author revision. Before this referee, let a new analyst inspect only the current anonymous manuscript, submitted analysis, public task, public data and bounded results. Require two to four numerical checks reproduced byte for byte on a clean worker. Supply checks only to the new referee. Never disclose prior reports, grades, reference materials or experimental targets to participants. Both arms need full independent replay. Reuse the locked direct control grades. Lock fresh quality before fidelity and audit item changes with order and grades masked. Keep all failures. The additional call and fresh sampling confound effects.",
+  "primary": "Fidelity change in percentage points against the corresponding direct final manuscript. Also compare critical flags, standalone quality and completion. Report a replication mean only with all four pairs, weighting each paper equally. Check the known counting error separately after grading."
+}

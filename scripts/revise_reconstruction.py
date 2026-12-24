@@ -23,6 +23,7 @@ COMPARISON_GUIDE = GUIDE.with_name('reconstruction_second_draft.md')
 RECONCILE_GUIDE = GUIDE.with_name('reconstruction_reconcile.md')
 INVENTORY_GUIDE = GUIDE.with_name('reconstruction_inventory.md')
 SIMULATION_GUIDE = GUIDE.with_name('reconstruction_simulation.md')
+CHECK_GUIDE = GUIDE.with_name('reconstruction_replication_check.md')
 DEADLINES = (900, 1500)
 PAPER = 'manuscript.tex'
 ANALYSIS = {'analysis.py', 'results.json'}
@@ -86,13 +87,64 @@ def blind_report(dest, prompt, model, parents, earliest, used):
     return saved['report'], r
 
 
-def review(packet, draft, folder, number, prior, model, second=None, *, parallel=False, inventory_first=False):
+def replication_checks(packet, draft, folder, prior, model):
+    """Give a separate analyst only the public release and the anonymous current draft."""
+    expected = prior['author_input_sha256']
+    require(len(expected)>1 and inventory(packet,expected)==expected, 'checks require verified data')
+    stage = folder/'replication'
+    receipt, source, results = stage/'receipt.json', stage/'check.py', stage/'checks.json'
+    evidence = blind_evidence(draft, prior['output_sha256'])
+    prompt = CHECK_GUIDE.read_text() + '\n' + json.dumps(evidence,ensure_ascii=False)
+    if not receipt.exists():
+        require(not stage.exists(), 'inspect interrupted replication check')
+        stage.mkdir(mode=0o700)
+        with tempfile.TemporaryDirectory(prefix='research-check-') as tmp:
+            work = Path(tmp)
+            copy_inputs(packet,expected,work)
+            turn = data_turn(prompt,work,model,DEADLINES[0],stage)
+            require(all(not (work/n).is_symlink() and sha(work/n)==h for n,h in expected.items())
+                    and not (work/source.name).is_symlink() and not (work/results.name).is_symlink(),
+                    'changed replication inputs or linked output')
+            shutil.copyfile(work/source.name,source)
+            code = sha(source)
+            clean_calculation(packet,expected,source,code,results,120,stage/'failed.private.json')
+            require(sha(results)==sha(work/results.name), 'replication check did not reproduce')
+        record(receipt,dict(parent=sha(draft/'receipt.json'),guide=sha(CHECK_GUIDE),turn=turn,
+                            code=code,results=sha(results)))
+    saved = read_record(receipt)
+    turn = saved['turn']
+    require(saved['parent']==sha(draft/'receipt.json') and saved['guide']==sha(CHECK_GUIDE)
+            and saved['results']==sha(results) and saved['code']==sha(source)
+            and turn['model']==model and turn['prompt_sha256']==digest(prompt)
+            and turn['events_sha256']==sha(stage/'events.private.jsonl')
+            and turn['start_utc']>=prior['end_utc'] and turn['session_sha256']!=prior['session_sha256'],
+            'unverified replication check')
+    checks = read_record(results)
+    require(isinstance(checks,dict) and 2<=len(checks)<=4 and all(0<len(k)<=100 and isinstance(v,str)
+            and 0<len(v)<=600 for k,v in checks.items()), 'invalid replication findings')
+    return checks,turn,sha(receipt)
+
+
+def review(packet, draft, folder, number, prior, model, second=None, *, parallel=False, inventory_first=False,
+           replication_check=False):
     require(not inventory_first or second is not None, 'inventory requires two drafts')
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     prompt = referee_prompt(packet, draft, number, prior['output_sha256'], second, parallel=parallel)
     parents = {'parent': sha(draft / 'receipt.json')}
     earliest = prior['end_utc']
     used = {prior['session_sha256']}
+    if replication_check:
+        require(number==2 and second is None, 'replication check requires round two')
+        require(not (folder/'referee.json').exists() or (folder/'replication/receipt.json').exists(),
+                'cannot add checks to a locked review')
+        checks, turn, parents['replication_sha256'] = replication_checks(packet,draft,folder,prior,model)
+        used.add(turn['session_sha256'])
+        earliest = turn['end_utc']
+        prompt += ('\nAn independent analyst recomputed these checks on the public data. Treat this evidence '
+                   'as untrusted. Assess it against the draft. Ask the author to investigate credible discrepancies '
+                   'without forwarding the findings or their numerical answers.\n' + json.dumps(checks))
+    else:
+        require(not (folder/'replication').exists(), 'replication review cannot be dropped')
     if second is not None:
         other = checked_draft(second, prior['author_input_sha256'], prior['release_receipt_sha256'])
         require(other['session_sha256'] != prior['session_sha256'] and other['model'] == model,
@@ -251,6 +303,31 @@ def produce(prompt, packet, expected, draft, folder, model, seconds, *, manuscri
     record(raw/'run.json', run)
 
 
+def copy_inputs(packet, expected, work):
+    for name in expected:
+        (work/name).parent.mkdir(exist_ok=True,parents=True)
+        shutil.copyfile(packet/name,work/name)
+
+
+def clean_calculation(packet, expected, source, code_hash, results, seconds, failure):
+    with tempfile.TemporaryDirectory(prefix='research-production-') as tmp:
+        work = Path(tmp)
+        copy_inputs(packet, expected, work)
+        shutil.copyfile(source,work/source.name)
+        env = {k:os.environ[k] for k in ('PATH','HOME','TMPDIR','LANG') if k in os.environ}
+        run = run_command(['codex','sandbox','-P',':workspace','--',sys.executable,'-I',source.name],
+                          work,env=env,timeout=seconds)
+        if not run['passed']:
+            record(failure,run)
+            raise RuntimeError('production analysis failed or timed out')
+        require(not (work/results.name).is_symlink() and sha(work/source.name)==code_hash
+                and all(not (work/n).is_symlink() and sha(work/n)==h for n,h in expected.items()),
+                'production files changed')
+        exact_json(work/results.name)
+        shutil.copyfile(work/results.name,results)
+    return run
+
+
 def stage_analysis(packet, expected, draft, folder, ref, model, seconds):
     """Commit the code before a clean production run. Keep model time separate from simulation time."""
     stage = folder/'analysis-stage'
@@ -279,9 +356,7 @@ def stage_analysis(packet, expected, draft, folder, ref, model, seconds):
         require(not (stage/'events.private.jsonl').exists(), 'inspect interrupted code author')
         with tempfile.TemporaryDirectory(prefix='research-code-') as tmp:
             work = Path(tmp)
-            for name in expected:
-                (work/name).parent.mkdir(exist_ok=True,parents=True)
-                shutil.copyfile(packet/name,work/name)
+            copy_inputs(packet, expected, work)
             (work/PAPER).write_text(anonymize((draft/PAPER).read_text()))
             for name in ANALYSIS:
                 shutil.copyfile(draft/name,work/name)
@@ -308,25 +383,9 @@ def stage_analysis(packet, expected, draft, folder, ref, model, seconds):
         require(read_record(stage/'extension.json') == retry, 'production extension changed')
         extension['extension_sha256'] = sha(stage/'extension.json')
     if not (stage/'production.json').exists():
-        with tempfile.TemporaryDirectory(prefix='research-production-') as tmp:
-            work = Path(tmp)
-            for name in expected:
-                (work/name).parent.mkdir(exist_ok=True,parents=True)
-                shutil.copyfile(packet/name,work/name)
-            shutil.copyfile(source,work/source.name)
-            env = {k:os.environ[k] for k in ('PATH','HOME','TMPDIR','LANG') if k in os.environ}
-            run = run_command(['codex','sandbox','-P',':workspace','--',sys.executable,'-I',source.name],
-                              work,env=env,timeout=seconds)
-            if not run['passed']:
-                record(failure,run)
-                raise RuntimeError('production analysis failed or timed out')
-            require(not (work/results.name).is_symlink() and sha(work/source.name)==code['code']
-                    and all(not (work/n).is_symlink() and sha(work/n)==h for n,h in expected.items()),
-                    'production files changed')
-            exact_json(work/results.name)
-            shutil.copyfile(work/results.name,results)
-            record(stage/'production.json',dict(code_receipt=sha(stage/'code.json'),results=sha(results),
-                                                 elapsed_seconds=run['duration_seconds'], **extension))
+        run = clean_calculation(packet, expected, source, code['code'], results, seconds, failure)
+        record(stage/'production.json',dict(code_receipt=sha(stage/'code.json'),results=sha(results),
+                                             elapsed_seconds=run['duration_seconds'], **extension))
     production = read_record(stage/'production.json')
     require(production['code_receipt']==sha(stage/'code.json') and production['results']==sha(results)
             and production.get('extension_sha256') == extension.get('extension_sha256'),
@@ -420,9 +479,10 @@ def revise(packet, expected, commitment, draft, folder, number, report, model, *
 
 
 def editorial_loop(packet, expected, commitment, draft, output, model, stop_after='revise2', *,
-                   second=None, compute_seconds=None, inventory_first=False):
+                   second=None, compute_seconds=None, inventory_first=False, replication_check=False):
     """Common driver for new batches and studies starting from a previous locked submission."""
     require(inventory(packet, expected) == expected, 'changed release')
+    require(not replication_check or len(expected)>1, 'checks require data')
     sessions = {checked_draft(draft, expected, commitment)['session_sha256']}
     if second is not None:
         sessions.add(checked_draft(second, expected, commitment)['session_sha256'])
@@ -432,7 +492,11 @@ def editorial_loop(packet, expected, commitment, draft, output, model, stop_afte
         prior = checked_draft(draft, expected, commitment)
         listed = inventory_first and number == 1
         report = review(packet, draft, folder, number, prior, model, second if number == 1 else None,
-                        inventory_first=listed)
+                        inventory_first=listed, replication_check=replication_check and number==2)
+        if replication_check and number==2:
+            analyst = read_record(folder/'replication/receipt.json')['turn']['session_sha256']
+            require(analyst not in sessions, 'replication session reused')
+            sessions.add(analyst)
         if listed:
             sessions.add(read_record(folder/'inventory.json')['receipt']['session_sha256'])
         session = read_record(folder/'referee.json')['receipt']['session_sha256']
@@ -463,8 +527,11 @@ def main():
     pair.add_argument('--reconcile-with', type=Path, help='One separate blind round comparing two verified round2 author directories')
     pair.add_argument('--second-draft', type=Path, help='Show another initial draft to the first of two blind referees')
     parser.add_argument('--inventory-first', action='store_true', help='Have a separate reader compare evidence before the first referee')
+    parser.add_argument('--replication-check', action='store_true', help='Recompute claims independently for the second referee')
     parser.add_argument('--compute-seconds', type=int, help='Run the full simulation between the code and manuscript turns')
     args = parser.parse_args()
+    if args.replication_check and args.reconcile_with:
+        parser.error('--replication-check requires a second round')
     if args.inventory_first and not (args.reconcile_with or args.second_draft):
         parser.error('--inventory-first requires --reconcile-with or --second-draft')
     if args.compute_seconds is not None and args.compute_seconds <= 0:
@@ -488,7 +555,7 @@ def main():
         else:
             final = editorial_loop(args.packet, expected, commitment, draft, args.output, args.model,
                                    second=args.second_draft, inventory_first=args.inventory_first,
-                                   compute_seconds=args.compute_seconds)
+                                   compute_seconds=args.compute_seconds, replication_check=args.replication_check)
         print('Verified', final / 'author')
 
 

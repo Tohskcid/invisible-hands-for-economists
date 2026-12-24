@@ -68,6 +68,47 @@ class EditorialTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'unexpected file'):
             loop.editorial_loop(*self.args)
 
+    def test_independent_claim_check_is_replayed_and_bound_to_second_review(self):
+        with self.assertRaisesRegex(ValueError,'checks require data'):
+            loop.editorial_loop(*self.args,replication_check=True)
+        (self.packet/'data.csv').write_text('x\n3\n')
+        self.expected['data.csv']=sha(self.packet/'data.csv')
+        prior=read_record(self.source/'receipt.json')
+        prior['author_input_sha256']=self.expected
+        for name,body in [('analysis.py','pass'),('results.json','{"claimed":4}')]:
+            (self.source/name).write_text(body)
+            prior['output_sha256'][name]=sha(self.source/name)
+        (self.source/'receipt.json').write_text(json.dumps(prior))
+        args=self.packet,self.source,self.root/'round2',2,prior,'test-model'
+        findings='{"count":"one row","claim":"independent check found three"}'
+        def check(prompt,work,model,seconds,stage):
+            self.assertNotIn('scoring sentinel',prompt)
+            self.assertNotIn('Private target identity',prompt)
+            self.assertEqual({p.name for p in work.iterdir()},set(self.expected))
+            (work/'check.py').write_text('check')
+            (work/'checks.json').write_text(findings)
+            trace=stage/'events.private.jsonl'
+            trace.write_text('check events')
+            return dict(model=model,session_sha256='checker',prompt_sha256=loop.digest(prompt),
+                        events_sha256=sha(trace),start_utc='0a',end_utc='0b')
+        def execute(command,work,env,timeout):
+            self.assertEqual({p.name for p in work.iterdir()},set(self.expected)|{'check.py'})
+            self.assertEqual(timeout,120)
+            (work/'checks.json').write_text(findings)
+            return dict(passed=True)
+        with patch.object(loop,'evidence_turn',self.reply), patch.object(loop,'data_turn',side_effect=check) as reader, \
+                patch.object(loop,'run_command',side_effect=execute) as replay:
+            for _ in range(2):
+                report=loop.review(*args,replication_check=True)
+                self.assertNotIn('independent check found three',report)
+            self.assertEqual((reader.call_count,replay.call_count,len(self.prompts)),(1,1,1))
+            self.assertIn('independent check found three',self.prompts[0])
+            with self.assertRaisesRegex(ValueError,'cannot be dropped'):
+                loop.review(*args)
+            (args[2]/'replication/checks.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError,'unverified replication check'):
+                loop.review(*args,replication_check=True)
+
     def test_staged_simulation_runs_outside_author_turns_and_resumes(self):
         self.check_staged_simulation(extend=False)
 
