@@ -1,0 +1,84 @@
+{
+  "q10906": {
+    "item": "r8",
+    "locked": {
+      "teams": 0,
+      "original": 0,
+      "adapted": 0,
+      "current": 1
+    },
+    "reviews": [
+      {
+        "order": [
+          "teams",
+          "original",
+          "adapted",
+          "current"
+        ],
+        "receipt_sha256": "fac492f310eb198190926a17dc1c941f7505bf085e865f93e4ab4d52ba63103a",
+        "scores": {
+          "teams": 1,
+          "original": 1,
+          "adapted": 1,
+          "current": 1
+        }
+      },
+      {
+        "order": [
+          "current",
+          "adapted",
+          "original",
+          "teams"
+        ],
+        "receipt_sha256": "2bd6afd3df9d092ca3a9499ba289d150f49db851ea4520f23852057ddd1d4c6e",
+        "scores": {
+          "current": 1,
+          "adapted": 1,
+          "original": 1,
+          "teams": 1
+        }
+      }
+    ]
+  },
+  "q0202": {
+    "item": "r10",
+    "locked": {
+      "teams": 1,
+      "original": 1,
+      "adapted": 1,
+      "current": 2
+    },
+    "reviews": [
+      {
+        "order": [
+          "teams",
+          "original",
+          "adapted",
+          "current"
+        ],
+        "receipt_sha256": "dd59b048f9e808ed36d5a9f95bd6be0eef844c49a668b8d49917eb901b1292b3",
+        "scores": {
+          "teams": 1,
+          "original": 1,
+          "adapted": 1,
+          "current": 1
+        }
+      },
+      {
+        "order": [
+          "current",
+          "adapted",
+          "original",
+          "teams"
+        ],
+        "receipt_sha256": "f6fa8dc189fdc779ccea27e6bee8bc82f028d49aaaa95e625e7b09396d653592",
+        "scores": {
+          "current": 1,
+          "adapted": 1,
+          "original": 1,
+          "teams": 1
+        }
+      }
+    ]
+  }
+}

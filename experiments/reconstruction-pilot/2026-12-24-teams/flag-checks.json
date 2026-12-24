@@ -1,0 +1,14 @@
+{
+  "q0202/adapted-fidelity-1": {
+    "decision": "contradicted",
+    "sha256": "ac451e7b5a29f065b3779030cc2a3e191b194b83249c33314bd4e6734ec71583"
+  },
+  "q0202/teams-fidelity-1": {
+    "decision": "contradicted",
+    "sha256": "5b6e519ec9cde47042a9bac499c337f195482d17edfb50b043c5108856220273"
+  },
+  "q0202/teams-quality-1": {
+    "decision": "supported",
+    "sha256": "16f810af0634c9503b56ef43bec9758db883dc4338e9e017c6a93455a95a4379"
+  }
+}
