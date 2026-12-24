@@ -1,0 +1,142 @@
+{
+  "analysis": "Retrospective manuscript-only diagnostic on already locked studies. Not used for adaptation, selection or the primary metric. The AER study includes one route with a signed-zero replay sensitivity.",
+  "columns": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "integration1",
+    "integration2"
+  ],
+  "orders": [
+    [
+      "C",
+      "integration1",
+      "B",
+      "D",
+      "integration2",
+      "A"
+    ],
+    [
+      "A",
+      "integration2",
+      "D",
+      "B",
+      "integration1",
+      "C"
+    ]
+  ],
+  "studies": {
+    "q0101": {
+      "denominator": 28,
+      "totals": [
+        [
+          19,
+          17,
+          16,
+          16,
+          17,
+          17
+        ],
+        [
+          19,
+          16,
+          16,
+          15,
+          18,
+          18
+        ]
+      ],
+      "means": [
+        19,
+        16.5,
+        16,
+        15.5,
+        17.5,
+        17.5
+      ],
+      "route_best": 19,
+      "route_average": 16.75,
+      "revision_change": 0.0,
+      "final_minus_best": -1.5,
+      "panels": [
+        "6657656214a521ac367499f814003cf08080696d61f444268b85dcebd9a22c95",
+        "572bde97c7b3a9135e11af828b39a84d459df7db52e24b47515c5bba6c6e7590"
+      ]
+    },
+    "q0202": {
+      "denominator": 32,
+      "totals": [
+        [
+          17,
+          18,
+          18,
+          17,
+          19,
+          18
+        ],
+        [
+          16,
+          17,
+          17,
+          16,
+          18,
+          17
+        ]
+      ],
+      "means": [
+        16.5,
+        17.5,
+        17.5,
+        16.5,
+        18.5,
+        17.5
+      ],
+      "route_best": 17.5,
+      "route_average": 17.0,
+      "revision_change": -1.0,
+      "final_minus_best": 0.0,
+      "panels": [
+        "6a01d7b9fc63d47f73280876234baa30d02978c0e5ef43ab15a0cfab72838d38",
+        "e3cedb08266276b7eb3c59bdd09dc84e2fb1a4075e41bb1aa893ec3e149e3752"
+      ]
+    },
+    "q10906": {
+      "denominator": 24,
+      "totals": [
+        [
+          5,
+          3,
+          3,
+          3,
+          5,
+          5
+        ],
+        [
+          5,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      ],
+      "means": [
+        5,
+        3.5,
+        3.5,
+        3.5,
+        5,
+        5
+      ],
+      "route_best": 5,
+      "route_average": 3.875,
+      "revision_change": 0,
+      "final_minus_best": 0,
+      "panels": [
+        "7ccac72b130eda712a9720ed2600fb52e3c4d5561039d56ac4d43b2257641993",
+        "201566c1ec0787574c8cd8a52f60bc66ce976835bc28ccf1f0d01615df578d7b"
+      ]
+    }
+  }
+}

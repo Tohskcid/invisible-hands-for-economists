@@ -10,6 +10,7 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 import compare_reconstruction as c
 from curate_benchmarks import review_case
+from extend_reconstruction import extend
 from read_benchmarks import REVIEW, reconcile_pages, review_instructions, review_packet
 from verify_reconstruction_output import recorded_template
 
@@ -26,6 +27,48 @@ class Comparison(unittest.TestCase):
         self.trial.release = 'release'
         self.trial.sources = ['source']
         self.trial.verified = Mock()
+
+    def test_extension_preserves_the_question_and_maps_only_new_fields(self):
+        task = dict(id='q1', question='Why?', conditions={'place':'region'})
+        private = dict(field_sources={}, gaps=['records'], rubric=['item'])
+        item = dict(text='Which years?',source='article',pages=[2,3],reason='range')
+        with self.assertRaises(ValueError):
+            extend(task,private,'q1',{'time':item})
+        extend(task,private,'q2',{'time':item})
+        self.assertEqual(task,dict(id='q2',question='Why?',conditions={'place':'region','time':'Which years?'}))
+        self.assertEqual(private,dict(gaps=['records'],rubric=['item'],
+            field_sources={'conditions.time':dict(source='article',pages=[2,3],reason='range')}))
+        with self.assertRaises(ValueError):
+            extend(task,private,'q3',{'place':item})
+
+    def test_joint_panels_reverse_the_labels_without_sharing_scores(self):
+        with self.assertRaisesRegex(ValueError,'locked scores'):
+            c.grade(self.trial,paired=True)
+        self.trial.task = {'question':'What?'}
+        (self.root/'sealed').mkdir()
+        c.record(self.root/'sealed/curation.json',dict(rubric=['x','y'],gaps=[],withheld='ref'))
+        c.record(self.root/'results.json',{})
+        papers = {}
+        for i,arm in enumerate(c.ARMS):
+            papers[arm] = self.root/'scores'/arm
+            papers[arm].mkdir(parents=True)
+            (papers[arm]/'manuscript.tex').write_text('% name\n'+str(i))
+            c.record(papers[arm]/'fidelity.json',dict(locked_utc='01',items={'1':dict(score=1),'2':dict(score=2)}))
+        def panel(prompt,criteria,path,model,context):
+            i = int(path.stem[-1])
+            self.assertEqual(set(context),{'task','manuscripts','reference','unavailable'})
+            self.assertEqual(context['manuscripts'],dict(zip('ABC','210' if i else '012')))
+            self.assertEqual(len(criteria),6)
+            result = dict(judge=dict(session_sha256=str(i),tool_calls=0,model=model,start_utc='02'),
+                          items={k:dict(score=2*i if k.endswith('1') else 0) for k in criteria})
+            c.record(path,result)
+            return result
+        with patch.object(c,'adjudicate',side_effect=panel):
+            rows = c.paired_review(self.trial,papers,set())
+        self.assertEqual(rows['teams'],dict(individual=3,denominator=4,panel_totals=[0,2],
+            panel_mean=1,item_median=1,disagreements=['1']))
+        with self.assertRaisesRegex(ValueError,'invalid panel'):
+            c.summarize_panels(c.rubric_rows(['x']),{'1':0},{'1':2},{'1':3})
 
     def test_sensitivity_allows_only_permuting_the_specific_tied_zeros(self):
         pilot = Path(__file__).resolve().parents[1]/'experiments/reconstruction-pilot/2026-12-24-teams'
@@ -143,6 +186,9 @@ class Comparison(unittest.TestCase):
             if path.stem=='editor':
                 first = len(evidence['papers'])==4
                 return dict(decision='research' if first else 'integrate',keep=['C','E'],report='verify')
+            if path.stem=='specialist':
+                self.assertEqual(set(evidence['routes']),set('ABCDE'))
+                return dict(report='verify units')
             votes.append(path)
             self.assertEqual(set(evidence),{'anonymous'})
             return dict(decision='revise' if len(votes)==1 else 'accept',report='check')
@@ -150,7 +196,9 @@ class Comparison(unittest.TestCase):
             inputs[folder.name] = brief
             return {'anonymous':'article '+folder.name}
         self.trial.note,self.trial.draft = note,write
+        self.trial.specialist = 'measurement'
         last,decision = self.trial.teams(self.root)
+        self.assertIn('verify units',inputs['integration1'])
         self.assertEqual([inputs[x] for x in 'ABCDE'],list('abcde'))
         self.assertNotIn('article A',inputs['integration1'])
         self.assertIn('article C',inputs['integration1'])
@@ -265,3 +313,7 @@ class Comparison(unittest.TestCase):
         self.assertNotIn('sensitive',prompt)
         self.assertNotIn('pdf1',prompt)
         self.assertIn('50',prompt)
+        report.return_value = ('{"policy":"measurement","reason":"private"}',{})
+        self.assertEqual(c.recommend([old],self.root/'decision','m','new',['pdf2'],
+                                     before_synthesis=True),'measurement')
+        self.assertNotIn('sensitive',report.call_args.args[1])

@@ -1,0 +1,12 @@
+{
+  "protocol": "conditions-v1",
+  "model": "gpt-6.2-astra",
+  "previous": {"q0102":"q0101","q10907":"q10906","q0203":"q0202"},
+  "new_priority": ["q10688"],
+  "fresh_candidate_sha256": "fb10b6e66f57bb075c0442ecfb5fdc840acf572a4a31cbb6c058d29e25aad41f",
+  "packet": "New releases only. Preserve the approved data, full rubric, gaps and unavailable historical obligations on prior cases. Add source-mapped open questions, prerequisites and measurement boundaries. Independent feasibility and answer-leakage vetoes before release. New candidate requires full source review after correcting a contrast discrepancy. Hold versions never enter authorship.",
+  "arms": ["original","current","teams"],
+  "adaptation": "Before a multi-team synthesis use one separate adviser with numeric summaries only. Use non-overlapping previous studies at initialization and completed new-round development results as they become available. Never reuse a study source in training for itself. A selected blind specialist checks the team's evidence before the integration round. No per-case reasons or grades reach any author. No holdout feedback before completion.",
+  "scoring": "Lock all three final papers and all independent quality grades before source comparison. Keep the original full denominator, gap-linked breakdown, attempts, resource use, prior rubric comparison and unadjusted scores. Compare all rubric items in two new anonymous joint manuscript-only reviews with opposite orders. Report their mean and disagreements separately, plus a three-rating item median as sensitivity. Do not top-select. Audit critical flags separately. Unverified submissions stay missing.",
+  "limits": "Existing plan only. Report incomplete cells. No paid API fallback."
+}

@@ -1,0 +1,154 @@
+{
+  "q0102": {
+    "previous_study": "q0101",
+    "decision": "hold",
+    "review_sha256": "2c9b7dbd37fb3d4d8845221bf38086c2d669113e5aeebbe60a1ae5a12902f957",
+    "task_sha256": "d0115b4a417b01cec4b8218b4b67cc754909085d6a2094b615902895d9bdc5c4",
+    "page_reports": 4,
+    "vetoes": 3,
+    "feasibility": "pass",
+    "amendment_sha256": "6aa503e6179d80f7c47b0c6aadfb7a9f594947a78f17875cd9d76004af11edfc"
+  },
+  "q0103": {
+    "previous_study": "q0101",
+    "decision": "hold",
+    "review_sha256": "b66fe4797539383d22f67f3a56548d12fd94943010e467f4187556049a44163f",
+    "task_sha256": "3d66b8cdd2abc94253fe2a0f6ec0ad505d8fa8f86a7a490a1afb7598ddbc8b8b",
+    "page_reports": 4,
+    "vetoes": 0,
+    "feasibility": "pass",
+    "amendment_sha256": "634a5f19283992c2f80b8907f7f9c8b05a8c8d02fa39d8f6a0ee0f802f77747a"
+  },
+  "q0104": {
+    "previous_study": "q0101",
+    "decision": "pass",
+    "review_sha256": "168329545faa0d9c20f322f66d0d81854fd068056fb9920eb02cca905ab83121",
+    "task_sha256": "db9a8097752feabddc33a1131c1252841c143b6d9b937bc3337678505af6713c",
+    "page_reports": 7,
+    "vetoes": 0,
+    "feasibility": "pass",
+    "amendment_sha256": "57e20051dcf023efe53ccd5f116fc90b476487f38b6060c4f430971688aa9178",
+    "release": "00d82f9d63e0efb3ccc9569c0fc879a802e3b9f4f3c5dc06be9d1c0e95c72a61"
+  },
+  "q0203": {
+    "previous_study": "q0202",
+    "decision": "hold",
+    "review_sha256": "229af16b196bf03d55b0afde5b11a4ee6f946c39ca83b5280eb7b9139f0707c8",
+    "task_sha256": "8a7a08238b9a2c7790344cab85effdb78f83089285c517598a97e3d3cea5836f",
+    "page_reports": 4,
+    "vetoes": 3,
+    "feasibility": "pass",
+    "amendment_sha256": "b2fcb745d7b16a65c1e18b95cf56201ebc0663065106ce88748270a1db5506c8"
+  },
+  "q0204": {
+    "previous_study": "q0202",
+    "decision": "hold",
+    "review_sha256": "eb11c80e4459063b27af83c56fcc9cd7975fe483f466b80d930c961ea3d02ea4",
+    "task_sha256": "bbb7f3cfcf85acccf1b4b5baa00654d7eadcf3589b1f00d702fe68ab5c9a4da0",
+    "page_reports": 17,
+    "vetoes": 9,
+    "feasibility": "pass",
+    "amendment_sha256": "47a3b0a3496fd555968319bfdb496bdf71828c9d125aa9b0d37acb10f74f8a0c"
+  },
+  "q0205": {
+    "previous_study": "q0202",
+    "decision": "hold",
+    "review_sha256": "113cc879c12d9f06f71078f29f86f57969d1bdc44225814771da3d29fe0e0fde",
+    "task_sha256": "ebae5ccdd4d4f0c770b4ccf8b67801a3e915605dc73d72f3353b9ab61ebcd77f",
+    "page_reports": 0,
+    "vetoes": 0,
+    "feasibility": "hold",
+    "amendment_sha256": "6aa43a3372b9b7f7eb2fadbda3bf69a2c5f10102c5ba8a1aef5ece994f4b3acb"
+  },
+  "q10907": {
+    "previous_study": "q10906",
+    "decision": "hold",
+    "review_sha256": "eb04382ae375bbe6f8ae7f4bfb62c96129130ae5fd0797c490b0ce038fb70815",
+    "task_sha256": "526f2e06e0ee3a089a880a8894dc22fc60328034f22634bfb64dff04c9e3ae95",
+    "page_reports": 3,
+    "vetoes": 0,
+    "feasibility": "pass",
+    "amendment_sha256": "ae0ee6668aad3ed31d31f52f7867d78ec1eb4726b60aac73b8aab25827b926a5"
+  },
+  "q10908": {
+    "previous_study": "q10906",
+    "decision": "hold",
+    "review_sha256": "a4d1cd1c5ca77cf72b216c3d4edf3723ac35622d4335f3c20590d7c1a6917cb7",
+    "task_sha256": "1ae9e3d04a6b4f5357ab3c894a9529172ffb91ce87d05054309806ff0f90f1d7",
+    "page_reports": 7,
+    "vetoes": 2,
+    "feasibility": "pass",
+    "amendment_sha256": "db462eae333caff7e54ca2caeb9a0ff91a750c160917aede3e39a47abe1891d2"
+  },
+  "q10909": {
+    "previous_study": "q10906",
+    "decision": "hold",
+    "review_sha256": "7f6c745fdbca26ab64371768d03d6a4905c0cd972e285931851783c9d0640dbb",
+    "task_sha256": "42dad7f66eea5314d2a8f93011891159c4b1ca4822fb4befbc197cbf638da9a4",
+    "page_reports": 7,
+    "vetoes": 2,
+    "feasibility": "pass",
+    "amendment_sha256": "91f77f20053bc02f9d5ef2ee2757e5aaffb7460e15c4444c3f0bbc85e84136a4"
+  },
+  "q10910": {
+    "previous_study": "q10906",
+    "decision": "pass",
+    "review_sha256": "e208406f7ab203fc6ea47cb927e3c73eb00fa9152dd2a104a7824fe0388f95d8",
+    "task_sha256": "062c41d4e906ef0ff10e7e20f02055a783a5e8fd6e646505f3c089333aebb08b",
+    "page_reports": 7,
+    "vetoes": 0,
+    "feasibility": "pass",
+    "amendment_sha256": "3e5a288f911165a645ed036bb6d1087ddb615d6fc1ce573150d92c3bae3e7f83",
+    "release": "8127105e5616de92fb63fb4a351fc39b5cd19ccca65c223924881b59e2df5d54"
+  },
+  "q10688": {
+    "previous_study": null,
+    "decision": "hold",
+    "review_sha256": "1c07d0a3a9e6cfcd3fba5a1069138635f503a4f8dbb3ca369b8e22be8c98b644",
+    "task_sha256": "882e5ebe70708a6e44d7e6bb60dadc03a611bd04677c4d249198486438bdf65a",
+    "page_reports": 6,
+    "vetoes": 2,
+    "feasibility": "pass",
+    "candidate_sha256": "fb10b6e66f57bb075c0442ecfb5fdc840acf572a4a31cbb6c058d29e25aad41f"
+  },
+  "q10689": {
+    "previous_study": null,
+    "decision": "hold",
+    "review_sha256": "40659e1779a89df85637ada53028a8a03f3f5d2dd326ca60109ed99b750fd941",
+    "task_sha256": "23e34ae4a91313acd230cafbec251fd480140ee1c3200f15048126fa3c432562",
+    "page_reports": 6,
+    "vetoes": 1,
+    "feasibility": "pass",
+    "candidate_sha256": "d7de20714452b9b91f56d2f6ebf98eb147db5d49d486c227694ed59aff200a06"
+  },
+  "q10690": {
+    "previous_study": null,
+    "decision": "hold",
+    "review_sha256": "d2b97445b409506c846c556f6599575ee8f30527a8ebc8f604d83a73bd7c11ea",
+    "task_sha256": "4da59a74d55a7f03531e1c519f125ba498b9bf09a724fdcafd512f570019f13b",
+    "page_reports": 6,
+    "vetoes": 3,
+    "feasibility": "pass",
+    "candidate_sha256": "7c71245f9af095d2d0058b8a0dd3717bcc7370f90e8b0a5e07d2a8ba8e2bc3c7"
+  },
+  "q10691": {
+    "previous_study": null,
+    "decision": "hold",
+    "review_sha256": "f9ff590becac78f699fff907084a9954ff60e98313149ab2e830880374c483f6",
+    "task_sha256": "647f5ed11c27e847742389965e79dca2c2fd213f2edb7ba8b10dc2a7fed92a7e",
+    "page_reports": 6,
+    "vetoes": 4,
+    "feasibility": "pass",
+    "candidate_sha256": "2f7ec20a0e83177bfa9cd23c42fd07586f0c94040189d32c78444030569fed9b"
+  },
+  "q10692": {
+    "previous_study": null,
+    "decision": "hold",
+    "review_sha256": "ff803f7772de3c1624a41b9e3f9473058ad8bbe0970d653a989071c6ec62b345",
+    "task_sha256": "e99bdee41345efc53cb1b890ae491d27ab97b2424230a6401c99371c456611ab",
+    "page_reports": 6,
+    "vetoes": 3,
+    "feasibility": "pass",
+    "candidate_sha256": "8cb9ef79f28bbcf15ca44156d129152b93f43b79527532104121bcefd697fee2"
+  }
+}

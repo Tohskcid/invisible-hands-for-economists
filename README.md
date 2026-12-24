@@ -60,6 +60,8 @@ flowchart TD
     E -->|one additional route if needed| B[New brief and independent submission]
     B --> X
     E --> I[Integrate and independently replay]
+    E -->|learn-from| S[Specialist reviews all routes and the editor decision]
+    S --> I
     I --> V[Two fresh committee votes]
     V -->|one revision if requested| I
     V -->|record final verdict| L[Lock every final submission]
@@ -67,8 +69,10 @@ flowchart TD
     C --> L
     L --> Q[Lock all independent quality scores]
     Q --> G[Separate reference grading]
-    G -->|development aggregates only| A[Independent architecture reviewer]
-    A --> H[Separate specialist experiment on another study]
+    G -->|paired| J[Two joint manuscript reviews in opposite orders]
+    G -->|numeric aggregates from other studies| A[Independent architecture reviewer]
+    A -->|learn-from on a new study| S
+    A -->|adapt-from| H[Additional arm with post-integration review]
 ```
 
 ```bash
@@ -80,6 +84,14 @@ python3 scripts/run_research_team.py compare output/study/frozen/q002 output/tri
 After every score is locked, `check-flags` sends each critical allegation and the anonymous submission to a fresh reviewer. The reviewer checks whether the submission supports or contradicts the allegation, or leaves it unresolved. The private `flag-checks` receipts stay separate from the frozen scores. Verify disputed numbers against the underlying files before interpreting error counts.
 
 Repeat the same command to resume. Use separate private directories for different protocols. The optional fourth arm tests a fixed specialist chosen by a tool-free adviser using only numeric development summaries. Its explanation never enters a research brief. The original three submissions remain fixed. Each case stores verdicts, verification records, quality and reference locks, and a results file. A revision cap can leave unresolved objections.
+
+The [conditions study](experiments/reconstruction-pilot/2026-12-25-conditions/README.md) keeps three arms. Use `--learn-from` for a specialist **before** synthesis. Supply completed studies with distinct source documents. Use `paired` only after all three individual grades are locked. These additional judges see the anonymous manuscripts, reference and rubric. They do not see the code, scores or author conversations.
+
+```bash
+python3 scripts/extend_reconstruction.py output/study output/private/extension.json
+python3 scripts/run_research_team.py compare output/study/frozen/q003 output/new-trials --learn-from output/trials/q001
+python3 scripts/run_research_team.py compare output/study/frozen/q003 output/new-trials --stage paired
+```
 
 ## Original research flow
 
