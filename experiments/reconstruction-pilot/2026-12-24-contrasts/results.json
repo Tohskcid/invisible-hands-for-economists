@@ -517,6 +517,27 @@
           ]
         }
       }
+    },
+    "q0101/r3": {
+      "checked": {
+        "quality": [
+          8,
+          8,
+          0
+        ],
+        "fidelity": [
+          20,
+          28,
+          0
+        ]
+      },
+      "checked_minus_direct": {
+        "initial": 20,
+        "final": 20,
+        "maximum": 28,
+        "change_pp": 0.0,
+        "item_changes": {}
+      }
     }
   }
 }

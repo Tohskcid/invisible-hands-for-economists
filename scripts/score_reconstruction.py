@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+from math import isclose
 import subprocess
 from pathlib import Path
 import tempfile
@@ -73,6 +74,31 @@ def rubric_rows(rows):
             require(sum(p['points'] for p in row['criteria'])==row['max_points'],'atom maxima do not match')
     require(bool(items),'empty rubric')
     return items
+
+
+def gap_breakdown(curation, fidelity):
+    """Split a locked score by prior gap flags. A flag can affect only part of a row."""
+    if curation.get('track') != 'calibration' or not curation.get('gaps'):
+        return {}
+    mapping = curation['calibration']['missing_blocks']
+    rubric = curation['rubric']
+    marked = set(mapping.values())
+    selected = [r for r in rubric if isinstance(r,dict) and r['id'] in marked]
+    require({r['id'] for r in selected} == marked, 'unknown gap criterion')
+    linked = rubric_rows(selected)
+    rows = rubric_rows(rubric)
+    require(rows.keys() == fidelity['items'].keys(), 'different fidelity items')
+    groups = {'gap_linked': [0,0], 'unflagged': [0,0]}
+    for key, row in rows.items():
+        value = fidelity['items'][key]['score']
+        require(value in row['allowed_scores'], 'invalid fidelity score')
+        pair = groups['gap_linked' if key in linked else 'unflagged']
+        pair[0] += value
+        pair[1] += max(row['allowed_scores'])
+    total, maximum = map(sum, zip(*groups.values()))
+    require(isclose(total,fidelity['total']) and isclose(maximum,fidelity['denominator']),
+            'gap breakdown does not sum to locked score')
+    return groups
 
 
 def adjudicate(prompt, rows, dest, model, context, images=()):
@@ -165,6 +191,7 @@ def score(frozen, submission, output, quality_file=None, model='gpt-6.2-astra', 
         fidelity=adjudicate(order,rubric_rows(c['rubric']),output/'fidelity.json',model,context,images)
     return {'quality': [quality['total'], quality['denominator']],
             'fidelity': [fidelity['total'], fidelity['denominator']],
+            'gap_breakdown': gap_breakdown(c, fidelity),
             'met_frozen_rubric': fidelity['total'] == fidelity['denominator'] and not c.get('gaps')
             and not quality['critical_errors'] and not fidelity['critical_errors'],
             'data_replay': 'independent replay required' if 'analysis.py' in author['output_sha256'] else 'no dataset'}

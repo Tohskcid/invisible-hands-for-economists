@@ -55,10 +55,13 @@
 | --- | ---: | ---: | ---: | ---: | ---: |
 | AER 第二組 | [19/32](q0202/r2/editorial/direct/round2/fidelity.json) | [19/32](q0202/r2/checked/fidelity.json) | 0 個百分點 | [8/8](q0202/r2/checked/quality.json) | 1 |
 | QJE 第二組 | [21/28](q0101/r2/editorial/direct/round2/fidelity.json) | [20/28](q0101/r2/checked/fidelity.json) | −3.57 個百分點 | [8/8](q0101/r2/checked/quality.json) | 0 |
+| QJE 第三組 | [20/28](q0101/r3/editorial/direct/round2/fidelity.json) | [20/28](q0101/r3/checked/fidelity.json) | 0 個百分點 | [8/8](q0101/r3/checked/quality.json) | 0 |
 
 QJE 第二組的[獨立重算](q0101/r2/checked/replication/checks.json)包含樣本、收入回歸、淨報酬與追趕速度。[重算後的修訂稿](q0101/r2/checked/reading-copy.pdf)在第 14 項少得一分，但[遮蔽組別的複核](q0101/r2/checked/changes.json)判定兩稿對資本份額與報酬差異的解釋相當。保留原始分差，這一次無法確定內容有退步。
 
 AER 第二組的[核對程式](q0202/r2/checked/replication/check.py)選了樣本總數、分組比例、統計量的口徑和試驗類研究的版本差異。[四項重算](q0202/r2/checked/replication/checks.json)都能獨立重現。分析者沒有核對工作稿中的文章與研究方法配對數，[修訂稿](q0202/r2/checked/manuscript.pdf)及程式仍留下缺值計數的問題。可重跑的獨立檢查也會漏選重要主張。
+
+QJE 第三組[重算四項主張](q0101/r3/checked/replication/checks.json)，[修訂稿](q0101/r3/checked/reading-copy.pdf)的 14 項評分與直接盲審稿相同。[公開閱讀版](q0101/r3/checked/edition.json)保留由資料繪成的圖。重編 TeX 時需要本機封存的輸入檔，觀測資料沒有附在 PDF 或 Git 內。
 
 ## 雙稿修訂的配對結果
 
@@ -83,3 +86,20 @@ QJE 第二組的[直接盲審稿](q0101/r2/editorial/direct/round2/reading-copy.
 AER 第二組的[直接盲審稿](q0202/r2/editorial/direct/round2/manuscript.pdf)和[先列證據稿](q0202/r2/editorial/inventory/round2/manuscript.pdf)都比主初稿高 **3.125 個百分點**。兩者在精度模型的估計與呈現多得 1 分，其餘分項相同。兩份獨立品質評分都給滿分，但對照原文的評審各指出一項重大錯誤。
 
 [另行重算](matches.json)確認，工作稿中有 171 組可辨識的「文章、方法」組合，另有 113 篇文章出現方法未標記的觀測。兩份稿件的計算程式都把缺值納入去重，得到 284，和稿件宣稱的已知組合數不符。這個問題在兩輪審稿後仍存在。計算時應看版本資料的 `version_method` 欄位，不能用另一版本的標記補齊。
+
+## 資料缺口與失分
+
+[逐稿拆分](gap-scores.json)沿用交稿前封存的缺口對照表。若某一項連結到一個以上的缺口，該項只計一次。這是評分後的診斷，沒有改動評分者、分數或完整分母。某一項可能只有部分內容缺資料，沒有標記也無法保證所有條件都齊全。不能直接把標記項的失分歸因於資料。
+
+| 研究與稿件 | 涉及已知缺口的項目 | 未標記的項目 | 完整評分 |
+| --- | ---: | ---: | ---: |
+| QJE 第三組初稿 | 4/8 | 14/20 | 18/28 |
+| QJE 第三組直接盲審稿 | 4/8 | 16/20 | 20/28 |
+| QJE 第三組先列證據稿 | 4/8 | 17/20 | 21/28 |
+| AER 第二組初稿 | 14/26 | 4/6 | 18/32 |
+| AER 第二組直接盲審稿 | 14/26 | 5/6 | 19/32 |
+| [退休資格三稿](../2026-12-18-empirical/q0173/baseline/fidelity.json)各自的分數 | 9/12 | 21/22 | 30/34 |
+
+QJE 第三組先列證據稿比初稿增加的 3 分全在未標記項。AER 第二組直接盲審稿少掉的 13 分中，12 分落在涉及已知缺口的項目。這些項目本來就占 26/32，還需逐項查看能否用公開資料補足部分論證。
+
+在有封存資料的本機執行 `python3 gap_scores.py /path/to/frozen`。程式先驗證各稿所用題包，再核對各項允許的分值及分組加總。輸出只含稿件位置、分組分數、完整評分與鎖定評分檔的雜湊。

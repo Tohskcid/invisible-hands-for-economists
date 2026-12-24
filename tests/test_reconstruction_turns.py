@@ -18,6 +18,18 @@ from write_from_packet import check_ledger, research_checks, submit, write
 
 
 class ReconstructionTurns(unittest.TestCase):
+    def test_gap_breakdown_counts_a_nested_row_once_and_keeps_the_full_score(self):
+        from score_reconstruction import gap_breakdown
+        c = dict(track='calibration', gaps=['a','b'], calibration={'missing_blocks':{'a':'r1','b':'r1'}},
+                 rubric=[dict(id='r1',max_points=3,criteria=[{'points':1},{'points':2}]),
+                         dict(id='r10',max_score=2)])
+        f = dict(total=2.5, denominator=5,
+                 items={k:dict(score=v) for k,v in [('r1.1',0.5),('r1.2',1),('r10',1)]})
+        self.assertEqual(gap_breakdown(c,f),dict(gap_linked=[1.5,3],unflagged=[1,2]))
+        self.assertEqual(gap_breakdown({},f),{})
+        with self.assertRaisesRegex(ValueError,'locked score'):
+            gap_breakdown(c,dict(f,denominator=3))
+
     def test_progress_uses_the_live_lock_and_keeps_private_text_out(self):
         import fcntl
         from run_reconstruction_batch import progress

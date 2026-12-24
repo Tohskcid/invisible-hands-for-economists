@@ -1,0 +1,24 @@
+{
+  "report": "PATH A\n\nDoes the physical-share discrepancy survive a change in the transition approximation? In “Country-specific adjustment,” the paired differences and their reported intervals support the claim for the two larger samples under the fitted equation. That equation is a first-order approximation. Refit the physical-only model using the exact finite-horizon stock law derived in “Adjustment and the constant-returns boundary,” keeping the countries, growth outcome and intercept treatment comparable. Repeat the paired level–transition comparison. For the two-stock model, use proportional initial stocks as an explicit sensitivity assumption and identify which initial-mix information the endpoints leave unresolved. Report whether the sign and uncertainty of the discrepancy survive. The approximation is a reasonable modeling choice. Its accuracy over the observed income gaps remains open.\n\nPATH B\n\nCan one set of shares reconcile the enrollment regression with the wage evidence? In “Enrollment conversion,” fixing the conversion elasticity at one reproduces the starred human share and the corresponding slope-sum test, as the algebra requires. The other profile columns report only the human share, although the wage comparison also depends on the physical share. For each candidate elasticity, recover both shares from the same restricted fit and assess their **joint** compatibility with the stated earnings range. Carry the slope covariance through that comparison and impose the feasible share restrictions. Separate coordinate envelopes cannot establish that a particular combination is admissible. Preserve the conditional schooling association even if the wage comparison proves inconclusive.\n\nCHECKS\n\nThe abstract’s return claim omits a consequential condition. In “Returns and the limits of the comparison,” substitute the same physical share, dilution and physical investment rate into each technology’s stationary rental formula. Then compare the assumptions needed for the separate income-gradient calculation. Revise the abstract to specify which comparison yields narrower return differences. Label the reported cross-country standard deviation as dispersion in calibrated net rentals.\n\nIn the catch-up figure, four bin means conceal within-bin dispersion. Plot the country observations by historical flag and check how often growth ordering reverses the fitted OECD relationship among pairs with distinct initial incomes. This tests the reach of the verbal claim while preserving the regression as evidence about average catch-up. In the appendix, verify blank-field handling separately from flag membership and identify which selection criteria can be checked from the released columns. The supplied code and summaries permit algebraic checks here, but the country rows were unavailable for an independent refit.",
+  "receipt": {
+    "start_utc": "2026-12-24T09:48:43.415010+00:00",
+    "end_utc": "2026-12-24T09:48:59.169189+00:00",
+    "elapsed_seconds": 15.75,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 33054,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 478,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "62f985c1ab0ffbb39269c5da97fc4708491596e50fcaa35cf820819745bba844",
+    "prompt_sha256": "0197b53472ebccd37e713c80596917f38e1c86873c17cfd779782a17b4fd3058",
+    "events_sha256": "78ceefdab07103cabfee385ff70d04ddd3056eac042aa62ca0383ab06d423e11"
+  },
+  "parent": "787ef98e46fbcd9a9a6d935157068977ad99e0728cbc2600f0ab6dc19d57f6ec",
+  "replication_sha256": "5dd764bf5878f1f2505eb71e42c0c0df2a5cc9cd5374fa10c8a46c9ae4534a17"
+}
