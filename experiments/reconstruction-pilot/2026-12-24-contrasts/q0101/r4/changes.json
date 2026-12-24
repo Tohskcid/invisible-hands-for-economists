@@ -1,0 +1,120 @@
+{
+  "request": {
+    "prompt_sha256": "eba86fba78a24e37f60df8dbfda5438d08dd95b2bc4438c2be11ada6adffc0e0",
+    "before": {
+      "author": "a0c98f1347370c5aaa197bcbd9635238100fe137f9a8d152b4c46dfef6c828db",
+      "quality": "3b91e95d8abb9f718dff99680b7bb85c94d2bdef6bf14876ddd59face54cb738",
+      "fidelity": "6946cabe8e33fc7e6fcab22be95cb0fc2a924041bb30f957d5b8f748425b325d"
+    },
+    "after": {
+      "author": "697b07fb948d1b9aef244c40e4b1d4641c17304eb3148dd8d3218dc5b88862de",
+      "quality": "3b9fe806df8fb4d5523c75a554f2f772ad2f60a1d60faf5e43b5a70aa19c50ba",
+      "fidelity": "95087089cd9007a08e33545fdf11476ca8c69da85fe9c5527a0f9fe112c9cfb6"
+    },
+    "score_changes": {
+      "r2": [
+        2,
+        1
+      ],
+      "r11": [
+        0,
+        1
+      ],
+      "r12": [
+        0,
+        1
+      ]
+    },
+    "side_before": "B"
+  },
+  "items": {
+    "r2": {
+      "finding": "B",
+      "reason": "A derives the schooling adjustment holding the measured physical investment share fixed. B also derives the adjustment holding the true share fixed and shows exactly how the two elasticities differ.",
+      "A": [
+        [
+          "manuscript.tex",
+          25,
+          27
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          16,
+          20
+        ],
+        [
+          "manuscript.tex",
+          25,
+          27
+        ]
+      ]
+    },
+    "r11": {
+      "finding": "A",
+      "reason": "Both give αY/K. A specifies gross operating payments divided by replacement-cost stocks and distinguishes an assumed share from observed payments. B identifies stocks, profits and possible rents but leaves stock valuation unspecified. Neither reconstructs the historical K/Y comparison.",
+      "A": [
+        [
+          "manuscript.tex",
+          105,
+          105
+        ],
+        [
+          "manuscript.tex",
+          109,
+          109
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          95,
+          95
+        ],
+        [
+          "manuscript.tex",
+          99,
+          101
+        ]
+      ]
+    },
+    "r12": {
+      "finding": "unresolved",
+      "reason": "A calls for event probabilities, asset values and compensation. B calls for frequencies, losses and compensation timing. Neither supplies exposed foreign capital as the base for incidence or the book value of seized assets as the base for compensation, so the historical percentages cannot be checked.",
+      "A": [
+        [
+          "manuscript.tex",
+          109,
+          109
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          99,
+          99
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T09:06:51.302972+00:00",
+    "end_utc": "2026-12-24T09:07:02.051027+00:00",
+    "elapsed_seconds": 10.75,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 36910,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 332,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "d1bec64d93097997e83b39ee5418f928dc7a3b0c2e5da15a940524675a2241c5",
+    "prompt_sha256": "eba86fba78a24e37f60df8dbfda5438d08dd95b2bc4438c2be11ada6adffc0e0",
+    "events_sha256": "0621099e9a424696d546ceb9e43b4811959f67b1345cfa3f039527e838cd89a0"
+  }
+}

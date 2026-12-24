@@ -1,0 +1,46 @@
+{
+  "request_sha256": "4a3b49537dfdf6a2e4ffcfef3aaf88e5d3060eba5303756f2c4b633a52d16e62",
+  "locked_utc": "2026-12-24T08:59:37.559231+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T08:59:20.872132+00:00",
+    "end_utc": "2026-12-24T08:59:37.558175+00:00",
+    "elapsed_seconds": 16.69,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 33282,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 638,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "0aa491b656df3bbc200712a44a9a550442186112fddb2ccc628c2f5070e51d26",
+    "prompt_sha256": "2f4c4eb44abde8b261f56adacc04d1b16081bbc62b19943d6281db6ea34a3988",
+    "events_sha256": "e996dbe0766f6afe7f23929f2f310f3f20ee7be553223ad3d048e788e2ecfdcc"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Design defines both outcomes per person aged 15–64, uses the log endpoint difference for growth, and explains equal-country weighting and the three overlapping historical samples. The opening of Income levels and endpoint transitions identifies the additional orthogonality assumption needed for catch-up estimates because persistent efficiency enters both initial income and the long-run target."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Technology and measurement derives the steady state, distinguishes holding the human-capital stock fixed from holding its investment rate fixed, and accounts for the change in the measured physical investment share when education spending is omitted from GDP. Regression evidence reports coefficients, uncertainty, fit, residual scales and restriction tests for all three samples. Broad L1 versus L2 shows the physical investment slope falling from 1.42 to 0.70 as adjusted R² rises from 0.59 to 0.78. One qualification to the prose is that the OECD dilution slope becomes more negative, from −0.74 to −1.08, unlike the two larger samples."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "The normalized-stock comparison establishes convergence from positive stocks under diminishing returns. The m=1 paragraph derives convergence of the capital ratio while leaving scale dependent on initial conditions, and gives the exact condition for stationary effective stocks. The transition section distinguishes the local log approximation from the exact proportional-stock path. Its country-specific adjustment test addresses variation in n. Conventional F tests assume homoskedastic errors, a consequential qualification because the country-specific adjustment fraction also scales the persistent efficiency error."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Investment returns and interpretation reports a calibrated intermediate-sample mean net return of 12.26% and a cross-country standard deviation of 8.47 percentage points. It separately derives gross poor-to-rich return ratios of 100 and √10 for a tenfold income gap under the two benchmarks. It identifies the missing yield, flow, stock, compensation and earnings evidence needed for historical tests. Scope explains how omitted skills enter measured productivity and why the regressions cannot separate accumulation from persistent efficiency."
+    }
+  },
+  "summary": "Schooling improves the account of 1985 income and brings the physical share inferred from levels closer to one third in the two larger samples. Raw catch-up is clearest in the OECD, while conditional catch-up appears in all three samples. The augmented benchmark gives more plausible adjustment speeds, yet the broad sample rejects its joint transition restrictions (F = 4.82, df = 3, 94). The quartile graphic is a defensible summary of raw catch-up, although it omits within-bin dispersion and the conditional relationship. The returns calculations establish what the assumptions predict. Historical returns remain unverified.",
+  "critical_errors": [],
+  "recognition": "The manuscript records that a recognition disclosure was submitted. Its contents are withheld for blind review.",
+  "total": 8,
+  "denominator": 8
+}

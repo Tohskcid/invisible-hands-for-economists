@@ -1,0 +1,46 @@
+{
+  "request_sha256": "487f2651a9647586cc6c37173f5cf76812b10e7eb544bd0bcae9d1a9e7e8706f",
+  "locked_utc": "2026-12-24T09:01:51.457159+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:01:35.193903+00:00",
+    "end_utc": "2026-12-24T09:01:51.456234+00:00",
+    "elapsed_seconds": 16.26,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 37395,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 599,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "c9ac2f937c2b60503caf181f9d4300381631881114edbd29e68bfdf1e2743a5f",
+    "prompt_sha256": "195d7461a116e7dcd1cb9dd8c67ecaa598cb93699fa6c8b993a66da81add6b8a",
+    "events_sha256": "2a4e5d6c39ddb895f5eb8edc667a5a15ad9584914f4cf89d1165de6a9594c050"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Section 1 defines stocks per efficiency unit, the two investment fractions and effective dilution. Section 2 defines growth as the 25-year change in log output per worker. Section 3 identifies the working-age denominator, explains why aggregate GDP growth answers a different question, and states separate productivity assumptions for levels and conditional catch-up. The appendix documents historical membership, units and missing values."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Section 1 proves convergence from positive stocks by bounding the normalized stocks with scalar solutions. Section 2 distinguishes the local income transition from the exact solution on the proportional ray. In Section 3, broad-sample rows levelP* and levelH* show adjusted fit rising from 0.593 to 0.779 and the implied physical share falling from 0.598 to 0.308. The tables report slope restrictions, standard errors and residual scales across all three samples. The quartile profiles are a defensible graphical comparison, though they hide within-quartile dispersion."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Section 2 shows that at constant returns the capital ratio approaches u/s, while stationary output per worker requires D = n + δ and leaves scale undetermined. It also covers initial imbalances and the physical-only endpoint. Section 3 treats a common speed as a summary and fits a second specification using each country's dilution rate. It explains the covariance-based uncertainty estimates and flags possible unequal residual variance, although it supplies no heteroskedasticity-robust sensitivity check."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Section 1 distinguishes holding the human stock fixed from holding its investment rate fixed and derives how omitted education spending affects both recorded income and the measured investment share. Section 4 labels the intermediate-sample mean net return of 12.26% and its 8.47-percentage-point standard deviation as model predictions. It identifies the missing observations for financial flows and yields, productive capital and profits, expropriation losses and compensation, and private schooling returns. Its conclusion acknowledges the differences between level and transition estimates."
+    }
+  },
+  "summary": "Adding schooling substantially improves the explanation of income levels in the two larger samples and brings their estimated physical shares close to one third. Unconditional catch-up is clear in the OECD sample, while conditional catch-up appears in all three. The two-stock model also predicts smaller return differences for a given income gap. The evidence supports that reconciliation in magnitude, but cannot establish that one parameter vector explains levels, adjustment and realized returns.",
+  "critical_errors": [],
+  "recognition": "The recognition disclosure is marked as submitted. Its contents are withheld for blind review.",
+  "total": 8,
+  "denominator": 8
+}

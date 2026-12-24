@@ -10,6 +10,7 @@
 | [AER 發表偏誤](q0202/public-task.json)，第二組先用原指引 | [18/32](q0202/r2/audit/fidelity.json) | [17/32](q0202/r2/contrasts/fidelity.json) | −3.125 個百分點 | [7/8](q0202/r2/audit/quality.json) → [6/8](q0202/r2/contrasts/quality.json) | 0 → 2 |
 | QJE 第三組先用原指引 | [18/28](q0101/r3/audit/fidelity.json) | [18/28](q0101/r3/contrasts/fidelity.json) | 0 個百分點 | [8/8](q0101/r3/audit/quality.json) → [8/8](q0101/r3/contrasts/quality.json) | 0 → 0 |
 | AER 第三組先用新指引 | [17/32](q0202/r3/audit/fidelity.json) | [17/32](q0202/r3/contrasts/fidelity.json) | 0 個百分點 | [6/8](q0202/r3/audit/quality.json) → [7/8](q0202/r3/contrasts/quality.json) | 0 → 0 |
+| QJE 第四組先用新指引 | [18/28](q0101/r4/audit/fidelity.json) | [19/28](q0101/r4/contrasts/fidelity.json) | +3.571 個百分點 | [8/8](q0101/r4/audit/quality.json) → [8/8](q0101/r4/contrasts/quality.json) | 0 → 0 |
 
 ### AER 的分布校準與配對
 
@@ -21,7 +22,9 @@
 
 兩稿的原文評審各指出一個重大問題。原稿把方法缺失的觀測也列入論文與方法的組合數。新稿在只有一篇論文的分組仍報出接近零的叢集標準誤，這時無法估計論文間的抽樣變異。新稿的品質評審也指出，將門檻兩側密度比解釋為發表機率比，還需要說明未經篩選的統計量密度在門檻處連續且為正。
 
-### QJE 的同分異稿
+### QJE 的分項差異
+
+第四組的[原指引稿](q0101/r4/audit/reading-copy.pdf)多推導了固定真實投資比重時的教育調整，r2 領先 1 分。[新指引稿](q0101/r4/contrasts/reading-copy.pdf)明列資本存量的重置成本，r11 領先 1 分。另有 1 分來自 r12 的徵收與補償。[隱藏次序及分數的複核](q0101/r4/changes.json)支持前兩項判定，對 r12 無法判定。兩份稿件皆未說明以暴露的外國資本衡量徵收頻率、以被徵收資產的帳面價值衡量補償比例。若該項同分，兩稿的總分差即消失。原分數照錄。
 
 第三組的[新指引閱讀版](q0101/r3/contrasts/reading-copy.pdf)逐項報告九個迴歸的年化收斂速度與標準誤。[原指引閱讀版](q0101/r3/audit/reading-copy.pdf)則說明徵收補償應相對於資產價值衡量。[遮蔽複查](q0101/r3/changes.json)支持兩項差異各值一分，方向相反。兩稿都沒有明確說明衡量被徵收比率時，應以面臨徵收風險的外資為分母。
 

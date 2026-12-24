@@ -1,0 +1,122 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-24T08:53:05.782532+00:00",
+  "end_utc": "2026-12-24T08:58:18.395653+00:00",
+  "elapsed_seconds": 312.613121,
+  "deadline_seconds": 1500,
+  "usage": {
+    "input_tokens": 212204,
+    "cached_input_tokens": 191488,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 14338,
+    "reasoning_output_tokens": 171
+  },
+  "tool_calls": 16,
+  "exec_wrappers": 8,
+  "events_sha256": "95a4af509d8f5ca7ca7e2692c849b824b374394c90bdc84bf85d1e95cf2983c7",
+  "session_sha256": "4f745b01be54f449515b1468169de66b3ff19fed048d62c6d3ba3606db0035b2",
+  "prompt_sha256": "a5c7984741730dc3fd4e74d0053a2ce54f5cfc885f3bfc0538326a32cbac8986",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "required_outputs entry 1",
+      "C12": "required_outputs entry 2",
+      "C13": "required_outputs entry 3",
+      "C14": "required_outputs entry 4",
+      "C15": "required_outputs entry 5",
+      "C16": "required_outputs entry 6"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 3--4, conditional comparisons and return predictions."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 1, intensive production and factor payments."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Section 1, dynamics and global bounds."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Sections 2--4, dilution and depreciation."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Section 3, identification by specification."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Section 2, balanced ray and scale indeterminacy."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Sections 1--2, wage and half-life benchmarks."
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Section 1, proxy elasticity and recording wedge."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Section 3 and Appendix A, flags and endpoints."
+      },
+      "C10": {
+        "status": "supported",
+        "locator": "Section 4, two distinct return exercises."
+      },
+      "C11": {
+        "status": "supported",
+        "locator": "Sections 1--2, stock convergence and measurement."
+      },
+      "C12": {
+        "status": "supported",
+        "locator": "Section 3, final income estimates and restriction tests."
+      },
+      "C13": {
+        "status": "supported",
+        "locator": "Section 2, finite horizon and boundary growth."
+      },
+      "C14": {
+        "status": "supported",
+        "locator": "Section 3, growth estimates and quartile profiles."
+      },
+      "C15": {
+        "status": "partial",
+        "locator": "Section 4, implied returns computed, historical yields and flows unavailable."
+      },
+      "C16": {
+        "status": "supported",
+        "locator": "Sections 3--4 and Appendix A, synthesis and all source rows."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "6e0d345ab2347a90488cbab660f76c90285214699b69bf343ec6167ce9712acf",
+  "author_input_sha256": {
+    "public-task.json": "6b573d5076e6c1087357caa02e8ca96ad7b87f4983591e919a4c9ef43e76b8ab",
+    "inputs/input-1.csv": "723e5649fe471aa9f469c4e7064f5b6ed8f4363a2e0927d04756d041760976de",
+    "inputs/input-2.txt": "e783d646ab7bc9b2125e5d1f4f4c0ea3aeb4eeaf1fdbf2d3051708a23e9372dd"
+  },
+  "guidance_sha256": "93992791e365ae5721646a77fd428eecc201e977ba4dfa2edee4627c981d71ee",
+  "output_sha256": {
+    "analysis.py": "99593533dfede511c0d32730c7e2493d76a4f1f0164beaed8bfb81a55fcc894d",
+    "manuscript.tex": "2cf1e7a08079f4410e9b9a69d40b67acc56372b3543c581001367d443d4e518a",
+    "results.json": "ea3f9799651fa8a376325576cad81d23ca7604fe0f58535e69c1527b7c227f07"
+  }
+}

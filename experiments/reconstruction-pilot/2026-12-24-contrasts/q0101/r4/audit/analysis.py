@@ -1,0 +1,79 @@
+"""Run in the task directory with Python 3 and NumPy."""
+import csv,json
+from pathlib import Path
+import numpy as np
+rows=list(csv.reader(open('inputs/input-1.csv')))[1:]
+results={}
+lines=[]
+def pair(v,e): return f'{v:.3f} ({e:.3f})'
+for j,group in enumerate(['Broad','Intermediate','OECD'],1):
+    data=np.array([[float(x) for x in r[4:]] for r in rows if r[j]=='1'])
+    y0,y1,agg,n,s,h=data.T
+    d=.05+n/100
+    z,x,w,q=np.log([y0,s/100,h/100,d])
+    ret=d/(3*s/100)-.03
+    results[group]={'N':len(n),'net_return':[ret.mean(),ret.std(ddof=1)]}
+    for growth in [False,True]:
+        y=np.log(y1)-growth*z
+        models={'P':[x,q],'P*':[x-q],'H':[x,w,q],'H*':[x-q,w-q]}
+        if growth: models={'Raw':[],**models}
+        for name,cols in models.items():
+            X=np.column_stack([np.ones(len(y)),*([z] if growth else []),*cols])
+            b=np.linalg.lstsq(X,y,rcond=None)[0]
+            u=y-X@b
+            df=len(y)-len(b)
+            scale=np.sqrt(u@u/df)
+            V=scale**2*np.linalg.inv(X.T@X)
+            se=np.sqrt(V.diagonal())
+            key=('growth' if growth else 'level')+name
+            out=dict(b=b.tolist(),se=se.tolist(),cov=V.tolist(),rmse=scale,adj=1-(scale/y.std(ddof=1))**2)
+            derived=[]
+            if growth and b[1]>-1:
+                derived.append(('speed',lambda a:-4*np.log1p(a[1])))
+            if name.endswith('*'):
+                for k in range(1+growth,len(b)):
+                    derived.append(('share'+str(k),lambda a,k=k:a[k]/(sum(a[1+growth:])+(-a[1] if growth else 1))))
+            for label,f in derived:
+                grad=np.array([(f(b+v)-f(b-v))/2e-6 for v in np.eye(len(b))*1e-6])
+                out[label]=[f(b),np.sqrt(grad@V@grad)]
+            if name in ['P','H']:
+                c=np.ones(len(b));c[:1+growth]=0
+                out['F']=(c@b)**2/(c@V@c)
+            results[group][key]=out
+            lines.append(' '.join([group[:1],key.ljust(9),*(pair(v,e) for v,e in zip(b,se)),f"| {out['adj']:.3f} {scale:.3f}",*( [f"F={out['F']:.2f}"] if 'F' in out else []),*(pair(*out[k]) for k,f in derived)]))
+Path('results.json').write_text(json.dumps(results,indent=2))
+print('\n'.join(lines))
+print(results['Intermediate']['net_return'])
+# Plot group means at within-sample quartiles, raw and partial regression.
+for j,group in enumerate(results,1):
+    a=np.array([[float(v) for v in r[4:]] for r in rows if r[j]=='1'])
+    z=np.log(a[:,0]); G=np.log(a[:,1])-z
+    C=np.column_stack([np.ones(len(z)),np.log(a[:,4]/100),np.log(a[:,5]/100),np.log(.05+a[:,3]/100)])
+    for key,v in [('raw',np.column_stack([z,G])),('partial',np.column_stack([z,G])-C@np.linalg.lstsq(C,np.column_stack([z,G]),rcond=None)[0])]:
+        results[group][key+'bins']=[v[idx].mean(axis=0).tolist() for idx in np.array_split(np.argsort(v[:,0]),4)]
+        print(group,key,np.round(results[group][key+'bins'],2))
+Path('results.json').write_text(json.dumps(results,indent=2))
+# Impose the country-specific local transition, including its speed restriction.
+for j,group in enumerate(results,1):
+    data=np.array([[float(x) for x in r[4:]] for r in rows if r[j]=='1'])
+    z=np.log(data[:,0]); G=np.log(data[:,1])-z
+    d=.05+data[:,3]/100
+    W=np.log(data[:,4:6]/100/d[:,None])
+    for count in (1,2):
+        def fitted(t):
+            return .5-np.expm1(-25*d/(1+t[1:].sum()))*(t[0]-z+W[:,:count]@t[1:])
+        t=np.ones(count+1);t[0]=7
+        def jac(t):
+            return np.column_stack([(fitted(t+v)-fitted(t-v))/2e-5 for v in np.eye(len(t))*1e-5])
+        for it in range(100):
+            step=np.linalg.lstsq(jac(t),G-fitted(t),rcond=None)[0]
+            t+=step
+            if max(abs(step))<1e-9:break
+        u=G-fitted(t); sig=np.sqrt(u@u/(len(G)-len(t)))
+        J=jac(t); V=sig**2*np.linalg.inv(J.T@J)
+        shares=t[1:]/(1+t[1:].sum())
+        grad=(np.eye(count)-shares[:,None])/(1+t[1:].sum())
+        se=np.sqrt(np.diag(grad@V[1:,1:]@grad.T))
+        results[group]['country_speed'+str(count)]=dict(parameters=t.tolist(),shares=shares.tolist(),share_se=se.tolist(),rmse=sig)
+        print(group,count,np.round(shares,3),np.round(se,3),round(sig,3))
+Path('results.json').write_text(json.dumps(results,indent=2))
