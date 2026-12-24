@@ -1,0 +1,145 @@
+{
+  "distinct_papers": 6,
+  "pre_extraction_blocked": [
+    "q10681"
+  ],
+  "reviewed_versions": [
+    {
+      "version": "q10902",
+      "doi": "10.3982/ecta21248",
+      "decision": "hold",
+      "source_groups": 7,
+      "held_groups": 2,
+      "tool_free_reviews": 9,
+      "review_sha256": "023d57fe810b9ee02931462192b8bf6124d6171a912b14dc46b652a09f2af6f4"
+    },
+    {
+      "version": "q10903",
+      "doi": "10.3982/ecta21248",
+      "decision": "hold",
+      "source_groups": 7,
+      "held_groups": 4,
+      "tool_free_reviews": 9,
+      "review_sha256": "b25e5d9b8087d80f1ab3513233085e3db6982c3fd6c9419100260e75162929df"
+    },
+    {
+      "version": "q10793",
+      "doi": "10.3982/ecta20787",
+      "decision": "hold",
+      "source_groups": 9,
+      "held_groups": 9,
+      "tool_free_reviews": 11,
+      "review_sha256": "a656d5092b09cdbcc2ec7f5e3e3ca95bc8205fdf168fabe06946562ff4bf2e1b"
+    },
+    {
+      "version": "q10611",
+      "doi": "10.3982/ecta19303",
+      "decision": "hold",
+      "source_groups": 14,
+      "held_groups": 10,
+      "tool_free_reviews": 16,
+      "review_sha256": "bb2d05069ef806b2810e39dd2ca06d5bfecfdafcaf12934d818df0887788dbd9"
+    },
+    {
+      "version": "q10813",
+      "doi": "10.3982/ecta20942",
+      "decision": "hold",
+      "source_groups": 12,
+      "held_groups": 12,
+      "tool_free_reviews": 14,
+      "review_sha256": "77d2a46ff671fed2682ac92693b7963c89d74c9917c3640fb0a40f5a102b9e65"
+    },
+    {
+      "version": "q10682",
+      "doi": "10.3982/ecta20134",
+      "decision": "hold",
+      "source_groups": 0,
+      "held_groups": 0,
+      "tool_free_reviews": 1,
+      "review_sha256": "21c2ebf7eb2e592ff4cc38af84de1099a82876e2b479b521789de68ffb586a2b"
+    },
+    {
+      "version": "q10683",
+      "doi": "10.3982/ecta20134",
+      "decision": "hold",
+      "source_groups": 6,
+      "held_groups": 2,
+      "tool_free_reviews": 8,
+      "review_sha256": "f150061386c6e536b9d39ea3fdc64075da1878ccc63afdc063f5bfa68afc229f"
+    },
+    {
+      "version": "q10904",
+      "doi": "10.3982/ecta21248",
+      "decision": "hold",
+      "source_groups": 7,
+      "held_groups": 4,
+      "tool_free_reviews": 9,
+      "review_sha256": "25928c5b1340e1fa671f1760ac5e866d0a75d07de3fdb9131124002df7f7e4dd"
+    },
+    {
+      "version": "q10684",
+      "doi": "10.3982/ecta20134",
+      "decision": "hold",
+      "source_groups": 6,
+      "held_groups": 4,
+      "tool_free_reviews": 8,
+      "review_sha256": "039c43cbf5211bb7e7da1ecc582622480ee16500c8dac03fefbc4cc3a331a850"
+    },
+    {
+      "version": "q10685",
+      "doi": "10.3982/ecta20134",
+      "decision": "hold",
+      "source_groups": 6,
+      "held_groups": 6,
+      "tool_free_reviews": 8,
+      "review_sha256": "68fb95d4e5596e0ecb37c0565fe82d5a1acfa46df680d139c487264c6dc1d57f"
+    },
+    {
+      "version": "q10905",
+      "doi": "10.3982/ecta21248",
+      "decision": "hold",
+      "source_groups": 7,
+      "held_groups": 2,
+      "tool_free_reviews": 9,
+      "review_sha256": "9aa8088b342e7afb3c14185a9cbe64dec8b917037833289139303ad9642f6a78"
+    },
+    {
+      "version": "q10686",
+      "doi": "10.3982/ecta20134",
+      "decision": "hold",
+      "source_groups": 6,
+      "held_groups": 1,
+      "tool_free_reviews": 8,
+      "review_sha256": "d21ddecc1f4ba2c5d99e935943c8be147efa657ea0c63fbe8246d5ae52116f08"
+    },
+    {
+      "version": "q10601",
+      "doi": "10.3982/ecta19221",
+      "decision": "hold",
+      "source_groups": 7,
+      "held_groups": 4,
+      "tool_free_reviews": 9,
+      "review_sha256": "144901cd2c180be97d850885b379bf0b1426201f97cb60c2e36d8c39541f7446"
+    },
+    {
+      "version": "q10906",
+      "doi": "10.3982/ecta21248",
+      "decision": "pass",
+      "source_groups": 7,
+      "held_groups": 0,
+      "tool_free_reviews": 10,
+      "review_sha256": "f2f83ee1882b5476e5dae886e6a41590b5780820e12d3937ea8320af78a89160"
+    },
+    {
+      "version": "q10687",
+      "doi": "10.3982/ecta20134",
+      "decision": "hold",
+      "source_groups": 6,
+      "held_groups": 1,
+      "tool_free_reviews": 8,
+      "review_sha256": "aa182bc4ba82c85a520e39c6461b184b15fe5efde07acb847cb712c7b38dea5d"
+    }
+  ],
+  "approved_release_sha256": "9b60b44726450d51debc674f6ea2f01fbd01eb0eecad7faa69e94b24571fd525",
+  "first_exposure": "q10906"
+}
