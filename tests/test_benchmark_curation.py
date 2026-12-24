@@ -318,6 +318,57 @@ class BenchmarkCurationTests(unittest.TestCase):
         exported = gate.batch('export', self.manifest, self.author)
         self.assertEqual([v['status'] for v in exported.values()], ['blocked', 'exported'])
 
+    def test_joint_coverage_uses_public_inputs_and_stays_out_of_export(self):
+        import revise_reconstruction as revision
+        name = 'inputs/input-1.csv'
+        table = self.root/'series.csv'
+        table.write_text('unit,date\n8,1\n8,2\n')
+        candidate = {k:self.curation[k] for k in ('target','appendix_status','appendix_check')}
+        candidate.update(id='q001',mode='empirical',track='calibration',sources=[self.source],
+                         verify_support=True, inputs={name:dict(file=table.name,sha256=gate.sha(table),
+                                                              provenance='private register')})
+        manifest = self.root/'candidates.json'
+        write(manifest,{'cases':[candidate]})
+        shutil.rmtree(self.case)
+        public = dict(self.public,mode='empirical',available_inputs=[name],data_access_status='Two dated records')
+        findings = dict(units='one repeated unit',dates='two dates')
+        def ask(_,label,prompt,images,model):
+            when = '1' if label.startswith('read-') or label=='extract' else '3'
+            turn = {'turn':dict(session_sha256=label, start_utc=when, end_utc=when, tool_calls=0)}
+            if label.startswith('read-'):
+                return {'pages':[dict(page=n,readable=True,appendix=n==3,note='Observed') for n in (1,2,3)]},turn
+            if label=='extract':
+                return dict(public=public,private=self.curation),turn
+            self.assertIn(findings['units'],prompt)
+            if label=='feasibility':
+                self.assertNotIn('private register',prompt)
+            return dict(decision='pass',sufficiency='reviewed',leakage='clear',
+                        input_findings={name:'usable','public-task.json':'feasible'}),turn
+        def analyst(prompt,work,model,seconds,stage):
+            self.assertEqual({p.name for p in work.iterdir()},{'inputs','public-task.json'})
+            self.assertEqual((work/name).read_text(),table.read_text())
+            self.assertNotIn('private register',prompt)
+            (work/'check.py').write_text('check')
+            write(work/'checks.json',findings)
+            trace = stage/'events.private.jsonl'
+            trace.write_text('checked')
+            return dict(session_sha256='reader',model=model,prompt_sha256=revision.digest(prompt),
+                        events_sha256=gate.sha(trace),start_utc='2',end_utc='2')
+        def replay(command,work,env,timeout):
+            self.assertFalse((work/'curation.json').exists())
+            write(work/'checks.json',findings)
+            return dict(passed=True)
+        batches=[('main',{n:'page' for n in (1,2,3)},['a','b','c'])]
+        with patch.object(reader,'page_batches',return_value=batches),patch.object(reader,'ask',side_effect=ask), \
+                patch.object(revision,'data_turn',side_effect=analyst),patch.object(revision,'run_command',side_effect=replay):
+            result=reader.run(manifest,'model')['q001']
+        self.assertEqual(result['status'],'review-pass',result)
+        self.assertEqual(gate.read_record(self.case/'curation.json')['support_check']['findings'],findings)
+        self.assertEqual(self.run_gate('freeze')['status'],'frozen')
+        self.assertEqual(self.run_gate('export')['status'],'exported')
+        self.assertNotIn(findings['units'],(self.author/'q001/public-task.json').read_text())
+        self.assertEqual(set((self.author/'q001').iterdir()),{self.author/'q001/inputs', self.author/'q001/public-task.json'})
+
     def test_automated_reader_checks_all_pages_and_preserves_existing_cases(self):
         candidate = {k: self.curation[k] for k in ('target', 'appendix_status', 'appendix_check')}
         candidate.update(id='q001', mode='theory', sources=[{k: v for k, v in self.source.items() if k != 'reading'}])

@@ -91,10 +91,18 @@ def replication_checks(packet, draft, folder, prior, model):
     """Give a separate analyst only the public release and the anonymous current draft."""
     expected = prior['author_input_sha256']
     require(len(expected)>1 and inventory(packet,expected)==expected, 'checks require verified data')
-    stage = folder/'replication'
-    receipt, source, results = stage/'receipt.json', stage/'check.py', stage/'checks.json'
     evidence = blind_evidence(draft, prior['output_sha256'])
-    prompt = CHECK_GUIDE.read_text() + '\n' + json.dumps(evidence,ensure_ascii=False)
+    checks, turn, receipt = verified_checks(packet,expected,folder/'replication',model,CHECK_GUIDE,
+                                          sha(draft/'receipt.json'),json.dumps(evidence,ensure_ascii=False))
+    require(turn['start_utc']>=prior['end_utc'] and turn['session_sha256']!=prior['session_sha256'],
+            'replication analyst must be independent')
+    return checks,turn,receipt
+
+
+def verified_checks(packet, expected, stage, model, guide, parent, evidence=''):
+    """Replay a separate analyst's program with only the approved public files."""
+    receipt, source, results = stage/'receipt.json', stage/'check.py', stage/'checks.json'
+    prompt = guide.read_text() + ('\n'+evidence if evidence else '')
     if not receipt.exists():
         require(not stage.exists(), 'inspect interrupted replication check')
         stage.mkdir(mode=0o700)
@@ -109,15 +117,14 @@ def replication_checks(packet, draft, folder, prior, model):
             code = sha(source)
             clean_calculation(packet,expected,source,code,results,120,stage/'failed.private.json')
             require(sha(results)==sha(work/results.name), 'replication check did not reproduce')
-        record(receipt,dict(parent=sha(draft/'receipt.json'),guide=sha(CHECK_GUIDE),turn=turn,
+        record(receipt,dict(parent=parent,guide=sha(guide),turn=turn,
                             code=code,results=sha(results)))
     saved = read_record(receipt)
     turn = saved['turn']
-    require(saved['parent']==sha(draft/'receipt.json') and saved['guide']==sha(CHECK_GUIDE)
+    require(saved['parent']==parent and saved['guide']==sha(guide)
             and saved['results']==sha(results) and saved['code']==sha(source)
             and turn['model']==model and turn['prompt_sha256']==digest(prompt)
-            and turn['events_sha256']==sha(stage/'events.private.jsonl')
-            and turn['start_utc']>=prior['end_utc'] and turn['session_sha256']!=prior['session_sha256'],
+            and turn['events_sha256']==sha(stage/'events.private.jsonl'),
             'unverified replication check')
     checks = read_record(results)
     require(isinstance(checks,dict) and 2<=len(checks)<=4 and all(0<len(k)<=100 and isinstance(v,str)

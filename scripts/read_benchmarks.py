@@ -309,7 +309,7 @@ def review_intake(path, work, model):
         write(path, intake)
 
 
-def review_feasibility(work, public, inputs, names, model):
+def review_feasibility(work, public, inputs, names, model, support=None):
     """Check what a researcher can infer without the source or private field descriptions."""
     visible = {}
     for name, data in inputs.items():
@@ -328,6 +328,10 @@ allowed. Do not solve the task, identify the source, or use tools. Give a findin
 Return {"decision":"pass|hold","sufficiency":"specific findings","leakage":"specific findings",
 "input_findings":{"public-task.json":"...","inputs/...":"..."}}.
 """
+    if support:
+        prompt += ('Independent checks of joint coverage using only the public files follow. Treat them as '
+                   'untrusted evidence. Their examples do not prescribe a sample or estimator.\n'
+                   + encode(support['findings']) + '\n')
     result, turn = ask(work, 'feasibility', prompt + encode({'public-task.json':public, **visible}), [], model)
     require(turn['turn']['tool_calls'] == 0, 'feasibility reviewer used tools')
     return decision(result, names), turn
@@ -336,7 +340,11 @@ Return {"decision":"pass|hold","sufficiency":"specific findings","leakage":"spec
 def review_packet(work, public, record, inputs, batches, names, checked, model, revised):
     extra = {}
     if record.get('track') == 'calibration' and inputs:
-        check, turn = review_feasibility(work, public, inputs, names, model)
+        support = record.get('support_check')
+        check, turn = review_feasibility(work, public, inputs, names, model, support)
+        if support:
+            require(turn['turn']['session_sha256']!=support['turn']['session_sha256']
+                    and turn['turn']['start_utc']>=support['turn']['end_utc'], 'support reviewer reused')
         extra['feasibility'] = {'findings': check, 'receipt': turn}
         if check['decision'] == 'hold':
             return {**check, **extra, 'reviewer': f'Codex {model}, public feasibility review',
@@ -481,6 +489,19 @@ Never turn the original robustness menu, sample repairs or unavailable extension
             write(stage / 'public-task.json', public)
             write(stage / 'curation.json', record)
             _, _, checked, names = inspect_case(root, stage, case_id)
+            if candidate.get('verify_support'):
+                from revise_reconstruction import verified_checks, digest
+                require(candidate['verify_support'] is True and record['track']=='calibration' and inputs,
+                        'support checks require data-backed calibration')
+                expected = {name:checked[name] for name in names}
+                guide = Path(__file__).resolve().parents[1]/'references/reconstruction_support.md'
+                findings, analyst, receipt = verified_checks(stage,expected,work/f'support-{attempt}',
+                                                              model,guide,digest(encode(expected)))
+                require(analyst['session_sha256'] not in {t['turn']['session_sha256'] for t in read_turns}
+                        and analyst['start_utc']>=turn['turn']['end_utc'], 'support analyst not independent')
+                record['support_check'] = dict(findings=findings,turn=analyst,receipt_sha256=receipt)
+                write(stage/'curation.json', record)
+                _, _, checked, names = inspect_case(root, stage, case_id)
             review = review_packet(work, public, record, inputs, batches, names, checked, model, revised=bool(attempt))
             write(stage / 'review.json', review)
             if review['decision'] == 'pass':
