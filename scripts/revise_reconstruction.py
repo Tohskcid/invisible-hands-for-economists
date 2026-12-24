@@ -99,6 +99,10 @@ def replication_checks(packet, draft, folder, prior, model):
     return checks,turn,receipt
 
 
+class InvalidFindings(ValueError):
+    """A reproducible, authenticated calculation returned an unsupported result shape."""
+
+
 def coverage_counts(checks):
     """Private coverage diagnostics may be short tables of aggregate counts."""
     if not isinstance(checks, dict) or not 2 <= len(checks) <= 8 or len(json.dumps(checks)) > 2400:
@@ -140,7 +144,8 @@ def verified_checks(packet, expected, stage, model, guide, parent, evidence='', 
     checks = read_record(results)
     prose = isinstance(checks,dict) and 2<=len(checks)<=4 and all(
         0<len(k)<=100 and isinstance(v,str) and 0<len(v)<=600 for k,v in checks.items())
-    require(prose or (support and coverage_counts(checks)), 'invalid replication findings')
+    if not (prose or (support and coverage_counts(checks))):
+        raise InvalidFindings('invalid replication findings')
     return checks,turn,sha(receipt)
 
 

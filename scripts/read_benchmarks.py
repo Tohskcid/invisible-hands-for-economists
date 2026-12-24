@@ -489,13 +489,27 @@ Never turn the original robustness menu, sample repairs or unavailable extension
             write(stage / 'curation.json', record)
             _, _, checked, names = inspect_case(root, stage, case_id)
             if candidate.get('verify_support'):
-                from revise_reconstruction import verified_checks, digest
+                from revise_reconstruction import InvalidFindings, verified_checks, digest
                 require(candidate['verify_support'] is True and record['track']=='calibration' and inputs,
                         'support checks require data-backed calibration')
                 expected = {name:checked[name] for name in names}
                 guide = Path(__file__).resolve().parents[1]/'references/reconstruction_support.md'
-                findings, analyst, receipt = verified_checks(stage,expected,work/f'support-{attempt}',
-                                                              model,guide,digest(encode(expected)),support=True)
+                first = work/f'support-{attempt}'
+                try:
+                    findings, analyst, receipt = verified_checks(stage,expected,first,model,guide,
+                                                                 digest(encode(expected)),support=True)
+                except InvalidFindings:
+                    # The calculation replayed. Retry only the private diagnostic, never a reviewer decision.
+                    rejected = first/'receipt.json'
+                    prior = read_record(rejected)['turn']
+                    format_note = ('The JSON format applies to the FILE checks.json written by check.py. '
+                                   'Only this file reaches reviewers. Before finishing, parse that file and '
+                                   'assert that it has 2 to 4 keys of 1 to 100 characters and each value is '
+                                   'a nonempty string of at most 600 characters. No lists or nested records.')
+                    findings, analyst, receipt = verified_checks(stage,expected,work/f'support-{attempt}-retry',
+                                                                 model,guide,sha(rejected),format_note)
+                    require(analyst['session_sha256']!=prior['session_sha256'] and
+                            analyst['start_utc']>=prior['end_utc'], 'support retry reused previous analyst')
                 require(analyst['session_sha256'] not in {t['turn']['session_sha256'] for t in read_turns}
                         and analyst['start_utc']>=turn['turn']['end_utc'], 'support analyst not independent')
                 record['support_check'] = dict(findings=findings,turn=analyst,receipt_sha256=receipt)

@@ -375,25 +375,34 @@ class BenchmarkCurationTests(unittest.TestCase):
                 self.assertNotIn('private register',prompt)
             return dict(decision='pass',sufficiency='reviewed',leakage='clear',
                         input_findings={name:'usable','public-task.json':'feasible'}),turn
+        reports = []
         def analyst(prompt,work,model,seconds,stage):
             self.assertEqual({p.name for p in work.iterdir()},{'inputs','public-task.json'})
             self.assertEqual((work/name).read_text(),table.read_text())
             self.assertNotIn('private register',prompt)
             (work/'check.py').write_text('check')
-            write(work/'checks.json',findings)
+            if reports:
+                self.assertIn('FILE checks.json',prompt)
+                self.assertNotIn('unusable output',prompt)
+            reports.append(findings if reports else {'unusable output': [1]})
+            write(work/'checks.json',reports[-1])
             trace = stage/'events.private.jsonl'
             trace.write_text('checked')
-            return dict(session_sha256='reader',model=model,prompt_sha256=revision.digest(prompt),
+            return dict(session_sha256=stage.name,model=model,prompt_sha256=revision.digest(prompt),
                         events_sha256=gate.sha(trace),start_utc='2',end_utc='2')
         def replay(command,work,env,timeout):
             self.assertFalse((work/'curation.json').exists())
-            write(work/'checks.json',findings)
+            write(work/'checks.json',reports[-1])
             return dict(passed=True)
         batches=[('main',{n:'page' for n in (1,2,3)},['a','b','c'])]
         with patch.object(reader,'page_batches',return_value=batches),patch.object(reader,'ask',side_effect=ask), \
                 patch.object(revision,'data_turn',side_effect=analyst),patch.object(revision,'run_command',side_effect=replay):
             result=reader.run(manifest,'model')['q001']
         self.assertEqual(result['status'],'review-pass',result)
+        self.assertEqual(len(reports),2)
+        work = self.root/'reader-work/q001'
+        self.assertEqual(gate.read_record(work/'support-0-retry/receipt.json')['parent'],
+                         gate.sha(work/'support-0/receipt.json'))
         self.assertEqual(gate.read_record(self.case/'curation.json')['support_check']['findings'],findings)
         self.assertEqual(self.run_gate('freeze')['status'],'frozen')
         self.assertEqual(self.run_gate('export')['status'],'exported')
