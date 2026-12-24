@@ -102,7 +102,47 @@
   "replication": {
     "pairs": {
       "q0101/r3": {
-        "status": "not released"
+        "status": "scored",
+        "audit": {
+          "quality": [
+            8,
+            8,
+            0
+          ],
+          "fidelity": [
+            18,
+            28,
+            0
+          ]
+        },
+        "contrasts": {
+          "quality": [
+            8,
+            8,
+            0
+          ],
+          "fidelity": [
+            18,
+            28,
+            0
+          ]
+        },
+        "contrasts_minus_audit": {
+          "initial": 18,
+          "final": 18,
+          "maximum": 28,
+          "change_pp": 0.0,
+          "item_changes": {
+            "r7": [
+              1,
+              2
+            ],
+            "r12": [
+              1,
+              0
+            ]
+          }
+        }
       },
       "q0202/r3": {
         "status": "not released"

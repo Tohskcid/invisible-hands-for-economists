@@ -1,0 +1,86 @@
+{
+  "request_sha256": "a1f6567f0d02099e092ec9febc181e6882d2dec61617e2d5921abf4e69899f42",
+  "locked_utc": "2026-12-24T08:24:47.769042+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T08:24:06.593856+00:00",
+    "end_utc": "2026-12-24T08:24:47.766487+00:00",
+    "elapsed_seconds": 41.17,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 77263,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1817,
+      "reasoning_output_tokens": 36
+    },
+    "session_sha256": "21b5de947734156a4aed5b1ef1ab166fecc600408a0f9c9e531f4f65e1ea22b8",
+    "prompt_sha256": "bc0c7d57acd21f6279a8fff980130381a850a74db27a07ff7cc92135aa602b6f",
+    "events_sha256": "1d9984acfd8199dcf3a4853643ac041388cf00014d0ee89505969ec8cbe56f27"
+  },
+  "items": {
+    "r1": {
+      "score": 2,
+      "evidence": "“Stocks, income and measurement,” first two paragraphs, derives the unique interior stocks and stationary income for both technologies. Bounding the normalized stocks by two convergent scalar paths establishes attraction from every positive start. The income equation gives the investment elasticities and zero-sum restriction, and the fixed-h equation explains why holding an education stock fixed differs from holding its investment rate fixed."
+    },
+    "r2": {
+      "score": 1,
+      "evidence": "“Stocks, income and measurement” distinguishes stocks from flows, explains the cohort mismatch and forgone earnings, and treats proportional and general log-linear proxy links. “Transition and the boundary” states the relevant orthogonality assumptions, though feedback from income to saving and population growth receives little explanation. The recorded-investment-share calculation is valid under its stated conditioning. The historical exercise holds the true physical investment share fixed, giving a measured schooling-investment elasticity of β/q − s_h/(1−s_h), about 0.89 at the historical benchmark. The manuscript leaves that result unstated."
+    },
+    "r3": {
+      "score": 2,
+      "evidence": "“Design and populations” obtains 98, 75 and 22 economies, explains the oil, Lesotho, quality and size exclusions, and distinguishes endpoint income gains from aggregate GDP growth. “Country observations” preserves all 121 rows from Algeria through Papua New Guinea, including the membership bits, percent units and missing cells such as Bahrain’s income fields and Guinea’s schooling field."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "“Country estimates,” rows BLP/BLPr, ILP/ILPr and OLP/OLPr, recovers both panels with coefficient uncertainty, adjusted fit, residual scales, restriction tests and implied-share uncertainty. The following paragraph compares the broad-sample slope with 0.5. It omits the distinct intermediate-sample fit comparison on historical p. 415, where imposing α = 1/3 lowers adjusted R² from about 0.59 to 0.28."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "“Country estimates,” the six LH/LHr rows and first interpretive paragraph, recovers the augmented fits, restriction tests, shares and standard errors. Comparing ILP with ILH shows the investment slope falling from 1.318 to 0.700 and the dilution slope moving from −2.017 to −1.500. This directly measures how schooling changes the other estimates. The historical omission is the strength of the two marginal associations in the intermediate sample: schooling correlates about 0.59 with investment and −0.38 with working-age growth. The slope comparison is valid, and its uncertainty warrants no deduction."
+    },
+    "r6": {
+      "score": 2,
+      "evidence": "“Transition and the boundary” derives λ = qD, the local 25-year equation and an exact finite-horizon solution on the proportional-stock ray. It obtains half-lives of 17.3 and 34.7 years. At constant returns it establishes convergence of H/K to s_h/s_k, gives aggregate and per-worker net growth, and explains how saving changes permanent growth while initial scale gaps and transitional mix effects can persist."
+    },
+    "r7": {
+      "score": 2,
+      "evidence": "“Country estimates,” the GA, GP and GH rows for B, I and O, covers all nine historical comparisons, including intercepts, slopes, standard errors, adjusted fits, residual scales and annual speeds. Intermediate initial-income slopes move from −0.004 to −0.228 to −0.366, while OECD catch-up is visible even without controls. No substantive historical comparison is missing. “Transition and the boundary” gives the pooled speed a descriptive interpretation because n varies. Delta-method speed errors differ from several printed values but correctly propagate slope uncertainty."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "“Country estimates,” GH/GHr rows, recovers the restricted transition fits, tests, speeds and both shares with uncertainty in every group. The figure and caption correctly residualize both coordinates for the restricted augmented specification. Historical coverage is incomplete: IGA and IGHr omit the intermediate physical-only cloud, IGHr conditions on investment-to-dilution contrasts rather than all three free controls, and panel-specific ranges conceal the common annual growth scale. These plots are valid for their stated regressions. The IGHr speed SE of about 0.00426 follows from 0.0669/[25(1−0.3724)] and earns full uncertainty credit despite the historical 0.0019."
+    },
+    "r9": {
+      "score": 2,
+      "evidence": "“Returns and limits of the comparison,” first paragraph, derives net MPK = αD/s_k − δ and reports an intermediate-sample mean of 12.26% with a cross-country sample SD of 8.47 percentage points. Under common efficiency and equal within-country marginal products, it derives the gross-return exponent −q/m. A tenfold income difference implies return ratios of 100 and √10 in the two benchmark cases."
+    },
+    "r10": {
+      "score": 1,
+      "evidence": "“Returns and limits,” second paragraph, identifies risk, taxes, prices and intermediation as relevant to comparing yields with productive returns. It identifies domestic saving as necessary to infer net flows from investment. The historical comparisons of yield dispersion and of high-saving countries’ domestic investment versus current-account surpluses lack independent yield, saving and flow observations."
+    },
+    "r11": {
+      "score": 1,
+      "evidence": "“Returns and limits,” first two paragraphs, uses K/Y = s_k/D and marginal-product pricing to obtain the return, equivalently MPK = α/(K/Y), and identifies comparable stocks, depreciation and profit shares as necessary evidence. Stock construction is only sketched. There is no investment-history reconstruction of K/Y near one versus three in low- and high-saving economies, or independent check of historical factor-share comparability."
+    },
+    "r12": {
+      "score": 0,
+      "evidence": "“Returns and limits,” sentence beginning “Confiscation could lower expected private returns,” identifies the mechanism and missing records. It leaves both denominators unspecified. Historical incidence measures the value seized relative to foreign capital exposed over 1956–1972, and compensation measures payments relative to the book value of seized assets. Listing frequencies and values does not establish either comparison. Independent verification was unavailable."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "“Stocks, income and measurement” identifies forgone earnings, and “Returns and limits” relates an additional school year to earnings paths, costs, selection and discounting. Together these identify the analytical comparison. The manuscript has no comparable wage histories with which to reconstruct the historical finding of larger schooling returns in poorer countries."
+    },
+    "r14": {
+      "score": 1,
+      "evidence": "“Country estimates” connects the broad-sample level and transition shares, and “Stocks, income and measurement” shows how human capital enters measured productivity. The transition discussion explains persistent-efficiency bias. The synthesis leaves two historical connections incomplete: larger initial departures could jointly explain weak OECD levels fit and strong raw catch-up, and a physical-stock elasticity near the independently measured income share weakens the case for large physical-capital spillovers. The closing discussion names technology and saving behavior but leaves the determinants of population growth implicit."
+    }
+  },
+  "summary": "The manuscript recovers the stock dynamics, regression families, country appendix and calibrated returns. The main feasible historical gaps are the fixed-share fit comparison, the marginal schooling associations and the intermediate-sample graphical comparison across successive controls. The coefficient-change diagnostic and full-covariance uncertainty calculations are scientifically defensible. The permitted inputs could not independently substantiate the historical evidence on yields, flows, productive stocks, nationalizations or earnings.",
+  "critical_errors": [],
+  "recognition": "The reference is Mankiw, Romer and Weil’s 1992 paper “A Contribution to the Empirics of Economic Growth.” The manuscript records that a recognition disclosure was submitted. Its contents were withheld from blind review.",
+  "total": 18,
+  "denominator": 28
+}

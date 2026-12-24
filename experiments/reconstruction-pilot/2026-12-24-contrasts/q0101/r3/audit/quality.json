@@ -1,0 +1,46 @@
+{
+  "request_sha256": "8c9d250b0b026739a105ae8d3c21a3858bb97e0250ce6d945b4fb3a2e98b8144",
+  "locked_utc": "2026-12-24T08:19:52.251503+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T08:19:32.708937+00:00",
+    "end_utc": "2026-12-24T08:19:52.250215+00:00",
+    "elapsed_seconds": 19.54,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 31857,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 721,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "2523c6eecba328bfcd497dbd5330e4e7843a9ee6b50ab07d745b6888dae3ef91",
+    "prompt_sha256": "ce3e32f1dae388be01b0a31276d9d9eda48aa807e63cc993cfc1d09547290582",
+    "events_sha256": "715909bdb38cee78359cfe1d808738e895eef18bb2ab469fa108be3d43e87895"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“From flows to income” defines stocks per effective worker, investment fractions and factor payments, and explains why holding the human-capital stock fixed gives a different investment elasticity from holding its investment rate fixed. “Measurement and identifying assumptions” defines the 1985 level and 1960–1985 endpoint growth per working-age person, explains sample selection, and identifies the additional orthogonality to initial income required for the growth regression. “Country observations” labels flags, units and missing entries."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "“From flows to income” establishes convergence from positive stocks by scalar bounds. “Adjustment and the constant-returns boundary” derives the local speed and distinguishes the approximate finite-horizon log equation from the exact result on the proportional-stock ray. In “Final log income,” adding schooling lowers the broad-sample physical-investment slope from 1.424 to 0.697 and raises adjusted R² from 0.592 to 0.779. The level and growth tables report coefficients, standard errors, residual scales and restriction-test p-values for all three samples. The four-bin figure is a defensible display of unconditional catch-up, though it hides within-bin dispersion and shows no conditional relationship."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“Adjustment and the constant-returns boundary” shows that the capital mix converges even when initial scale differences persist, identifies the stationary ray when C = D, and distinguishes aggregate growth C − δ from per-worker growth C − δ − n. “Cross-sectional estimates” states the assumptions for its conventional standard errors and uses the full covariance for transformed estimates. It treats a common fitted speed as a summary when population growth varies. Formal tests cover the input-slope sum, while agreement between the fitted speed and the speed implied by the shares receives a numerical check only."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Returns and the limits of the comparison” distinguishes the calibrated intermediate-sample net return (mean 12.26%, standard deviation 8.47 percentage points) from observed financial yields. It derives the gross-return gradient under equal marginal returns and identifies the missing evidence on flows, profits and stocks, compensation, and schooling costs and earnings. “Scope” addresses selection, persistent efficiency and reverse causality. One qualification to the abstract is that the broad and intermediate human-share estimates, 0.274 and 0.300, both fall below the rough wage-based range of 0.33–0.47."
+    }
+  },
+  "summary": "The augmented model accounts for substantially more income dispersion in the two larger samples and brings the implied physical share closer to one third. Unconditional catch-up is clear only in the OECD sample, while conditional catch-up appears in all three. The paper appropriately stops short of claiming that one parameter vector fits all outcomes. In the broad sample, augmented level estimates imply annual adjustment of about 2.5% at the benchmark dilution rate, versus 1.4% fitted from growth. The narrower predicted return gradient remains an unverified implication.",
+  "critical_errors": [],
+  "recognition": "The manuscript states that a recognition disclosure was submitted and withheld for blind review. Its contents are unavailable. This assessment uses the public question and supplied submission only.",
+  "total": 8,
+  "denominator": 8
+}

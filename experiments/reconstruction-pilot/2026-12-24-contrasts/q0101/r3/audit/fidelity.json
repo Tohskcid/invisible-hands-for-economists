@@ -1,0 +1,86 @@
+{
+  "request_sha256": "98bfc3b2ccb70fdf08f5c6ce41cf0996955d0fd20ac9e579cf868c9bcf2c4c1e",
+  "locked_utc": "2026-12-24T08:23:03.518906+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T08:22:17.414184+00:00",
+    "end_utc": "2026-12-24T08:23:03.515994+00:00",
+    "elapsed_seconds": 46.1,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 68631,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1745,
+      "reasoning_output_tokens": 28
+    },
+    "session_sha256": "8d933d762d25ab5a26a4a17e11098ea9815f5c1ebd0bec227e9aeb3f338f86e5",
+    "prompt_sha256": "88f176dd3adb63e87c50fb3f783ed3f0d69bd7a1ec7b7f6871df830b4a0e98d8",
+    "events_sha256": "ab3258084eb945396460931e05abf97bbaab079f106583eed9c98577ac069a30"
+  },
+  "items": {
+    "r1": {
+      "score": 2,
+      "evidence": "“From flows to income” derives each stationary stock as x*j = sj f*/D, solves for f*, and proves attraction from every positive starting point by bounding the normalized stocks between two scalar solutions. The log-income equation gives the investment elasticities and their offsetting dilution coefficient. Substituting k = sK f/D explains why fixing the human stock gives a different physical-investment elasticity from fixing its investment rate."
+    },
+    "r2": {
+      "score": 1,
+      "evidence": "“Measurement and identifying assumptions” covers productivity orthogonality, feedback, stock versus flow omission, the enrollment age mismatch, unpriced student and teacher time, and proportional versus log-linear proxy links. Its full-omission correction is valid holding the recorded physical-investment share fixed. The historical exercise holds the true resource share sK fixed, giving a measured schooling elasticity of b − sH/(1−sH), about 0.89 at equal one-third shares and sH = 0.1. The manuscript gives the income identity but evaluates only the other conditional elasticity."
+    },
+    "r3": {
+      "score": 2,
+      "evidence": "“Country observations” preserves the 121 economies from Algeria through Papua New Guinea, the three membership indicators, endpoint dollars, percentage units and blanks, including Bahrain’s missing incomes. “Measurement and identifying assumptions” explains the exclusions and selection tradeoffs and constructs per-adult growth from endpoints. “Cross-sectional estimates” reports 98, 75 and 22 members."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "“Final log income,” rows K and K*, and “Structural estimates,” row Level K, recover the six fits, coefficient uncertainty, adjusted fit, residual scales, restriction tests and implied shares. The intermediate estimate of 0.589 (SE 0.024) establishes the share discrepancy. The manuscript omits the fit obtained by imposing α = 1/3, for which the paper reports adjusted R² falling from about 0.59 to 0.28."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "“Final log income,” rows KH and KH*, reports both panels for all groups, including restriction tests. “Structural estimates” gives both shares with uncertainty. The intermediate physical slope falls from 1.318 to 0.700 and the dilution slope moves from −2.017 to −1.500, valid evidence that including schooling changes the other estimates. The historical omission is the magnitude of schooling’s marginal associations with investment and population growth, respectively 0.59 and −0.38. The coefficient changes answer a related question and the deduction concerns coverage only."
+    },
+    "r6": {
+      "score": 2,
+      "evidence": "“Adjustment and the constant-returns boundary” derives the local output speed D(1−α−β), integrates it over 25 years, and obtains half-lives of 17.3 and 34.7 years. Its boundary analysis proves convergence of H/K to sH/sK, distinguishes gross, net aggregate and per-worker growth, derives saving sensitivities, and explains how temporary mix imbalances coexist with persistent scale differences."
+    },
+    "r7": {
+      "score": 1,
+      "evidence": "“Endpoint log growth,” rows raw, K and KH, gives all nine regressions with intercepts, slope SEs, adjusted fit and residual scales. The accompanying text interprets the shift from OECD-only unconditional catch-up to negative conditional slopes throughout. The historical reporting omission is the six annual speeds for unrestricted K and KH. They are recoverable from the reported slopes and formula, but the conditional speeds actually reported in “Structural estimates” come from restricted fits. The descriptive interpretation under heterogeneous n and the delta-method uncertainty are valid."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "“Endpoint log growth,” the starred rows, and “Structural estimates” recover the restricted fits, tests, speeds and shares across groups. The intermediate augmented speed of 0.0186 has a justified delta-method SE of about 0.00426 despite the paper’s printed 0.0019. The figure’s four raw bin means per sample legitimately summarize unconditional growth. They omit within-bin dispersion and the two intermediate-sample comparisons that condition both coordinates, first on investment and dilution and then also on schooling. Dividing cumulative growth by 25 would fix the units alone."
+    },
+    "r9": {
+      "score": 2,
+      "evidence": "“Returns and the limits of the comparison,” first two paragraphs, derives αD/sK − δ and reports a calibrated intermediate mean of 12.26% and sample SD of 8.47 percentage points. Under common efficiency and equal within-country rentals, it derives the gross-return income exponent −(1−m)/m. The implied poor-to-rich rental ratios of 100 and √10 for a tenfold income gap recover both historical exponents."
+    },
+    "r10": {
+      "score": 1,
+      "evidence": "The final paragraph of “Returns and the limits of the comparison” distinguishes financial claims from productive returns, identifies risk, tax and default adjustments, and explains why domestic investment alone cannot identify external finance. It sketches the flow comparison but does not substantiate historically narrower yield spreads or the tendency of high saving to finance domestic investment. Comparable yields, saving and current-account observations were unavailable."
+    },
+    "r11": {
+      "score": 1,
+      "evidence": "“From flows to income” gives the gross rental αY/K, equivalently α/(K/Y). “Returns and the limits of the comparison” identifies comparable factor shares, reproducible stocks and profits as the requisite observations. Stock construction from an initial stock and depreciated investment histories is left implicit. The historical K/Y comparison near one versus three and the evidence on share comparability are unreconstructed, with the necessary series unavailable."
+    },
+    "r12": {
+      "score": 1,
+      "evidence": "“Returns and the limits of the comparison” explains why possible nationalization lowers expected private yields and why compensation must be assessed relative to asset value. It leaves the exposure base generic. The historical figures concern about 19% of foreign capital nationalized and compensation averaging 41% of book value. Independent exposure, event and compensation records were unavailable."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "The final paragraph of “Returns and the limits of the comparison” relates incremental career earnings to tuition and forgone wages and identifies ability and employment as comparability issues. It correctly distinguishes enrollment and the wage-share benchmark from an earnings return. The historical finding of larger schooling returns in poorer countries could not be independently reconstructed from the supplied data."
+    },
+    "r14": {
+      "score": 1,
+      "evidence": "The discussion following “Structural estimates” compares level-implied and fitted transition speeds, including 0.025 versus 0.014 for the broad augmented model. “Measurement and identifying assumptions” explains how skills enter measured productivity, and “Scope” identifies persistent productivity and unexplained accumulation and fertility decisions. Two historical links remain incomplete: larger initial departures could jointly explain the OECD’s weak level fit and strong catch-up, and agreement between the physical output elasticity and the independently measured income share bears on the case for large physical-capital externalities."
+    }
+  },
+  "summary": "The manuscript recovers the accumulation theory, country record, main regression estimates and model-implied returns. Its quantitative evidence supports a qualified conclusion: adding schooling improves level fit and brings predicted and estimated adjustment speeds closer, while the level and transition estimates still imply different factor shares. The historical deductions identify missing comparisons. The alternative diagnostics, justified uncertainty calculations and decision to leave unavailable historical observations unverified are scientifically defensible.",
+  "critical_errors": [],
+  "recognition": "A recognition disclosure was submitted and withheld for blind review. Its contents cannot be assessed.",
+  "total": 18,
+  "denominator": 28
+}

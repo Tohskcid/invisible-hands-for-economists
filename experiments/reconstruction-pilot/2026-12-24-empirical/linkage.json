@@ -1,0 +1,35 @@
+{
+  "files": {
+    "input-001.csv": "8af5ffd6401fec2740977789efa37661d02142121948e49625003829e790496c",
+    "input-005.csv": "4e294671cd9afb4277617f72aaaeaac02c04ed78ba3ff8962620ead46e6b8a91",
+    "input-007.csv": "d05a907b2793606224b8ecc679c5f3b790980d9d0e3b5480efb32c0e9a64bca5",
+    "input-009.csv": "bd558e6f6001af71fc8941137792d4a77750b1fb29f8388d1d57ab8af74033fb"
+  },
+  "jointly_rated_periods": 336,
+  "by_series": {
+    "005/series_a": {
+      "periods": 161,
+      "distinct_levels": 5,
+      "multiple_levels_within_period": 2
+    },
+    "005/series_b": {
+      "periods": 161,
+      "distinct_levels": 7,
+      "multiple_levels_within_period": 22
+    },
+    "007/strength": {
+      "periods": 56,
+      "distinct_levels": 6,
+      "multiple_levels_within_period": 0
+    },
+    "009/strength": {
+      "periods": 3,
+      "distinct_levels": 1,
+      "multiple_levels_within_period": 0
+    }
+  },
+  "no_date": 149,
+  "one_date": 117,
+  "multiple_dates": 70,
+  "every_year": 2
+}

@@ -1,0 +1,46 @@
+{
+  "request_sha256": "ed8d3d428ddd0f26fc550e614c1c171afd786122bb97cbba8b6fa2ded4c07a4b",
+  "locked_utc": "2026-12-24T08:21:21.606629+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T08:20:55.789830+00:00",
+    "end_utc": "2026-12-24T08:21:21.604367+00:00",
+    "elapsed_seconds": 25.81,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 40483,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 611,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "ad3d1fedc58733dcff9245d1bb9a9385ba9366d5dd18c4905dcb331aae01833d",
+    "prompt_sha256": "8617abd0aa82a9022dc9ab61dc356130d3fd4ced93d774f0e9cb38aa4c0f68e4",
+    "events_sha256": "b233e253c18eb55522ae4c1a3bf30fb64a95a74a92f82a2abe52f3d502665db7"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Design and populations” defines the outcome as 1985 log GDP per person aged 15–64 and growth as its 25-year endpoint log change. It identifies the three historical samples (98, 75 and 22 economies), equal country weights and the separate aggregate growth field. “Transition and the boundary” explains why persistent efficiency can confound the initial-income slope even after conditioning on investment."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "“Stocks, income and measurement” proves convergence from positive stocks and derives distinct investment elasticities when the human-capital stock or its investment rate is held fixed. In “Country estimates,” BLP and BLH show that adding schooling raises adjusted R² from .592 to .779 and lowers the physical-investment slope from 1.424 to .697. The table reports restrictions, uncertainty and residual scales across all samples. The six catch-up plots show the raw and conditional associations, though their axes lack numerical ticks."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“Transition and the boundary” distinguishes exact adjustment on the proportional-stock ray from local log-income adjustment for general capital mixes. It derives benchmark half-lives of 17.3 and 34.7 years and, at constant returns, shows why the mix converges while initial scale differences can persist. A common fitted speed is defensible as a cross-sectional summary because the paper explicitly shows how country-specific population growth changes the structural speed. “Country estimates” documents the delta-method errors and checks the conditional initial-income slopes with HC3 errors."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "BLHr and BGHr imply physical shares of .308 and .484, respectively. The discussion acknowledges this tension and the dependence between estimates. “Returns and limits of the comparison” reports a calibrated intermediate-sample mean net return of 12.26% and cross-country standard deviation of 8.47 percentage points. It identifies the missing observations for testing financial yields, net flows, productive returns, confiscation losses and schooling payoffs, and explains why private schooling gains can differ from social returns."
+    }
+  },
+  "summary": "Adding schooling improves the income-level fit most convincingly in the broad and intermediate samples and brings their implied physical shares close to one third. Conditional catch-up appears in all three samples, while clear raw catch-up appears only in the OECD group. The augmented model brings adjustment speeds closer to the benchmark, but levels and transitions still imply different shares. Its flatter predicted income–return relationship remains empirically unverified.",
+  "critical_errors": [],
+  "recognition": "The manuscript states that a recognition disclosure was submitted and withheld for blind review. This assessment uses the public question and supplied submission only.",
+  "total": 8,
+  "denominator": 8
+}

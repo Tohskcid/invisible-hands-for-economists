@@ -1,0 +1,122 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-24T08:06:52.134840+00:00",
+  "end_utc": "2026-12-24T08:11:51.483708+00:00",
+  "elapsed_seconds": 299.348868,
+  "deadline_seconds": 1500,
+  "usage": {
+    "input_tokens": 157580,
+    "cached_input_tokens": 137756,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 13669,
+    "reasoning_output_tokens": 85
+  },
+  "tool_calls": 12,
+  "exec_wrappers": 6,
+  "events_sha256": "d51f4ab8e173c7878034c79936830022d6e6ee720116d504822ed88e5137cb15",
+  "session_sha256": "739a3ee90b6e20b9567950df1416668c692f5b24946c622b9800595adf488e68",
+  "prompt_sha256": "a5c7984741730dc3fd4e74d0053a2ce54f5cfc885f3bfc0538326a32cbac8986",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "required_outputs entry 1",
+      "C12": "required_outputs entry 2",
+      "C13": "required_outputs entry 3",
+      "C14": "required_outputs entry 4",
+      "C15": "required_outputs entry 5",
+      "C16": "required_outputs entry 6"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 1--6, historical yields unavailable"
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 1, factor payments"
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Section 1, global convergence"
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Sections 2--3, calibration"
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Section 2, conditional means"
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Section 3, boundary ray"
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Sections 1 and 3, benchmarks"
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Section 2, proxy and accounting"
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Section 2 and Appendix A, flags and units"
+      },
+      "C10": {
+        "status": "supported",
+        "locator": "Section 5, calibrated and equal-rental comparisons"
+      },
+      "C11": {
+        "status": "supported",
+        "locator": "Sections 1--2, stocks and measurement"
+      },
+      "C12": {
+        "status": "supported",
+        "locator": "Section 4, final income and structural estimates"
+      },
+      "C13": {
+        "status": "supported",
+        "locator": "Section 3, local dynamics and boundary"
+      },
+      "C14": {
+        "status": "supported",
+        "locator": "Section 4, endpoint growth and binned graph"
+      },
+      "C15": {
+        "status": "partial",
+        "locator": "Section 5, historical micro and flow evidence missing"
+      },
+      "C16": {
+        "status": "supported",
+        "locator": "Section 6 and Appendix A, scope and observations"
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "6e0d345ab2347a90488cbab660f76c90285214699b69bf343ec6167ce9712acf",
+  "author_input_sha256": {
+    "public-task.json": "6b573d5076e6c1087357caa02e8ca96ad7b87f4983591e919a4c9ef43e76b8ab",
+    "inputs/input-1.csv": "723e5649fe471aa9f469c4e7064f5b6ed8f4363a2e0927d04756d041760976de",
+    "inputs/input-2.txt": "e783d646ab7bc9b2125e5d1f4f4c0ea3aeb4eeaf1fdbf2d3051708a23e9372dd"
+  },
+  "guidance_sha256": "93992791e365ae5721646a77fd428eecc201e977ba4dfa2edee4627c981d71ee",
+  "output_sha256": {
+    "analysis.py": "a642abd2172ca9e00bdfc763c0e056fcda98ce1ef1e561a7909a1f34b916c7b0",
+    "manuscript.tex": "79c92c13efdbb2198401420b3906485c941ca2e4ec9f99d81a25c002b249403c",
+    "results.json": "f1fad99e46408bbe95788528356f8ecf93d4fa5f7113fc82d4fb1652562d8f5c"
+  }
+}

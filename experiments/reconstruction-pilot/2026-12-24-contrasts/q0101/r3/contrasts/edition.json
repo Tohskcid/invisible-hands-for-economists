@@ -1,0 +1,9 @@
+{
+  "submitted_tex_sha256": "97909116faca634ff56d6705ef15b2adbaeb95426f2491159895b3246129c127",
+  "submitted_pdf_sha256": "544454dca2e7f4d6c8aa8a41c9527733f2b81c35a420889b9d352e6cce3c69f6",
+  "reading_sha256": {
+    "reading-copy.pdf": "5f3ddbba61231919883705e935577d2afadf7272f9c6ec9d2559a4fd60a1d876",
+    "reading-copy.tex": "d9e5e9f0873da0299c7c4746bc1154d466d24a25b16d4543fa7b3e25dcb188c7"
+  },
+  "change": "Preserve the submitted manuscript up to the appendix command, omit the country data appendix and append a disclosure. Both grades refer to the complete submission."
+}

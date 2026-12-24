@@ -1,0 +1,113 @@
+{
+  "request": {
+    "prompt_sha256": "f4a5b6771f839c19d7f2a814c0a338ac8eeae5e3672434cf092cf7fe6b3e302d",
+    "before": {
+      "author": "aaf0434bc21bee0291c243e6cdbb816b38664347b21166be11369288d4b1b629",
+      "quality": "865af7b01d4c674769458c8884ba32d76fd9f8ef2b36444dcfbdcf03155c1fcc",
+      "fidelity": "210218447a1a6018f65e55f0c2b6136e5a1bee3b88f95f577b089b664980b4f9"
+    },
+    "after": {
+      "author": "93611ce04c7ec47fc6df4ca98ff3a9b3efc2869d372b2dcb0a4ad6c129e5b8e5",
+      "quality": "d80b029e92ee9a77fd552b13810d5a6f0efc6888111329c7784d5895c9ef3940",
+      "fidelity": "6ade714b9ed691ae7c78fbd102ade525e880f5e58710cffa57e57f391f68df1b"
+    },
+    "score_changes": {
+      "r7": [
+        1,
+        2
+      ],
+      "r12": [
+        1,
+        0
+      ]
+    },
+    "side_before": "B"
+  },
+  "items": {
+    "r7": {
+      "finding": "A",
+      "reason": "Both report all nine regressions. A gives annual speeds and standard errors for each. B reports speeds for the raw and restricted fits, leaving the six unrestricted conditional speeds to be calculated from the slopes.",
+      "A": [
+        [
+          "manuscript.tex",
+          41,
+          41
+        ],
+        [
+          "manuscript.tex",
+          50,
+          53
+        ],
+        [
+          "manuscript.tex",
+          59,
+          62
+        ],
+        [
+          "manuscript.tex",
+          68,
+          71
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          58,
+          73
+        ],
+        [
+          "manuscript.tex",
+          75,
+          85
+        ],
+        [
+          "manuscript.tex",
+          104,
+          104
+        ],
+        [
+          "analysis.py",
+          25,
+          32
+        ]
+      ]
+    },
+    "r12": {
+      "finding": "B",
+      "reason": "A lists seizure frequencies, values and compensation as missing. B specifies that compensation should be measured relative to asset value. Neither identifies foreign capital exposed as the denominator for seizure incidence, specifies book value for compensation, or reports either historical percentage.",
+      "A": [
+        [
+          "manuscript.tex",
+          91,
+          91
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          111,
+          111
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T08:25:37.620470+00:00",
+    "end_utc": "2026-12-24T08:25:46.835499+00:00",
+    "elapsed_seconds": 9.21,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 44238,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 247,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "93a80f400fa484a9dd50f187aa5a049c8f31bfd4124178f05bb7d82c3c5572cd",
+    "prompt_sha256": "f4a5b6771f839c19d7f2a814c0a338ac8eeae5e3672434cf092cf7fe6b3e302d",
+    "events_sha256": "2a5ab3081f4ae13ea8b40f324f3ae2aa72319bf37195b6108686eb250876169a"
+  }
+}
