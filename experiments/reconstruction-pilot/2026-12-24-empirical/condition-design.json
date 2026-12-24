@@ -1,0 +1,30 @@
+{
+  "locked_utc": "2026-12-24T10:36:20.132741+00:00",
+  "stop_before": 1798338721,
+  "model": "gpt-6.2-astra",
+  "script": "030f7ffc4c9299f2930aaaf98472607d0e8ef4e2cbb08c7deed0a8173745a1cb",
+  "cases": {
+    "q10901": {
+      "marked": [],
+      "review": "e8b206eaef8c1b1c76720adb039fe4a081505aa6d3660fdba1651cf9f87aa37f"
+    },
+    "q10801": {
+      "marked": [
+        "cities"
+      ],
+      "review": "fb6bcf829ff4269c6a56f1484a0b4f61eb6e526f94bf62e203791a95f76fe31f"
+    },
+    "q10812": {
+      "marked": [],
+      "review": "168bf5828d3b8ca58543eb581b385eaba60de543177b55d9ac85a7948ec3b4ee"
+    },
+    "q10792": {
+      "marked": [
+        "mechanism",
+        "timing"
+      ],
+      "review": "9bf9464e9f93fb0e73613100fa5d5916550dba3cb261bfc11f6600dcaa6bf1f3"
+    }
+  },
+  "design": "Development diagnostic chosen after prior decisions. Compare a fresh isolated check of the public question and private rubric with three conditions explicitly named in prior leakage reports. Include two held packets without reported solution disclosures. Record extra flags without assuming they are false positives. Require all four reports. No replacement, release or author feedback."
+}
