@@ -68,6 +68,49 @@ class EditorialTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'unexpected file'):
             loop.editorial_loop(*self.args)
 
+    def test_staged_simulation_runs_outside_author_turns_and_resumes(self):
+        data = self.packet/'data.csv'
+        data.write_text('x\n3\n')
+        self.expected[data.name] = sha(data)
+        receipt = read_record(self.source/'receipt.json')
+        receipt['author_input_sha256'] = self.expected
+        for name,body in [('analysis.py','pass'),('results.json','{"prior":1}')]:
+            (self.source/name).write_text(body)
+            receipt['output_sha256'][name] = sha(self.source/name)
+        (self.source/'receipt.json').write_text(json.dumps(receipt))
+        def prepare(prompt,work,model,seconds,stage):
+            self.assertNotIn('scoring sentinel',prompt)
+            self.assertIn('smoke tests',prompt)
+            (work/'analysis.py').write_text('print(3)')
+            trace = stage/'events.private.jsonl'
+            trace.write_text('events')
+            return dict(model=model,session_sha256='analyst',prompt_sha256=loop.digest(prompt),
+                        events_sha256=sha(trace),start_utc='1a',end_utc='1b')
+        def execute(command,work,env,timeout):
+            self.assertEqual(timeout,150)
+            self.assertNotIn('TOKEN',env)
+            self.assertEqual({x.name for x in work.iterdir()},{'analysis.py','public-task.json','data.csv'})
+            (work/'results.json').write_text('{"production":3}')
+            return dict(passed=True,duration_seconds=9)
+        def verify(packet,names,commitment,author,target):
+            self.assertEqual((author/'results.json').read_text(),'{"production":3}')
+            target.mkdir()
+            (target/'manuscript.pdf').write_text('render')
+            loop.record(target/'verification.json',dict(clean_data_replay=True,pdf_sha256=sha(target/'manuscript.pdf')))
+        with patch.object(loop,'run_turn',self.reply), patch.object(loop,'evidence_turn',self.reply), \
+                patch.object(loop,'data_turn',side_effect=prepare) as code, \
+                patch.object(loop,'run_command',side_effect=execute) as compute, \
+                patch.object(loop,'verify_inputs',verify):
+            for _ in range(2):
+                out = loop.editorial_loop(*self.args,stop_after='revise1',compute_seconds=150)
+            self.assertEqual(len(self.prompts),2)
+            self.assertIn('{"production":3}', self.prompts[-1])
+            self.assertEqual(code.call_count,1)
+            self.assertEqual(compute.call_count,1)
+            (out/'analysis-stage/results.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError,'production evidence changed'):
+                loop.editorial_loop(*self.args,stop_after='revise1',compute_seconds=150)
+
     def independent_draft(self, session='other', end='0'):
         folder = self.root/'alternative'
         folder.mkdir()

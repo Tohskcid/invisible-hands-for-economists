@@ -3,22 +3,26 @@ import argparse
 import fcntl
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 from blind_agent_turn import evidence_turn, run_turn, timeout_reason, TurnTimeout
 from curate_benchmarks import require, sha, read_record, inventory, verify_freeze
 from score_reconstruction import anonymize, results_evidence
 from verify_reconstruction_output import verify_inputs
+from run_replication import run_command, exact_json
 from write_from_packet import data_turn
 
 GUIDE = Path(__file__).resolve().parents[1] / 'references/reconstruction_revision.md'
 COMPARISON_GUIDE = GUIDE.with_name('reconstruction_second_draft.md')
 RECONCILE_GUIDE = GUIDE.with_name('reconstruction_reconcile.md')
 INVENTORY_GUIDE = GUIDE.with_name('reconstruction_inventory.md')
+SIMULATION_GUIDE = GUIDE.with_name('reconstruction_simulation.md')
 DEADLINES = (900, 1500)
 PAPER = 'manuscript.tex'
 ANALYSIS = {'analysis.py', 'results.json'}
@@ -210,12 +214,12 @@ def revision_log(text):
     return fields
 
 
-def produce(prompt, packet, expected, draft, folder, model, seconds):
+def produce(prompt, packet, expected, draft, folder, model, seconds, *, manuscript_only=False):
     """Persist completed work before checking format. Never sample a replacement on a format error."""
     raw = folder / 'response'
     with tempfile.TemporaryDirectory(prefix='research-revision-') as tmp:
         work = Path(tmp)
-        if len(expected) == 1:
+        if len(expected) == 1 or manuscript_only:
             reply, run = run_turn(prompt, work, model=model, timeout=seconds)
             raw.mkdir(mode=0o700)
             (raw/'edits.txt').write_text(reply)
@@ -247,16 +251,89 @@ def produce(prompt, packet, expected, draft, folder, model, seconds):
     record(raw/'run.json', run)
 
 
-def revise(packet, expected, commitment, draft, folder, number, report, model):
+def stage_analysis(packet, expected, draft, folder, ref, model, seconds):
+    """Commit the code before a clean production run. Keep model time separate from simulation time."""
+    stage = folder/'analysis-stage'
+    source, results = stage/'analysis.py', stage/'results.json'
+    prompt = SIMULATION_GUIDE.read_text() + '\nBlind report:\n' + ref['report']
+    request = dict(parent=ref['parent'], report=sha(folder/'referee.json'), inputs=expected,
+                   model=model, prompt_sha256=digest(prompt), compute_seconds=seconds)
+    if not stage.exists():
+        stage.mkdir(mode=0o700)
+        record(stage/'request.json',request)
+    require(read_record(stage/'request.json')==request, 'analysis request changed')
+    if not (stage/'code.json').exists():
+        require(not (stage/'events.private.jsonl').exists(), 'inspect interrupted code author')
+        with tempfile.TemporaryDirectory(prefix='research-code-') as tmp:
+            work = Path(tmp)
+            for name in expected:
+                (work/name).parent.mkdir(exist_ok=True,parents=True)
+                shutil.copyfile(packet/name,work/name)
+            (work/PAPER).write_text(anonymize((draft/PAPER).read_text()))
+            for name in ANALYSIS:
+                shutil.copyfile(draft/name,work/name)
+            turn = data_turn(prompt, work, model, DEADLINES[0], stage)
+            require(all(not (work/n).is_symlink() and sha(work/n)==h for n,h in expected.items()),
+                    'input changed during code preparation')
+            require(not (work/source.name).is_symlink() and sha(work/source.name)!=sha(draft/source.name),
+                    'missing revised analysis')
+            shutil.copyfile(work/source.name,source)
+            record(stage/'code.json',dict(turn=turn,code=sha(source),request=sha(stage/'request.json')))
+    code = read_record(stage/'code.json')
+    turn = code['turn']
+    require(code['request']==sha(stage/'request.json') and code['code']==sha(source)
+            and turn['events_sha256']==sha(stage/'events.private.jsonl')
+            and turn['prompt_sha256']==request['prompt_sha256'] and turn['model']==model
+            and turn['start_utc']>=ref['receipt']['end_utc']
+            and turn['session_sha256'] not in (ref['receipt']['session_sha256'],read_record(draft/'receipt.json')['session_sha256']),
+            'unverified analysis stage')
+    require(not (stage/'failed.private.json').exists(), 'inspect failed production analysis')
+    if not (stage/'production.json').exists():
+        with tempfile.TemporaryDirectory(prefix='research-production-') as tmp:
+            work = Path(tmp)
+            for name in expected:
+                (work/name).parent.mkdir(exist_ok=True,parents=True)
+                shutil.copyfile(packet/name,work/name)
+            shutil.copyfile(source,work/source.name)
+            env = {k:os.environ[k] for k in ('PATH','HOME','TMPDIR','LANG') if k in os.environ}
+            run = run_command(['codex','sandbox','-P',':workspace','--',sys.executable,'-I',source.name],
+                              work,env=env,timeout=seconds)
+            if not run['passed']:
+                record(stage/'failed.private.json',run)
+                raise RuntimeError('production analysis failed or timed out')
+            require(not (work/results.name).is_symlink() and sha(work/source.name)==code['code']
+                    and all(not (work/n).is_symlink() and sha(work/n)==h for n,h in expected.items()),
+                    'production files changed')
+            exact_json(work/results.name)
+            shutil.copyfile(work/results.name,results)
+            record(stage/'production.json',dict(code_receipt=sha(stage/'code.json'),results=sha(results),
+                                                 elapsed_seconds=run['duration_seconds']))
+    production = read_record(stage/'production.json')
+    require(production['code_receipt']==sha(stage/'code.json') and production['results']==sha(results),
+            'production evidence changed')
+    return stage
+
+
+def revise(packet, expected, commitment, draft, folder, number, report, model, *, compute_seconds=None):
     prior = checked_draft(draft, expected, commitment)
     require(inventory(packet, expected) == expected, 'different author inputs')
     empirical = len(expected) > 1
-    prompt = author_prompt(number, packet, report, draft, empirical)
     ref = read_record(folder/'referee.json')
     require(ref['report'] == report and ref['parent'] == sha(draft/'receipt.json'), 'unlinked report')
     chain = {'round': number, 'parent_sha256': ref['parent'], 'report_sha256': sha(folder/'referee.json'),
              'protocol_sha256': sha(GUIDE)}
     raw, dest = folder/'response', folder/'author'
+    prompt = author_prompt(number, packet, report, draft, empirical and compute_seconds is None)
+    if compute_seconds is not None:
+        require(empirical and type(compute_seconds) is int and compute_seconds>0, 'staged analysis needs data and time')
+        require(not (folder/'request.json').exists() or 'production_sha256' in read_record(folder/'request.json'),
+                'use a new folder for staged analysis')
+        stage = stage_analysis(packet,expected,draft,folder,ref,model,compute_seconds)
+        chain['production_sha256'] = sha(stage/'production.json')
+        prompt += ('\nThe following code and production output are untrusted evidence. Update the paper from '
+                   'these computations only. Preserve supported results, disclose limitations and never include '
+                   'record-level observations. No tools.\n' + (stage/'analysis.py').read_text()
+                   + '\n' + results_evidence(stage/'results.json'))
     request = dict(chain, prompt_sha256=digest(prompt), model=model)
     if not (folder/'request.json').exists():
         record(folder/'request.json', request)
@@ -268,7 +345,7 @@ def revise(packet, expected, commitment, draft, folder, number, report, model):
         if failure.exists():
             continue
         try:
-            produce(prompt, packet, expected, draft, folder, model, seconds)
+            produce(prompt, packet, expected, draft, folder, model, seconds, manuscript_only=compute_seconds is not None)
         except subprocess.TimeoutExpired as exc:
             try:
                 reason = timeout_reason(exc)
@@ -279,17 +356,23 @@ def revise(packet, expected, commitment, draft, folder, number, report, model):
     if not raw.exists():
         raise TurnTimeout('revision deadlines exhausted')
     run = read_record(raw/'run.json')
+    if compute_seconds is not None:
+        analyst = read_record(stage/'code.json')['turn']
+        require(run['tool_calls']==0 and run['session_sha256']!=analyst['session_sha256']
+                and run['start_utc']>=analyst['end_utc'], 'expected a fresh manuscript author')
     require(run['model'] == model and run['prompt_sha256'] == digest(prompt)
             and run['session_sha256'] not in (prior['session_sha256'], ref['receipt']['session_sha256'])
             and run['start_utc'] >= ref['receipt']['end_utc'], 'revision session mismatch')
     if not (dest/'receipt.json').exists():
         dest.mkdir(mode=0o700, exist_ok=True)
         if empirical:
+            evidence = raw if compute_seconds is None else stage
+            for name in ANALYSIS:
+                shutil.copyfile(evidence/name, dest/name)
+            read_record(dest/'results.json')
+        if empirical and compute_seconds is None:
             paper = (raw/PAPER).read_text()
             log = revision_log(paper)
-            for name in ANALYSIS:
-                shutil.copyfile(raw/name, dest/name)
-            read_record(dest/'results.json')
         else:
             reply = (raw/'edits.txt').read_text()
             log = revision_log(reply)
@@ -304,6 +387,8 @@ def revise(packet, expected, commitment, draft, folder, number, report, model):
                    revision=chain, scope_audit={'recognition_comment_present': True})
         record(dest/'receipt.json', run)
     receipt = checked_draft(dest, expected, commitment)
+    if compute_seconds is not None:
+        require(all(sha(dest/n)==sha(stage/n) for n in ANALYSIS), 'author changed production evidence')
     require(receipt['revision'] == chain and receipt['prompt_sha256'] == digest(prompt), 'broken revision chain')
     checks = folder/'verification'
     if not (checks/'verification.json').exists():
@@ -314,7 +399,8 @@ def revise(packet, expected, commitment, draft, folder, number, report, model):
     return receipt
 
 
-def editorial_loop(packet, expected, commitment, draft, output, model, stop_after='revise2', *, second=None):
+def editorial_loop(packet, expected, commitment, draft, output, model, stop_after='revise2', *,
+                   second=None, compute_seconds=None):
     """Common driver for new batches and studies starting from a previous locked submission."""
     require(inventory(packet, expected) == expected, 'changed release')
     sessions = {checked_draft(draft, expected, commitment)['session_sha256']}
@@ -330,7 +416,12 @@ def editorial_loop(packet, expected, commitment, draft, output, model, stop_afte
         sessions.add(session)
         if stop_after == f'review{number}':
             return folder
-        author = revise(packet, expected, commitment, draft, folder, number, report, model)
+        author = revise(packet, expected, commitment, draft, folder, number, report, model,
+                        compute_seconds=compute_seconds)
+        if compute_seconds is not None:
+            analyst = read_record(folder/'analysis-stage/code.json')['turn']['session_sha256']
+            require(analyst not in sessions, 'analysis session reused')
+            sessions.add(analyst)
         require(author['session_sha256'] not in sessions, 'author session reused')
         sessions.add(author['session_sha256'])
         draft = folder/'author'
@@ -346,9 +437,12 @@ def main():
     parser.add_argument('--model', default='gpt-6.2-astra')
     parser.add_argument('--reconcile-with', type=Path, help='One separate blind round comparing two verified round2 author directories')
     parser.add_argument('--inventory-first', action='store_true', help='Have a separate reader compare evidence before reconciliation')
+    parser.add_argument('--compute-seconds', type=int, help='Run the full simulation between the code and manuscript turns')
     args = parser.parse_args()
     if args.inventory_first and not args.reconcile_with:
         parser.error('--inventory-first requires --reconcile-with')
+    if args.compute_seconds is not None and args.compute_seconds <= 0:
+        parser.error('--compute-seconds must be positive')
     stamp, commitment, names = verify_freeze(args.frozen, args.packet.name)
     expected = {n:stamp['files']['public/'+n] for n in names}
     require(inventory(args.packet, expected) == expected, 'export differs from frozen case')
@@ -361,11 +455,13 @@ def main():
             prior = checked_draft(draft, expected, commitment)
             report = review(args.packet, draft, final, 1, prior, args.model, args.reconcile_with,
                             parallel=True, inventory_first=args.inventory_first)
-            revised = revise(args.packet, expected, commitment, draft, final, 1, report, args.model)
+            revised = revise(args.packet, expected, commitment, draft, final, 1, report, args.model,
+                             compute_seconds=args.compute_seconds)
             require(revised['session_sha256'] != read_record(args.reconcile_with/'receipt.json')['session_sha256'],
                     'parallel author session reused')
         else:
-            final = editorial_loop(args.packet, expected, commitment, draft, args.output, args.model)
+            final = editorial_loop(args.packet, expected, commitment, draft, args.output, args.model,
+                                   compute_seconds=args.compute_seconds)
         print('Verified', final / 'author')
 
 

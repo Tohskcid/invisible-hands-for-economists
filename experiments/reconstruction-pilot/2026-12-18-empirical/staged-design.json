@@ -1,0 +1,22 @@
+{
+  "locked_utc": "2026-12-24T07:51:02.857398+00:00",
+  "case": "q0382",
+  "model": "gpt-6.2-astra",
+  "reason": "Development after an event rejection and two timeouts. No original comparison result. Both failed attempts are retained. This is a different workflow, not a replacement in the original study.",
+  "timeouts": [
+    {
+      "attempt": 1,
+      "reason": "deadline",
+      "deadline_seconds": 900
+    },
+    {
+      "attempt": 2,
+      "reason": "deadline",
+      "deadline_seconds": 1500
+    }
+  ],
+  "initial_referee": "ad7e8427fdeed9a9e8dc9dbb38c76e8ff37131392bf57cac9e728d7dddd64aba",
+  "simulation_guide": "b2bb04b5336dfaa4be1d4cf9a004841edf74ad66d25dc620b9f908532f6c16d7",
+  "protocol": "Keep the original baseline, independent manuscript and first comparison report. Reuse no interrupted code or manuscript. In both revisions a fresh code author prepares an analysis with short smoke tests. A clean worker runs it at production settings before a separate tool-free writer can edit the draft. Require a second clean replay and compilation. No grade or reference enters any generation turn. Keep any failures. Replay and computation each have an independent 3600 s deadline. Allow 900 s per code turn and the usual 900/1500 s writer deadlines.",
+  "primary": "Completion of both rounds, no reduced simulation count, numerical replay. Only after success, measure exploratory fidelity versus the original baseline and ordinary final draft, with quality locked first. Timing, extra sessions and different procedures confound effects."
+}
