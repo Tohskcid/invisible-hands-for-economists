@@ -176,6 +176,8 @@ python3 scripts/revise_reconstruction.py FROZEN_CASE EXPORTED_CASE \
 
 Evaluate the extra round separately against both frozen final drafts. If earlier scores informed this design, label the case as development. A gain may also reflect an extra round of work.
 
+Add `--inventory-first` with a fresh output directory to test a separate [evidence reader](reconstruction_inventory.md) before the cross-check. The reader sees the anonymous manuscripts and public problem. The referee checks the inventory against the submissions and chooses independent tests. The author receives only the referee's report, their own work and public inputs. The saved referee record binds the exact inventory by hash.
+
 ### Testing changes without giving authors the reference
 
 Use `--condition audit` on the batch or author command to test the [research and verification protocol](reconstruction_audit.md). Give each condition a different output directory. The author gets an ordered list of field positions generated solely from the public question, conditions, scope and output instructions. No reference-derived checklist, reviewer findings, earlier submissions or scores enter this list. The same protocol applies across fields. Inspect any new protocol against the public tasks for answer cues before testing. Keep the original frozen packet and grading rules fixed for comparisons.

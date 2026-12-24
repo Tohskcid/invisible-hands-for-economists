@@ -1,0 +1,23 @@
+{
+  "locked_utc": "2026-12-24T07:29:15.312248+00:00",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "case": "q0202",
+  "purpose": "Development after the direct cross-check had already been graded. No grades, reference, historical verdicts or earlier reports enter the three new sessions.",
+  "guides": {
+    "revision": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+    "reconcile": "7f70329ed2d6c352dc87e480ea53c91eb2669d1026f71b8b87d56000411c9045",
+    "inventory": "105a8f5822292f7fff495364f3ebdcc72b534e34883a2f780a7115004e0927f3"
+  },
+  "parents": {
+    "round2": "4b877e372ff26b133608169ccbfae8843875896a9817b06d5a2089b0618677dc",
+    "comparison/round2": "abae7a0ab5fe71a9bbbeef0f9b352cd79cf23f51316890316e29a810d6703d15"
+  },
+  "protocol": "One new independent evidence reader sees the public task and both anonymized manuscripts. A new referee sees both papers, calculations and the inventory. A fresh author revises only the same ordinary draft as in direct reconciliation. No inventory or other draft for the author. Retain all failures, clean replay and evaluate quality before historical scoring. One retry only on a pre-completion timeout.",
+  "deadlines": [
+    900,
+    1500
+  ],
+  "primary": "Compare to direct reconciliation on the full historical rubric. Check both second-round parents separately, include losses and critical errors. This adds compute and is not an independent test of generalization.",
+  "control_receipt_sha256": "e847034b31910bd4469377492944ed296512250923f8d05f5c0c56c1de2bced7"
+}

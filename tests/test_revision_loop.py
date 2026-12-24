@@ -121,6 +121,29 @@ class EditorialTest(unittest.TestCase):
             record = read_record(self.root/'cross/referee.json')
             self.assertEqual(record['comparison_guide'],sha(loop.RECONCILE_GUIDE))
             self.assertEqual(record['second_parent'],sha(other/'receipt.json'))
+            folder = self.root/'inventory'
+            inputs = self.packet,main,folder,1,prior,'test-model',other
+            with self.assertRaisesRegex(ValueError,'requires parallel revisions'):
+                loop.review(*inputs,inventory_first=True)
+            def respond(prompt, *unused, **kwargs):
+                self.assertNotIn('scoring sentinel',prompt)
+                reader = not (folder/'inventory.json').exists()
+                text = 'MAIN ONLY\nprivate list\nPARALLEL ONLY\ngap' if reader else report
+                stamp = '91' if reader else '92'
+                return text, dict(start_utc=stamp,end_utc=stamp,session_sha256=stamp,model='test-model',
+                                  prompt_sha256=loop.digest(prompt),tool_calls=0)
+            with patch.object(loop,'evidence_turn',side_effect=respond) as calls:
+                for _ in range(2):
+                    result = loop.review(*inputs,parallel=True,inventory_first=True)
+                self.assertEqual(calls.call_count,2)
+                self.assertIn('private list',calls.call_args.args[0])
+                self.assertNotIn('private list',loop.author_prompt(1,self.packet,result,main,False))
+                self.assertEqual(read_record(folder/'referee.json')['inventory_sha256'],sha(folder/'inventory.json'))
+                path = folder/'inventory.json'
+                path.write_text(path.read_text().replace('private list','edited list'))
+                with self.assertRaisesRegex(ValueError,'invalid referee evidence'):
+                    loop.review(*inputs,parallel=True,inventory_first=True)
+                self.assertEqual(calls.call_count,2)
             (other.parent/'verification/manuscript.pdf').write_text('changed')
             with self.assertRaisesRegex(ValueError,'unverified revision'):
                 loop.review(*args,parallel=True)

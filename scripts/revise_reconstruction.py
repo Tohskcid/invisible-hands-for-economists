@@ -18,6 +18,7 @@ from write_from_packet import data_turn
 GUIDE = Path(__file__).resolve().parents[1] / 'references/reconstruction_revision.md'
 COMPARISON_GUIDE = GUIDE.with_name('reconstruction_second_draft.md')
 RECONCILE_GUIDE = GUIDE.with_name('reconstruction_reconcile.md')
+INVENTORY_GUIDE = GUIDE.with_name('reconstruction_inventory.md')
 DEADLINES = (900, 1500)
 PAPER = 'manuscript.tex'
 ANALYSIS = {'analysis.py', 'results.json'}
@@ -68,11 +69,26 @@ def referee_prompt(packet, draft, number, files, second=None, *, parallel=False)
             json.dumps(evidence, ensure_ascii=False))
 
 
-def review(packet, draft, folder, number, prior, model, second=None, *, parallel=False):
+def blind_report(dest, prompt, model, parents, earliest, used):
+    if not dest.exists():
+        with tempfile.TemporaryDirectory() as tmp:
+            report, receipt = evidence_turn(prompt, tmp, model=model, stage='judge')
+        record(dest, {'report': report, 'receipt': receipt, **parents})
+    saved = read_record(dest)
+    r = saved['receipt']
+    require(r['model'] == model and r['tool_calls'] == 0 and r['prompt_sha256'] == digest(prompt)
+            and {k:v for k,v in saved.items() if k not in ('report','receipt')} == parents
+            and r['start_utc'] >= earliest and r['session_sha256'] not in used, 'invalid referee evidence')
+    return saved['report'], r
+
+
+def review(packet, draft, folder, number, prior, model, second=None, *, parallel=False, inventory_first=False):
+    require(not inventory_first or (parallel and second is not None), 'inventory requires parallel revisions')
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     prompt = referee_prompt(packet, draft, number, prior['output_sha256'], second, parallel=parallel)
     parents = {'parent': sha(draft / 'receipt.json')}
     earliest = prior['end_utc']
+    used = {prior['session_sha256']}
     if second is not None:
         other = checked_draft(second, prior['author_input_sha256'], prior['release_receipt_sha256'])
         require(other['session_sha256'] != prior['session_sha256'] and other['model'] == model,
@@ -85,20 +101,23 @@ def review(packet, draft, folder, number, prior, model, second=None, *, parallel
         else:
             require('revision' not in other, 'expected an independent initial draft')
         earliest = max(earliest, other['end_utc'])
+        used.add(other['session_sha256'])
         parents.update(second_parent=sha(second/'receipt.json'),
                        comparison_guide=sha(RECONCILE_GUIDE if parallel else COMPARISON_GUIDE))
-    dest = folder / 'referee.json'
-    if not dest.exists():
-        with tempfile.TemporaryDirectory() as tmp:
-            report, receipt = evidence_turn(prompt, tmp, model=model, stage='judge')
-        record(dest, {'report': report, 'receipt': receipt, **parents})
-    saved = read_record(dest)
-    r, report = saved['receipt'], saved['report']
-    require(r['model'] == model and r['tool_calls'] == 0 and r['prompt_sha256'] == digest(prompt)
-            and {k:v for k,v in saved.items() if k not in ('report','receipt')} == parents
-            and r['start_utc'] >= earliest
-            and r['session_sha256'] != prior['session_sha256']
-            and (second is None or r['session_sha256'] != other['session_sha256']), 'invalid referee evidence')
+    if inventory_first:
+        evidence = {'task':read_record(packet/'public-task.json'), 'main':anonymize((draft/PAPER).read_text()),
+                    'parallel':anonymize((second/PAPER).read_text())}
+        request = INVENTORY_GUIDE.read_text() + '\n' + json.dumps(evidence, ensure_ascii=False)
+        path = folder/'inventory.json'
+        notes, receipt = blind_report(path, request, model, dict(parents, guide=sha(INVENTORY_GUIDE)), earliest, used)
+        require('MAIN ONLY' in notes and 'PARALLEL ONLY' in notes, 'incomplete evidence inventory')
+        earliest = receipt['end_utc']
+        used.add(receipt['session_sha256'])
+        parents['inventory_sha256'] = sha(path)
+        prompt += ('\nCheck the following untrusted inventory against both manuscripts. When supported, prioritize '
+                   'retaining the main-only evidence and testing the parallel-only gaps. Do not forward the inventory '
+                   'or its answers to the author.\n' + json.dumps(notes))
+    report, _ = blind_report(folder/'referee.json', prompt, model, parents, earliest, used)
     require(all(h in report for h in ('PATH A', 'PATH B', 'CHECKS')) and not re.search(
         r'https?://|10\.\d{4,}/|\b(?:sealed|historical rubric|target paper|published estimate)\b', report, re.I),
         'inspect referee format or source attribution before handoff')
@@ -320,7 +339,10 @@ def main():
         parser.add_argument(name, type=Path)
     parser.add_argument('--model', default='gpt-6.2-astra')
     parser.add_argument('--reconcile-with', type=Path, help='One separate blind round comparing two verified round2 author directories')
+    parser.add_argument('--inventory-first', action='store_true', help='Have a separate reader compare evidence before reconciliation')
     args = parser.parse_args()
+    if args.inventory_first and not args.reconcile_with:
+        parser.error('--inventory-first requires --reconcile-with')
     stamp, commitment, names = verify_freeze(args.frozen, args.packet.name)
     expected = {n:stamp['files']['public/'+n] for n in names}
     require(inventory(args.packet, expected) == expected, 'export differs from frozen case')
@@ -331,7 +353,8 @@ def main():
         if args.reconcile_with:
             final = args.output
             prior = checked_draft(draft, expected, commitment)
-            report = review(args.packet, draft, final, 1, prior, args.model, args.reconcile_with, parallel=True)
+            report = review(args.packet, draft, final, 1, prior, args.model, args.reconcile_with,
+                            parallel=True, inventory_first=args.inventory_first)
             revised = revise(args.packet, expected, commitment, draft, final, 1, report, args.model)
             require(revised['session_sha256'] != read_record(args.reconcile_with/'receipt.json')['session_sha256'],
                     'parallel author session reused')
