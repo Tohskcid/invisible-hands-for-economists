@@ -78,6 +78,9 @@ QJE 第三組[重算四項主張](q0101/r3/checked/replication/checks.json)，[�
 | AER 第二組 | [18/32](q0202/r2/audit/fidelity.json) | [19/32](q0202/r2/editorial/direct/round2/fidelity.json) | [19/32](q0202/r2/editorial/inventory/round2/fidelity.json) | 0 個百分點 | [8/8](q0202/r2/editorial/direct/round2/quality.json) → [8/8](q0202/r2/editorial/inventory/round2/quality.json) |
 | QJE 第三組 | [18/28](q0101/r3/audit/fidelity.json) | [20/28](q0101/r3/editorial/direct/round2/fidelity.json) | [21/28](q0101/r3/editorial/inventory/round2/fidelity.json) | +3.57 個百分點 | 8/8 → 8/8、8/8 |
 | AER 第三組 | [17/32](q0202/r3/audit/fidelity.json) | [18/32](q0202/r3/editorial/direct/round2/fidelity.json) | [19/32](q0202/r3/editorial/inventory/round2/fidelity.json) | +3.125 個百分點 | 6/8 → 8/8、8/8 |
+| QJE 第四組 | [18/28](q0101/r4/audit/fidelity.json) | [20/28](q0101/r4/editorial/direct/round2/fidelity.json) | [20/28](q0101/r4/editorial/inventory/round2/fidelity.json) | 0 個百分點 | 8/8 → 8/8、8/8 |
+
+QJE 第四組的[直接盲審稿](q0101/r4/editorial/direct/round2/reading-copy.pdf)和[先列證據稿](q0101/r4/editorial/inventory/round2/reading-copy.pdf)在第 11、12 項各得一分。兩稿都說明了資本邊際產出與徵收風險的關係，以及估計所需的證據，缺少可直接核對的歷史資料。兩稿的[分項得分相同](q0101/r4/editorial/changes.json)，沒有另外請評審決定優劣。
 
 AER 第三組兩份修訂稿都補上了不同研究設計的相對納入機率，評審都未指出重大錯誤。[直接盲審稿](q0202/r3/editorial/direct/round2/manuscript.pdf)與[先列證據稿](q0202/r3/editorial/inventory/round2/manuscript.pdf)的唯一分差在第 10 項。[匿名複核](q0202/r3/editorial/changes.json)認為兩稿表現相當。兩者都計算各區間的觀測比例、預期比例與差異，也都把超過 1% 顯著門檻的觀測合在一起，因此未單獨估計 Z ≥ 5 的區間。原始分差保留，但不能認定先列證據讓這一項寫得更好。
 
@@ -104,6 +107,8 @@ AER 第二組的[直接盲審稿](q0202/r2/editorial/direct/round2/manuscript.pd
 | QJE 第三組初稿 | 4/8 | 14/20 | 18/28 |
 | QJE 第三組直接盲審稿 | 4/8 | 16/20 | 20/28 |
 | QJE 第三組先列證據稿 | 4/8 | 17/20 | 21/28 |
+| QJE 第四組初稿 | 2/8 | 16/20 | 18/28 |
+| QJE 第四組兩份修訂稿各自的分數 | 4/8 | 16/20 | 20/28 |
 | AER 第二組初稿 | 14/26 | 4/6 | 18/32 |
 | AER 第二組直接盲審稿 | 14/26 | 5/6 | 19/32 |
 | AER 第三組初稿 | 13/26 | 4/6 | 17/32 |

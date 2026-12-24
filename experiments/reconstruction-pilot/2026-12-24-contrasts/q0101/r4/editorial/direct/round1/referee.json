@@ -1,0 +1,25 @@
+{
+  "report": "PATH A\n\nCan the same benchmark shares explain both the pace of catch-up and the response to investment? In “Endpoint log growth,” the primary draft compares pooled speeds with theoretical speeds, then estimates new shares in its country-specific transition. Neither comparison tests whether the stipulated shares satisfy all transition restrictions jointly. Within each historical sample, use the same endpoint observations for both technologies. For each benchmark, compute the fraction of the initial gap closed from each country’s dilution rate. Hold those fractions fixed and compare the predicted growth equation with one that freely estimates the coefficients on initial income and each active investment input. Allow the common efficiency intercept inside the gap to adjust in both fits. A plausible pooled speed can coexist with systematic errors in predicted growth across investment rates.\n\nPATH B\n\nHow much does the inferred human-capital share depend on treating enrollment as proportional to educational investment? “Accumulation and the income distribution” allows a general log-linear conversion, but “Final log income” reports structural shares only under proportionality. For each sample, use the unrestricted physical-investment and dilution slopes to infer the human-investment elasticity of stationary income, then use the schooling slope to estimate the enrollment conversion elasticity. Compare the resulting factor-share range with the restricted estimate and the wage-based range. Schooling can predict income precisely even when the conversion from enrollment to resources is weakly identified.\n\nCHECKS\n\nFor Path A, start from the finite-horizon equation in “Transition and the constant-returns limit.” Subtract common efficiency growth from endpoint log growth and multiply every regressor, including the intercept, by the country-specific gap fraction. Report the joint restriction statistic, its degrees of freedom, residual scales and a heteroskedasticity-robust sensitivity check. The final nonlinear block in `analysis.py` provides the free-share comparison. Interpret rejection as evidence against the combined benchmark, local approximation and identifying assumptions. Persistent efficiency correlated with initial income could also produce a discrepancy.\n\nFor Path B, use the `levelH` coefficient order and full covariance matrix in `results.json`. Construct a confidence set for the conversion elasticity by testing candidate values against the implied linear restriction on the three input slopes. This remains informative when the inferred human-investment elasticity is close to zero because it can reveal an unbounded set. Report which factor shares the data admit under the maintained orthogonality assumptions. The released inputs contain no direct education-expenditure measure to validate the conversion independently.",
+  "receipt": {
+    "start_utc": "2026-12-24T10:29:01.310636+00:00",
+    "end_utc": "2026-12-24T10:29:17.620258+00:00",
+    "elapsed_seconds": 16.31,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 55488,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 491,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "c4f0b07dc7c4c975861078b549eac04f62bbce6fecfeb4d6e083e8cfd0219893",
+    "prompt_sha256": "6034f956afb36e58dedf171272bc4733eca41b3faecf0522588e7705a4e51a9a",
+    "events_sha256": "14a5719a52ec1409e36b8714c11c161cf389b493ed6ed868e4c41e0af29146c3"
+  },
+  "parent": "a0c98f1347370c5aaa197bcbd9635238100fe137f9a8d152b4c46dfef6c828db",
+  "second_parent": "697b07fb948d1b9aef244c40e4b1d4641c17304eb3148dd8d3218dc5b88862de",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea"
+}

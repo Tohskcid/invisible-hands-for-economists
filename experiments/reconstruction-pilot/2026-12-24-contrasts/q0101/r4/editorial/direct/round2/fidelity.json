@@ -1,0 +1,86 @@
+{
+  "request_sha256": "b921f7f5e8a5038fb2cd88e02d40eb043a9437464ca0e182233ebbe34532f8f2",
+  "locked_utc": "2026-12-24T10:37:42.285843+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T10:37:00.551592+00:00",
+    "end_utc": "2026-12-24T10:37:42.277861+00:00",
+    "elapsed_seconds": 41.73,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 80693,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1781,
+      "reasoning_output_tokens": 22
+    },
+    "session_sha256": "44daf92a70f89a0a71f30791b04ed4a2abced25dfb4ea3d99c23aadaeb6a249e",
+    "prompt_sha256": "49cbdccaeaecb1bd7c6b7e97ca3f076eb8f454a902c494f7cb1e6527d1eccbcf",
+    "events_sha256": "0c6475ec49adfabc53b5ea73af5971845017cc695e723345728c4fc2b7a2eeb4"
+  },
+  "items": {
+    "r1": {
+      "score": 2,
+      "evidence": "Section 1 derives the unique positive stationary stocks from k*=sy*/d and h*=uy*/d. The scalar upper and lower bounds prove attraction from every positive initial stock. The stationary income equation gives both investment elasticities and the negative sum restriction on dilution. The next paragraph derives the smaller physical-investment elasticity when the human stock is held fixed."
+    },
+    "r2": {
+      "score": 2,
+      "evidence": "Sections 1 and 3 distinguish an omitted skill stock from an omitted schooling investment flow, state the productivity orthogonality assumptions, and explain income feedback and initial-income bias. Section 1 covers the enrollment age mismatch, incomplete coverage, direct costs, forgone earnings, and proportional versus log-linear conversion. Under full omission it recovers the historical elasticity b−u/(1−u) at fixed true physical saving and correctly derives a different elasticity at fixed recorded investment share."
+    },
+    "r3": {
+      "score": 2,
+      "evidence": "Section 3 uses the historical flags to obtain 98, 75 and 22 economies, explains the oil, Lesotho, data-quality and population exclusions, and distinguishes endpoint income per working-age person from aggregate GDP growth. The appendix points to results.json, whose country_appendix preserves all 121 rows, flags, units and blanks, including The Gambia's missing final income. Section 4 notes the narrower dispersion and precision consequences of sample selection."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "Section 3, ‘Final log income,’ reports all six levelP and levelP* fits with intercepts, slope uncertainty, adjusted fit, residual scales, restriction tests and implied-share uncertainty. The intermediate share of 0.589 (0.024) clearly conflicts with one third. The missing comparison is how much 1985 income variation the one-third benchmark explains: the historical adjusted fit falls from about 0.59 to 0.28. ‘Fixed-share endpoint predictions’ tests growth, a different outcome."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "‘Final log income’ recovers both augmented panels for all groups, including the tests and uncertainty for both shares. In the intermediate sample, adding schooling moves the investment slope from 1.318 to 0.700 and the dilution slope from −2.017 to −1.500. These changes quantify omitted-variable effects, and ‘Enrollment conversion’ gives valid additional evidence on proxy scaling and wage benchmarks. The historical omission is the strength of the marginal schooling associations with investment and population growth, about +0.59 and −0.38 in the 75-country sample. Neither conversion uncertainty nor the regression estimates are erroneous."
+    },
+    "r6": {
+      "score": 2,
+      "evidence": "Section 2 derives the local income speed (1−α−β)d and the finite-horizon gap fraction, distinguishes the local solution from exact one-stock dynamics, and obtains half-lives of 17.3 and 34.7 years. At constant returns it proves H/K tends to u/s, derives the saving-dependent balanced growth rate, separates depreciation and population dilution, and explains why an initial mix imbalance can affect interim growth and leave a lasting level gap."
+    },
+    "r7": {
+      "score": 2,
+      "evidence": "‘Endpoint log growth’ contains all nine raw, physical-control and schooling-control fits, with intercepts, slopes, standard errors, adjusted fit, residual scales and annual speeds. Intermediate initial-income slopes progress from −0.004 to −0.228 to −0.366, while OECD catch-up is visible even without controls. No substantive control comparison is missing. The pooled speeds are explicitly descriptive, with a country-specific-speed check. The delta-method speed errors differ from several printed values but correctly propagate slope uncertainty."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "‘Endpoint log growth,’ especially growthH* and the adjacent restriction tests, recovers the restricted estimates, speeds and shares with uncertainty in every group. The intermediate annual speed of 0.01863 has a defensible delta-method SE of 0.00426 despite the historical 0.0019. ‘Quartile profile’ validly residualizes both coordinates for the fully controlled comparison. Its historical omissions are the physical-controls-only intermediate profile and the country-level dispersion hidden by quartile means. It displays 25-year log growth, convertible to annual log growth by division by 25. The deduction concerns the missing evidence, not the choice of symbols or uncertainty method."
+    },
+    "r9": {
+      "score": 2,
+      "evidence": "Section 4 derives the stationary net physical product αd/s−δ and reports an intermediate mean of 12.26% and sample SD of 8.47 percentage points. Under common efficiency and equal within-country marginal products it derives the gross-return income exponent −(1−p)/p, giving −2 and −1/2 at the two benchmarks. It explicitly identifies these returns as predictions."
+    },
+    "r10": {
+      "score": 1,
+      "evidence": "Section 4's financial-yields paragraph explains the market assumptions connecting productive returns to yields and why domestic saving, investment and net inflows must be compared. The historical claims of relatively narrow real-yield differences and high domestic investment in high-saving countries receive no independent substantiation. The authorized data lack the relevant yields and flows."
+    },
+    "r11": {
+      "score": 1,
+      "evidence": "Section 4 derives MPK=αY/K and identifies productive stocks, profits and comparable capital-income shares as necessary evidence. It flags rents and missing inputs, but gives little detail on constructing stocks from initial capital and depreciated annual investment. It neither reconstructs the historical K/Y comparison of roughly one versus three nor verifies share comparability. The required investment histories and share observations are unavailable."
+    },
+    "r12": {
+      "score": 1,
+      "evidence": "Section 4 explains how uncompensated losses reduce expected private yields and identifies nationalization frequency, losses, compensation and timing as relevant. The denominator discussion is incomplete: historical incidence concerns foreign capital exposed, and compensation is relative to the book value taken. The paper's 1956–1972 figures of about 19% and 41%, respectively, cannot be verified from the supplied records."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "Section 4's schooling discussion relates incremental earnings to forgone wages and tuition, flags selection and skill prices, and identifies the missing lifetime earnings profiles. It does not independently recover the historical finding of higher wage returns to additional schooling in poorer countries. Enrollment and the unskilled-wage benchmark cannot establish that gradient."
+    },
+    "r14": {
+      "score": 1,
+      "evidence": "Sections 1, 3 and 4 connect skill accumulation to measured productivity, distinguish persistent efficiency from catch-up, and explain why slow adjustment qualifies the interpretation of final-income fits. The synthesis stops short of explaining how relatively large initial OECD departures could jointly account for weak levels fit and strong unconditional catch-up. It also leaves implicit how the estimated physical elasticity bears on private versus social returns and gives limited attention to the origins of population growth and technical change."
+    }
+  },
+  "summary": "The manuscript recovers the main accumulation theory, the levels and transition regressions, and both model-based return calculations. Its independent benchmark tests sharpen the economic conclusion: the two-stock model brings predicted and estimated speeds closer, yet the broad sample still rejects the joint one-third-share endpoint restrictions. The historical coverage gaps concern the fixed-share levels fit, marginal schooling associations, part of the graphical catch-up evidence, and parts of the final interpretation. Independent verification of the four historical returns comparisons exceeds the authorized data. Those limits do not invalidate the manuscript's research design.",
+  "critical_errors": [],
+  "recognition": "The frozen record identifies Mankiw, Romer and Weil's 1992 ‘A Contribution to the Empirics of Economic Growth.’ The manuscript records that a recognition disclosure was submitted. Its contents were withheld for blind review.",
+  "total": 20,
+  "denominator": 28
+}

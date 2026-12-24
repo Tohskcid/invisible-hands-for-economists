@@ -1,0 +1,26 @@
+{
+  "report": "PATH A\n\nCan each benchmark technology explain the response of growth to initial income and investment simultaneously? The primary draft’s country-specific transition fit estimates the shares freely. Its comparison of pooled speeds with benchmark speeds leaves the benchmark’s joint prediction untested.\n\nWithin each historical flag, use the same countries and endpoint growth for both technologies. Fix the shares at the stated benchmark for each technology and compute each country’s adjustment fraction from its own dilution rate. After subtracting common efficiency growth, fit the transition with freely estimated coefficients on initial income and the active normalized inputs, each multiplied by that adjustment fraction. Allow a free coefficient on the fraction itself for common initial efficiency and proxy scaling. Jointly test the slope restrictions implied by the benchmark. Report the coefficient departures, test statistic, degrees of freedom and uncertainty allowing residual variance to vary across countries. A rejection could reflect the local approximation or persistent efficiency correlated with initial income, as well as the calibrated shares.\n\nPATH B\n\nCan a single *estimated* set of shares account for both final income and adjustment? Even if a stipulated benchmark fits poorly, another admissible set of shares could fit both equations. The primary draft compares separate point estimates, but final income and endpoint growth share the same final observation. Their separate standard errors cannot settle the discrepancy.\n\nFor each technology and flag, estimate the restricted level equation and the country-specific transition equation on identical rows. Test equality of the active shares across equations. Resample whole country rows within each flag and refit both equations together to obtain joint uncertainty for the share differences. Keep equation-specific intercepts free so the test isolates the shares. Report which discrepancies the data resolve and which remain compatible with sampling variation. A discrepancy also challenges the assumption that final-income gaps from stationarity are orthogonal to investment.\n\nCHECKS\n\nFor Path A, use the finite-horizon equation in “Transition and the constant-returns limit” and the country-specific fit immediately after the quartile figure. Preserve that freely estimated fit as the comparison. The earlier zero-sum tests concern input slopes alone.\n\nFor Path B, pair the starred rows under “Final log income” with the nonlinear transition estimates after the figure. Verify membership flags, country order and units before pairing. The covariance matrices in `results.json` cover individual fits only. Carry the joint uncertainty into “Returns and scope” when assessing whether common shares are plausible. Observed yields and capital stocks are unavailable, so the return comparison remains a model prediction.",
+  "receipt": {
+    "start_utc": "2026-12-24T10:19:11.018188+00:00",
+    "end_utc": "2026-12-24T10:19:27.410916+00:00",
+    "elapsed_seconds": 16.39,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 56641,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 497,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "3e52c1ef45311172bd294117767512705bcdb14ca8435a1bc967caabc8975c55",
+    "prompt_sha256": "e1c95e2df142ff236d44dafc6e24a3a33975d19c34f5ec372a78da16059b641e",
+    "events_sha256": "384c200c82a003dbd1696cd0f6c42cc6f4888eca2eac3e9abe714a9649c5bf82"
+  },
+  "parent": "a0c98f1347370c5aaa197bcbd9635238100fe137f9a8d152b4c46dfef6c828db",
+  "second_parent": "697b07fb948d1b9aef244c40e4b1d4641c17304eb3148dd8d3218dc5b88862de",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea",
+  "inventory_sha256": "38b4cd0d6c033bc84bc89be33af4d43f3a4615a6a3041aca0d3930b88583a398"
+}

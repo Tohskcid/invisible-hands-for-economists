@@ -1,0 +1,46 @@
+{
+  "request_sha256": "71d76be16bd69601ce08b701d04981cc08c2d2b99f048dcde2fef2e81a1e0a40",
+  "locked_utc": "2026-12-24T10:34:36.620300+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T10:34:19.976789+00:00",
+    "end_utc": "2026-12-24T10:34:36.617419+00:00",
+    "elapsed_seconds": 16.64,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 41331,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 610,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "d73f2ae9fbfa6d9088a1d8e20482eec0cc03cd4411715e09d4f624b283fa73ad",
+    "prompt_sha256": "5e6e197f420eea290be869249151810e0da39001da7b7377b2a9ffe2e85b2c20",
+    "events_sha256": "66173ce2541945428e6357cca6d82fca0eb302c0afa6473513b8ff443120e2c0"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Accumulation and the income distribution” defines both technologies and distinguishes holding the human stock fixed from holding its investment rate fixed. “Cross-sectional estimates” defines 1985 log income and 1960–1985 endpoint log growth per person aged 15–64, explains why aggregate GDP growth answers a different question, and states the productivity assumptions for levels and catch-up separately. The appendix designates the supplied CSV as the country appendix and documents its flags, units and blanks."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "The normalized-stock bounds establish convergence from positive stocks, and “Exact one-stock endpoints” checks the local transition against the exact solution. In “Final log income,” adding enrollment lowers the broad-sample investment slope from 1.424 to 0.697 and raises adjusted R² from 0.592 to 0.779. The level and growth tables report estimates, standard errors, residual scales and restriction tests for all three samples. The raw and adjusted quartile profiles provide defensible graphical evidence of catch-up, although grouping conceals within-quartile dispersion."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“Transition and the constant-returns limit” derives benchmark half-lives of 17.3 and 34.7 years. At constant returns it identifies the limiting capital mix, the condition for a stationary ray, and the lasting level effect of an initial imbalance. “Joint benchmark restrictions” allows adjustment to vary with country population growth. “Enrollment conversion” reports unbounded confidence sets where the conversion is weakly identified, and “Common shares across equations” preserves dependence between estimates by resampling countries jointly."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Returns and scope” reports a calibrated intermediate-sample mean net return of 12.26% and a cross-country standard deviation of 8.47 percentage points. It distinguishes this stationary calculation from the equal-marginal-return comparison, where a tenfold income gap implies gross-return ratios of 100 or √10 under the two benchmarks. It identifies the missing yield, flow, profit, compensation and earnings evidence for each historical comparison and explains why private and social returns can differ."
+    }
+  },
+  "summary": "Schooling improves the explanation of income levels and brings estimated adjustment speeds closer to the two-stock benchmark. Unconditional catch-up is clear only in the OECD sample. The augmented model narrows predicted return differences, but the broad and intermediate samples reject common level and transition shares, and the supplied observations cannot establish whether realized returns match the predictions.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a recognition disclosure whose contents were withheld for blind review. The assessment uses the public question and supplied submission only.",
+  "total": 8,
+  "denominator": 8
+}
