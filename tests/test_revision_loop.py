@@ -98,6 +98,33 @@ class EditorialTest(unittest.TestCase):
                 loop.editorial_loop(*self.args,second=other)
             self.assertEqual(len(self.prompts),4)
 
+    def test_reconcile_shares_only_the_parallel_work_with_the_referee(self):
+        with patch.object(loop,'run_turn',self.reply), patch.object(loop,'evidence_turn',self.reply), \
+                patch.object(loop,'verify_inputs',self.verify):
+            main = loop.editorial_loop(*self.args)/'author'
+            other = loop.editorial_loop(*self.args[:4],self.root/'other','test-model',
+                                       second=self.independent_draft())/'author'
+            (other/'fidelity.json').write_text('scoring sentinel')
+            prior = read_record(main/'receipt.json')
+            args = self.packet,main,self.root/'cross',1,prior,'test-model',other
+            with self.assertRaisesRegex(ValueError,'independent initial draft'):
+                loop.review(*args)
+            report = loop.review(*args,parallel=True)
+            self.assertEqual(report,loop.review(*args,parallel=True))
+            self.assertEqual(len(self.prompts),9)
+            self.assertIn('parallel_revision',self.prompts[-1])
+            self.assertIn('Revised claim 8',self.prompts[-1])
+            self.assertNotIn('scoring sentinel',self.prompts[-1])
+            author = loop.author_prompt(1,self.packet,report,main,False)
+            self.assertIn('Revised claim 4',author)
+            self.assertNotIn('Revised claim 8',author)
+            record = read_record(self.root/'cross/referee.json')
+            self.assertEqual(record['comparison_guide'],sha(loop.RECONCILE_GUIDE))
+            self.assertEqual(record['second_parent'],sha(other/'receipt.json'))
+            (other.parent/'verification/manuscript.pdf').write_text('changed')
+            with self.assertRaisesRegex(ValueError,'unverified revision'):
+                loop.review(*args,parallel=True)
+
     def test_second_author_must_be_independent(self):
         other = self.independent_draft(session='s0')
         with self.assertRaisesRegex(ValueError,'session reused'):

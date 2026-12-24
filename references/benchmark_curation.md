@@ -167,6 +167,15 @@ To revise a separately committed draft from a standard frozen case, use a privat
 python3 scripts/revise_reconstruction.py FROZEN_CASE EXPORTED_CASE SIGNED_DRAFT PRIVATE_OUTPUT
 ```
 
+For a separate development experiment, compare the two verified final revisions with a fresh blind referee. Fix the ordinary branch as the starting draft before seeing any grades. The [cross-check guide](reconstruction_reconcile.md) asks the referee to retain supported evidence and identify an independent test of a gap. Only the referee receives both manuscripts. The author receives the ordinary revision, its supporting work, the public inputs and the new report. The command checks both two-round chains against a common initial receipt and keeps the new output separate.
+
+```bash
+python3 scripts/revise_reconstruction.py FROZEN_CASE EXPORTED_CASE \
+  RUN/round2/author RUN/reconciled --reconcile-with RUN/comparison/round2/author
+```
+
+Evaluate the extra round separately against both frozen final drafts. If earlier scores informed this design, label the case as development. A gain may also reflect an extra round of work.
+
 ### Testing changes without giving authors the reference
 
 Use `--condition audit` on the batch or author command to test the [research and verification protocol](reconstruction_audit.md). Give each condition a different output directory. The author gets an ordered list of field positions generated solely from the public question, conditions, scope and output instructions. No reference-derived checklist, reviewer findings, earlier submissions or scores enter this list. The same protocol applies across fields. Inspect any new protocol against the public tasks for answer cues before testing. Keep the original frozen packet and grading rules fixed for comparisons.

@@ -1,0 +1,21 @@
+{
+  "locked_utc": "2026-12-24T07:13:45.682074+00:00",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "case": "q0202",
+  "purpose": "Development. The previous paired comparison and audits were known before designing this cross-check. No grades, reference, prior reports or discrepancy findings enter either session.",
+  "guides": {
+    "revision": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+    "reconcile": "7f70329ed2d6c352dc87e480ea53c91eb2669d1026f71b8b87d56000411c9045"
+  },
+  "parents": {
+    "round2": "4b877e372ff26b133608169ccbfae8843875896a9817b06d5a2089b0618677dc",
+    "comparison/round2": "abae7a0ab5fe71a9bbbeef0f9b352cd79cf23f51316890316e29a810d6703d15"
+  },
+  "protocol": "After independent guide review, use a fresh referee with the two final revisions from a common draft. Use the ordinary final draft as the fixed author starting point. Only the referee sees the other branch. One revision round, independent replay, standalone quality then historical assessment on the unchanged release. Retain failures and all grades. No additional author attempt except after a pre-completion timeout.",
+  "deadlines": [
+    900,
+    1500
+  ],
+  "primary": "Percentage-point change vs ordinary and vs comparison on the unchanged full historical rubric, including losses. Check each changed item against the submitted work. Extra computation and author variation are uncontrolled."
+}

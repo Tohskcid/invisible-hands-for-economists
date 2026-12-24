@@ -17,6 +17,7 @@ from write_from_packet import data_turn
 
 GUIDE = Path(__file__).resolve().parents[1] / 'references/reconstruction_revision.md'
 COMPARISON_GUIDE = GUIDE.with_name('reconstruction_second_draft.md')
+RECONCILE_GUIDE = GUIDE.with_name('reconstruction_reconcile.md')
 DEADLINES = (900, 1500)
 PAPER = 'manuscript.tex'
 ANALYSIS = {'analysis.py', 'results.json'}
@@ -50,15 +51,15 @@ def blind_evidence(draft, files):
     return evidence
 
 
-def referee_prompt(packet, draft, number, files, second=None):
+def referee_prompt(packet, draft, number, files, second=None, *, parallel=False):
     require(number in (1, 2), 'unknown round')
     evidence = blind_evidence(draft, files)
     evidence['task'] = read_record(packet / 'public-task.json')
     instructions = GUIDE.read_text()
     if second is not None:
         require(number == 1, 'only the first referee can compare drafts')
-        evidence['independent_draft'] = blind_evidence(second, files)
-        instructions += '\n' + COMPARISON_GUIDE.read_text()
+        evidence['parallel_revision' if parallel else 'independent_draft'] = blind_evidence(second, files)
+        instructions += '\n' + (RECONCILE_GUIDE if parallel else COMPARISON_GUIDE).read_text()
     return (instructions + f'\nYou are the independent round {number} referee. No tools. '
             'Return a compact report under 480 words. Two different paths are mandatory. '
             'Use the exact headings PATH A, PATH B, and CHECKS on lines by themselves. '
@@ -67,17 +68,25 @@ def referee_prompt(packet, draft, number, files, second=None):
             json.dumps(evidence, ensure_ascii=False))
 
 
-def review(packet, draft, folder, number, prior, model, second=None):
+def review(packet, draft, folder, number, prior, model, second=None, *, parallel=False):
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-    prompt = referee_prompt(packet, draft, number, prior['output_sha256'], second)
+    prompt = referee_prompt(packet, draft, number, prior['output_sha256'], second, parallel=parallel)
     parents = {'parent': sha(draft / 'receipt.json')}
     earliest = prior['end_utc']
     if second is not None:
         other = checked_draft(second, prior['author_input_sha256'], prior['release_receipt_sha256'])
-        require(other['session_sha256'] != prior['session_sha256'] and other['model'] == model
-                and 'revision' not in other, 'expected an independent initial draft')
+        require(other['session_sha256'] != prior['session_sha256'] and other['model'] == model,
+                'second author session reused or model changed')
+        if parallel:
+            require(shared_origin(draft, prior, model) == shared_origin(second, other, model),
+                    'revisions must share an initial draft')
+            require(prior['revision']['parent_sha256'] != other['revision']['parent_sha256'],
+                    'expected distinct revision paths')
+        else:
+            require('revision' not in other, 'expected an independent initial draft')
         earliest = max(earliest, other['end_utc'])
-        parents.update(second_parent=sha(second/'receipt.json'), comparison_guide=sha(COMPARISON_GUIDE))
+        parents.update(second_parent=sha(second/'receipt.json'),
+                       comparison_guide=sha(RECONCILE_GUIDE if parallel else COMPARISON_GUIDE))
     dest = folder / 'referee.json'
     if not dest.exists():
         with tempfile.TemporaryDirectory() as tmp:
@@ -88,11 +97,30 @@ def review(packet, draft, folder, number, prior, model, second=None):
     require(r['model'] == model and r['tool_calls'] == 0 and r['prompt_sha256'] == digest(prompt)
             and {k:v for k,v in saved.items() if k not in ('report','receipt')} == parents
             and r['start_utc'] >= earliest
-            and r['session_sha256'] != prior['session_sha256'], 'invalid referee evidence')
+            and r['session_sha256'] != prior['session_sha256']
+            and (second is None or r['session_sha256'] != other['session_sha256']), 'invalid referee evidence')
     require(all(h in report for h in ('PATH A', 'PATH B', 'CHECKS')) and not re.search(
         r'https?://|10\.\d{4,}/|\b(?:sealed|historical rubric|target paper|published estimate)\b', report, re.I),
         'inspect referee format or source attribution before handoff')
     return report
+
+
+def shared_origin(draft, receipt, model):
+    first = draft.parents[1]/'round1/author'
+    parent = checked_draft(first, receipt['author_input_sha256'], receipt['release_receipt_sha256'])
+    require(receipt['model'] == parent['model'] == model and receipt['revision']['round'] == 2
+            and parent['revision']['round'] == 1
+            and receipt['revision']['parent_sha256'] == sha(first/'receipt.json'), 'broken revision path')
+    for source, submission in ((draft, receipt), (first, parent)):
+        folder = source.parent
+        require(submission['revision']['report_sha256'] == sha(folder/'referee.json')
+                and read_record(folder/'referee.json')['parent'] == submission['revision']['parent_sha256'],
+                'changed revision review')
+        check = read_record(folder/'verification/verification.json')
+        require(check['pdf_sha256'] == sha(folder/'verification/manuscript.pdf')
+                and (ANALYSIS.isdisjoint(submission['output_sha256']) or check['clean_data_replay'] is True),
+                'unverified revision')
+    return parent['revision']['parent_sha256']
 
 
 def numbered(text):
@@ -291,6 +319,7 @@ def main():
     for name in ('frozen', 'packet', 'draft', 'output'):
         parser.add_argument(name, type=Path)
     parser.add_argument('--model', default='gpt-6.2-astra')
+    parser.add_argument('--reconcile-with', type=Path, help='One separate blind round comparing two verified round2 author directories')
     args = parser.parse_args()
     stamp, commitment, names = verify_freeze(args.frozen, args.packet.name)
     expected = {n:stamp['files']['public/'+n] for n in names}
@@ -299,7 +328,15 @@ def main():
     draft = args.draft
     with (args.output/'lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        final = editorial_loop(args.packet, expected, commitment, draft, args.output, args.model)
+        if args.reconcile_with:
+            final = args.output
+            prior = checked_draft(draft, expected, commitment)
+            report = review(args.packet, draft, final, 1, prior, args.model, args.reconcile_with, parallel=True)
+            revised = revise(args.packet, expected, commitment, draft, final, 1, report, args.model)
+            require(revised['session_sha256'] != read_record(args.reconcile_with/'receipt.json')['session_sha256'],
+                    'parallel author session reused')
+        else:
+            final = editorial_loop(args.packet, expected, commitment, draft, args.output, args.model)
         print('Verified', final / 'author')
 
 
