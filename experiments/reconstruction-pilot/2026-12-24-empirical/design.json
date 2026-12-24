@@ -1,0 +1,31 @@
+{
+  "locked_utc": "2026-12-24T07:10:26.416420+00:00",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "selection": "Two new empirical studies with full publisher texts, external appendices and local primary records, before any author submission for either study. One unit of evaluation per article. Include holds, timeouts and failures in the flow count.",
+  "candidates": {
+    "q10801": "20f5dff66609fa9059599e72f8c26793439cc0d688538ad067bc343ae55516d7",
+    "q10771": "099508a9dcaf9ca7e8f32067e3172db351601eda6ede95d4971ba92b545c59a8"
+  },
+  "guides": {
+    "audit": "59b238a6611d7fcf3bede9db070c145980d26d23aa6e4016e235225ea260aac4",
+    "coverage": "ab654b2e6689cf2f8a146dafd4606a964f4c44c8689584b304a2e3bdb90013e8",
+    "revision": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+    "second_draft": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea"
+  },
+  "screening": "Reuse only complete reading receipts matching the exact source pages and prompt. Curate a fresh calibration packet. Keep missing blocks in the full rubric. Require independent page-group review, verification of all public inputs, immutable freeze, and a separate leakage review of the generic guides with the approved task. No originals, previous scores, analyst notes or external data for authors.",
+  "arms": [
+    "A = new initial manuscript using audit",
+    "B = two blind revision rounds from A",
+    "C = two blind rounds from A, first reviewer may also see an independent initial manuscript using coverage. The revising author receives only the referee report and their own work."
+  ],
+  "primary": "Historical score C minus B in percentage points within each paper. Report all arms, quality, critical flags and attrition. Require clean reruns and lock all three standalone quality grades before comparison to the source. A revised packet after a hold must be logged separately. Extra compute and sampling differences limit attribution.",
+  "initial_deadlines": [
+    1500,
+    2100
+  ],
+  "revision_deadlines": [
+    900,
+    1500
+  ]
+}
