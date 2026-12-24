@@ -1,0 +1,46 @@
+{
+  "request_sha256": "7eb2b761a4f57ee062e603ec71cb23dbde16d3389ee333b18dd1474da4569598",
+  "locked_utc": "2026-12-24T09:42:34.919227+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:42:15.390360+00:00",
+    "end_utc": "2026-12-24T09:42:34.917220+00:00",
+    "elapsed_seconds": 19.53,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 55748,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 734,
+      "reasoning_output_tokens": 38
+    },
+    "session_sha256": "42229e0ed2838653c137407f210fe6a5aca9fae53a432c6798df53fd597cced3",
+    "prompt_sha256": "27cf77eb0c438f4f358fee27cd83faef43cf10ace020798649cdf774ba414334",
+    "events_sha256": "12dbac75e7aaf5e0a5b5476eba933e5a44f271911c500b031e260d984e1ebb37"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Production and accumulation” defines stocks per effective worker and distinguishes holding human capital fixed from holding its investment rate fixed. “Measurement and identification” defines growth from the two working-age income endpoints and gives the historical sample sizes of 98, 75 and 22. “Final income” and “Endpoint catch-up” explain why interpreting the growth slope requires an additional assumption about persistent efficiency and initial income. Appendix A points to the country-level supplement, which retains flags, units and blanks."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "The normalized-stock bounds in “Production and accumulation” establish global convergence under diminishing returns. In the “Final income” broad-sample rows, adding enrollment lowers the unrestricted investment slope from 1.424 to 0.697 and raises adjusted R² from 0.592 to 0.779. “Endpoint catch-up” reports raw and conditional slopes for each sample, then tests the speed restriction separately from the zero-sum slope restriction. The quintile plots are a defensible graphical summary because the caption identifies the bins and the regressions use individual countries."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“Adjustment and the returns boundary” derives benchmark half-lives of 17.3 and 34.7 years. At constant returns it shows why H/K approaches t/s even though initial scale persists, and gives the condition for a stationary ray. The enrollment subsection reports unbounded confidence sets where the conversion elasticity is weakly identified. “Joint implications of levels and adjustment” allows speed to vary with country dilution and resamples whole countries to preserve endpoint dependence. A reporting omission is that the exact one-stock comparison gives share estimates without uncertainty intervals."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Returns and evidentiary limits” identifies 12.26% as the calibrated mean net physical return and 8.47 percentage points as its cross-country standard deviation. It explains which yield, flow, profit, compensation and earnings records each historical comparison would require. “How much education investment does enrollment represent?” shows that agreement with the wage-share benchmark depends on the enrollment-to-spending conversion. The final discussion covers sample selection, omitted human capital in measured productivity, and the distinction between private earnings gains and social returns."
+    }
+  },
+  "summary": "Adding schooling accounts for substantially more of the variation in 1985 income in the two larger samples. The OECD level fit remains modest, although its raw catch-up gradient is the clearest. Conditional catch-up appears in all three samples. The two-stock model brings adjustment closer to the benchmark, but its growth estimates still imply higher physical shares than its level estimates. The exact one-stock equation is a useful sensitivity check, with one qualification: substituting a common efficiency intercept into nonlinear growth generally does not recover mean growth when persistent country efficiency varies, even if its log deviation has conditional mean zero. The return calculations quantify predictions; the supplied observations cannot establish whether realized returns match them.",
+  "critical_errors": [],
+  "recognition": "I recognize the augmented Solow growth exercise. I assessed the submission against the public question and supplied evidence without a reference comparison.",
+  "total": 8,
+  "denominator": 8
+}

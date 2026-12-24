@@ -99,7 +99,18 @@ def replication_checks(packet, draft, folder, prior, model):
     return checks,turn,receipt
 
 
-def verified_checks(packet, expected, stage, model, guide, parent, evidence=''):
+def coverage_counts(checks):
+    """Private coverage diagnostics may be short tables of aggregate counts."""
+    if not isinstance(checks, dict) or not 2 <= len(checks) <= 8 or len(json.dumps(checks)) > 2400:
+        return False
+    def row(label, values):
+        return (0 < len(label) <= 100 and isinstance(values, list) and 1 <= len(values) <= 4
+                and all(type(n) is int and n >= 0 for n in values))
+    return all((0 < len(k) <= 100 and bool(v) and all(row(a,b) for a,b in v.items()))
+               if isinstance(v, dict) else row(k,v) for k,v in checks.items())
+
+
+def verified_checks(packet, expected, stage, model, guide, parent, evidence='', *, support=False):
     """Replay a separate analyst's program with only the approved public files."""
     receipt, source, results = stage/'receipt.json', stage/'check.py', stage/'checks.json'
     prompt = guide.read_text() + ('\n'+evidence if evidence else '')
@@ -127,8 +138,9 @@ def verified_checks(packet, expected, stage, model, guide, parent, evidence=''):
             and turn['events_sha256']==sha(stage/'events.private.jsonl'),
             'unverified replication check')
     checks = read_record(results)
-    require(isinstance(checks,dict) and 2<=len(checks)<=4 and all(0<len(k)<=100 and isinstance(v,str)
-            and 0<len(v)<=600 for k,v in checks.items()), 'invalid replication findings')
+    prose = isinstance(checks,dict) and 2<=len(checks)<=4 and all(
+        0<len(k)<=100 and isinstance(v,str) and 0<len(v)<=600 for k,v in checks.items())
+    require(prose or (support and coverage_counts(checks)), 'invalid replication findings')
     return checks,turn,sha(receipt)
 
 

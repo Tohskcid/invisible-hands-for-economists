@@ -54,6 +54,9 @@
 | 配對 | 直接盲審 | 加入獨立重算 | 分差 | 重算組品質 | 重算組原文重大問題 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | AER 第二組 | [19/32](q0202/r2/editorial/direct/round2/fidelity.json) | [19/32](q0202/r2/checked/fidelity.json) | 0 個百分點 | [8/8](q0202/r2/checked/quality.json) | 1 |
+| QJE 第二組 | [21/28](q0101/r2/editorial/direct/round2/fidelity.json) | [20/28](q0101/r2/checked/fidelity.json) | −3.57 個百分點 | [8/8](q0101/r2/checked/quality.json) | 0 |
+
+QJE 第二組的[獨立重算](q0101/r2/checked/replication/checks.json)包含樣本、收入回歸、淨報酬與追趕速度。[重算後的修訂稿](q0101/r2/checked/reading-copy.pdf)在第 14 項少得一分，但[遮蔽組別的複核](q0101/r2/checked/changes.json)判定兩稿對資本份額與報酬差異的解釋相當。保留原始分差，這一次無法確定內容有退步。
 
 AER 第二組的[核對程式](q0202/r2/checked/replication/check.py)選了樣本總數、分組比例、統計量的口徑和試驗類研究的版本差異。[四項重算](q0202/r2/checked/replication/checks.json)都能獨立重現。分析者沒有核對工作稿中的文章與研究方法配對數，[修訂稿](q0202/r2/checked/manuscript.pdf)及程式仍留下缺值計數的問題。可重跑的獨立檢查也會漏選重要主張。
 
@@ -65,6 +68,9 @@ AER 第二組的[核對程式](q0202/r2/checked/replication/check.py)選了樣�
 | --- | ---: | ---: | ---: | ---: | --- |
 | QJE 第二組 | [18/28](q0101/r2/audit/fidelity.json) | [21/28](q0101/r2/editorial/direct/round2/fidelity.json) | [21/28](q0101/r2/editorial/inventory/round2/fidelity.json) | 0 個百分點 | 7/8 → 8/8、8/8 |
 | AER 第二組 | [18/32](q0202/r2/audit/fidelity.json) | [19/32](q0202/r2/editorial/direct/round2/fidelity.json) | [19/32](q0202/r2/editorial/inventory/round2/fidelity.json) | 0 個百分點 | [8/8](q0202/r2/editorial/direct/round2/quality.json) → [8/8](q0202/r2/editorial/inventory/round2/quality.json) |
+| QJE 第三組 | [18/28](q0101/r3/audit/fidelity.json) | [20/28](q0101/r3/editorial/direct/round2/fidelity.json) | [21/28](q0101/r3/editorial/inventory/round2/fidelity.json) | +3.57 個百分點 | 8/8 → 8/8、8/8 |
+
+QJE 第三組的兩份修訂稿都補強了成長回歸與跨模型參數比較。[直接盲審稿](q0101/r3/editorial/direct/round2/reading-copy.pdf)只畫出分箱平均值。[先列證據稿](q0101/r3/editorial/inventory/round2/reading-copy.pdf)另畫出調整控制變數前後的散布情形。[遮蔽組別的複核](q0101/r3/editorial/changes.json)支持這項差異。兩份稿件都沒有重大錯誤標記。
 
 QJE 第二組的[直接盲審稿](q0101/r2/editorial/direct/round2/reading-copy.pdf)和[先列證據稿](q0101/r2/editorial/inventory/round2/reading-copy.pdf)都比主初稿高 **10.71 個百分點**。增加的三分來自資本產出比與邊際報酬的關係、徵收風險與投資者實得報酬，以及用同一組結構參數解釋收入水準與收斂速度的限制。兩組都缺少核對歷史徵收率和補償率所需的原始紀錄。兩稿的 14 項得分完全相同，因此[差異清單](q0101/r2/editorial/changes.json)為空，未另請評審判定優劣。
 

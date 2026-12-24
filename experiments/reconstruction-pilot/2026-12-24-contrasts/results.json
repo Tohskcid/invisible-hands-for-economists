@@ -394,6 +394,80 @@
           ]
         }
       }
+    },
+    "q0101/r3": {
+      "direct/round2": {
+        "quality": [
+          8,
+          8,
+          0
+        ],
+        "fidelity": [
+          20,
+          28,
+          0
+        ]
+      },
+      "inventory/round2": {
+        "quality": [
+          8,
+          8,
+          0
+        ],
+        "fidelity": [
+          21,
+          28,
+          0
+        ]
+      },
+      "inventory_minus_direct": {
+        "initial": 20,
+        "final": 21,
+        "maximum": 28,
+        "change_pp": 3.5714285714285716,
+        "item_changes": {
+          "r8": [
+            1,
+            2
+          ]
+        }
+      },
+      "direct_minus_initial": {
+        "initial": 18,
+        "final": 20,
+        "maximum": 28,
+        "change_pp": 7.142857142857143,
+        "item_changes": {
+          "r7": [
+            1,
+            2
+          ],
+          "r14": [
+            1,
+            2
+          ]
+        }
+      },
+      "inventory_minus_initial": {
+        "initial": 18,
+        "final": 21,
+        "maximum": 28,
+        "change_pp": 10.714285714285714,
+        "item_changes": {
+          "r7": [
+            1,
+            2
+          ],
+          "r8": [
+            1,
+            2
+          ],
+          "r14": [
+            1,
+            2
+          ]
+        }
+      }
     }
   },
   "checks": {
@@ -416,6 +490,32 @@
         "maximum": 32,
         "change_pp": 0.0,
         "item_changes": {}
+      }
+    },
+    "q0101/r2": {
+      "checked": {
+        "quality": [
+          8,
+          8,
+          0
+        ],
+        "fidelity": [
+          20,
+          28,
+          0
+        ]
+      },
+      "checked_minus_direct": {
+        "initial": 21,
+        "final": 20,
+        "maximum": 28,
+        "change_pp": -3.5714285714285716,
+        "item_changes": {
+          "r14": [
+            2,
+            1
+          ]
+        }
       }
     }
   }

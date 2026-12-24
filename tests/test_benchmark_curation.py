@@ -17,6 +17,14 @@ def write(path, record):
 
 
 class BenchmarkCurationTests(unittest.TestCase):
+    def test_private_joint_coverage_counts_are_bounded(self):
+        from revise_reconstruction import coverage_counts
+        rows = {'keys': [10, 0], 'dates': {'two observations': [4, 2]}}
+        self.assertTrue(coverage_counts(rows))
+        for invalid in ([], {}, [True], [-1], [2.0], ['id'], [0]*5, {'': [1]},
+                        {'extra': {'level': [1]}}, {str(i): [1] for i in range(400)}):
+            self.assertFalse(coverage_counts(dict(rows, dates=invalid)))
+
     def test_calibration_feasibility_precedes_and_cannot_replace_source_review(self):
         names = ['public-task.json', 'inputs/input-1.csv', 'inputs/input-2.txt']
         inputs = {names[1]: {'rows': 12, 'columns': {'x': {'min': 2, 'role_and_provenance':'secret'}}},

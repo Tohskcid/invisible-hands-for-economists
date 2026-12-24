@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nIn “Country-specific adjustment,” the broad augmented model’s physical share rises from .308 in levels to .431 in growth. The reported paired interval excludes zero, and resampling the same economies in both equations preserves their shared endpoint. The abstract’s word “requires” nevertheless depends on the first-order transition approximation. Test that dependence first in the physical-only model, where “Adjustment and the constant-returns boundary” supplies an exact finite-horizon relation for every positive initial stock. Refit it using the same endpoints, country-specific dilution rates and paired draws. For the augmented model, repeat the comparison under the explicit assumption that each economy starts on its proportional-stock ray. Report how the share difference and its interval change. Initial capital mixes are unobserved, so the augmented comparison is a sensitivity test. Also check the profiled objective across the full feasible range of total shares. The ternary search in `transition` assumes unimodality without establishing it.\n\nPATH B\n\nIn “Enrollment conversion,” setting the conversion elasticity to one recovers both the broad restricted human share (.274) and the unrestricted slope-sum test statistic (.74). That agreement supports the calculation. The inference about the wage benchmark needs a joint check. The benchmark links the human share to the *same* physical share and raw-earnings fraction, while the table reports only the profiled human share. For each sample, test whether a feasible slope vector satisfies the wage relation and the enrollment restrictions simultaneously. Report the compatible conversion elasticities and physical shares, distinguishing the illustrative fixed physical share from an estimated one. Likewise, substantiate the claim of arbitrarily large feasible elasticities using the joint restrictions and positive factor shares. An unbounded outer envelope alone leaves that claim open.\n\nCHECKS\n\nThe abstract states that adding human capital narrows return differences at fixed physical share and dilution. As written, this conflicts with the stationary rental equation in “Returns and the limits of the comparison.” Hold each country’s investment rate and dilution fixed and compare the two technologies using that equation. Then contrast this exercise with the manuscript’s tenfold income comparison, which holds productivity common and imposes equal marginal rentals within each economy. Specify in the abstract which comparison supports a narrower return gap. The distinction matters because the reported intermediate-sample dispersion is a stationary calibration, while the income-gradient illustration uses a different allocation condition. Neither exercise observes historical yields.\n\nThe supplied packet includes code and summary results but omits the country rows and dictionary themselves. Country-level fits, resampling results and appendix completeness could therefore be assessed only from the supporting work, without independent replication.",
+  "receipt": {
+    "start_utc": "2026-12-24T09:21:31.072509+00:00",
+    "end_utc": "2026-12-24T09:21:50.610269+00:00",
+    "elapsed_seconds": 19.54,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 32643,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 528,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "88940a2c66f296dd94aa8fd413de9b29250f8b83e4d5a514b49b4d9f78a1d519",
+    "prompt_sha256": "f25906174a5b101e130fe24d3869b1f9d5e9b7e4b1642a265cc88d1505abe3c3",
+    "events_sha256": "a950ca96ae6d340eabb12227ccbb8bcda1de29ea4f21bbe32ce0823ff16a8f05"
+  },
+  "parent": "787ef98e46fbcd9a9a6d935157068977ad99e0728cbc2600f0ab6dc19d57f6ec"
+}

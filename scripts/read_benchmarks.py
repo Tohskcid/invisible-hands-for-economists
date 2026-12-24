@@ -496,7 +496,7 @@ Never turn the original robustness menu, sample repairs or unavailable extension
                 expected = {name:checked[name] for name in names}
                 guide = Path(__file__).resolve().parents[1]/'references/reconstruction_support.md'
                 findings, analyst, receipt = verified_checks(stage,expected,work/f'support-{attempt}',
-                                                              model,guide,digest(encode(expected)))
+                                                              model,guide,digest(encode(expected)),support=True)
                 require(analyst['session_sha256'] not in {t['turn']['session_sha256'] for t in read_turns}
                         and analyst['start_utc']>=turn['turn']['end_utc'], 'support analyst not independent')
                 record['support_check'] = dict(findings=findings,turn=analyst,receipt_sha256=receipt)

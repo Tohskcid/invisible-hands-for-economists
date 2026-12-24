@@ -1,0 +1,26 @@
+{
+  "report": "PATH A\n\nCan the factor shares that explain final income also explain the pace of catch-up? In “Cross-sectional estimates,” the paragraph after the binned figure compares a speed predicted from level estimates at a common dilution rate with a fitted sample-wide speed. The model allows each economy’s population growth to affect both its target income and its adjustment speed. The comparison leaves open whether imposing common factor shares costs explanatory power once that variation is included.\n\nWithin each historical sample, use identical country rows, endpoint incomes and equal weights for both equations. For each technology, estimate the transition equation using each country’s dilution rate. First allow the transition shares to differ from the level shares, then impose equality across equations. Report the share differences, uncertainty and change in growth prediction error. Resample whole country rows and refit both equations together so the comparison preserves their shared endpoint. Wide intervals would leave compatibility unresolved. Persistent efficiency correlated with initial income would limit the structural interpretation of either fit.\n\nPATH B\n\nDoes initial income contain enough information to determine subsequent growth under the augmented technology? “Adjustment and the constant-returns boundary” distinguishes scale and mix adjustment and gives an exact result on the proportional-stock ray. It leaves the scope of that result away from the ray implicit.\n\nConstruct two positive initial stock allocations with identical output, efficiency, investment fractions and dilution, but different physical-to-human capital ratios. Put one allocation on the proportional-stock ray. Use the original accumulation equations to compare their instantaneous output growth, then determine what the comparison implies for a short positive horizon. Repeat the argument for physical capital alone. A difference at equal initial income would establish a limitation of an exact income-only transition law. Check separately whether that difference survives first-order linearization near the stationary allocation. Initial stocks are unavailable, so the construction can establish a mechanism but cannot attribute a country’s regression residual to it.\n\nCHECKS\n\nFor Path A, start from the starred rows in “Final log income” and “Endpoint log growth.” Preserve the common-dilution comparison as a benchmark. Supplement the raw binned figure with country-level plots before and after residualizing both growth and initial income on the same restricted controls. Verify that each partial slope reproduces its regression coefficient. Report leverage-adjusted HC3 intervals, annual speeds for the unrestricted conditional fits and half-lives where the estimated speed is positive. Flag intervals that admit arbitrarily long half-lives.\n\nFor Path B, use the stock equations in “From flows to income” and identify precisely where the scalar finite-horizon argument requires proportional stocks. Preserve the separate allocation condition in “Returns and the limits of the comparison.” Imposing equal marginal returns on the transition construction would remove the variation in stock mix it is meant to test.",
+  "receipt": {
+    "start_utc": "2026-12-24T09:29:16.370737+00:00",
+    "end_utc": "2026-12-24T09:29:38.034866+00:00",
+    "elapsed_seconds": 21.66,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 58307,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 551,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "5bb072f59d2791f0ee8482c441aa6e5b8b2760792e77c7298d4452b8180fb72d",
+    "prompt_sha256": "88b70000eee7b08b5ea5f67c9b82d5bacf96a142670481d6f0999832090444c7",
+    "events_sha256": "8d172b420f347bd39dc3316985b226fec27dd6a75d0f387daf32f7bda016d075"
+  },
+  "parent": "aaf0434bc21bee0291c243e6cdbb816b38664347b21166be11369288d4b1b629",
+  "second_parent": "93611ce04c7ec47fc6df4ca98ff3a9b3efc2869d372b2dcb0a4ad6c129e5b8e5",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea",
+  "inventory_sha256": "09163eeac8fe94dc25204be07ca3dc95fbdb07094ebd00d111b37816fffaae55"
+}

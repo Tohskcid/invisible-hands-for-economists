@@ -1,0 +1,27 @@
+{
+  "parent": "eda77338451f034ce8049a49d52d4e2d5ea69e5cd635f3d038fd4089e15d9bc8",
+  "guide": "84b4853cf524df6bca4a6a2a1192da993f01349392060c8f12b5cf79961a82b3",
+  "turn": {
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "start_utc": "2026-12-24T09:34:59.355515+00:00",
+    "end_utc": "2026-12-24T09:35:40.937829+00:00",
+    "elapsed_seconds": 41.582314,
+    "deadline_seconds": 900,
+    "usage": {
+      "input_tokens": 167370,
+      "cached_input_tokens": 134270,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1391,
+      "reasoning_output_tokens": 16
+    },
+    "tool_calls": 6,
+    "exec_wrappers": 3,
+    "wait_events": 0,
+    "events_sha256": "e3c812d4af258ad8aecf1c92e4054c5b046ffbb11fde67e6520b7593c0a0eb2f",
+    "session_sha256": "2f2d66d2febfff7a9d1ac63555573aa3086a76fd296998e670dca1afcc0ed10a",
+    "prompt_sha256": "ae875f6a1cacec07098ab2186508cc03bd5766c117c106be7d6d673b019570cc"
+  },
+  "code": "685eb5af435eb9cfb6c868780b68f24fd487d2d108250ba236f38c518fee1f59",
+  "results": "d33f42da433e8503c98e6734bd8e662b2ffcc07037a94ecf46008c28ee50fcca"
+}

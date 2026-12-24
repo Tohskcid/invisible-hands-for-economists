@@ -1,0 +1,46 @@
+{
+  "request_sha256": "9e6a4291220b793ff4ea6ed17868c5a995c6ab59a9d283f2cc59d7f849d4e6de",
+  "locked_utc": "2026-12-24T09:38:26.460954+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:38:07.561219+00:00",
+    "end_utc": "2026-12-24T09:38:26.459690+00:00",
+    "elapsed_seconds": 18.9,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 59938,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 647,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "3c8d5a67ae257539502a6e341e72356f9dc0c1830d2e7e597d7ba0aecfa4474e",
+    "prompt_sha256": "546ac6604bb160ac8e23babfb7e240d9c397cd92d383bbb00684bd7890e59cb7",
+    "events_sha256": "8dbdfc17eaebce758726ccccac10d42d7988e340663bbf18cdd13ff9dc02b2c3"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Sections 1–2 define both technologies, distinguish holding the human-capital stock fixed from holding its investment rate fixed, and specify separate identification assumptions for levels and growth. The growth outcome is the 1960–1985 endpoint log change per person aged 15–64. The country appendix designates the original CSV and dictionary as a machine-readable supplement, so the manuscript alone does not display the 121 country rows."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Section 1 proves convergence from positive stocks. Section 4's ‘Final log income’ table shows that adding schooling lowers the broad-sample physical investment slope from 1.424 to 0.697 and raises adjusted R² from 0.592 to 0.779. The tables report coefficients, precision, residual scale and restriction tests for all three samples. ‘Country-specific adjustment’ finds growth-implied physical shares about 0.12 above level-implied shares in both larger augmented samples, with paired intervals excluding zero. Separate efficiency intercepts make this a defensible test of share compatibility, narrower than a test of every model restriction."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Section 3 derives benchmark half-lives of 17.3 and 34.7 years and shows why equal initial incomes can yield different two-stock paths. At the constant-returns boundary it derives convergence of the stock ratio, distinguishes aggregate from per-worker growth after depreciation, and identifies the stationary ray when C = D. Section 4 allows country-specific dilution, reports HC3 speed intervals, and uses test inversion to show that the schooling elasticity has no finite upper confidence bound in two samples."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Section 5 reports a calibrated mean annual net physical return of 12.26% with a cross-country standard deviation of 8.47 percentage points. It distinguishes this steady-state calculation from the equal-rental comparison at a tenfold income gap, where adding human capital reduces the predicted gross rental ratio from 100 to √10. It identifies the missing yields, flows, stocks, profits, compensation and earnings histories needed for historical tests. Sections 2 and 6 also explain how omitted skills enter measured productivity and how selection and persistent efficiency limit causal interpretation."
+    }
+  },
+  "summary": "Schooling improves the account of 1985 income dispersion most clearly in the two larger samples. Unconditional catch-up is clear only in the OECD sample, while conditional catch-up appears in all three. The augmented model brings level-implied physical shares closer to one third and predicts a smaller international return gap, but the transition estimates still favor higher physical shares. The available observations cannot establish whether historical investment returns followed the predicted pattern.",
+  "critical_errors": [],
+  "recognition": "The manuscript states that a recognition disclosure was submitted and withheld for blind review. This assessment uses the public question and supplied submission only.",
+  "total": 8,
+  "denominator": 8
+}

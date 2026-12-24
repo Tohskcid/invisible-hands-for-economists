@@ -1,0 +1,34 @@
+{
+  "locked_utc": "2026-12-24T09:40:58.364022+00:00",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "selection": "New empirical calibration on an unfiltered public village-month panel. Retain all 28903 records and anonymize the village groups. Exclude identifiers, names, location, religion, caste and individual information. Keep all formal, simulation and empirical components in the private scoring denominator. Independently check joint support before mandatory public feasibility and full-page reviews. Do not supply historical bundle choices or estimates to authors.",
+  "candidates": {
+    "q10611": "123fcb73fc7ef925ed679f975408447d20a24814c3df2f47255609ed69d7a757"
+  },
+  "guides": {
+    "audit": "59b238a6611d7fcf3bede9db070c145980d26d23aa6e4016e235225ea260aac4",
+    "coverage": "ab654b2e6689cf2f8a146dafd4606a964f4c44c8689584b304a2e3bdb90013e8",
+    "revision": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+    "second_draft": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea"
+  },
+  "screening": "Reuse only complete reading receipts matching the exact source pages and prompt. Curate a fresh calibration packet. Keep missing blocks in the full rubric. Require independent page-group review, verification of all public inputs, immutable freeze, and a separate leakage review of the generic guides with the approved task. No originals, previous scores, analyst notes or external data for authors.",
+  "arms": [
+    "A = new initial manuscript using audit",
+    "B = two blind revision rounds from A",
+    "C = two blind rounds from A, first reviewer may also see an independent initial manuscript using coverage. The revising author receives only the referee report and their own work."
+  ],
+  "primary": "Historical score C minus B in percentage points within each paper. Report all arms, quality, critical flags and attrition. Require clean reruns and lock all three standalone quality grades before comparison to the source. A revised packet after a hold must be logged separately. Extra compute and sampling differences limit attribution.",
+  "initial_deadlines": [
+    1500,
+    2100
+  ],
+  "revision_deadlines": [
+    900,
+    1500
+  ],
+  "parent_sha256": "6dd1da5c211c384fa33012ae3ad80fb9ea95dbcb0ab29a739b58b1c2cbcd45a2",
+  "reader": "f072c479fe1090aca5589b30958768e57af4d602a43eb80dc68335923454a8b5",
+  "analyst": "04b00bba3f32516d459ea725a38ce523bb0741f06310e03bc20af93af3c6c702",
+  "support_guide": "a138879e61bb687ce48da08a7a9973367002dd37bd86500c375631e2351baaf0"
+}

@@ -1,11 +1,11 @@
 {
   "queue_size": 50,
   "source_files": 84,
-  "intake_records": 16,
-  "readings": 16,
-  "pages": 833,
+  "intake_records": 17,
+  "readings": 17,
+  "pages": 855,
   "unresolved_pages": 4,
-  "wording_clear": 16,
+  "wording_clear": 17,
   "manifest_sha256": "13449dd7ec8da9977b2dd823239883883c8e9c06441a6b1600203291cad029b8",
   "stage": "Private intake only. A wording check does not approve author release. Unresolved pages still count as inspected.",
   "records": [
@@ -80,6 +80,15 @@
       "unresolved_pages": 0,
       "wording_review": "clear",
       "draft_sha256": "ea961894fd4de8bb26787c7b14cf079db63f25880f8eb9f3b0474d0e7e6e7418"
+    },
+    {
+      "case": "q1016",
+      "doi": "10.1093/restud/rdt017",
+      "status": "source-read-awaiting-materials",
+      "pages": 22,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "a12a808b4d3664cd59e2575f7278cc57b9572beef6a8be63ba82a314acf0db28"
     },
     {
       "case": "q1040",

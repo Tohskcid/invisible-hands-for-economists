@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nThe abstract’s claim that adding human capital “slows adjustment” needs a qualification. At fixed physical share and dilution, the theoretical speed falls as the human share rises. In the broad sample, however, adding schooling raises the fitted annual speed from .0065 to .0141. The other two samples show the same ordering. Preserve both findings and identify which comparison supports each sentence in the abstract and §6.\n\nIn §3, “Equal initial incomes,” the convexity argument establishes a short-horizon growth difference. Correct “all flows at the initial instant agree” to specify gross investment and consumption. Depreciation flows differ because the initial stocks differ. To assess whether the local approximation matters over the observed horizon, refit the physical-only transition using the exact scalar law already derived in §3. Compare its physical share, growth error and paired growth-minus-level share interval with §4’s local fit. This tests an explanation for the discrepancy using a model in which initial stock composition poses no ambiguity. Leave the corresponding two-stock attribution open.\n\nPATH B\n\nThe schooling association and its interpretation as a human-capital share warrant separate empirical checks. In §4’s broad-sample level regression, adding schooling lowers the unrestricted physical slope from 1.424 to .697. That comparison survives relaxing proportionality. The reported human share of .274, however, comes from imposing proportionality. Section 2 supplies an alternative through the unrestricted dilution slope. Apply that mapping in each sample and report uncertainty jointly for the implied shares and enrollment elasticity. Check whether the denominator of the elasticity estimate is distinguishable from zero before interpreting its magnitude. Compare the resulting shares with §1’s wage benchmark and qualify the abstract if agreement depends on the proxy restriction. A large restriction-test p-value alone gives little indication of how far proportionality could fail.\n\nCHECKS\n\nIn §5, test the abstract’s claim about narrower return differences under both return exercises. The stationary physical-return formula contains no human share at fixed physical share, investment and dilution. The income-gradient calculation adds common productivity and equal within-country rentals. State which exercise supports narrowing and whether its required capital mix is compatible with each country’s stationary investment mix. Enrollment leaves the conversion to educational resources unknown even under proportionality.\n\nThe supplied broad augmented growth and level physical shares differ by \\( .431-.308=.123 \\), consistent with the country-specific table. Its paired interval addresses sampling uncertainty under the stated assumptions. The country rows and dictionary are referenced but absent from the review materials, so sample construction, return dispersion and appendix completeness remain unverified here.",
+  "receipt": {
+    "start_utc": "2026-12-24T09:33:21.856611+00:00",
+    "end_utc": "2026-12-24T09:33:38.856765+00:00",
+    "elapsed_seconds": 17.0,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 56429,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 525,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "dbc92ad985d109c2e36e2effc1f4e0b4a221d7bd4aa3d3f0a9d102ad3b822005",
+    "prompt_sha256": "d81cdeaf341ab4493bbcad6f8bf5890dad6b6ac13a30b9089035bf2b9f59c32b",
+    "events_sha256": "218ef5851087c1afd834fea9cdb3f20f82d4a4d42d983b2abcd553b72669cb39"
+  },
+  "parent": "c51bad23347bb1c74bd9406ed9279469a4232b6cfff000c6e907487664029f1d"
+}

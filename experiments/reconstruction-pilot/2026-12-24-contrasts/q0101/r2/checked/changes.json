@@ -1,0 +1,86 @@
+{
+  "request": {
+    "prompt_sha256": "4c125e3f2c46a35c2487d5e2baa5542ffef67691865e10612433ff71649c928c",
+    "before": {
+      "author": "6f0a074d6d98140852fdb2745216d11916f95299402b28277a712d20d0543bad",
+      "quality": "622758de2e6a790a68ad415b944777d1fa77fad61d39db9eb4201c1a0bd766a5",
+      "fidelity": "6ff84dc1e33e216b7082619f7d48302b6bef259f8407a823384c173d5fd60297"
+    },
+    "after": {
+      "author": "2808a1d21f4569c495830b28c93c28e35c84fba4383407fbe4b70f5bfa478b23",
+      "quality": "b652dceb5dd32b2fb517bd76a8a2a1b0e6cfcb91a1cc42e77dc95a51706cc577",
+      "fidelity": "5055d85ad4a41de5f943da9c0060124c5a27c5ee802e31545a1a6488df0f1e10"
+    },
+    "score_changes": {
+      "r14": [
+        2,
+        1
+      ]
+    },
+    "side_before": "B"
+  },
+  "items": {
+    "r14": {
+      "finding": "equivalent",
+      "reason": "A and B both explain how schooling improves the income-level fit while growth estimates still imply a higher physical share. B tests that discrepancy across schooling conversions. Both give the same historical interpretation: they compare the physical share with one third, but discuss private versus social returns explicitly only for schooling. Both explain how omitted human capital enters measured productivity and leave the determinants of technical progress open.",
+      "A": [
+        [
+          "manuscript.tex",
+          52,
+          52
+        ],
+        [
+          "manuscript.tex",
+          134,
+          143
+        ],
+        [
+          "manuscript.tex",
+          149,
+          151
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          52,
+          52
+        ],
+        [
+          "manuscript.tex",
+          115,
+          117
+        ],
+        [
+          "manuscript.tex",
+          129,
+          138
+        ],
+        [
+          "manuscript.tex",
+          144,
+          146
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T09:45:17.639809+00:00",
+    "end_utc": "2026-12-24T09:45:32.989733+00:00",
+    "elapsed_seconds": 15.35,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 60649,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 205,
+      "reasoning_output_tokens": 23
+    },
+    "session_sha256": "394cc34b6a4ee93aa429f3a0ba3622762e73ba9ddf587e5af9a67eb2072c6b3e",
+    "prompt_sha256": "4c125e3f2c46a35c2487d5e2baa5542ffef67691865e10612433ff71649c928c",
+    "events_sha256": "6b80f0bd4fb19f5c130d18380675621369f1b425b71a39181c5eea6c20dea60f"
+  }
+}

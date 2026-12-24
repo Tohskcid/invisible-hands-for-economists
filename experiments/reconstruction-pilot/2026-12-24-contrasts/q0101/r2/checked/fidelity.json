@@ -1,0 +1,86 @@
+{
+  "request_sha256": "d42bd5dfbaf25f959cbdc05dd8bf00784335f38ce24926bec0c27e98c1fd7c0a",
+  "locked_utc": "2026-12-24T09:44:17.277487+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:43:33.067992+00:00",
+    "end_utc": "2026-12-24T09:44:17.274809+00:00",
+    "elapsed_seconds": 44.21,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 92521,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1849,
+      "reasoning_output_tokens": 24
+    },
+    "session_sha256": "fdb9cfd1b3e8d53a3110319e4efd690c12811f38d5b0501eefd3a8db221cd926",
+    "prompt_sha256": "4e5eeaa1a1b1405462583be5b625dc0d6a0c338db8e6fb0300189d8391ccbbf2",
+    "events_sha256": "4c3ccdd2a582a9f869e7b639192f9f78ee389502756c7bd9640190e5fa698654"
+  },
+  "items": {
+    "r1": {
+      "score": 2,
+      "evidence": "“Production and accumulation” derives both stationary stocks from stationary output and proves global attraction from positive stocks by bounding the normalized paths between scalar solutions. The stationary income equation gives both investment elasticities and their negative sum for dilution. Substituting k = sy/D into production gives the stock-conditioned relation, and the text explains why holding h fixed gives a smaller saving elasticity than holding its investment rate fixed."
+    },
+    "r2": {
+      "score": 2,
+      "evidence": "“Measurement and identification,” together with the opening of “Final income,” distinguishes omitted stocks from omitted investment flows, states the productivity orthogonality assumption and identifies feedback through investment, fertility and enrollment. It covers the cohort mismatch, incomplete education coverage, direct and forgone costs, and proportional versus log-linear proxy links. Under full GDP omission it recovers the historical elasticity deduction t/(1−t) at fixed true physical investment share and separately derives the deduction at fixed recorded share."
+    },
+    "r3": {
+      "score": 2,
+      "evidence": "“Country data” and results.json’s country_appendix preserve the 121 country rows, flags, percent fields and blanks, including Bahrain’s missing endpoints and Guinea’s missing schooling. The flag counts yield 98, 75 and 22 members. “Measurement and identification” explains the oil, Lesotho, data-quality and population exclusions, notes the effect on dispersion and composition, and constructs growth from working-age income endpoints. Its discussion of the OECD tradeoff is brief."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "“Final income,” rows K and Kr, recovers all six fits with intercepts, slope standard errors, adjusted fit, residual scale, restriction tests and implied-share uncertainty. The intermediate Kr share is 0.589 (0.024). The text compares the estimated elasticity with the benchmark of 0.5 but never evaluates intermediate income fit with that slope imposed. The historical comparison was a fall in adjusted R² from about 0.59 to 0.28."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "“Final income,” rows H and Hr, recovers both panels, restriction tests and share uncertainty for all groups. The intermediate investment slope falls from 1.318 to 0.700 and the dilution slope moves from −2.017 to −1.500. These changes and the omitted-variable identity establish a positive conditional schooling association with investment and a negative one with dilution. Historical omission: the manuscript does not establish the magnitudes of the marginal associations in the original percent variables, approximately 0.59 and −0.38. The enrollment-elasticity confidence sets answer a valid measurement question. There is no identified error in the reported share uncertainty."
+    },
+    "r6": {
+      "score": 2,
+      "evidence": "“Adjustment and the returns boundary” derives the local speed (1−α−β)D, integrates the log gap over a finite horizon and obtains half-lives of 17.3 and 34.7 years. At constant returns it derives convergence of H/K to t/s and balanced aggregate growth Bs^αt^(1−α)−δ, distinguishes per-worker growth, and explains how saving, initial scale and initial mix affect the path. “Joint implications of levels and adjustment” also gives the exact one-stock transition."
+    },
+    "r7": {
+      "score": 2,
+      "evidence": "“Endpoint catch-up,” rows U, K and H, contains all nine historical comparisons with intercepts, slopes, standard errors, adjusted R², residual scales and annual speeds. The intermediate initial-income slope changes from −0.004 to −0.228 to −0.366. The text distinguishes broad-sample and OECD unconditional behavior and explains why country variation in D makes a pooled speed descriptive. Historical coverage is complete. Several speed standard errors differ from the printed values, but the derivative of −log(1+b)/25 gives valid delta-method uncertainty."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "“Endpoint catch-up,” rows Hr, recovers restricted fits, tests, speeds and both shares with uncertainty in every group. The intermediate speed is 1.863% per year with a valid delta-method SE of 0.426 percentage points, versus about 0.19 printed historically. Historical omission: the intermediate plots show unconditional and fully conditioned quintile means, omitting the physical-investment-and-dilution-only comparison and the within-bin country dispersion. Both coordinates in the augmented plot are correctly residualized. The labeled 25-year log growth converts exactly to annual log growth by division by 25. Binning and time units introduce no inference error."
+    },
+    "r9": {
+      "score": 2,
+      "evidence": "“Returns and evidentiary limits,” first two paragraphs, derives αD/s−δ and reports an intermediate mean of 12.26% and sample SD of 8.47 percentage points with 74 variance degrees of freedom. Equal within-country marginal products give the gross-return income exponent −(1−m)/m. A tenfold income gap therefore implies poor-to-rich gross-return ratios of 100 and √10 under the two benchmarks. The text identifies these as calibrated returns."
+    },
+    "r10": {
+      "score": 1,
+      "evidence": "“Returns and evidentiary limits,” paragraph beginning “Financial comparisons,” distinguishes adjusted real financial yields from productive returns and identifies domestic saving and net inflows as necessary to trace investment financing. Its discussion of market assumptions is brief. The supplied observations cannot independently establish either the historical compression of real-yield differences or the tendency for high saving to finance domestic investment."
+    },
+    "r11": {
+      "score": 1,
+      "evidence": "“Production and accumulation” identifies α as capital’s income share, implying MPK = α/(K/Y), and supplies the stock law. “Returns and evidentiary limits” identifies profits, capital stocks, comparable prices and shares as needed observations. It leaves the empirical stock construction implicit, including initialization and accumulation of annual investment net of depreciation. It neither reconstructs the historical K/Y comparison of roughly one versus three nor verifies share comparability with independent data."
+    },
+    "r12": {
+      "score": 1,
+      "evidence": "“Returns and evidentiary limits,” expropriation sentence, explains how expected investor receipts can fall below productive returns and specifies discounted compensation relative to asset value. The incidence denominator is underspecified: the historical comparison concerned the fraction of exposed foreign capital nationalized, with compensation measured against the book value of seized assets. Independent records for the reported 19% incidence and 41% compensation are unavailable."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "“Returns and evidentiary limits,” schooling sentence, relates the earnings increment from additional education to direct costs and forgone wages, and identifies selection and wage institutions as obstacles to cross-country comparison. Comparable earnings histories are unavailable, so the historical finding of higher schooling returns in poorer economies is not independently reconstructed."
+    },
+    "r14": {
+      "score": 1,
+      "evidence": "“Joint implications of levels and adjustment” connects level and growth estimates through shared-parameter tests, considers persistent efficiency and initial gaps, and documents tension in physical shares even where the speed restriction fits. The final paragraph explains how omitted human capital enters measured productivity and leaves accumulation and demographic choices open. The historical interpretation is incomplete: the manuscript compares physical shares with one third but does not explain why agreement bears on the gap between private and social physical returns or on the need for physical-capital externalities. It treats technical change as given without discussing what determines its rate."
+    }
+  },
+  "summary": "The manuscript recovers the accumulation theory, the main levels and growth regressions, and the calibrated return distribution. The clearest feasible historical omissions are the fixed-share income-fit comparison, the marginal schooling associations and the intermediate country dispersion under successive controls. Independently of historical coverage, the country-specific speed tests, paired level–growth comparisons and enrollment sensitivity analysis directly address whether one set of assumptions can explain the data. The manuscript appropriately leaves realized historical returns unresolved.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a submitted recognition disclosure. The analysis.py template states that the author recognized the augmented growth-model exercise and used no recalled estimates or historical claims as evidence. Recognition had no effect on the scores.",
+  "total": 20,
+  "denominator": 28
+}

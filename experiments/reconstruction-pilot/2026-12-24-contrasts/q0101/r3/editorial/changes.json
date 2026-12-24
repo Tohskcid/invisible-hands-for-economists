@@ -1,0 +1,86 @@
+{
+  "request": {
+    "prompt_sha256": "4b2f32541a2cf28ea08e1f5e13dfd4b7bed1167479240877ec36679a83d08599",
+    "before": {
+      "author": "88073d2edd058444d1ecc2e65f013995657de8fd9cff8096e50ea96253b5fc1d",
+      "quality": "411b4fffd2753b78fa48da6c2b7def0604bebbff7b9f46c016cce16b32cdf087",
+      "fidelity": "153b7c39368558ca0975541a533587cb38f5e4076cdee269d42bcfbc362f5227"
+    },
+    "after": {
+      "author": "ba663f075417eebd9690cc81dc6c58d0c3a41ed0338c24a2fc857a1c3320c81c",
+      "quality": "875e9f458515f68179c5d51d8d3df96ac4e456a71affa9f94a3a267e731f5f40",
+      "fidelity": "a270a17622c442acbc1a848ce4b9298566ffdd332606bfb060a0c522e2bd8f1f"
+    },
+    "score_changes": {
+      "r8": [
+        1,
+        2
+      ]
+    },
+    "side_before": "A"
+  },
+  "items": {
+    "r8": {
+      "finding": "B",
+      "reason": "Both report matching restricted growth fits, speeds and shares. A plots four unconditional bin means per sample. B shows intermediate-sample dispersion before adjustment and after adjusting both coordinates for each starred control set. Its panels use cumulative growth. B also supplies code for the unrestricted comparisons with dilution entered separately, though the resulting cell coordinates are absent from the supplied files.",
+      "A": [
+        [
+          "manuscript.tex",
+          58,
+          73
+        ],
+        [
+          "manuscript.tex",
+          75,
+          87
+        ],
+        [
+          "manuscript.tex",
+          93,
+          102
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          67,
+          82
+        ],
+        [
+          "manuscript.tex",
+          84,
+          96
+        ],
+        [
+          "manuscript.tex",
+          167,
+          171
+        ],
+        [
+          "analysis.py",
+          118,
+          134
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T09:44:18.092705+00:00",
+    "end_utc": "2026-12-24T09:44:26.343191+00:00",
+    "elapsed_seconds": 8.25,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 46405,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 172,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "49dc861422c43179df576eed1380e7273e95e32b59ffe85ce21b49fd8ddf952b",
+    "prompt_sha256": "4b2f32541a2cf28ea08e1f5e13dfd4b7bed1167479240877ec36679a83d08599",
+    "events_sha256": "62655be2271dca5d0be4054aaad8089356c5c103464302b2697299c03b49cf12"
+  }
+}
