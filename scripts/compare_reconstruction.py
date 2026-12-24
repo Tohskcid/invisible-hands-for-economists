@@ -5,6 +5,7 @@ import csv
 import fcntl
 import json
 import re
+import shlex
 import shutil
 from pathlib import Path
 from statistics import mean
@@ -235,6 +236,13 @@ def check_command(command):
     latex = shutil.which('pdflatex')
     if latex:
         command = re.sub(re.escape(latex)+r"""(?=$|[\s'";|])""", 'pdflatex', command)
+    # The noun "requests" can appear in prose. Only exempt it inside a quoted TeX heredoc.
+    if 'requests' in command and 'cat > manuscript.tex <<' in command:
+        shell, flag, body = shlex.split(command)
+        header, _, rest = body.partition('\n')
+        tex, end, tail = rest.partition('\nEOF\n')
+        if flag == '-lc' and header == "cat > manuscript.tex <<'EOF'" and end and tex.startswith(r'\documentclass'):
+            command = '\n'.join((shell, header, re.sub(r'(?<= )requests(?= [a-z])', 'prose', tex), tail))
     require(not re.search(r'\b(?:curl|wget|ssh|requests|urllib|http[s]?|git|os\.environ)\b|'
                           r'/Users/|/private/|/var/|\.\./|~/|\.codex/|sealed/|/tmp/',command),
             'inspect possible external access in private command trace')

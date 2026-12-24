@@ -1,0 +1,7 @@
+{
+  "candidate": "q10906",
+  "candidate_sha256": "3d6b9f2ccf944279d67b9a6b8bd9d3994048c88ae6de02c59b2c1581855a6656",
+  "held_sha256": "9aa8088b342e7afb3c14185a9cbe64dec8b917037833289139303ad9642f6a78",
+  "priority": "After q10601. Never count duplicate studies or more than two first exposures. All earlier holds stand. Same supplementary review with independent dispute veto.",
+  "scope": "Private correction only after two page-group holds. Check a transpose on article p. 26 against the rendered page. Record nonidentification of the denominator when an interval is undefined on pp. 13 and 17\u201318. Preserve all 24 points. No changes to author evidence except release ID. Fresh support check and fresh reviews."
+}

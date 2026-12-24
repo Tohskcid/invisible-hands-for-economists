@@ -120,6 +120,16 @@ class Comparison(unittest.TestCase):
             with self.assertRaises(ValueError):
                 c.check_command('cat '+path)
 
+    def test_literal_manuscript_prose_is_not_a_network_command(self):
+        tex = "cat > manuscript.tex <<'EOF'\n\\documentclass{article}\neditorial requests within a project\nEOF\n"
+        def check(body):
+            c.check_command(shlex.join(['zsh','-lc',body]))
+        check(tex+'pdflatex -no-shell-escape manuscript.tex')
+        for bad in (tex+"python -c 'import requests'", tex.replace('editorial', '../sealed/'),
+                    tex.replace("'EOF'", 'EOF'), "python -c 'import requests'"):
+            with self.assertRaises(ValueError):
+                check(bad)
+
     def test_independent_routes_editor_replan_and_fresh_panel(self):
         inputs, votes = {}, []
         def note(path,instruction,evidence,**fields):
