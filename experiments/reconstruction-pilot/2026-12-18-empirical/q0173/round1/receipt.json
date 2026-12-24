@@ -1,0 +1,46 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-24T07:06:04+00:00",
+  "end_utc": "2026-12-24T07:14:50.563174+00:00",
+  "elapsed_seconds": 526.563174,
+  "deadline_seconds": 900,
+  "usage": {
+    "input_tokens": 1403167,
+    "cached_input_tokens": 1366192,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5928,
+    "reasoning_output_tokens": 942
+  },
+  "tool_calls": 52,
+  "exec_wrappers": 34,
+  "events_sha256": "f2d9e83c231a8cf9b169429108c32db2a98d42ebd1bbdede19b607413d369b2f",
+  "session_sha256": "10e4296e6c81dbe62711b3831f361ac742c66548296890d4f1deb3eb43c37a09",
+  "prompt_sha256": "2cce6806cd697942a20f6b6a953a4e3cc13e1652d863bd4fb7ecc7afe1769bdc",
+  "recovery": {
+    "source": "Preserved completed CLI stream and original revision files. No new author turn.",
+    "timing": "Conservative interval from observed process start (second resolution, rounded down with one second of margin) to private trace write. Includes logging overhead.",
+    "limitation": "Temporary in-session input copies did not survive validation failure. Require fresh replay against the frozen originals. Exploratory only."
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "a2a81801262cc4da18e2ae4a49adc4dda1f6fb72e1dba4f16812311ed35bb9c5",
+  "author_input_sha256": {
+    "public-task.json": "827138fd8770cdf3b46708920c3886ab7e41be9a866137b174bd42cf450ac41a",
+    "inputs/input-001.csv": "bdded0626872c3cd8bab3fe7be4551248c4105038444acb453c6c0e2a41590e0",
+    "inputs/input-002.txt": "5c32eeeadd40acfed671ee74d64d5d44a9935bd9b8b44f5ca4cfdc74de4e364c"
+  },
+  "output_sha256": {
+    "analysis.py": "cd7168d769a642468e41091cb9564dce7f78044febc93cc926a067c61ed93084",
+    "manuscript.tex": "88d6d75e88f392f771c066bbf48bae6181c6b5d35ce607136c71f8ec3921fb9b",
+    "results.json": "3d466830883d8641d25cd38c2dffc84c6317179d56916f69a695d756012a51db"
+  },
+  "revision": {
+    "round": 1,
+    "parent_sha256": "f48beabec5f22150f89de662d8203a8ff44a8a721d76a4987d24991e117d9944",
+    "report_sha256": "8ec1a7680e46e37c1aecba548a50f324aa5e981ad24782881d59ef5b74380c07",
+    "protocol_sha256": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33"
+  },
+  "scope_audit": {
+    "recognition_comment_present": true
+  }
+}

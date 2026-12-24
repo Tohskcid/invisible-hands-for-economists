@@ -1,8 +1,7 @@
 {
   "q0173": {
-    "completed_submissions": 2,
+    "completed_submissions": 3,
     "not_released": [
-      "round1",
       "round2",
       "comparison/round1",
       "comparison/round2"
@@ -23,7 +22,15 @@
           17,
           32
         ],
-        "fidelity_flags": 1
+        "fidelity_flags": 1,
+        "gap_linked": [
+          13,
+          26
+        ],
+        "other_rows": [
+          4,
+          6
+        ]
       },
       "round2": {
         "quality": [
@@ -35,7 +42,15 @@
           18,
           32
         ],
-        "fidelity_flags": 0
+        "fidelity_flags": 0,
+        "gap_linked": [
+          14,
+          26
+        ],
+        "other_rows": [
+          4,
+          6
+        ]
       },
       "comparison/round2": {
         "quality": [
@@ -47,7 +62,15 @@
           18,
           32
         ],
-        "fidelity_flags": 0
+        "fidelity_flags": 0,
+        "gap_linked": [
+          13,
+          26
+        ],
+        "other_rows": [
+          5,
+          6
+        ]
       }
     },
     "status": "scored",
@@ -64,7 +87,15 @@
             18,
             32
           ],
-          "fidelity_flags": 0
+          "fidelity_flags": 0,
+          "gap_linked": [
+            14,
+            26
+          ],
+          "other_rows": [
+            4,
+            6
+          ]
         }
       },
       "vs_ordinary": {
@@ -145,7 +176,15 @@
           31,
           40
         ],
-        "fidelity_flags": 1
+        "fidelity_flags": 1,
+        "gap_linked": [
+          9,
+          16
+        ],
+        "other_rows": [
+          22,
+          24
+        ]
       },
       "round2": {
         "quality": [
@@ -157,7 +196,15 @@
           32,
           40
         ],
-        "fidelity_flags": 1
+        "fidelity_flags": 1,
+        "gap_linked": [
+          10,
+          16
+        ],
+        "other_rows": [
+          22,
+          24
+        ]
       }
     },
     "status": "scored",
@@ -174,7 +221,15 @@
             33,
             40
           ],
-          "fidelity_flags": 1
+          "fidelity_flags": 1,
+          "gap_linked": [
+            10,
+            16
+          ],
+          "other_rows": [
+            23,
+            24
+          ]
         }
       },
       "vs_baseline": {

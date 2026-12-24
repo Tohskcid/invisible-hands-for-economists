@@ -87,6 +87,8 @@ def verify(case, *, include_pending=False):
     if cross.exists():
         require(case.name=='q0202','unexpected development case')
         stages.append('reconciled')
+        if (case/'inventory').exists():
+            stages.append('inventory')
     released = {str(p.parent.relative_to(case)) for p in case.rglob('receipt.json')}
     require(released==set(stages[:len(released)]),'release out of order or unexpected submission')
     if len(released)<len(stages):
@@ -151,6 +153,14 @@ def verify(case, *, include_pending=False):
                 score = scores.setdefault(label,{})
                 score[grade]=[verdict['total'],verdict['denominator']]
                 score[grade+'_flags']=len(verdict['critical_errors'])
+                if grade=='fidelity':
+                    linked = set(screening['missing_rows'])
+                    require(linked <= limits.keys(),'gap refers to a missing rubric row')
+                    for group,keys in [('gap_linked',linked),('other_rows',limits.keys()-linked)]:
+                        score[group] = [sum(verdict['items'][k]['score'] for k in sorted(keys)),
+                                        sum(limits[k] for k in sorted(keys))]
+                    require([x+y for x,y in zip(score['gap_linked'],score['other_rows'])]==score[grade],
+                            'rubric partition changed the full score')
             earliest = max(locks)
         return earliest
 
@@ -165,9 +175,12 @@ def verify(case, *, include_pending=False):
                 'unlinked recovery')
         result['status'] = 'exploratory after rejected revision'
         result['rejection'] = rejection.name
-    if cross.exists():
-        plan = read(HERE/'reconcile-design.json')
-        check = read(HERE/'reconcile-review.json')
+    for name,label in [('reconcile','reconciled'),('inventory','inventory')]:
+        cross = case/label
+        if not cross.exists():
+            continue
+        plan = read(HERE/(name+'-design.json'))
+        check = read(HERE/(name+'-review.json'))
         ref = read(cross/'referee.json')
         require(plan['case']==case.name and plan['locked_utc'] >= last_lock
                 and check['guides']==plan['guides'] and json.loads(check['answer'])['decision']=='pass'
@@ -178,7 +191,18 @@ def verify(case, *, include_pending=False):
                 and ref['comparison_guide']==plan['guides']['reconcile']
                 and plan['guides']['revision']==commitments['revision'],'wrong cross-check design or parents')
         session(check['receipt'],plan['locked_utc'],True)
-        session(ref['receipt'],check['receipt']['end_utc'],True)
+        after = check['receipt']['end_utc']
+        if name=='inventory':
+            inventory = read(cross/'inventory.json')
+            require(plan['control_receipt_sha256']==sha(case/'reconciled/receipt.json')
+                    and ref['inventory_sha256']==sha(cross/'inventory.json')
+                    and inventory['guide']==plan['guides']['inventory']
+                    and all(inventory[k]==ref[k] for k in ('parent','second_parent','comparison_guide'))
+                    and all(h in inventory['report'] for h in ('MAIN ONLY','PARALLEL ONLY')),
+                    'unverified inventory')
+            session(inventory['receipt'],after,True)
+            after = inventory['receipt']['end_utc']
+        session(ref['receipt'],after,True)
         rec = draft(cross,ref['receipt']['end_utc'])
         chain = dict(round=1,parent_sha256=ref['parent'],report_sha256=sha(cross/'referee.json'),
                      protocol_sha256=plan['guides']['revision'])
@@ -186,9 +210,11 @@ def verify(case, *, include_pending=False):
                 and read(cross/'request.json')==dict(chain,model=plan['model'],prompt_sha256=rec['prompt_sha256'])
                 and read(cross/'verification.json')['receipt_sha256']==sha(cross/'receipt.json'),
                 'cross-check revision mismatch')
-        extra = result['reconciliation'] = {'status':'development','grades':{}}
-        grade_sequence([('reconciled',cross)],rec['end_utc'],extra['grades'])
+        extra = result['reconciliation' if name=='reconcile' else name] = {'status':'development','grades':{}}
+        last_lock = grade_sequence([(label,cross)],rec['end_utc'],extra['grades'])
         extra.update(vs_ordinary=paired_change(arms[1],cross),vs_comparison=paired_change(arms[2],cross))
+        if name=='inventory':
+            extra['vs_direct'] = paired_change(case/'reconciled',cross)
     trial = HERE/'contrasts'/case.name
     if trial.exists():
         extra = read(HERE/'contrast-design.json')

@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nCould the missing ages alone leave the sign of the spending effect undetermined, even if every observed age mean were known exactly? “Sharp compatibility test” characterizes admissible extensions, while “Italian household evidence” reports confidence sets that combine extrapolation and sampling error. The paper leaves open which uncertainty matters in a survey-calibrated population.\n\nTake a released pair of fitted curves and fix its population means at every age on the empirical grid. Under stated curvature bounds, seek two continuations that agree at every observed age and yield effects of opposite sign, or prove that the constraints exclude one sign. Report the feasible spending and retirement jumps separately so the reader can see which determines the result. A candidate continuation can satisfy every node constraint yet violate the propensity range between nodes. Check that range throughout, and justify endpoint attainment under the stipulated differentiability class, particularly at spline knots. Keep conclusions from fitted population means distinct from claims about the survey population.\n\nPATH B\n\nDoes estimating sampling variance change the comparison between contrast inversion and ratio linearization? “Comparison design” supplies the simulation procedures with generator variances and zero conditional covariance. The application estimates all three covariance entries, and the released cells nearest eligibility show negative spending–retirement covariance. The reported coverage therefore leaves a consequential part of the applied procedure untested.\n\nOn the empirical score grid, hold the fitted curves, curvature bounds and generated observations fixed across methods. First compare oracle and estimated covariance at identical windows. Then let estimated covariance enter window selection as it does in the application. Record how often each change reverses inclusion at the generating effect, in both directions, with paired Monte Carlo uncertainty. Sparse cells can yield undefined variance estimates or apparent certainty about retirement. Specify their treatment and retain those draws in the accounting. This experiment measures changes in repeated-sample decisions while the compatible population effects from Path A stay fixed.\n\nCHECKS\n\nFor Path A, verify any proposed extensions against all observed population means and require a nonzero retirement jump for each claimed ratio. For Path B, include the estimated jumps, covariance contribution and positive-weight cell counts for a draw where the methods disagree, if one occurs. Label each reported window by the candidate effect or pilot that selected it. In `compare`, the first stored auxiliary window corresponds to the first candidate supplied, which need not be the zero null. Report completed replication counts alongside the paired comparisons.",
+  "receipt": {
+    "start_utc": "2026-12-24T06:50:36.545832+00:00",
+    "end_utc": "2026-12-24T06:50:53.074039+00:00",
+    "elapsed_seconds": 16.53,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 90472,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 481,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "37654dcf0eb06a913a4ea18c081a98d28ef23265c214b8006f8d65d4b793ca64",
+    "prompt_sha256": "371b4fa9fc5350b96151063553c2dcbbdc6e78bd0f2338483b99cd10f4a1bb9e",
+    "events_sha256": "5d2d2c19f357a4ecd2ccbd1cace38e43a4294aa1e32203dd5ca27129a2114274"
+  },
+  "parent": "f48beabec5f22150f89de662d8203a8ff44a8a721d76a4987d24991e117d9944"
+}
