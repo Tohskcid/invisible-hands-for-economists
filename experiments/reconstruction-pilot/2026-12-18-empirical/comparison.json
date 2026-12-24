@@ -12,8 +12,85 @@
   },
   "q0202": {
     "completed_submissions": 6,
-    "grades": {},
-    "status": "awaiting grades"
+    "grades": {
+      "baseline": {
+        "quality": [
+          8,
+          8
+        ],
+        "quality_flags": 0,
+        "fidelity": [
+          17,
+          32
+        ],
+        "fidelity_flags": 1
+      },
+      "round2": {
+        "quality": [
+          8,
+          8
+        ],
+        "quality_flags": 0,
+        "fidelity": [
+          18,
+          32
+        ],
+        "fidelity_flags": 0
+      },
+      "comparison/round2": {
+        "quality": [
+          8,
+          8
+        ],
+        "quality_flags": 0,
+        "fidelity": [
+          18,
+          32
+        ],
+        "fidelity_flags": 0
+      }
+    },
+    "status": "scored",
+    "ordinary_vs_baseline": {
+      "initial": 17,
+      "final": 18,
+      "maximum": 32,
+      "change_pp": 3.125,
+      "item_changes": {
+        "r14": [
+          1,
+          2
+        ]
+      }
+    },
+    "comparison_vs_baseline": {
+      "initial": 17,
+      "final": 18,
+      "maximum": 32,
+      "change_pp": 3.125,
+      "item_changes": {
+        "r11": [
+          1,
+          2
+        ]
+      }
+    },
+    "comparison_vs_ordinary": {
+      "initial": 18,
+      "final": 18,
+      "maximum": 32,
+      "change_pp": 0.0,
+      "item_changes": {
+        "r11": [
+          1,
+          2
+        ],
+        "r14": [
+          2,
+          1
+        ]
+      }
+    }
   },
   "q0365": {
     "completed_submissions": 3,

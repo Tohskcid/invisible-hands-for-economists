@@ -1,0 +1,108 @@
+{
+  "request": {
+    "prompt_sha256": "14ee6a331f4d43bae25e7fedf34ace8a40f2333de4894e46667ce09e3eb69858",
+    "before": {
+      "author": "4b877e372ff26b133608169ccbfae8843875896a9817b06d5a2089b0618677dc",
+      "quality": "9963da3d1536b04f905714bf97b0ab731469dddff4926d7cdd20bea6bd88aa1c",
+      "fidelity": "e632fa9ace19c5c893b77bfc2a29ba3c4fa4a0cf000da5bb144c0e89b3ba1081"
+    },
+    "after": {
+      "author": "abae7a0ab5fe71a9bbbeef0f9b352cd79cf23f51316890316e29a810d6703d15",
+      "quality": "302a69dbc3edafba82234c664c676792e085f9f91a0393d6a26af602af4e5b8d",
+      "fidelity": "ba680039d6dcc7ba9ee73d4c733674ae97878c0ecc196e3098f3e821067a55f9"
+    },
+    "score_changes": {
+      "r11": [
+        1,
+        2
+      ],
+      "r14": [
+        2,
+        1
+      ]
+    },
+    "side_before": "A"
+  },
+  "items": {
+    "r11": {
+      "finding": "B",
+      "reason": "A reports binary and four-region weights and shows that the IV low/high ratio moves from 1.01 to 10.6 when tail magnitudes are used exactly. B also quantifies sampling uncertainty on identical IV coefficient rows. The region-count fit gives 0.040 with an approximate 95% interval of [0.034, 0.049], while the censored-magnitude fit gives 1.09 [0.780, 1.645]. B checks both fits against observed rejection rates by precision and near the cutoffs.",
+      "A": [
+        [
+          "manuscript.tex",
+          210,
+          224
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          193,
+          210
+        ],
+        [
+          "manuscript.tex",
+          214,
+          221
+        ],
+        [
+          "manuscript.tex",
+          229,
+          244
+        ]
+      ]
+    },
+    "r14": {
+      "finding": "A",
+      "reason": "B shows that reweighting the same 58 IV papers reverses the full-range change and explains the limits of test matching. A additionally traces eligibility from 242 papers with mapped tables to 154 with nearby tests in both versions and 96 with nearby tests in the same labeled table–design group. For those 96, the paired change in the share above the cutoff is −4.2 points (95% interval −10.5 to 1.9). These counts document A’s sample selection. The historical denominator discrepancies remain unresolved.",
+      "A": [
+        [
+          "manuscript.tex",
+          235,
+          250
+        ],
+        [
+          "manuscript.tex",
+          252,
+          255
+        ],
+        [
+          "manuscript.tex",
+          272,
+          284
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          257,
+          274
+        ],
+        [
+          "analysis.py",
+          251,
+          266
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T07:08:54.250279+00:00",
+    "end_utc": "2026-12-24T07:09:07.430833+00:00",
+    "elapsed_seconds": 13.18,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 56819,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 389,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "c38940a0a0d538b5d0b1511e1fbbf8a1a49292d45b750e1c7df0814e3684eadb",
+    "prompt_sha256": "14ee6a331f4d43bae25e7fedf34ace8a40f2333de4894e46667ce09e3eb69858",
+    "events_sha256": "f729a89f4b0ea25af338b831b7ca74fe5225b88aabfb04083debb92313276913"
+  }
+}

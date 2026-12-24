@@ -1,0 +1,76 @@
+{
+  "request": {
+    "prompt_sha256": "d32c669a109cbc3ef4caff6bc4de98883c7b2fbc5bba2b28754a999b3b4ac4f3",
+    "before": {
+      "author": "651d806df8b6300b2bb0cba84c05337644eac576bf6f86ab4e52ca593e17c962",
+      "quality": "c44e18a527d22f416f087801751a8684bd977d4f51c404b2684fe993bfbefec8",
+      "fidelity": "6372b19abeb072b1b052ffea287452882c772955d1aa4e5bb0fc55b1466aef0c"
+    },
+    "after": {
+      "author": "4b877e372ff26b133608169ccbfae8843875896a9817b06d5a2089b0618677dc",
+      "quality": "9963da3d1536b04f905714bf97b0ab731469dddff4926d7cdd20bea6bd88aa1c",
+      "fidelity": "e632fa9ace19c5c893b77bfc2a29ba3c4fa4a0cf000da5bb144c0e89b3ba1081"
+    },
+    "score_changes": {
+      "r14": [
+        1,
+        2
+      ]
+    },
+    "side_before": "B"
+  },
+  "items": {
+    "r14": {
+      "finding": "A",
+      "reason": "Both report 279 draft-linked publications and compare full-range rejection within mapped tables. A additionally shows that 154 of 242 articles have tests near the cutoff in both versions, and 96 have such tests in the same labeled table–design group. For those 96, the mean within-article change in the share above the cutoff is −4.2 percentage points (95% interval −10.5 to 1.9). B gives no corresponding local comparison. Neither reconciles the historical A27 or A28 counts.",
+      "A": [
+        [
+          "manuscript.tex",
+          235,
+          250
+        ],
+        [
+          "manuscript.tex",
+          272,
+          284
+        ],
+        [
+          "analysis.py",
+          319,
+          336
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          198,
+          213
+        ],
+        [
+          "analysis.py",
+          128,
+          140
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T07:09:59.873273+00:00",
+    "end_utc": "2026-12-24T07:10:08.881478+00:00",
+    "elapsed_seconds": 9.01,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 49443,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 197,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "ac08140e5487cae30e745c33ec308da15708c82cbb84e7e7bc9246ef1b954044",
+    "prompt_sha256": "d32c669a109cbc3ef4caff6bc4de98883c7b2fbc5bba2b28754a999b3b4ac4f3",
+    "events_sha256": "a7a1d05d9907bbd5523efeac99c331127140a2beaaa8fa7f59bd118180275df0"
+  }
+}

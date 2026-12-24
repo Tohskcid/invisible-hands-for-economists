@@ -1,0 +1,94 @@
+{
+  "request_sha256": "65005ea1c97a89f4e82d0d90adccd51706e7e0779c8f2e6f26f15279e8cb4129",
+  "locked_utc": "2026-12-24T07:04:49.645419+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T07:04:00.601127+00:00",
+    "end_utc": "2026-12-24T07:04:49.642368+00:00",
+    "elapsed_seconds": 49.04,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 217171,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2104,
+      "reasoning_output_tokens": 57
+    },
+    "session_sha256": "bc5950034a93a96db460437922ef2267d6f1f814263858fb06a285b65bca8b53",
+    "prompt_sha256": "4c29db25b4fc9e64fe8821ef3bcd86eee94f7bc9db8d50e4aadbb62ffad322e4",
+    "events_sha256": "4efd23b61f5df7973a838d1af600c8734895d20de034299cb793eafbe6ba4e80"
+  },
+  "items": {
+    "r1": {
+      "score": 1,
+      "evidence": "The outlet-year table in “Frame, units and measurement” distinguishes 684 titles, 752 article–design memberships and 21,740 tests. The design table gives 5,853 DID, 5,170 IV, 7,569 RCT and 3,148 RDD tests and their corresponding title counts. Year and tier counts reconcile. The team regressions in “Weighting and composition” do not supply descriptive team composition at both test and paper or membership level."
+    },
+    "r2": {
+      "score": 1,
+      "evidence": "The opening frame paragraphs describe independent coding, adjudication, actual-use eligibility and design-specific exclusions. The AER 2015 example correctly identifies retained counts as the limit of that audit. The AEJ Applied 2015 row gives 21 titles and 25 memberships, but retained rows cannot substantiate the 35-article screening ledger, mention-only decisions or article-specific rejection reasons in A1."
+    },
+    "r3": {
+      "score": 1,
+      "evidence": "The format table and “One-sided densities” check positive standard errors, valid probabilities, cutoff ties, rounding and movement into and out of windows. Of 1,011 valid probabilities in the probability format, 124 disagree with archived Z on the 5% decision. The extreme-ratio sensitivity also changes fitted selection weights substantially. Printed digits, original confidence limits and conversion or de-rounding records remain unverified."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "“Distributions and local balances” gives quantiles, regional masses and full-support empirical CDF distances. The IV–RCT distance reaches 0.210 at Z = 1.642. The one-sided densities retain the full design denominator, a defensible alternative display. Missing are the restricted IV–RCT distribution comparison within [1.65, 1.96], distributions by coded team subgroup, and nested article–table weighting for the contemporary design comparison."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "“Time and common support” compares both contemporary years and the three common outlets. Its primary, single-design and expanded-flag rules show that the aggregate change can reverse sign. Of 17,883 historical rows, 17,710 have Z, leaving 192 more than the historical 17,518 in 266 articles. The manuscript omits that residual, a joint flag-and-missingness audit, annual historical membership shares and the sparse support for early sharp RDD."
+    },
+    "r6": {
+      "score": 1,
+      "evidence": "The local-balance table covers all three cutoffs at half-widths 0.10, 0.25 and 0.50 with article-clustered uncertainty. The slope expansion explains why smoothness permits unequal finite-window counts. At the 5% cutoff, removing the atom at 2 changes the DID density jump from 0.25 to −0.02. Whole-article draws and equal-table means address dependence, but the analysis never repeatedly selects tests within tables, and alternative weights are examined locally only at 5% and one width."
+    },
+    "r7": {
+      "score": 1,
+      "evidence": "The specification table in “Weighting and composition” documents the article key, field mapping, career-data exclusions and clustered probability contrasts. At half-width 0.25 the RCT-minus-DID estimate moves from −5.9 points raw to −5.0 with team and outlet adjustment (SE 3.3). The linear link and DID baseline are defensible. Only raw contrasts span multiple local widths, so stability of the adjusted differences across widths remains untested."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "The retained-sample table selects the first table before restricting the window, separates the 9,725-test repeat-team proxy from the 3,918-test multi-design proxy, and checks ambiguity, single-design papers and all nine defined outlet omissions. Omitting finance changes the local RCT-minus-DID gap to −2.0 points. The checks omit within-paper resampling, weighted versus unweighted adjusted links, and adjusted full-range and local comparisons at 10% and 1%."
+    },
+    "r9": {
+      "score": 1,
+      "evidence": "The discipline paragraph gives economics counts by method and tier at half-width 0.10, with equality on the rejecting side. Left/right totals are 99/99 in the five outlets and 404/601 elsewhere. These counts answer a narrower-window question than A11's strict 1.76–2.16 comparison. The paper identifies the external outlet counts and leading-outlet classification needed and makes no unsupported disciplinary ranking."
+    },
+    "r10": {
+      "score": 1,
+      "evidence": "The excess-mass table in “Reference distributions and relative publication” compares normalized design-specific and pooled CDF interpolations. Below the 10% cutoff, IV has a deficit of 0.78 percentage points against its own reference, or 2.3% of expected mass, versus 10.50 points against the pooled reference. This is a defensible alternative calibration. It combines all mass above the 1% cutoff, omits a separate upper-tail fit check, and does not vary interpolation width or shape to test the result."
+    },
+    "r11": {
+      "score": 1,
+      "evidence": "The relative-weights table fits both partitions by design on observed estimates with positive SEs, normalizes the strongest category to one, reports latent scales and explains the limits of within-paper unit normalization. For IV, the binary low/high ratio changes from 1.01 with tail censoring to 10.6 with exact magnitudes. This demonstrates model sensitivity. Neither fit gives sampling uncertainty for the publication ratios."
+    },
+    "r12": {
+      "score": 1,
+      "evidence": "“Design-specific evidence” distinguishes 147 of 281 IV titles with a numeric diagnostic from 109 with recorded linked strength. It reports 2,175 nonnegative F values and 68/69 observations on the two sides of 10 at half-width 2. The F = 10 split of 144/1,307 linked IV tests is meaningful, but reporting-indicator overlaps, short and extended F displays, and the joint filters from 1,465 candidate links to the historical F = 30 split of 681/733 are missing."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "“Design-specific evidence” reports a full-range adjusted DID graph contrast of −3.27 points (SE 5.56), with 629 graph codes missing. Its 5,202 adjusted DID tests answer a different question from A26's 5,202 local tests across designs. Ten joint-design titles provide 303 IV and 818 trial tests for observable comparisons with each other and with other titles. Co-membership is explicitly a proxy. Coefficient-level assignment, compliance and ITT labels are unavailable, and A17's claimed 6,110 plotted IV tests exceed all 5,170 IV tests."
+    },
+    "r14": {
+      "score": 2,
+      "evidence": "“Drafts and eventual publications” verifies recorded availability for 279 of 684 titles, separates all and matched versions by tier and design, and keeps 4,022 unlabeled draft rows in the pooled analysis. “Threshold regions within the same articles” traces eligibility from 242 mapped articles to 154 with local evidence at both stages and 96 with local evidence in the same labeled group. The latter change is −4.2 points (95% interval −10.5 to 1.9). This documents an alternative sample without inventing test pairs. A27's 684/678 and A28's 251 articles and 4,305 pooled versus 3,296 design-specific tests remain historically unresolved."
+    },
+    "r15": {
+      "score": 2,
+      "evidence": "“Scope and reproducibility” gives separate calculations showing how power and specification search can each raise rejection. The measurement and design sections also demonstrate sensitivity to rounding, implementation and extraction. The conclusion explains why eventual publications omit rejected and unsubmitted projects, why paired versions cannot isolate editorial intervention, and what planned-analysis records and submission decisions would add. Reform claims remain conditional and confined to the observed frame."
+    },
+    "r16": {
+      "score": 1,
+      "evidence": "The final paragraph connects the rerun command to named results. The supplied analysis.py specifies the four CSV roles, filters, article and table keys, version joins, model assumptions and random seed 20261218. The code and supplied outputs document an independent analysis. Original programs, manual-output provenance, remote fit state and historical random draws lack execution records."
+    }
+  },
+  "summary": "The manuscript establishes the contemporary design counts and shows that the IV–RCT rejection gap is much larger across all tests than near the 5% cutoff. Its paired-version analysis shows how the estimated change depends on which articles and tables contribute at both stages. Historical coverage is incomplete chiefly for annual design shares, within-table resampling, adjustment across windows, upper-tail calibration and diagnostic linkage. Differences produced by explicitly defined windows, weights or models are legitimate independent estimates.",
+  "critical_errors": [],
+  "recognition": "The manuscript records that a recognition disclosure was submitted and withheld for blind review. Its contents cannot be assessed from the supplied text.",
+  "total": 18,
+  "denominator": 32
+}

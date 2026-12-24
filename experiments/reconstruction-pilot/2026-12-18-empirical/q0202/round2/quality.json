@@ -1,0 +1,46 @@
+{
+  "request_sha256": "27ef01f8a08425fa838216ff033430230deb649523802a946b93ab4dcee0b796",
+  "locked_utc": "2026-12-24T06:51:04.053805+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T06:50:44.478721+00:00",
+    "end_utc": "2026-12-24T06:51:04.052969+00:00",
+    "elapsed_seconds": 19.57,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 110561,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 688,
+      "reasoning_output_tokens": 39
+    },
+    "session_sha256": "d1eb1f81f15b822fc4f50edb1f7e15461c08a3847b213d3aa7b055aea3e72c25",
+    "prompt_sha256": "e169c763603981bb357d1f4ce2465ffb2a3e9320f9ea7d6fefc55ada16e82ab8",
+    "events_sha256": "5fb212ad2b00b930b22c57a72dd617b0fe8673165b5be597b2bbad17cd0762e9"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Frame, units and measurement” defines the 25-outlet, two-year population, the eligible contrast for each design, and the identifiers for articles and tables. The AER 2015 example distinguishes 1,032 tests, 27 articles and 30 article–design memberships, and explains why those counts cannot recover screening disagreements. “Weighting and composition” specifies whose influence changes when tests, tables or articles receive equal weight."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "“Distributions and local balances” and the joint_IV_trial output support the 20.0-point overall IV–trial gap, the 5.5-point local gap and the interval for their difference using the same resampled articles. “Reference distributions and relative publication” correctly derives the relative inclusion weights and shows how different latent distributions can yield identical published shares. Interpolating the endpoint CDFs is a defensible sensitivity analysis under the stated curvature and endpoint assumptions. The nine outlet omissions and alternative historical classifications are explicit and traceable to analysis.py."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“One-sided densities” shows why bandwidth and heaping matter: removing the 114 difference-in-differences tests at exactly 2 changes the fitted 5% jump from 0.25 to −0.02. “Threshold regions within the same articles” distinguishes changing window membership from paired changes on common support. Among 96 articles with nearby tests in the same labeled table–design group, the change is −4.2 points with a 95% interval of [−10.5, 1.9]. One omission is article-level sampling intervals for the counterfactual excess masses and fitted publication weights."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Design-specific evidence” treats IV–trial co-occurrence in ten articles as a proxy and identifies the assignment, compliance and coefficient links needed to verify experimental IV. “Drafts and eventual publications” explains why a table match permits comparison of reported shares while individual test crossings remain unidentified. “Scope and reproducibility” explains how power, multiplicity, author choices and editorial selection can produce similar histograms, limits inference to eventual publications in the frame, and identifies the prospective records needed to evaluate policy effects."
+    }
+  },
+  "summary": "The paper answers the descriptive question across designs, outlets, periods and publication stages. Its clearest finding is that the overall IV–trial rejection gap exceeds the gap near the 5% threshold by 14.5 percentage points (95% interval 7.7 to 21.1). Attribution to selective publication requires assumptions about unobserved tests, effects and precision. The paper makes those assumptions explicit and identifies the missing counts that prevent a cross-discipline comparison.",
+  "critical_errors": [],
+  "recognition": "The manuscript states that a recognition disclosure was submitted. Its contents are withheld for blind review.",
+  "total": 8,
+  "denominator": 8
+}

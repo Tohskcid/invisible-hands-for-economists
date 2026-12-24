@@ -1,0 +1,46 @@
+{
+  "request_sha256": "cfe318a8456d595e36791af2eec0e09431f139189521e100180fc12bd85c2a13",
+  "locked_utc": "2026-12-24T06:50:43.800530+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T06:50:24.350942+00:00",
+    "end_utc": "2026-12-24T06:50:43.799227+00:00",
+    "elapsed_seconds": 19.45,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 76362,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 721,
+      "reasoning_output_tokens": 74
+    },
+    "session_sha256": "f6a8bfb64b8241dca8cad56eef636888a30e828ec7af4a40a9413c51b4a3f56a",
+    "prompt_sha256": "fdd6093086e640a6ac8efc41aeef132043ecd5081c55b7578b6465e1f544ee49",
+    "events_sha256": "b1d2673c129717736bfdf9fbe57320096c85cda20295f0bf679d5b67012e3144"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Frame, units and measurement” defines the 25-outlet, two-year population, the extraction rule for each design, and the article, table and test identifiers. Its AER 2015 example distinguishes 1,032 retained tests, 27 articles and 30 article–design memberships, and explains which screening decisions cannot be audited. “Distributions and local balances” gives the denominator and tie rule for the local share. “Weighting and composition” explains how equal article weights and restriction to a cutoff window change the population represented."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "The distribution and local-count tables support the abstract’s IV–trial comparison. Their 5% rejection rates differ by 20.0 points overall, while the right-side shares within 0.25 of the cutoff differ by 5.5 points (423/778 versus 457/935). “Time and common support” compares the same three outlets under explicit historical classifications. “Reference distributions and relative publication” correctly shows how different attempted-test distributions and inclusion probabilities can generate identical published shares. Its endpoint interpolation is a defensible conditional benchmark. The supplied script connects these comparisons to named results blocks."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "The measurement table checks invalid entries, cutoff ties and disagreement between recorded p-values and archived statistics. The local-balance table varies width at all three cutoffs and reports article-clustered uncertainty. For trials minus difference-in-differences at 5% and width 0.25, the interval spans −11.8 to +0.1 points. “Drafts and eventual publications” retains 4,022 unlabeled draft rows in the overall comparison and explains why test-match flags cannot establish unique pairs. One omission is sampling intervals for the reference-mass departures and fitted inclusion ratios. The tail-censoring comparison assesses model sensitivity only."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Scope and reproducibility” shows mathematically how both power and specification choice can raise crossing rates, and explains why drafts of eventual publications cannot isolate editorial selection. “Design-specific evidence” treats IV–trial co-occurrence as a proxy and specifies the coefficient-level assignment and compliance information needed to verify it. The discipline comparison identifies the missing outlet-level counts. The discussion ties preregistration to observing planned analyses and limits policy conclusions to what this sample can establish."
+    }
+  },
+  "summary": "The paper establishes substantial design differences in reported evidence across the full distribution and shows how the size and uncertainty of local differences depend on the cutoff window. Its publication estimates answer a conditional question. Their sensitivity to the assumed effect distribution and treatment of extreme statistics leaves the direction of actual publication selection unresolved.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a submitted recognition disclosure whose contents were withheld for blind review. This assessment uses only the public question and supplied submission.",
+  "total": 8,
+  "denominator": 8
+}

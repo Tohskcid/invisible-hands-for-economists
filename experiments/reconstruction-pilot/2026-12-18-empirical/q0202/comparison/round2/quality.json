@@ -1,0 +1,46 @@
+{
+  "request_sha256": "7ef9607f674207c992d8a0a271d80e08e14cf99b551bc36855663a732d7a044c",
+  "locked_utc": "2026-12-24T06:51:29.786294+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T06:51:04.736410+00:00",
+    "end_utc": "2026-12-24T06:51:29.784790+00:00",
+    "elapsed_seconds": 25.05,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 83871,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 757,
+      "reasoning_output_tokens": 64
+    },
+    "session_sha256": "fc18b8810e7f03492ca614fbb3b352119601abfe554533ff3a2674a7c6d5a9dd",
+    "prompt_sha256": "89dbe5df6b896c3820ad367c091aeb7c570281e5f802b3292736534d768ebaac",
+    "events_sha256": "ed5198733cc46f825624e3605e2fc73e684417d1946ea6fe510737b2b99bedca"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Frame, units and measurement” defines the 25-outlet, two-year population, the design-specific extraction rules, and the distinction between 684 articles, 752 article–design memberships and 21,740 tests. “Which papers determine the local balance?” specifies exactly how a paper's influence changes when weights are assigned before or after restricting to a cutoff window. “Drafts and eventual publications” likewise defines the paired change and its eligible titles."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "The 5% quarter-window counts in “Distributions and local balances” give an IV–trial gap of 423/778 minus 457/935, or 5.49 percentage points, consistent with the code and displayed results. “Reference distributions and relative publication” correctly derives the relative inclusion weights conditional on an attempted-test distribution and proves that many such distributions fit the same published shares. Its endpoint interpolation is a defensible conditional benchmark. The opposite rankings from region counts and censored magnitudes are supported by the fit table, and the local prediction checks expose failures of both models."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "The measurement section checks ties, rounded cutoffs, invalid entries and decisions reconstructed from recorded p-values. The local-balance table varies width at all three cutoffs, and the joint title bootstrap preserves overlapping design memberships. The 5.1-point change from assigning paper weights before versus after window selection has an interval of −1.5 to 11.7 points. Uncertainty coverage is less complete for the interpolated excess masses, which have neither sampling intervals nor a sensitivity check for the chosen 0.2 interpolation width. Exact bootstrap refits validate the approximation only for binary IV in the checked draws."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Design-specific evidence” treats IV–trial co-occurrence as a paper-level proxy and specifies the assignment, compliance and first-stage links needed to verify an experimental IV comparison. “Drafts and eventual publications” shows that, for the same 58 IV titles, pooled rejection rises 3.57 points while the equal-title mean falls 1.99 points. “Scope and reproducibility” explains how power and multiplicity can change crossings and why eventual publications cannot isolate editorial decisions. The screening and discipline sections identify the missing ledgers and external outlet counts needed to extend the analysis."
+    }
+  },
+  "summary": "The paper answers the descriptive question and shows why published threshold patterns alone cannot identify selective reporting. Its clearest result is the change from a 20.01-point overall IV–trial rejection gap to a 5.49-point gap among nearby tests, with explicit checks on which papers contribute. Historical classification, outlet grouping and counterfactual construction are documented analytical choices. The supplied code connects the main estimates to the observations. Execution and equality of the two complete draft-title lists remain unverified in this review because the displayed lists are excerpted.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a recognition disclosure whose text is withheld for blind review. This assessment uses only the public question and supplied submission.",
+  "total": 8,
+  "denominator": 8
+}
