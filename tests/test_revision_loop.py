@@ -240,17 +240,24 @@ class EditorialTest(unittest.TestCase):
             with agent.model_slot(), agent.model_slot():
                 self.assertEqual(list(queue.iterdir()),[])
 
-    def test_extra_slot_is_opt_in_and_for_text_reviews_only(self):
+    def test_extra_slot_is_shared_by_enabled_reviews_only(self):
         import blind_agent_turn as agent
         with patch('blind_agent_turn.tempfile.gettempdir',return_value=str(self.root)), \
                 patch('blind_agent_turn.time.sleep',side_effect=RuntimeError('queued')), \
-                patch.dict('os.environ', {'ECON_TEXT_REVIEW_LANE':'0'}), \
+                patch.dict('os.environ', {'ECON_TEXT_REVIEW_LANE':'0','ECON_IMAGE_REVIEW_LANE':'0'}), \
                 agent.model_slot(), agent.model_slot():
             with self.assertRaisesRegex(RuntimeError, 'queued'), agent.model_slot(text_review=True):
                 self.fail('third slot should be off')
             with patch.dict('os.environ', {'ECON_TEXT_REVIEW_LANE':'1'}):
                 with self.assertRaisesRegex(RuntimeError,'queued'), agent.model_slot():
                     self.fail('general worker used review slot')
+                with self.assertRaisesRegex(RuntimeError, 'queued'), agent.model_slot(image_review=True):
+                    self.fail('images were not enabled')
+                with patch.dict('os.environ', {'ECON_IMAGE_REVIEW_LANE':'1'}), agent.model_slot(image_review=True):
+                    with self.assertRaisesRegex(RuntimeError, 'queued'), agent.model_slot(text_review=True):
+                        self.fail('the two review types must share one slot')
+                    with self.assertRaisesRegex(RuntimeError, 'queued'), agent.model_slot(image_review=True):
+                        self.fail('unbounded image jobs')
                 with agent.model_slot(text_review=True):
                     with self.assertRaisesRegex(RuntimeError,'queued'), agent.model_slot(text_review=True):
                         self.fail('unbounded text jobs')

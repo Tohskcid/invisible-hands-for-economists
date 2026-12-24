@@ -22,12 +22,12 @@ READER_DEADLINES = (600, 900)
 JUDGE_DEADLINES = (720, 1080)
 
 
-def _first_waiter(queue, ticket, *, text_only):
+def _first_waiter(queue, ticket, *, review_only):
     """An interrupted worker releases its lock even if it leaves a ticket behind."""
     for path in sorted(queue.glob('*.wait')):
         if path >= ticket:
             break
-        if text_only and not path.name.endswith('.text.wait'):
+        if review_only and not path.name.endswith('.text.wait'):
             continue
         try:
             with os.fdopen(os.open(path, os.O_RDWR | os.O_NOFOLLOW), 'r+') as previous:
@@ -41,12 +41,13 @@ def _first_waiter(queue, ticket, *, text_only):
 
 
 @contextmanager
-def _waiting_ticket(queue, text_lane):
+def _waiting_ticket(queue, review_lane):
     # Publish only after acquiring the lock so a second worker cannot mistake
     # a newly created ticket for a stale one.
     with tempfile.NamedTemporaryFile(dir=queue, delete=False) as handle:
         source = Path(handle.name)
-        kind = 'text' if text_lane else 'general'
+        # Keep the original ticket suffix so running text judges see the same queue.
+        kind = 'text' if review_lane else 'general'
         ticket = queue/f'{time.monotonic_ns():022d}.{source.name}.{kind}.wait'
         try:
             fcntl.flock(handle, fcntl.LOCK_EX)
@@ -58,19 +59,20 @@ def _waiting_ticket(queue, text_lane):
 
 
 @contextmanager
-def model_slot(*, text_review=False):
-    """Offer two shared slots in arrival order, plus one opt-in text-only lane."""
-    text_lane = text_review and os.environ.get('ECON_TEXT_REVIEW_LANE') == '1'
+def model_slot(*, text_review=False, image_review=False):
+    """Offer two shared slots in arrival order, plus one opt-in slot for tool-free reviews."""
+    review_lane = ((text_review and os.environ.get('ECON_TEXT_REVIEW_LANE') == '1')
+                   or (image_review and os.environ.get('ECON_IMAGE_REVIEW_LANE') == '1'))
     root = Path(tempfile.gettempdir())
     prefix = f'econ-reconstruction-{os.getuid()}'
     queue = root/(prefix+'-queue')
     queue.mkdir(mode=0o700, exist_ok=True)
     if queue.is_symlink() or queue.stat().st_uid != os.getuid():
         raise ValueError('unexpected model queue owner or path')
-    with _waiting_ticket(queue, text_lane) as ticket:
+    with _waiting_ticket(queue, review_lane) as ticket:
         while True:
-            for number in ((2, 0, 1) if text_lane else (0, 1)):
-                if not _first_waiter(queue, ticket, text_only=number==2):
+            for number in ((2, 0, 1) if review_lane else (0, 1)):
+                if not _first_waiter(queue, ticket, review_only=number==2):
                     continue
                 path = root/f'{prefix}-{number}.lock'
                 with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600), 'w') as lock:
@@ -207,7 +209,7 @@ def run_turn(prompt, cwd, *, images=(), model='gpt-6.2-astra', timeout=480, judg
             '-m', model, '-C', str(cwd)]
     for source in images:
         args.extend(['-i', str(Path(source).resolve())])
-    with model_slot(text_review=judge and not images):
+    with model_slot(text_review=judge and not images, image_review=bool(images)):
         env = account_environment()
         started = datetime.now(timezone.utc).isoformat()
         initial = time.monotonic()
