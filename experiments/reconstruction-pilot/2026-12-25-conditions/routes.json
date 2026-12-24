@@ -64,6 +64,43 @@
         "572bde97c7b3a9135e11af828b39a84d459df7db52e24b47515c5bba6c6e7590"
       ]
     },
+    "q0104": {
+      "denominator": 28,
+      "totals": [
+        [
+          20,
+          20,
+          19,
+          19,
+          20,
+          20
+        ],
+        [
+          20,
+          20,
+          17,
+          19,
+          19,
+          19
+        ]
+      ],
+      "means": [
+        20,
+        20,
+        18,
+        19,
+        19.5,
+        19.5
+      ],
+      "route_best": 20,
+      "route_average": 19.25,
+      "revision_change": 0.0,
+      "final_minus_best": -0.5,
+      "panels": [
+        "6d24568eec8051c737d4ba94eb805ebd690f0e6fe34ce1e72b4b532345eee8fd",
+        "eb5a0eb9d145af69812e1dca38b9ef5af93958615551b7bdf1db6b9d538da5fa"
+      ]
+    },
     "q0202": {
       "denominator": 32,
       "totals": [
@@ -136,6 +173,43 @@
       "panels": [
         "7ccac72b130eda712a9720ed2600fb52e3c4d5561039d56ac4d43b2257641993",
         "201566c1ec0787574c8cd8a52f60bc66ce976835bc28ccf1f0d01615df578d7b"
+      ]
+    },
+    "q10910": {
+      "denominator": 24,
+      "totals": [
+        [
+          5,
+          4,
+          5,
+          4,
+          5,
+          5
+        ],
+        [
+          4,
+          6,
+          4,
+          4,
+          5,
+          5
+        ]
+      ],
+      "means": [
+        4.5,
+        5,
+        4.5,
+        4,
+        5,
+        5
+      ],
+      "route_best": 5,
+      "route_average": 4.5,
+      "revision_change": 0,
+      "final_minus_best": 0,
+      "panels": [
+        "a2c5656705dca567b3ac99b8d153854b3a4e0952165765a0085a1fabac8d01c2",
+        "e2be51c0b7fd9298ff93ee0373f70cfa9a583e0fbea3da88d1b53a208fb63d07"
       ]
     }
   }
