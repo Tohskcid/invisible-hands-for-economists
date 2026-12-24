@@ -326,8 +326,8 @@
   "q0382": {
     "completed_submissions": 4,
     "not_released": [
-      "comparison/round1",
-      "comparison/round2"
+      "staged/round1",
+      "staged/round2"
     ],
     "status": "awaiting submissions",
     "grades": {}

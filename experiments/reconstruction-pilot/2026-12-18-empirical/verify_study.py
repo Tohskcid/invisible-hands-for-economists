@@ -80,9 +80,26 @@ def verify(case, *, include_pending=False):
     arms = [base,case/'round2']
     branches = [case]
     stages = ['baseline','round1','round2']
+    staged = case.name=='q0382' and (HERE/'staged-review.json').is_file()
+    comparison = 'staged' if staged else 'comparison'
     if case.name != 'q0365':
         stages.insert(1,'independent')
-        stages.extend(['comparison/round1','comparison/round2'])
+        stages.extend([comparison+'/round1',comparison+'/round2'])
+    if staged:
+        plan = read(HERE/'staged-design.json')
+        clearance = read(HERE/'staged-review.json')
+        guide = HERE.parents[2]/'references/reconstruction_simulation.md'
+        failed = case/'comparison/round1'
+        failure = read(HERE/'q0382-rejection.json')
+        require(plan['case']==case.name and plan['model']==design['model']
+                and plan['simulation_guide']==clearance['guide']==sha(guide)
+                and clearance['task_sha256']==expected['public-task.json']
+                and json.loads(clearance['answer'])['decision']=='pass'
+                and plan['initial_referee']==sha(failed/'referee.json')
+                and all(sha(failed/n)==v for n,v in failure['locked'].items())
+                and plan['timeouts']==[read(failed/f'timeout-{i}.json') for i in (1,2)],
+                'wrong staged experiment or missing earlier failure')
+        session(clearance['receipt'],plan['locked_utc'],True)
     cross = case/'reconciled'
     if cross.exists():
         require(case.name=='q0202','unexpected development case')
@@ -103,8 +120,8 @@ def verify(case, *, include_pending=False):
             return pending()
         independent = draft(case/'independent',start)
         require(independent['condition']=='coverage','wrong additional author condition')
-        branches.append(case/'comparison')
-        arms.append(case/'comparison/round2')
+        branches.append(case/comparison)
+        arms.append(case/comparison/'round2')
     for branch in branches:
         parent, prior = base,first
         for number in (1,2):
@@ -123,6 +140,26 @@ def verify(case, *, include_pending=False):
             session(ref['receipt'],earliest,True)
             submission = draft(path,ref['receipt']['end_utc'])
             chain = submission['revision']
+            if staged and branch!=case:
+                stage = path/'analysis-stage'
+                code = read(stage/'code.json')
+                production = read(stage/'production.json')
+                request = read(stage/'request.json')
+                prompt = guide.read_text() + '\nBlind report:\n' + ref['report']
+                session(code['turn'],max(ref['receipt']['end_utc'],clearance['receipt']['end_utc']))
+                require((number!=1 or sha(path/'referee.json')==plan['initial_referee'])
+                        and request['inputs']==expected and request['parent']==ref['parent']
+                        and request['report']==sha(path/'referee.json') and request['model']==design['model']
+                        and request['prompt_sha256']==code['turn']['prompt_sha256']==hashlib.sha256(prompt.encode()).hexdigest()
+                        and request['compute_seconds']==3600 and code['turn']['deadline_seconds']==900
+                        and code['request']==sha(stage/'request.json') and code['code']==sha(path/'analysis.py')
+                        and production['code_receipt']==sha(stage/'code.json')
+                        and production['results']==submission['output_sha256']['results.json']
+                        and chain['production_sha256']==sha(stage/'production.json')
+                        and submission['tool_calls']==0 and submission['start_utc']>=code['turn']['end_utc'],
+                        'unlinked production run or manuscript author')
+            else:
+                require('production_sha256' not in chain, 'unexpected staged workflow')
             require(chain['parent_sha256']==ref['parent']==sha(parent/'receipt.json') and chain['round']==number
                     and chain['report_sha256']==sha(path/'referee.json')
                     and chain['protocol_sha256']==guides['guides']['reconstruction_revision.md']
@@ -169,9 +206,11 @@ def verify(case, *, include_pending=False):
     if rejection.exists():
         failure = read(rejection)
         branch = case/failure['branch']
+        recovery = case/'staged/round1/analysis-stage/code.json' if staged else branch/'receipt.json'
+        first_turn = read(recovery)['turn'] if staged else read(recovery)
         require(failure['case']==case.name and set(failure['locked'])=={'referee.json','request.json'}
                 and all(sha(branch/name)==digest for name,digest in failure['locked'].items())
-                and failure['recorded_utc'] < read(branch/'receipt.json')['start_utc'],
+                and failure['recorded_utc'] < first_turn['start_utc'],
                 'unlinked recovery')
         result['status'] = 'exploratory after rejected revision'
         result['rejection'] = rejection.name
@@ -235,8 +274,8 @@ def verify(case, *, include_pending=False):
             require(include_pending and not (trial/'quality.json').exists(),'missing development scores')
     result['ordinary_vs_baseline'] = paired_change(arms[0],arms[1])
     if len(arms)>2:
-        result['comparison_vs_baseline'] = paired_change(arms[0],arms[2])
-        result['comparison_vs_ordinary'] = paired_change(arms[1],arms[2])
+        result[comparison+'_vs_baseline'] = paired_change(arms[0],arms[2])
+        result[comparison+'_vs_ordinary'] = paired_change(arms[1],arms[2])
     return result
 
 

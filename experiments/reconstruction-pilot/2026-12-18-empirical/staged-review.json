@@ -1,0 +1,24 @@
+{
+  "guide": "b2bb04b5336dfaa4be1d4cf9a004841edf74ad66d25dc620b9f908532f6c16d7",
+  "task_sha256": "af0426c2d149124d17920daa0d39ff61b09c6da9c9f07ad9ae199d16db437722",
+  "receipt": {
+    "start_utc": "2026-12-24T07:51:56.026106+00:00",
+    "end_utc": "2026-12-24T07:52:01.450329+00:00",
+    "elapsed_seconds": 5.42,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 16071,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 44,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "0fe77844b9e97fe5c2c91ad4259bfbb602b4aff3166ec127c91aa115fc7145f8",
+    "prompt_sha256": "831e2b7abab0ca306c25fbc00122ee44a1f48985f0321b935ee8d15cc33c55ee",
+    "events_sha256": "2eef104bf345ab7b3f06b2e890f3aadafe2aa342d5a561e6faaafce3ba3d662d"
+  },
+  "answer": "{\"decision\":\"pass\",\"reason\":\"The instructions specify workflow, smoke-test limits and reporting requirements. They disclose no historical finding, specific estimator, source identifier or hidden benchmark answer beyond the public task.\"}"
+}

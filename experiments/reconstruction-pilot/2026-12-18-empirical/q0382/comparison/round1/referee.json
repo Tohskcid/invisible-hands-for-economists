@@ -1,0 +1,25 @@
+{
+  "report": "PATH A\n\nDoes the estimated effect change with trimming because different workers enter the average, or because the fitted model changes its predictions for workers already included? The drafts use different representations of prior earnings in the participation model. A common cutoff can therefore select different people. In “Worker comparisons,” the composition table documents who enters as trimming relaxes, but the Bayesian outcome model and its scalar prior scale also change across columns.\n\nOn identical worker records and synthetic draws, compare the primary earnings specification with a prespecified nonlinear transformation, preserving both zero-earnings indicators. Change only the participation fit initially. At each cutoff, cross-tabulate retained membership by treatment arm and summarize prior earnings among workers selected by only one rule. To isolate composition, average one frozen set of predicted arm contrasts over each mask. To isolate fitting sensitivity, evaluate alternative fits on the same retained workers, holding the scalar scale fixed. In the simulation, compare each change in the estimate with the change in paired truth for those exact workers. Sparse opposite-arm support can make predictions for workers selected by only one rule unreliable even when predictions agree on the intersection.\n\nPATH B\n\nDoes the corrected Bayesian interval retain its claimed precision when trimming is omitted? The worker analysis reports an untrimmed interval, while “Paired-truth evaluation” assesses coverage only after trimming. Extend the full-reuse simulation to the untrimmed sample. On each replication, use common posterior draws for the prior-adjusted and corrected contrasts. Record their point errors, interval lengths, and which endpoint misses the realized effect. Report paired differences with Monte Carlo standard errors. This tests whether shortening the interval accompanies better centering or more frequent misses. Where importance weights concentrate on very few proposals, repeat integration on the same records with independent proposals to distinguish endpoint instability from sampling variation.\n\nCHECKS\n\nFor Path A, trace `data`, `pilots`, and the retained index `k` in `run`. Save row identifiers, fitted scores and arm counts before comparing estimates. After all fits are frozen, use `opposite(k)` to evaluate each synthetic mask, including the intersection. The randomized comparison targets a different population and cannot settle which mask is appropriate.\n\nFor Path B, inspect the simulation-specific trim loop in `run`, the shared `con` and `corr` arrays in `fit`, and the marginal summaries in `summarize`. Preserve replication-level differences before aggregation. Interpret coverage against realized worker pairs within the stated sampling design. The population-average theorem concerns a different target.",
+  "receipt": {
+    "start_utc": "2026-12-24T06:50:35.497723+00:00",
+    "end_utc": "2026-12-24T06:50:52.695216+00:00",
+    "elapsed_seconds": 17.2,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 75071,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 505,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "5933e45ae9d4fe3b4fb9bb94b6ae8e3f0d8381dbdd4449eab5d6f3b3a891bbd3",
+    "prompt_sha256": "927cacc3427f37e0f0509d4765079b804faf532e6dd5ee158d56617a07612210",
+    "events_sha256": "014a231e846fdf88e5d72b46fd9dc86dccb59274c7f20392852b8efa731b4da2"
+  },
+  "parent": "00d32a603cd824ee9d15824e53c7694e291a16def19ca1f010882827dc7a1417",
+  "second_parent": "34c04249f0fe405553f04f409636c489a927b04463e1427fdf552d75eda5a6b9",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea"
+}
