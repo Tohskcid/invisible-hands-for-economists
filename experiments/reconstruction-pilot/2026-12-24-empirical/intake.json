@@ -1,0 +1,76 @@
+{
+  "queue_size": 50,
+  "source_files": 84,
+  "intake_records": 7,
+  "readings": 7,
+  "pages": 360,
+  "unresolved_pages": 3,
+  "wording_clear": 7,
+  "manifest_sha256": "13449dd7ec8da9977b2dd823239883883c8e9c06441a6b1600203291cad029b8",
+  "stage": "Private intake only. A wording check does not approve author release. Unresolved pages still count as inspected.",
+  "records": [
+    {
+      "case": "q1080",
+      "doi": "10.3982/ecta20830",
+      "status": "source-read-awaiting-materials",
+      "pages": 94,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "ec69697cb0962df226f9bfd75a9e0cd5b3cf3feb08214d53e0a0000fcce27a8f"
+    },
+    {
+      "case": "q1077",
+      "doi": "10.3982/ecta20612",
+      "status": "source-read-awaiting-materials",
+      "pages": 71,
+      "unresolved_pages": 1,
+      "wording_review": "clear",
+      "draft_sha256": "e9f2a91ea3b156bad1b2a22ad1119f5dc347ab1e57413bdf40b1923b76d4bb20"
+    },
+    {
+      "case": "q1014",
+      "doi": "10.1093/restud/rdae003",
+      "status": "source-read-awaiting-materials",
+      "pages": 35,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "fd0028a5254dde73a56f20ec67154cfd9ab96ef3c78112ef54dfcf93103fb1e6"
+    },
+    {
+      "case": "q1027",
+      "doi": "10.1257/aer.20191068",
+      "status": "source-read-awaiting-materials",
+      "pages": 36,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "4d326bd183752b89dc636630157dd54b1ecd18afe853351298de14f3e43d9383"
+    },
+    {
+      "case": "q1026",
+      "doi": "10.1257/aer.20180805",
+      "status": "source-read-awaiting-materials",
+      "pages": 32,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "b386de3694fd0e7ffdb7c57d738930a1f1f429a7cfbfc1ea5cd528cd4d970b70"
+    },
+    {
+      "case": "q1066",
+      "doi": "10.3982/ecta19872",
+      "status": "source-read-awaiting-materials",
+      "pages": 34,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "d7e16e065e5d8f065d3575c527670ef5ef2d8af85e18c50b65933026a4c3ec69"
+    },
+    {
+      "case": "q1101",
+      "doi": "10.3982/ecta22764",
+      "status": "source-read-awaiting-materials",
+      "pages": 58,
+      "unresolved_pages": 2,
+      "wording_review": "clear",
+      "draft_sha256": "62c20fa393421dfe0dd63d26f053c6b7f84e92bb0cacaf03a6ed11a3c4de2c59"
+    }
+  ]
+}
