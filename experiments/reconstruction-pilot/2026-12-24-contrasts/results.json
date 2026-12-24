@@ -59,7 +59,43 @@
         }
       },
       "q0202/r2": {
-        "status": "not released"
+        "status": "scored",
+        "audit": {
+          "quality": [
+            7,
+            8,
+            0
+          ],
+          "fidelity": [
+            18,
+            32,
+            1
+          ]
+        },
+        "contrasts": {
+          "quality": [
+            6,
+            8,
+            2
+          ],
+          "fidelity": [
+            17,
+            32,
+            1
+          ]
+        },
+        "contrasts_minus_audit": {
+          "initial": 18,
+          "final": 17,
+          "maximum": 32,
+          "change_pp": -3.125,
+          "item_changes": {
+            "r10": [
+              2,
+              1
+            ]
+          }
+        }
       }
     }
   },

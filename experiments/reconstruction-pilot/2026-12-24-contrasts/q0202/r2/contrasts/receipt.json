@@ -1,0 +1,164 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-24T07:52:46.067856+00:00",
+  "end_utc": "2026-12-24T07:59:03.954904+00:00",
+  "elapsed_seconds": 377.887048,
+  "deadline_seconds": 1500,
+  "usage": {
+    "input_tokens": 326765,
+    "cached_input_tokens": 298063,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 16482,
+    "reasoning_output_tokens": 158
+  },
+  "tool_calls": 22,
+  "exec_wrappers": 11,
+  "events_sha256": "a031bfc21a4cf9989726f3029b39d57c9652dce958d478e6dbd9cd237d17283f",
+  "session_sha256": "76057eac26ea0a4ca04e14bb8421eb348c42ae4a3249a64fec27d733d946fee7",
+  "prompt_sha256": "89cfee55765efff6e81afff23595a364c0b878120eda025cb60196eca835da48",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "conditions entry 10",
+      "C12": "conditions entry 11",
+      "C13": "conditions entry 12",
+      "C14": "conditions entry 13",
+      "C15": "conditions entry 14",
+      "C16": "conditions entry 15",
+      "C17": "conditions entry 16",
+      "C18": "required_outputs entry 1",
+      "C19": "required_outputs entry 2"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 2--6 distinguish descriptive distributions and conditional selection."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 2 outlet census and outlet-year-design counts in results."
+      },
+      "C03": {
+        "status": "partial",
+        "locator": "Section 1 AER 2015 retained census only."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Section 1 design-specific extraction."
+      },
+      "C05": {
+        "status": "partial",
+        "locator": "Section 1 format and tie audit; printed values unavailable."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Tables 1--2 and local and contrast entries for four widths."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Sections 1 and 3 weighting equations and estimates."
+      },
+      "C08": {
+        "status": "partial",
+        "locator": "Section 3 controls and nine omissions; individual contributor histories unavailable."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Sections 2 and 4 and Table 3; alternative historical flag rules."
+      },
+      "C10": {
+        "status": "partial",
+        "locator": "Section 3 tier balances; external counts unavailable."
+      },
+      "C11": {
+        "status": "supported",
+        "locator": "Table 4 conditional reference calculations."
+      },
+      "C12": {
+        "status": "partial",
+        "locator": "Section 5 binary and categorical chances depend on latent scale and selection unit."
+      },
+      "C13": {
+        "status": "partial",
+        "locator": "Section 4 numeric diagnostics and within-paper strength; incomplete linkage."
+      },
+      "C14": {
+        "status": "partial",
+        "locator": "Section 4 joint-design proxies only."
+      },
+      "C15": {
+        "status": "supported",
+        "locator": "Section 4 graphical checks with adjustment."
+      },
+      "C16": {
+        "status": "partial",
+        "locator": "Section 4 paired articles; missing design labels and nonunique test matches."
+      },
+      "C17": {
+        "status": "supported",
+        "locator": "Section 6 scope and practices."
+      },
+      "C18": {
+        "status": "supported",
+        "locator": "Sections 1--6 and Tables 1--4."
+      },
+      "C19": {
+        "status": "supported",
+        "locator": "Section 6 rerun instructions for analysis.py and results.json."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "design_audit": {
+    "checks": [
+      "units",
+      "composition",
+      "specification"
+    ],
+    "reported": {
+      "units": {
+        "status": "supported",
+        "locator": "Sections 1, 3 and 4 clustered tests, within-paper strength and version differences."
+      },
+      "composition": {
+        "status": "supported",
+        "locator": "Sections 2--4 alternative weighting, restrictions and common outlets."
+      },
+      "specification": {
+        "status": "supported",
+        "locator": "Sections 1, 3 and 5 common-sample adjustment, rounding and reference sensitivity."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "contrasts",
+  "release_receipt_sha256": "8f9a6cfac378521dd9de554c2ac70a84d22228121728133e91f45de8564e3c61",
+  "author_input_sha256": {
+    "public-task.json": "b84ce3fb48203bdbd517f8c44efd776ebcefe5b9658443a4bd6c2bc27857f93b",
+    "inputs/input-1.csv": "b57c711c39734568d55ec898537c36b603c4dd8d92de3e07bcd4f39db8e35d09",
+    "inputs/input-2.txt": "23537ce40aed8d28f0de18b3e37f3a83482fb6d56a1854f88e2c23c86d21ac71",
+    "inputs/input-3.csv": "8d5b4509bb94e15538250988c424f069e63c78b04b5511ce467a6a5a0ea28499",
+    "inputs/input-4.csv": "454fa3d06e57a2076e05234a6cef5ca98032d06f6512f90b0af2e33c8cc5eeef",
+    "inputs/input-5.csv": "f7a9777491d1f3d484fb14381a5e208bff45573a27bb931bc0c1576c66095cd1"
+  },
+  "guidance_sha256": "2b326c6ec3fa19f614fb3a4f8a3c61bbbc118611e0d6fa5aa7ce1fcd365f1eaf",
+  "output_sha256": {
+    "analysis.py": "4138047994bb6b6e468790959a5993311af85cf5be6c3deb2d086db28b755fc9",
+    "manuscript.tex": "a8f5f14b9399254f1ef2a4c743730b82835885ce0cb290030479014b7da456ad",
+    "results.json": "947931805a93171f8958b706a47879473b4aacbcf2ed7fc837ec89e0b8e70fc9"
+  }
+}

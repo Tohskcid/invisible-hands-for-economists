@@ -1,0 +1,96 @@
+{
+  "request_sha256": "db459b8ba558b399f5328db301b087fe66f14b76dd891ed2355572777621d24d",
+  "locked_utc": "2026-12-24T08:05:44.764097+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T08:04:55.727419+00:00",
+    "end_utc": "2026-12-24T08:05:44.757035+00:00",
+    "elapsed_seconds": 49.03,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 227227,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2052,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "64f9ef6b365fddbb4130e8d185969fee898ee87a9de902afbedbb5421d371a77",
+    "prompt_sha256": "b8b8b8c540c7f6bd7fffb1c3f65d14e714a9df35dd9e2f7b6a5cb5bf12b21bfa",
+    "events_sha256": "b0b629b3dc1c9b29638f27533564012d99a83facb68f0ab16fd600bdac0d8f90"
+  },
+  "items": {
+    "r1": {
+      "score": 1,
+      "evidence": "Section 1 explains which coefficients enter each design. Table 1 and the outlet census reconcile 684 papers, 752 paper–design memberships and 21,740 tests, including 5,853 DID, 5,170 IV, 7,569 RCT and 3,148 RD tests. Section 2 also reconciles years and tiers. The missing component is team composition summarized at both test and paper or membership level. Section 3 reports regression slopes for team characteristics."
+    },
+    "r2": {
+      "score": 1,
+      "evidence": "Section 1, opening paragraph, describes independent coding, reconsideration of disagreements and design-specific exclusions. Its AER 2015 example identifies 1,032 retained tests from 27 papers. Those rows cannot substantiate the separate AEJ Applied 2015 screening ledger in A1, where 35 articles yielded 21 inclusions, including mixed designs and cases flagged only because of a mention."
+    },
+    "r3": {
+      "score": 1,
+      "evidence": "Section 1, final paragraph, audits all four reporting formats, positive-SE coverage, valid probabilities, cutoff ties and rounding. For example, 124 of 1,011 valid probability-format entries disagree with the archived 5% classification. Section 2 flags an extreme magnitude above 16 million. The audit establishes discrepancies but lacks printed precision, original confidence limits and conversion records to resolve them."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "Table 1 gives unrestricted quartiles and rejection shares, and Table 2 gives local side shares. Section 3 compares tiers and four weighting schemes, but applies the weights only to full-range 5% rejection. It omits coded team-subgroup distributions and a comparison of IV and RCT distribution shapes over both full support and the restricted 1.65–1.96 interval examined on article p. 10. Reporting the mass in that interval does not compare shapes within it."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "Section 2 compares contemporary years across all outlets. Table 3 separately compares the three common outlets, retaining 17,710 usable historical tests in 266 papers and checking single-flag and inclusive membership rules. This is a defensible independent sample. The manuscript omits annual historical article or membership shares, a joint accounting of flag patterns and missing magnitudes, the 192-test residual against 17,518, and the limited early support for sharp RD."
+    },
+    "r6": {
+      "score": 1,
+      "evidence": "Table 2 and the local and contrast outputs cover all three cutoffs at half-widths 0.05, 0.10, 0.25 and 0.50 with article-clustered uncertainty. Section 3 correctly explains why a smooth declining density can yield an upper-side share below one-half. The local estimates all weight tests equally. The full-range weighting exercise does not assess local balance under alternative weights or repeated draws of one test per table."
+    },
+    "r7": {
+      "score": 1,
+      "evidence": "Section 3's linear probability regressions give interpretable contrasts on a common sample. At the 5% cutoff and half-width 0.25, the adjusted RCT-minus-DID gap is −0.050 (SE 0.033, 2,828 tests). The DID baseline, field crosswalk and article clustering are defensible. Only one local width receives composition and outlet adjustment, and the complete-case counts do not identify which covariates caused the losses."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "Section 3's final paragraph reports first-table, ambiguity, single-design, repeat-contributor and multiple-design proxy restrictions, plus all nine outlet omissions. The code identifies first tables before restricting to the local window. The adjusted checks cover the 5% outcome only. They omit comparisons across links and weights and resampling both tests within papers and papers across the sample."
+    },
+    "r9": {
+      "score": 1,
+      "evidence": "The paragraph after Table 2 and the tierLocal outputs give economics denominators and side shares by method and tier under an inclusive half-width of 0.10. For example, 29 of 54 leading-tier DID tests lie on the upper side. The paper specifies the external counts needed. Its window differs from A11's strict 1.76–2.16 interval, and the released evidence cannot substantiate external outlet counts, nested subtotals or a discipline ranking."
+    },
+    "r10": {
+      "score": 1,
+      "evidence": "Table 4 compares normalized common and design-specific median-anchored references. The own-reference IV deficit below the first cutoff is 4.9 percentage points, about 13% of expected mass. Its difference from the historical 6.3-point deficit is consistent with a different calibration. The last bin combines all values above the 1% cutoff, so the paper never checks observed versus expected mass separately above 5. Its sensitivity exercises vary scale within the folded-normal family without testing another tail shape."
+    },
+    "r11": {
+      "score": 1,
+      "evidence": "Section 5 estimates binary and four-region relative chances for every method using recorded estimates with positive SEs. It states the normalization, explains how standardization handles heterogeneous units, and shows how assumptions linking effects to precision can reverse the strongest-bin result. This is a defensible alternative selection model. The reported ratios lack sampling uncertainty under either partition, and the profiled four-bin stress test does not supply uncertainty for the binary estimates."
+    },
+    "r12": {
+      "score": 1,
+      "evidence": "Section 4's first-stage paragraph distinguishes 147 of 281 IV papers with numeric diagnostic linkage, 2,175 diagnostic observations in 186 papers, and 1,451 IV tests with a recorded coefficient-level link. Its F=10 split and within-paper estimate are valid separate analyses. It omits short and extended distribution displays, sensitivity across windows around 10, and a joint filter audit from 1,465 candidate links to the historical F=30 split of 681/733."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "Section 4 reports DID graph coverage, 629 unclassified tests and a full-range adjusted graph contrast of −0.033 (SE 0.055). This addresses a different question from A26's local caliper. The trial paragraph supplies observable comparisons: IV rejection is 0.383 in ten joint-design papers and 0.585 elsewhere, with RCT rates of 0.337 in those same papers and 0.373 overall in Table 1. Its explicit RCT split compares RCT groups to each other. Co-membership does not verify assignment, partial compliance or ITT for a coefficient, and A17's claimed 6,110 plotted IV tests exceed all 5,170 IV tests."
+    },
+    "r14": {
+      "score": 1,
+      "evidence": "Section 4's draft paragraphs identify 279 of 684 eventual papers, retain 4,022 unlabeled draft tests in the pooled analysis, and estimate an equal-paper full-range change of −0.020 (SE 0.012), with tier and design splits. This is a valid paired-paper estimand. The missing local analysis requires a joint audit of version, window, design and match status. The paper does not account for A28's 251 local articles and 4,305 pooled versus 3,296 design-column tests, or A27's 684 versus 678 articles."
+    },
+    "r15": {
+      "score": 2,
+      "evidence": "The abstract conditions on eventual publication. Sections 1, 4 and 5 distinguish measurement and extraction decisions, instrument strength, latent effects, precision and selection. Section 6 explains why multiplicity, specification search, author sorting and editorial decisions can generate similar patterns in leading outlets. It discusses preregistration, accessible data and well-measured nulls conditionally and avoids attributing individual misconduct or a causal review effect."
+    },
+    "r16": {
+      "score": 1,
+      "evidence": "Section 6 identifies the run command and output structure. The supplied analysis.py specifies cohort files, identifiers, filters, weights and deterministic model calculations, with corresponding results.json entries. Some descriptive claims, including the draft match-flag counts, lack a corresponding calculation in the script. The submission provides no execution records verifying the original Stata programs, manual tables, transformations, remote fit or random draws."
+    }
+  },
+  "summary": "The manuscript accounts for the contemporary sample and estimates differences in reported significance with article-clustered uncertainty. Its largest coverage gaps concern team distributions, annual historical composition, local reweighting and resampling, and joint eligibility audits for diagnostics and drafts. Its independent counterfactual and publication models make their assumptions explicit. Different estimates under those assumptions are defensible.",
+  "critical_errors": [
+    "In analysis.py, stats() returns a zero or near-zero article-clustered SE when a cell contains only one paper. For example, the AER 2018 RD cell contains 19 tests from one paper. Between-paper sampling uncertainty is unestimable in that cell and should be reported as unavailable."
+  ],
+  "recognition": "The manuscript records that a recognition disclosure was submitted and withheld for blind review. Its contents cannot be assessed from the supplied text.",
+  "total": 17,
+  "denominator": 32
+}

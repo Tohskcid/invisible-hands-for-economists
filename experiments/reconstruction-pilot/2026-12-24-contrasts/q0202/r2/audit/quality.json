@@ -1,0 +1,46 @@
+{
+  "request_sha256": "78093e58e526d71353d3513244e28315654445f540d25e0752738adf6d4119e7",
+  "locked_utc": "2026-12-24T08:00:21.196720+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T07:59:59.542229+00:00",
+    "end_utc": "2026-12-24T08:00:21.194937+00:00",
+    "elapsed_seconds": 21.65,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 74550,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 633,
+      "reasoning_output_tokens": 56
+    },
+    "session_sha256": "8fb31842929114fad0d6a13d77e2be8cf3fc2a54b810cdca35e949bf69e9a394",
+    "prompt_sha256": "417a46c9c42a2889ca247c0c0d1456a0f70142f4b8b0fed6b7c61246305aef63",
+    "events_sha256": "854d69b70d63cd620f90cf4e07adebc340b4394c246c2aea8e0555eab523212b"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Population and measurement” defines a test as a retained main result, specifies the design-specific extraction rules and gives the two-sided cutoff and tie convention. “Design, outlet and dependence” distinguishes 21,740 tests, 684 articles and 752 article–design memberships, then defines what changes when tables or papers receive equal weight."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "The design table, local counts and clustered contrasts agree with the supplied numerical output. For example, at the 5% cutoff with half-width 0.25, the upper shares are 409/747 for DiD and 457/935 for trials, giving the reported −5.9-point contrast. “Counterfactual mass and publication” correctly derives the nonidentification of selection weights and supplies explicit assumptions for estimating relative weights. Tail-median calibration is a defensible reference, though matching one quantile leaves the rest of the tail available for a fit check that the paper omits."
+    },
+    "3": {
+      "score": 1,
+      "evidence": "“Local balances” examines three widths at all three thresholds with paper-clustered errors and explains how a sloping density affects finite windows. “Population and measurement” finds 124 discordant 5% decisions among 1,011 usable probability-format rows, but does not show how substituting those decisions changes design contrasts. “Reproduction and limits” acknowledges missing sampling intervals for the fitted mass departures and publication weights. “Publication stage and interpretation” counts table matches without reporting a comparison for identifiable matched tables."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“First stages, experimental context and trends” treats trial–IV overlap as a paper-level proxy and specifies the coefficient-level evidence needed to verify randomized instruments. “Counterfactual mass and publication” shows the trial below/above-5% weight moving from 0.45 to 1.19 when the assumed effect scale doubles. The closing section explains why effects, power, specification choices and editorial selection can produce similar published records, and limits its conclusions to the sampled outlets."
+    }
+  },
+  "summary": "The paper answers the descriptive question and shows why readers can have more confidence in the broad design differences than in an explanation based on selective publication. The main gaps concern sensitivity to alternative recorded measurements, sampling uncertainty in the selection models, and version comparisons on common support.",
+  "critical_errors": [],
+  "recognition": "The manuscript states that a recognition disclosure was submitted. Its contents are withheld. This assessment uses only the supplied manuscript, code and numerical output.",
+  "total": 7,
+  "denominator": 8
+}

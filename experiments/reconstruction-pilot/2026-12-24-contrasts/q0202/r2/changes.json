@@ -1,0 +1,71 @@
+{
+  "request": {
+    "prompt_sha256": "2532289cdf0c25ac744f1df71f4156a46279a532fa4e5b125256eeeafe570dbf",
+    "before": {
+      "author": "b30f45a29bf679b523c2989a27c0cb6d687bb3e220bbdc962ab05f61121ccc15",
+      "quality": "f2e78d27c71aab902d5e2e1dbae0a8d33c6d8f3a5491438e820cee1b4209d698",
+      "fidelity": "7ec19e271842aca27c7c1e926727aa4f4912888f6f5c5c5c6b35bf5150468812"
+    },
+    "after": {
+      "author": "71b4397c3a483e3272a91945b27c2f8ee6ac5cf74ec50827eb68ffc507d076fe",
+      "quality": "bbfcd205b5a40eaeccebb44beb098655366122dfc870f9da6fd9321ec9df63da",
+      "fidelity": "6b7b7400975da985e973cd5e8800e3c48537094fba0361872c8a94b61fb92c9b"
+    },
+    "score_changes": {
+      "r10": [
+        2,
+        1
+      ]
+    },
+    "side_before": "B"
+  },
+  "items": {
+    "r10": {
+      "finding": "B",
+      "reason": "B fits the conditional median above the 1% cutoff under an explicit constant-retention assumption, so changes in retention below that cutoff cannot move its calibration target. A assumes retention preserves the overall median. Both report the IV shortfall below the first cutoff in percentage points and relative to expected mass: 6.4 points (16%) for B and 4.9 points (13%) for A. Neither separately checks observed against expected mass for Z above 5.",
+      "A": [
+        [
+          "manuscript.tex",
+          119,
+          132
+        ],
+        [
+          "analysis.py",
+          75,
+          77
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          65,
+          82
+        ],
+        [
+          "analysis.py",
+          79,
+          91
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T08:07:04.662434+00:00",
+    "end_utc": "2026-12-24T08:07:14.656100+00:00",
+    "elapsed_seconds": 9.99,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 32376,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 164,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "9c9cc72ab480fa729099b61e294d24a7ee2f91e3ea9eca3a5010fcb81503e884",
+    "prompt_sha256": "2532289cdf0c25ac744f1df71f4156a46279a532fa4e5b125256eeeafe570dbf",
+    "events_sha256": "9646261ccafa747bcc9e3611bcb17f8bd01f18ce949c3455f49b390fe97347ef"
+  }
+}

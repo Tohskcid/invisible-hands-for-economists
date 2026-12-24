@@ -9,6 +9,24 @@ from curate_benchmarks import read_record as read, require, sha
 from run_reconstruction_batch import paired_change
 
 
+def check_audit(pair, a, b, session, end):
+    record = read(pair/'changes.json')
+    request = record['request']
+    for side, path in [('before',a),('after',b)]:
+        require(request[side]=={key:sha(path/(name+'.json')) for key,name in
+                [('author','receipt'),('quality','quality'),('fidelity','fidelity')]}, 'audit input changed')
+    left, right = [read(path/'fidelity.json')['items'] for path in (a,b)]
+    delta = {k:[v['score'],right[k]['score']] for k,v in left.items() if v['score'] != right[k]['score']}
+    first = 'A' if request['before']['author'] < request['after']['author'] else 'B'
+    require(request['side_before']==first and left.keys()==right.keys()
+            and delta==request['score_changes'] and record['items'].keys()==delta.keys(), 'wrong audit labels')
+    if delta:
+        session(record['receipt'],end,True)
+        require(record['receipt']['prompt_sha256']==request['prompt_sha256'], 'wrong audit prompt')
+    else:
+        require(record['receipt'] is None, 'unexpected judge for a tie on every item')
+
+
 def verify():
     design = read(HERE/'design.json')
     replication = read(HERE/'replication.json')
@@ -76,6 +94,7 @@ def verify():
                     end = g['locked_utc']
                     entry.setdefault(arm,{})[grade]=[g['total'],g['denominator'],len(g['critical_errors'])]
             entry['contrasts_minus_audit'] = paired_change(a,b)
+            check_audit(pair,a,b,session,end)
         block = result[name] = {'pairs':pairs}
         if all(v['status']=='scored' for v in pairs.values()):
             for k in design['commitments']:

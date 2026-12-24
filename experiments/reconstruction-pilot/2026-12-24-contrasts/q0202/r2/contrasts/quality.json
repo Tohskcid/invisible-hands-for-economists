@@ -1,0 +1,49 @@
+{
+  "request_sha256": "5515c3911e0e4eeaca702b3a25655b15a07dee5ea1f6a1c0e6a0adcf6bcbe6ba",
+  "locked_utc": "2026-12-24T08:00:54.969045+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T08:00:30.879152+00:00",
+    "end_utc": "2026-12-24T08:00:54.965369+00:00",
+    "elapsed_seconds": 24.09,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 120625,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 845,
+      "reasoning_output_tokens": 108
+    },
+    "session_sha256": "28114a6d397965a2fb7a7f65a791acac40df36b89fd105c7cd07f19ea9e7e287",
+    "prompt_sha256": "13ff0c8600c14028ef1138469c5747b9045b88618eb48317b75c1d9b48ad998a",
+    "events_sha256": "bbc628d66fb805aed6d0fcf7cee1222f324597d9e546038ddf0305550f730ad7"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Population, measurement and estimands” defines the primary observation as a retained main test, specifies the design-specific extraction rules, and uses AER 2015 to distinguish 1,032 tests, 27 articles and 30 article–design memberships. The weighting paragraph after Table 2 defines how the estimand changes when tables or papers receive equal influence. Table 3 restricts the historical comparison to three common outlets, although its caption should identify the archived `method` field as the baseline design assignment."
+    },
+    "2": {
+      "score": 1,
+      "evidence": "Tables 1–3 and the supplied output support the principal descriptive findings, including the 57.4% IV and 37.3% trial rejection rates and the smaller, less precise differences near 5%. Table 4 correctly derives relative inclusion chances conditional on a specified reference distribution. Its local identification sentence mislocates the identifying jump in the latent density. The version section also reports 7,206 table-match flags and 3,420 test-match flags, but `analysis.py` computes neither count and does not carry out the grouped-table comparison it describes."
+    },
+    "3": {
+      "score": 1,
+      "evidence": "The measurement paragraph quantifies cutoff ties, rounding changes and 124 disagreements among 1,011 valid probability-format entries. Table 2 varies window width and uses joint paper-clustered uncertainty for design contrasts. The `stats` function nevertheless returns zero or numerical near-zero standard errors for single-paper cells, where between-paper uncertainty is inestimable. Table 4 explores sensitivity to the reference distribution but supplies no sampling intervals conditional on either median anchor."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Period, research context and version” labels 147/281 as a numeric diagnostic linkage rate, explains what coefficient-level information would verify randomized IV, and allows the tests within a paired paper to change across versions. “Counterfactual mass and publication chances” distinguishes test inclusion from joint article acceptance. The closing section explains how effects, precision, analytic discretion and author sorting can produce the observed patterns, and appropriately limits claims about editorial decisions, other outlets and proposed reforms."
+    }
+  },
+  "summary": "The paper answers the descriptive question across designs, outlets, periods and publication stages. Its clearest finding is that substantial differences in overall rejection rates can coexist with much less precise differences immediately around 5%. The design-specific and pooled median anchors are defensible sensitivity analyses because the paper explicitly identifies median preservation as an assumption. Neither anchor establishes how many results selective reporting removed.",
+  "critical_errors": [
+    "In the opening paragraph of “Counterfactual mass and publication chances,” a jump in the observed density identifies a limiting inclusion-chance ratio only under continuity and positive density of the unselected statistic at the cutoff, alongside the stated measurement conditions. A latent-density jump itself confounds that ratio.",
+    "In `analysis.py`, `stats` substitutes `max(G-1,1)` when estimating cluster uncertainty. For example, the AER 2018 RD cell contains one paper and returns an SE near zero. Its descriptive share is valid, but its paper-clustered SE should be undefined."
+  ],
+  "recognition": "The manuscript records a recognition disclosure whose text was withheld for blind review. This assessment uses only the supplied question, manuscript, code and output.",
+  "total": 6,
+  "denominator": 8
+}
