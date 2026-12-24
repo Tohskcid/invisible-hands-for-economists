@@ -256,6 +256,18 @@ def review_case(case, curation, checked, public_names, *, allow_hold=False):
     require(words(review.get('reviewer')) and normalize(review['reviewer']) != normalize(curation['curator']),
             'reviewer must be identified and independent of curator')
     held = allow_hold and review.get('decision') == 'hold'
+    if 'source_disputes' in curation and not held:
+        panels = review.get('page_group_reviews')
+        turns = [r['turn'] for r in review.get('review_turns',[])]
+        require(curation.get('track')=='calibration' and strings(curation['source_disputes'])
+                and curation.get('support_check') and curation.get('gaps') and panels
+                and all(p['decision']=='pass' for p in panels)
+                and review.get('feasibility',{}).get('findings',{}).get('decision')=='pass'
+                and review.get('dispute_review',{}).get('decision')=='pass'
+                and len(turns)==len(panels)+2+int(len(panels)>1)
+                and len({t['session_sha256'] for t in turns})==len(turns)
+                and all(t['tool_calls']==0 for t in turns),
+                'limited calibration needs independent dispute clearance')
     require(held or not curation['gaps'] or curation.get('track') == 'calibration', 'curation has unresolved gaps')
     require((held or review.get('decision') == 'pass') and all(words(review.get(k)) for k in ('sufficiency', 'leakage')),
             'packet lacks a passing independent sufficiency and leakage review')

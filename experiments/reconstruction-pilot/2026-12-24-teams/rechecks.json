@@ -9,5 +9,14 @@
     "candidate_sha256": "04d9ae9dc83843302dca9cb8e1e087f8e71b40f914df1b27a7914db63c8a8b9b",
     "previous_hold_sha256": "9065f061146a7831f8927db5e9663d48364cb3bb258a59234818de48e308400a",
     "change": "Re-read the original images on article pages 4, 6, 17, 18 and 25. Distinguish printed claims and mathematical support. Require neutral empirical wording."
+  },
+  "q10904": {
+    "candidate_sha256": "a25b13b81fd96d01ae99d57f4b24815cdfab4917aac20fdc6ee2c65be44dfb00",
+    "change": "Follow up new objections on article pages 2, 13, 16 and supplement pages 7\u20138. Keep earlier review feedback separate from the current source inventory. Only eligible after holds on both prior versions and after all initially registered distinct studies have priority."
+  },
+  "q10684": {
+    "candidate_sha256": "a3423e28ff6a025dd9ac597aa0fa58657717fab3b09b38286ec18e12d47747a5",
+    "previous_hold_sha256": "eabc6971151768b11f5c98486b4206f194776eeb8aa1b1534f75d71319a540e3",
+    "change": "Independently check the pictured assignment, simulated tail fractions, exposure and proof notation on article pages 16\u201317 and supplement pages 6\u20137, 9\u201310. Same priority rule as q10904. Require all earlier versions withheld. No duplicates."
   }
 }

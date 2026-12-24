@@ -6,7 +6,8 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 import compare_reconstruction as c
-from read_benchmarks import reconcile_pages
+from curate_benchmarks import review_case
+from read_benchmarks import REVIEW, reconcile_pages, review_instructions, review_packet
 
 
 class Comparison(unittest.TestCase):
@@ -49,6 +50,39 @@ class Comparison(unittest.TestCase):
         self.assertEqual([n['note'] for n in notes['main']],['first','attributed'])
         with self.assertRaisesRegex(ValueError,'session reused'):
             reconcile_pages(*args)
+
+    def test_limited_calibration_cannot_bypass_a_page_or_dispute_veto(self):
+        self.assertEqual(review_instructions({}), REVIEW)
+        with self.assertRaises(ValueError):
+            review_instructions(dict(source_disputes=['unclear'],track='strict-historical'))
+        def turn(s):
+            return {'turn':dict(session_sha256=s,start_utc='2',end_utc='1')}
+        def vote(v):
+            return dict(decision=v,sufficiency='ok',leakage='test',input_findings={'data':'checked'})
+        case = dict(source_disputes=['conflicting claims'],track='calibration',gaps=['unknown'],
+                    support_check=turn('analyst'))
+        for page in ('pass','hold'):
+            with patch('read_benchmarks.review_feasibility',return_value=(vote('pass'),turn('f'))), \
+                 patch('read_benchmarks.page_turns',return_value=[('s',{},vote(page),turn('page'))]), \
+                 patch('read_benchmarks.ask',return_value=(vote('hold'),turn('veto'))) as audit:
+                result = review_packet(self.root,{},case,{'data':'schema'},[],['data'],{},'model',False)
+                self.assertEqual(result['decision'],'hold')
+                self.assertEqual(audit.call_count,int(page=='pass'))
+
+    def test_freeze_requires_dispute_clearance_and_independent_turns(self):
+        case = dict(curator='reader',track='calibration',source_disputes=['mistyped notation'],
+                    gaps=['unknown'],support_check={'findings':{'support':'ok'}})
+        vote = dict(decision='pass',reviewer='judge',sufficiency='ok',leakage='none',
+                    input_findings={'data':'verified'},checked_sha256={},page_group_reviews=[dict(decision='pass')],
+                    feasibility=dict(findings=dict(decision='pass')),
+                    review_turns=[dict(turn=dict(session_sha256=str(i),tool_calls=0)) for i in range(3)])
+        path = self.root/'review.json'
+        c.record(path,vote)
+        with self.assertRaisesRegex(ValueError,'dispute clearance'):
+            review_case(self.root,case,{},['data'])
+        path.unlink()
+        c.record(path,dict(vote,dispute_review=dict(decision='pass')))
+        self.assertEqual(review_case(self.root,case,{},['data'])[0],path)
 
     @patch('compare_reconstruction.shutil.which',return_value='/Users/test/bin/pdflatex')
     def test_compiler_does_not_exempt_adjacent_private_files(self,which):

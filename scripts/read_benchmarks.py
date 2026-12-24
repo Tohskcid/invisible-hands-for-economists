@@ -336,7 +336,24 @@ Return {"decision":"pass|hold","sufficiency":"specific findings","leakage":"spec
     return decision(result, names), turn
 
 
+def review_instructions(record):
+    if 'source_disputes' not in record:
+        return REVIEW
+    require(record.get('track')=='calibration' and record.get('gaps') and
+            record.get('support_check') and strings(record['source_disputes']),
+            'source disputes require independently checked calibration data and retained gaps')
+    return REVIEW.replace('If an original page is ambiguous or unreadable, hold.', """
+This is a separate, explicitly limited calibration. Hold for any unreadable page, any ambiguity affecting
+the public task, an inaccurate source record or any scoring rule that assumes a unique undocumented answer.
+For legible conflicting statements, verify both against the assigned pages. An unresolved implementation
+outside the public task is eligible only if explicitly documented in the private record, kept in the full
+denominator and scored without requiring an invented resolution. Report every conflict and its consequence.
+All page groups receive separate image reviews. Do not infer content from unassigned images. The final
+reviewer must reconcile all reports. Any leakage or unaddressed material discrepancy requires a hold.""")
+
+
 def review_packet(work, public, record, inputs, batches, names, checked, model, revised):
+    instructions = review_instructions(record)
     extra = {}
     if record.get('track') == 'calibration' and inputs:
         support = record.get('support_check')
@@ -354,19 +371,30 @@ def review_packet(work, public, record, inputs, batches, names, checked, model, 
                       if revised else '')
     joint = encode({'public-task.json': public, 'curation.json': record, 'inputs': inputs})
     # One in-flight group per paper. A stopped worker cannot leave another group running.
-    checks = page_turns(work, 'review', REVIEW + revision_scope + '\n' + joint, batches, model)
+    checks = page_turns(work, 'review', instructions + revision_scope + '\n' + joint, batches, model)
     checked_groups = [(decision(result, names), turn) for _, _, result, turn in checks]
     parts = [findings for findings, _ in checked_groups]
     review_turns = [turn for _, turn in checked_groups]
     final = parts[0]
     if len(parts) > 1:
-        final, turn = ask(work, 'review-final', REVIEW + '\nDecide across all independently reviewed page groups. '
+        final, turn = ask(work, 'review-final', instructions + '\nDecide across all independently reviewed page groups. '
                           'Any hold is binding. Relate the original-page findings to the full delivered packet.\n'
                           + joint + '\nPage-group reviews: ' + encode(parts), [], model)
         review_turns.append(turn)
         final = decision(final, names)
         if any(p['decision'] == 'hold' for p in parts):
             final['decision'] = 'hold'
+    if 'source_disputes' in record and final['decision']=='pass':
+        audit, turn = ask(work, 'review-disputes', instructions +
+                          '\nIndependently audit each registered dispute. Verify all retained gaps and check '
+                          'that the scoring standard cannot reward guessing a contested convention. Audit the '
+                          'public fields for leaks again. Your hold is binding.\n'+joint+'\n'+encode(parts), [], model)
+        require(turn['turn']['session_sha256'] not in {x['turn']['session_sha256'] for x in review_turns},
+                'dispute reviewer reused')
+        review_turns.append(turn)
+        extra['dispute_review'] = decision(audit,names)
+        if audit['decision']=='hold':
+            final = audit
     if extra:
         review_turns.insert(0, extra['feasibility']['receipt'])
     review = {**final, **extra, 'reviewer': f'Codex {model}, independent fresh review turns', 'checked_sha256': checked,
@@ -506,7 +534,7 @@ Never turn the original robustness menu, sample repairs or unavailable extension
                                        if not k.startswith('required_outputs')}
             if audits:
                 record['numeric_audits'] = audits
-            for k in ('track', 'timeline', 'target', 'appendix_check', 'appendix_status'):
+            for k in ('track', 'timeline', 'target', 'appendix_check', 'appendix_status','source_disputes'):
                 if k in candidate:
                     record[k] = candidate[k]
             if 'calibration' in private:
