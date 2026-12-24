@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nIn “Calibrating below the first cutoff,” the shared reference and constant retention within the lowest bin together predict the same conditional distribution within that bin for every design, even if retention rates differ across designs. The pooled quartiles conceal a discrepancy. The shared fit predicts an upper quartile of 1.140, compared with 1.224 for IV and 1.100 for trials. Test these within-bin differences jointly by resampling whole papers and refitting the shared scale. A detectable discrepancy would challenge the joint assumptions while leaving its cause unresolved.\n\nFor the design-specific IV fit, the table’s “95% interval” heading obscures the conditioning explained below it. Only 347 of 499 draws contribute. Mark the interval as conditional in the IV row and report whether uncertainty in the truncated median reaches the boundary beyond which no finite scale fits. The reversal across calibrations is defensible as a comparison of point estimates. Its direction remains uncertain.\n\nPATH B\n\nIn “Common paper–design support,” the IV counts imply a pooled increase of about 3.6 percentage points across the same 58 titles, alongside an average within-title decline of 2.0 points. Both calculations answer legitimate questions. To explain the reversal, recompute the pooled change holding each title’s weight fixed across versions, once with draft test counts and once with published counts. Report how much of the reversal comes from changes in which titles contribute the most tests.\n\nMissing design labels also affect the tier comparison. Of 4,022 unlabeled draft tests, 4,021 fall outside the five-outlet tier. Show how far each design’s pooled stage difference could move under alternative assignments of those rows, preserving their observed rejection status and title. State explicitly any assumption that restricts a draft to designs observed in its published version. The overall paired estimate uses every design and survives this particular objection.\n\nCHECKS\n\nThe abstract’s statement that design differences shrink near the threshold is too broad. Tables 1 and 2 give a counterexample. IV exceeds DID by 1.9 points overall, while DID exceeds IV by 6.3 points in the narrowest 5% window. Qualify the claim by design pair and width. For the pronounced DID imbalance in that window, compare counts by reporting format and separately show the contribution of statistics recorded at 2.00. That check bears directly on whether concentration at a round number can account for the apparent threshold pattern. The supplied counts and code support these comparisons by inspection. The raw CSVs were unavailable for an independent rerun.",
+  "receipt": {
+    "start_utc": "2026-12-24T10:46:59.576053+00:00",
+    "end_utc": "2026-12-24T10:47:20.951213+00:00",
+    "elapsed_seconds": 21.38,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 122355,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 744,
+      "reasoning_output_tokens": 219
+    },
+    "session_sha256": "87a65374817559b3566005a5a46b5f630258f5178a1c5fdd38ee9c94a3c49cab",
+    "prompt_sha256": "8e6142b38857fba1321d3136812ebf9e08423b60b60d26d67d563fcfd670c10e",
+    "events_sha256": "d535258fafd5eae9da3eacbee321d1bd478bdf9c5ca06e245d1b1146c07623d3"
+  },
+  "parent": "1b28a444df1f5dbe43fceab20d8b1fb585854e6a65db50869175eaf5a3438185"
+}

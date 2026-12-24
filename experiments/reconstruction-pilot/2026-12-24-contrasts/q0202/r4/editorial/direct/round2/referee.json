@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nThe abstract’s claim that design differences shrink near the 5 percent cutoff needs a qualifier. In Table 1, IV exceeds DID by 1.9 percentage points. In Table 2’s narrowest window, DID exceeds IV by 6.3 points. The overall range across designs shrinks, but this pairwise gap widens and reverses. State which comparison the abstract means. The joint paper-bootstrap interval for that narrow-window IV–DID contrast spans zero, so the observed reversal alone gives little evidence about its population direction.\n\nAfter Table 2, test whether the conclusion about measurement survives in that narrowest window. The detailed reconstruction concerns the wider \\(h=.25\\) window. For \\(h=.10\\), report the IV–DID contrast on all archived rows, on rows with valid probabilities, and after reclassifying those same rows by probability. Give the paired interval for the reclassification change and the counts crossing the cutoff, entering the window, and leaving it. Those counts distinguish a changed significance decision from a changed denominator. The supplied excerpt omits the relevant probability movement matrices, so their reconciliation remains open.\n\nPATH B\n\nIn Table 4b, the design-specific IV interval summarizes 347 finite fits. The other 152 resamples have no finite scale. The text discloses this, but the column heading presents the interval on the same footing as intervals using all draws. Label the conditioning in the IV row itself. Test whether uncertainty in the below-cutoff median reaches the model’s limiting median, and report what range of binary inclusion ratios remains compatible when arbitrarily large scales are admitted. Using a shared scale is a defensible sensitivity analysis with a stronger pooling assumption.\n\nThe cell-weight identity supports the paper’s nonidentification argument. It also leaves a testable implication under the stronger interpretation that retention is constant within each significance bin. After Table 4b, compare an observed within-bin quantile in the most significant bin with its prediction under each fitted reference, using paper-level resampling. The four bin totals are reproduced by construction. Within-bin shape can challenge the extrapolation even when those totals agree.\n\nCHECKS\n\nIn “Publication stages,” the DID margins for matched titles draw on 97 published DID papers and 61 draft DID papers. Add a comparison restricted to titles with observed DID labels in both versions, reporting the overlap count, equal-paper change and paired uncertainty. Repeat by design where support permits. This tests how much changing paper composition matters while preserving the overall paired-title result. Changes in fixed coefficients remain unresolved wherever unique counterparts are unavailable.",
+  "receipt": {
+    "start_utc": "2026-12-24T10:41:19.671230+00:00",
+    "end_utc": "2026-12-24T10:41:39.673029+00:00",
+    "elapsed_seconds": 20.0,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 78618,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 594,
+      "reasoning_output_tokens": 64
+    },
+    "session_sha256": "f5f86d3585cc22a9347879faf990b0575d54a1338e1cc20f04189951f4baed64",
+    "prompt_sha256": "8f9a1d4d57ae49f9e475112bfdec31cf5c3837419cfaa9d1086559e5d816b10a",
+    "events_sha256": "7ed9cbaa52139e110287c0824a208a3155e18aae6e2b746321701a23c94017d8"
+  },
+  "parent": "4f9de260653a6a708808386f5a5bc3411c4efa539d00432e53bb94829ef1f4e4"
+}

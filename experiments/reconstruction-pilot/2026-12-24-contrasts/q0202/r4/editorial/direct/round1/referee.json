@@ -1,0 +1,25 @@
+{
+  "report": "PATH A\n\nHow much of the inferred difference in relative publication chances comes from the choice of calibration statistic? Table 4 compares pooled and design-specific references, but both use the median of all published tests. Selection across significance regions can move that median. On the same valid contemporary tests, compare the existing calibration with one that fits the folded-normal scale using only the shape of the distribution below the least stringent cutoff. The latter requires constant retention within that region. Cross each calibration with pooled and design-specific scales, keeping the observed bin counts, cutoff conventions and normalization fixed. Report which differences in absolute excess, proportional excess and relative inclusion survive both choices.\n\nPATH B\n\nDoes the balance near a cutoff reflect a localized change in reporting or the way evidence is measured? Table 2 varies window width, while “Frame and measurement” documents disagreements between recorded probabilities and archived statistics. The draft never connects those disagreements to the local comparisons. Within each design and reporting format, compare the archived classifications with classifications from valid recorded probabilities on exactly the same rows. Use the normal tail probabilities corresponding to both window edges so that a row can change window membership as well as side. Separately repeat the comparison for rows with a coefficient and positive standard error. An imbalance concentrated in boundary ties or in one representation would make the measurement convention consequential. Persistence across representations would still leave smooth density slope and selective reporting as competing explanations.\n\nCHECKS\n\nFor Path A, start with `ref` in `analysis.py` and the scale assumption immediately before Table 4. Check whether each calibration admits a finite scale consistent with the assumed effect variance. Compare fitted and observed conditional quantiles unused in fitting. Resample whole papers jointly across designs and refit every scale in each draw. Report boundary fits and failed fits alongside uncertainty. Matching the calibration statistic alone cannot validate the extrapolated tail.\n\nFor Path B, extend `audit` and `local` to tabulate movements among below-window, lower-side, upper-side and above-window categories, with invalid inputs counted separately. Report contributing papers and paired paper-bootstrap intervals for changes in each design contrast. Compare the archived result on all rows with its value on the reconstructible subset before switching measurements. This isolates the effect of losing rows. Document ties and shared derivations. Where printed precision or the original test convention is unavailable, leave the cause of disagreement open.",
+  "receipt": {
+    "start_utc": "2026-12-24T10:38:07.903415+00:00",
+    "end_utc": "2026-12-24T10:38:24.289544+00:00",
+    "elapsed_seconds": 16.39,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 139621,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 475,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "16c002c9e47f7fe1d7bf103a098c1702b1e2f319b24a096bea317f1095e2e89d",
+    "prompt_sha256": "17eda0a7bd851591298e8c01f51baca9d3999e23b7edd62a3c91e97bbc204d2e",
+    "events_sha256": "7df59b98331eb294e13f570070aa5526f6e59192e850c05a1dd30598c1ebf4ee"
+  },
+  "parent": "6434e504744989aded0918f0f0369fa38b40cf490f0d8516b91fb9d7012126a3",
+  "second_parent": "f6739d5a987ef28a3c68f8fc81ca50bba8fc2568f160ad4a026a1428569faa9f",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea"
+}

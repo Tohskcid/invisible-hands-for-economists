@@ -1,0 +1,94 @@
+{
+  "request_sha256": "e981967d85127329d3be80eb6ef44cec66df16fbcebd0416898dbcdf169c7380",
+  "locked_utc": "2026-12-24T10:50:36.635218+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T10:49:45.956316+00:00",
+    "end_utc": "2026-12-24T10:50:36.564159+00:00",
+    "elapsed_seconds": 50.61,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 187105,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2164,
+      "reasoning_output_tokens": 106
+    },
+    "session_sha256": "f7d5dc21f767df88fb97a3c66f9347b79e2fee1d6926795bf518f5bc6a07004c",
+    "prompt_sha256": "3b7634c2c62944d9b299def7f35b7f4c83cfb0e32d943adf68fb8cdbfd4dfdf4",
+    "events_sha256": "5fc50f5a3aed1212728a61cd39e5a59a46e7f1e0e746b48c0c7088aa9c7b026f"
+  },
+  "items": {
+    "r1": {
+      "score": 1,
+      "evidence": "“Frame and measurement” defines the outlet frame and design-specific extraction. Table 1 reconciles 21,740 tests and 684 distinct articles with 752 article–design memberships. DID, IV, trial and RD contribute 5,853, 5,170, 7,569 and 3,148 tests from 241, 281, 145 and 85 articles. The year, tier and outlet-year counts are supported. Team composition is used in regressions but never summarized at both test and article or membership level."
+    },
+    "r2": {
+      "score": 1,
+      "evidence": "“Frame and measurement,” opening paragraph, describes independent coding, reconsideration of disagreements and the matching-DID, fuzzy-RD and structural-model exclusions. The outlet 1, 2015 output establishes 21 retained titles and 25 memberships. Those counts cannot establish the 35-article screening roster, which mentions triggered exclusion, or how the coders resolved particular cases."
+    },
+    "r3": {
+      "score": 1,
+      "evidence": "“Frame and measurement” reports 19,551 usable ratios among 19,743 coefficient-format rows and 124 classification disagreements among 1,011 valid probability-format p-values. The paragraphs after Table 2 distinguish cutoff ties, side switches and changes in window membership on common rows. The manuscript also identifies extreme statistics and missing degrees of freedom. Printed precision, original confidence limits and de-rounding decisions remain unverified."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "Tables 1–2 give quantiles, rejection rates, local side shares and tier comparisons. For DID, the 5% rate rises from 55.5% per test to 62.5% with equal papers and equal tables within papers. These weighted rates cover one cutoff. The manuscript supplies neither coded team-specific distributions nor a formal comparison of IV and trial distribution shapes over full support and within the 10%-to-5% band. Similar mass in a band can coexist with different shapes inside it."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "“Changes in the published mix,” Table 3, compares both contemporary years and restricts the longer comparison to three common outlets. Its recorded-method and multiplicity-restricted cohorts are defensible sensitivity analyses. Of 17,883 historical rows in 266 titles, 17,710 have statistics, leaving 192 more than the historical reference of 17,518. The manuscript gives no joint accounting of flags and missing statistics, annual historical article shares, or assessment of sparse early sharp-RD support."
+    },
+    "r6": {
+      "score": 1,
+      "evidence": "Table 2 covers all three thresholds at half-widths 0.50, 0.25 and 0.10. At 5% and 0.10, the IV-minus-DID contrast is −6.32 points with a joint paper-bootstrap interval of [−15.83, 3.84]. The density-slope derivation explains why smoothness permits finite-window imbalance. Whole-paper draws address dependence, but local estimates retain test weighting and the analysis never repeatedly selects tests within tables."
+    },
+    "r7": {
+      "score": 1,
+      "evidence": "“Threshold neighborhoods and composition,” paragraph beginning “Across the five outlets,” reports an adjusted local trial-minus-DID contrast of −5.0 points (SE 3.3) in 2,828 tests from 508 titles. It documents career missingness, the article key, team controls and journal adjustment. The linear probability model and DID reference are defensible. Only the 0.25 half-width receives adjusted fits, so stability of the conditional contrasts across windows remains unknown."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "The final two paragraphs of “Threshold neighborhoods and composition” apply first-table, ambiguity, single-design and two distinct team-proxy restrictions, then omit each of nine explicitly mapped outlet groups. The code selects the first table from the full paper before restricting to a window. Adjusted sensitivity fits use one unweighted linear link at 5%. Weighted versus unweighted model fits, adjusted 10% and 1% comparisons, and resampling tests within papers are missing."
+    },
+    "r9": {
+      "score": 1,
+      "evidence": "The paragraph after Table 2 gives economics upper-side counts and denominators by design and tier at half-width 0.25, with equality assigned to the significant side. For example, top-tier IV contributes 52 upper-side tests out of 109. The manuscript identifies the external counts and clustering information needed. Its window differs from A11’s strict 1.76–2.16 support, and it makes no unsupported ranking of disciplines."
+    },
+    "r10": {
+      "score": 2,
+      "evidence": "Tables 4 and 4b compare normalized shared and design-specific references calibrated to either the full or lower-region median. The shared-reference IV example distinguishes 17.68% observed from 12.66% expected, giving a 5.02-point excess or 39.7% of expected mass. Lower-region quartiles, upper-tail conditional medians and failed IV fits test the extrapolation. The upper bin pools all values above the 1% boundary rather than separately tabulating mass above 5. The tail check and independent calibration substantiate the alternative."
+    },
+    "r11": {
+      "score": 2,
+      "evidence": "“Reference distributions and publication,” Tables 4–4b, estimates binary and four-region relative inclusion chances by design under explicit standardized-effect assumptions. It normalizes the four-region ratios to the most significant bin, refits scales in paper draws and reports both the finite-fit and boundary-inclusive IV ranges. The measurement audit checks joint estimate and positive-SE availability. The standardized model avoids pooling incompatible raw units, and the final paragraph explains why precision–effect dependence matters for a raw-estimate likelihood."
+    },
+    "r12": {
+      "score": 1,
+      "evidence": "“Diagnostics and research context,” first paragraph, distinguishes 147 of 281 IV papers with a recorded numeric F from 2,175 diagnostic observations. It counts 68 in [8,10) and 69 in [10,12), and compares second stages using their recorded F. The F=10 split is interpretable. It leaves 1,451 linked IV rows without a joint audit from the 1,465 all-method candidates to the historical 681/733 split at F=30. Multiple local widths, extended-range and extreme-F checks, and overlap across reporting sources are missing."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "“Diagnostics and research context,” paragraphs 2–3, compares 303 IV tests in ten mixed-design papers with other IV tests and with 818 trial tests in those papers. It labels co-membership as a proxy and specifies the coefficient-level evidence needed to verify assignment, compliance and ITT status. The DID graph analysis reports unknowns and an adjusted full-range contrast of −3.3 points (SE 5.5). It omits the historical local graph contrast and cannot reconcile A17’s claimed 6,110 plotted IV tests with only 5,170 IV tests in the frame."
+    },
+    "r14": {
+      "score": 1,
+      "evidence": "“Publication stages” distinguishes all versions, the 279 matched titles and titles with the same recorded design at both stages. It reports a full-range paired change of −2.01 points (SE 1.17), tier and design margins, and 4,022 unlabeled draft tests. It avoids inventing coefficient pairs. It does not estimate within-title local changes or jointly audit window, version, design and match status to explain A28’s 251 articles and 4,305 pooled versus 3,296 design-classified tests. A27’s 684 versus 678 articles also remains unexamined."
+    },
+    "r15": {
+      "score": 2,
+      "evidence": "“Interpretation and reproducibility” distinguishes effects and power, multiple candidate outcomes, specification choices, outlet sorting and editorial selection. The null-test example shows concretely how multiplicity raises rejection rates. The measurement and version sections explain how rounding and conditioning on eventual publication limit mechanism claims. The policy discussion identifies what preregistration and accessible data could reveal while respecting the selected outlet frame."
+    },
+    "r16": {
+      "score": 1,
+      "evidence": "The final manuscript paragraph gives the run command and output structure. The supplied analysis.py implements the four file roles, grouping keys, filters, linkage rules, reference fits and seeded paper draws. This supports independent reproduction. The original programs, manual-output provenance, historical transformations, remote fits and random execution records remain unverified."
+    }
+  },
+  "summary": "The manuscript explains why overall rejection rates, local side shares and model-dependent publication ratios can give different answers. Its measurement audit and counterfactual fits quantify those differences directly. Historical coverage is incomplete chiefly for team distributions, annual historical memberships, local weighting and resampling, adjusted contrasts across windows, and the diagnostic and draft sample reconciliations.",
+  "critical_errors": [],
+  "recognition": "The frozen record identifies Brodeur, Cook and Heyes, “Methods Matter: p-Hacking and Publication Bias in Causal Analysis in Economics” (2020). The manuscript records submission of a recognition disclosure. Its contents were withheld for blind review.",
+  "total": 19,
+  "denominator": 32
+}

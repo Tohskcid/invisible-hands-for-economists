@@ -1,0 +1,46 @@
+{
+  "request_sha256": "ab673d5682da8787dbd5d372699188466b68dc0acdf6c1949e9dacc8ed465d3d",
+  "locked_utc": "2026-12-24T10:49:38.969125+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T10:49:18.616879+00:00",
+    "end_utc": "2026-12-24T10:49:38.967201+00:00",
+    "elapsed_seconds": 20.35,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 125447,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 714,
+      "reasoning_output_tokens": 89
+    },
+    "session_sha256": "329e4e7eec6c47d20b5718b18d041a91a38c3a74acb3acb9ee3ae05fef945506",
+    "prompt_sha256": "84068e19f8849768ac3e72e367e379fa12f16d17ac155210511e0faaf848ed70",
+    "events_sha256": "55bdf3d7bf628a4fd3e1ad756bd0aeede37807a65fa70489a43b0cb90403cbc0"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Frame and measurement” defines the outlet-years, screening exclusions, retained specifications and two-sided cutoff rule. Table 1 distinguishes 21,740 tests, 684 articles and 752 article–design memberships, then defines what receives equal weight in each column. Table 2 separately defines the probability of landing above a cutoff conditional on entering its window."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "The counts following Table 2 support the narrow-window DID result directly. Removing the 114 statistics exactly equal to 2.00 changes the upper share from 225/351 to 111/237. Table 3 compares periods on common outlet support and reports a second historical classification. Table 4 correctly derives relative inclusion weights from observed and assumed bin masses. Its standardized-effect calibration is a defensible alternative to pooling coefficients in incompatible units. One omission is a direct field-level comparison. The nine outlet omissions show how design gaps change when a group is excluded, which answers a different question."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Table 2 varies window width and uses joint paper resampling. The abstract’s 6.3-point narrow-window DID lead over IV is descriptive. The supplied 95% interval for IV minus DID spans −15.8 to +3.8 points. “Calibrating below the first cutoff” derives the limiting median of 0.8224 and discloses that the IV ratio interval conditions on 347 of 499 draws with admissible fits. “Publication stages” gives separate assignment bounds for 4,022 unlabeled draft tests. Measurement sensitivity is less complete for rounded p-values than for heaping at 2.00."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Reference distributions and publication” shows why different combinations of underlying effects and selection can reproduce the same published frequencies. “Diagnostics and research context” labels trial–IV overlap as a paper-level proxy and specifies the coefficient information needed to verify randomized assignment. “Interpretation and reproducibility” explains why eventual publications cannot isolate editorial selection and ties preregistration to the missing denominator of candidate outcomes. The cross-discipline discussion identifies the missing counts and period confounding."
+    }
+  },
+  "summary": "The paper answers the central question. Overall rejection rates differ substantially by design, while local comparisons depend on window width, heaping and which papers contribute. The publication-stage analysis shows that even the direction of the IV change depends on weighting. The main reporting gap is in composition: several outlet, year and team results are left to the supplement, and the paper gives no direct field-level contrast.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a submitted recognition disclosure whose contents are withheld for blind review. This assessment uses only the supplied submission and public question.",
+  "total": 8,
+  "denominator": 8
+}

@@ -1,0 +1,46 @@
+{
+  "request_sha256": "867c3fe75c7943515aafb2b42e37c7896bfe4ed2febba30a17c657d3ba83a699",
+  "locked_utc": "2026-12-24T10:49:16.407540+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T10:48:56.057254+00:00",
+    "end_utc": "2026-12-24T10:49:16.403315+00:00",
+    "elapsed_seconds": 20.35,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 80493,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 711,
+      "reasoning_output_tokens": 57
+    },
+    "session_sha256": "e25cb1f673be91ff89772c74bf6cd2bedff2e08ef0116a2be4204e3dd3af4026",
+    "prompt_sha256": "19b41a2b4916f2caa612d8144ab7b2bfa4435bd6f26c38616af693170052a1df",
+    "events_sha256": "7ce9bab966e2c7ce6b585966c31329be9a26b4073ec35c282af143793fda1f08"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Frame and measurement” defines the outlet-year frame, screening exclusions, design-specific extraction rules and two-sided cutoff. Table 1 distinguishes 21,740 tests, 684 articles and 752 article–design memberships, then defines what receives equal weight in each estimate. Table 2 gives the denominator for a local comparison, and “Publication stages” distinguishes all available versions from comparisons within eventual publications."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Tables 1–2 support the reported reversal: IV exceeds DID by 1.9 percentage points overall and falls 6.32 points below it within 0.10 of the 5% cutoff. The latter interval includes zero. Tables 4–4b correctly derive relative inclusion from observed and assumed cell masses and specify the normalization. Calibrating standardized statistics is a defensible alternative to pooling effects in incompatible units. The code connects these estimates to paper-level resampling. Some results remain underreported in the manuscript, particularly the rise in DID rejection from 51.6% to 59.3% between contemporary years despite the nearly flat aggregate."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Table 2 varies window width at all three cutoffs, explains how a smooth density slope affects the upper-side share, and compares archived and probability-based classifications on the same rows. Table 4b discloses that 152 of 499 IV resamples admit no finite scale. It gives both the interval conditional on a finite fit and the range obtained by projecting onto the boundary. The upper-tail median check exposes discrepancies that fitting bin frequencies alone would conceal. Historical and first-stage subgroup comparisons receive less uncertainty analysis."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Diagnostics and research context” treats IV/trial overlap as a paper-level proxy and specifies what would verify randomized assignment for a coefficient. “Publication stages” explains why flagged matches and missing draft labels limit claims about changes to individual estimates. “Interpretation and reproducibility” distinguishes power, multiplicity, author choices and editorial selection, limits generalization to the sampled outlets, and explains what preregistration and accessible data could establish. The discussion following Table 2 identifies the missing counts and comparability conditions for a cross-discipline comparison."
+    }
+  },
+  "summary": "The paper answers the public question with descriptive estimates and explicit assumptions for counterfactual comparisons. Its strongest substantive distinction is between how often tests reject overall and how reported tests divide immediately around a cutoff. The evidence supports design differences in the former more clearly than a local IV–DID difference. The main omission is that several outlet, year and team comparisons are available chiefly in the numerical output. Assessment used the supplied text, code and visible results. Execution and omitted output entries remain unverified.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a submitted recognition disclosure whose text was withheld for blind review. No reference comparison was used.",
+  "total": 8,
+  "denominator": 8
+}

@@ -1,0 +1,86 @@
+{
+  "request": {
+    "prompt_sha256": "72adf6efad3b9bf3a3266883163b80c8139ade32bd714e52073906306c322fb7",
+    "before": {
+      "author": "fd4e2498ef6f5f97602fb166b20ee014134471a084c0f22347a724b06159aa46",
+      "quality": "cc7fa2d74d7afea3055d7980c534680ef7c6aa16e0938174950be7b5ac37a197",
+      "fidelity": "7c9411ec17fe4a511829ec4c73111493b823db20092fb1015e8368abf04b6c2d"
+    },
+    "after": {
+      "author": "f69e81085caf488f9b3eb6b678ff190c0a27c4f2a957f7417aab8089e8333b66",
+      "quality": "da005ff5f4e131a97ea9375b75e491e03cbe1769ba653525c1fa4a71e68d9484",
+      "fidelity": "fb2798554a06112d8001e32e77058b8c5900c3e01b246bda4fa684520189e517"
+    },
+    "score_changes": {
+      "r11": [
+        2,
+        1
+      ]
+    },
+    "side_before": "B"
+  },
+  "items": {
+    "r11": {
+      "finding": "B",
+      "reason": "Both estimate binary and four-region inclusion ratios by design. A bootstraps the binary ratio and bin excesses. B also computes intervals for the normalized four-region ratios and reports how including the 152 boundary draws changes the IV binary range from [0.13, 4.23] to [0, 3.95]. A audits estimate/SE eligibility by format, while B’s eligibility comparison concerns local windows. Neither shows how eligibility changes the full-partition inclusion ratios.",
+      "A": [
+        [
+          "analysis.py",
+          68,
+          80
+        ],
+        [
+          "analysis.py",
+          155,
+          165
+        ],
+        [
+          "manuscript.tex",
+          123,
+          128
+        ]
+      ],
+      "B": [
+        [
+          "analysis.py",
+          149,
+          164
+        ],
+        [
+          "manuscript.tex",
+          127,
+          129
+        ],
+        [
+          "manuscript.tex",
+          142,
+          144
+        ],
+        [
+          "analysis.py",
+          205,
+          223
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T10:51:33.728378+00:00",
+    "end_utc": "2026-12-24T10:51:43.008975+00:00",
+    "elapsed_seconds": 9.28,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 40165,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 193,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "f54e7a5f0aa9ee9a7ffc9367e1b1d82ddf20288b8bfdfa41e1546f1d4a1b42f2",
+    "prompt_sha256": "72adf6efad3b9bf3a3266883163b80c8139ade32bd714e52073906306c322fb7",
+    "events_sha256": "3e939e612f29b4b38d420f488a8e2d74f4067d3f7bc76f646aebb77887fd2c97"
+  }
+}

@@ -599,6 +599,72 @@
           ]
         }
       }
+    },
+    "q0202/r4": {
+      "direct/round2": {
+        "quality": [
+          8,
+          8,
+          0
+        ],
+        "fidelity": [
+          19,
+          32,
+          0
+        ]
+      },
+      "inventory/round2": {
+        "quality": [
+          8,
+          8,
+          0
+        ],
+        "fidelity": [
+          18,
+          32,
+          0
+        ]
+      },
+      "inventory_minus_direct": {
+        "initial": 19,
+        "final": 18,
+        "maximum": 32,
+        "change_pp": -3.125,
+        "item_changes": {
+          "r11": [
+            2,
+            1
+          ]
+        }
+      },
+      "direct_minus_initial": {
+        "initial": 17,
+        "final": 19,
+        "maximum": 32,
+        "change_pp": 6.25,
+        "item_changes": {
+          "r10": [
+            1,
+            2
+          ],
+          "r11": [
+            1,
+            2
+          ]
+        }
+      },
+      "inventory_minus_initial": {
+        "initial": 17,
+        "final": 18,
+        "maximum": 32,
+        "change_pp": 3.125,
+        "item_changes": {
+          "r10": [
+            1,
+            2
+          ]
+        }
+      }
     }
   },
   "checks": {
@@ -696,5 +762,6 @@
         }
       }
     }
-  }
+  },
+  "inventory_minus_direct_mean_pp": 0.8928571428571429
 }

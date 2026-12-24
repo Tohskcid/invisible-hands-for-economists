@@ -1,0 +1,26 @@
+{
+  "report": "PATH A\n\nDoes the inferred relative chance of inclusion depend on which part of the published distribution sets the reference scale? Table 4 varies whether designs share a scale, but every fit uses a published median that selection itself could move. Keep the contemporary tests, significance bins, and normalization fixed. Compare the existing calibration with a fit to the conditional median below the lowest cutoff, first pooling designs and then fitting each separately. The latter fit assumes constant retention within that region. Check its predictions for other quantiles *within* the region before extrapolating to the tails. Report how the binary inclusion ratio and region-specific excesses change across calibrations.\n\nPATH B\n\nDo the publication-stage differences by design persist when the same papers contribute to both versions of each design? In “Publication stages,” restricting to titles with eligible drafts fixes the overall cohort, but a title can contribute labeled tests to a particular design in only one version. For each design, retain paper–design pairs observed in both versions. Calculate each paper’s published minus draft rejection share and average those differences equally. Also compute test-weighted margins on those same pairs. Comparing these with the existing margins separates the effect of restricting the cohort from the effect of weighting papers by reporting volume. Repeat by eventual outlet tier. Sparse overlap or systematically missing draft labels could limit the comparison even when the overall paired estimate is precise.\n\nCHECKS\n\nFor Path A, trace Table 4 to `ref` and the `shared` and `specific` outputs. Tabulate observed and reference bin masses. Resample whole papers jointly across designs and refit each scale in every draw. Check whether the conditional median admits a finite scale consistent with the assumed effect variance, and report failures or weak sensitivity of the fitted median to scale. Retain the local side-count ratios as a separate comparison. Agreement across calibrations would still leave the unobserved tails and the link from test inclusion to article acceptance unresolved.\n\nFor Path B, trace `paired`, `within`, and `match` in `analysis.py`. Report titles present in each version and their intersection by design, with valid tests, rejections, and unknown labels counted separately. Give paired uncertainty across papers. Cross-tabulate table and test flags by version before attempting finer linkage. A paper-level change remains interpretable when specifications enter or exit. A claim about a particular coefficient’s revision requires a unique counterpart.",
+  "receipt": {
+    "start_utc": "2026-12-24T10:44:44.415680+00:00",
+    "end_utc": "2026-12-24T10:45:01.772199+00:00",
+    "elapsed_seconds": 17.36,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 140839,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 482,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "e87bd0e8beca0dc2d070313fde27720d8e41cdc10e682b2347a2d3703d0f7611",
+    "prompt_sha256": "e0c35dd46b1941bf35ac7f3ec816945330cf2ceec6b10f7ae4685f106e17f8e3",
+    "events_sha256": "82c1e68fd7a5a7a6bd334384d1c01712c2e2e6463b0a52262e472b6e7205ce91"
+  },
+  "parent": "6434e504744989aded0918f0f0369fa38b40cf490f0d8516b91fb9d7012126a3",
+  "second_parent": "f6739d5a987ef28a3c68f8fc81ca50bba8fc2568f160ad4a026a1428569faa9f",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea",
+  "inventory_sha256": "a77f6a8432f9eaad521024e5fdc714858f2737f3048da1b1846b15898dae59d6"
+}

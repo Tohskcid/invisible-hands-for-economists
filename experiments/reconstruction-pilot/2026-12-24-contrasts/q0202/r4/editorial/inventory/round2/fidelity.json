@@ -1,0 +1,94 @@
+{
+  "request_sha256": "17b288de71b5f6b23aeff7b98dfbcb238318d9ad751820485ec9dd536af11396",
+  "locked_utc": "2026-12-24T10:51:29.328281+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T10:50:41.627076+00:00",
+    "end_utc": "2026-12-24T10:51:29.244866+00:00",
+    "elapsed_seconds": 47.62,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 232051,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1969,
+      "reasoning_output_tokens": 23
+    },
+    "session_sha256": "6df5ac8ccdca1012a7b080169539ce3e16fa32e32426385941de4d265d794778",
+    "prompt_sha256": "47b1b591db23670e9d88811e72de8bd1a6a514cdda978f3397b6a01b2420a1f9",
+    "events_sha256": "9c7fbf4aad90ee4cf92f4fc11fb6ca06b5413425069a199cbd9d02ec311bfc30"
+  },
+  "items": {
+    "r1": {
+      "score": 1,
+      "evidence": "“Frame and measurement” defines the outlet frame and design-specific extraction. Table 1 reconciles 684 papers, 752 paper–design memberships and 21,740 tests, with 5,853 DID, 5,170 IV, 7,569 trial and 3,148 RD tests. The outlet-year cells distinguish papers from memberships. Team composition is used in regressions but never summarized at both test and paper or membership level."
+    },
+    "r2": {
+      "score": 1,
+      "evidence": "The opening paragraph describes independent coding, reconsideration of disagreements, actual-use eligibility and the three design exclusions. For AEJ: Applied Economics in 2015, `exact_counts` supports 21 retained papers and 25 memberships. Those counts cannot recover the 35-paper screening roster, mention-only cases, individual exclusions or coder decisions in the worked example."
+    },
+    "r3": {
+      "score": 1,
+      "evidence": "“Frame and measurement” verifies 19,551 coefficient/positive-SE ratios and finds 124 classification disagreements among 1,011 valid probability-format entries. It addresses extreme statistics and missing degrees of freedom. The paragraph after Table 2 shows the consequence of heaping: removing 114 exact 2.00 values changes the local DID share from 64.1% to 46.8%. Printed precision, original confidence limits and de-rounding decisions remain unverified."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "Tables 1–2 give unrestricted design quantiles, rejection rates and local side shares. Table 1 compares test, table, paper and nested weights for 5% rejection, and the text reports tier splits. The manuscript omits distributions by coded team subgroup and a formal IV–trial distribution comparison over both full support and the 1.65–1.96 interval. The mass in that interval alone cannot establish its internal shape."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "“Changes in the published mix,” Table 3, compares the two contemporary years and restricts the longer comparison to three common outlets. Using recorded method and checking a multiplicity restriction are defensible cohort choices. Of 17,883 historical rows in 266 papers, 173 lack statistics, leaving 17,710, or 192 above the historical reference. The manuscript omits a joint design-flag audit, annual historical paper or membership shares, and the sparse support for early sharp RD."
+    },
+    "r6": {
+      "score": 1,
+      "evidence": "Table 2 covers all three thresholds at half-widths 0.50, 0.25 and 0.10. The surrounding text explains why a sloping smooth density need not split a finite window equally, and the paper bootstrap gives uncertainty for shares and between-design differences. Local estimates retain test weights throughout. Whole-paper draws preserve dependence but do not test sensitivity to which specification is selected from each table."
+    },
+    "r7": {
+      "score": 1,
+      "evidence": "“Threshold neighborhoods and composition” fits title-clustered linear probability models with journal, year, format and team controls. At half-width 0.25, the adjusted trial–DID contrast is −5.0 points (SE 3.3) among 2,828 tests in 508 papers. The article key, career-data losses and journal absorption of tier and field are explicit. The linear link and DID baseline are defensible. Adjusted local contrasts are reported for only one width."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "The last two paragraphs of “Threshold neighborhoods and composition” report first-table, ambiguity, single-design, repeat-team and multiple-design-team restrictions, plus all nine mapped outlet omissions. The code identifies each paper’s first table before applying the window. The adjusted checks cover only 5% rejection under an unweighted linear link. They omit adjusted weight/link comparisons and resampling tests within papers."
+    },
+    "r9": {
+      "score": 1,
+      "evidence": "The paragraph after Table 2 gives economics upper-side counts and denominators by design and tier, including 423/778 for IV at half-width 0.25, with cutoff ties on the upper side. It identifies the outlet counts and clustering information needed for the other disciplines. This window differs from A11’s strict 1.76–2.16 support. The manuscript makes no unsupported cross-disciplinary ranking."
+    },
+    "r10": {
+      "score": 2,
+      "evidence": "Table 4 and “Calibrating below the first cutoff” implement shared and design-specific folded-normal references with two independent choices of calibration region. IV two-star mass is 17.68% against 12.66% under the shared median fit, correctly yielding 39.7% excess relative to expected mass. The quartile check, sign reversal and 152 failed IV bootstrap fits demonstrate extrapolation risk. This earns independent-calibration credit. The final bin pools all values above the 1% cutoff, leaving the historical split at 5 unexplored."
+    },
+    "r11": {
+      "score": 1,
+      "evidence": "“Reference distributions and publication,” Table 4, estimates binary and four-region relative inclusion chances for every design. It states the normalization, standardized latent-effect assumptions and conditions for a publication interpretation. The precision paragraph explains the unit problem and possible effect–precision dependence. Bootstrap intervals cover the binary ratios, but not the four-region ratios. The format audit does not show how restricting to joint estimate/positive-SE eligibility affects either partition by design."
+    },
+    "r12": {
+      "score": 1,
+      "evidence": "“Diagnostics and research context” distinguishes 147 of 281 IV papers with a recorded numeric diagnostic, 2,175 F observations, and 1,451 IV tests with recorded strength. The 68 observations in [8,10) and 69 in [10,12) give one local comparison. Splitting linked outcomes at 10 is interpretable. The manuscript omits short and extended tail displays, overlap across reporting sources, and a joint audit from 1,465 candidate links to the historical F=30 split of 681/733."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "“Diagnostics and research context” reports DID rejection with, without and missing a graph, and an adjusted full-range graph contrast of −3.3 points (SE 5.5). This differs from A26’s local outcome. Ten overlap papers supply 303 IV and 818 trial tests, permitting IV comparisons across paper contexts and against trial-coded tests. The paper labels the proxy correctly. Coefficient-level assignment, compliance and ITT remain unverified, and A17’s claimed 6,110 plotted IV tests exceed the full 5,170."
+    },
+    "r14": {
+      "score": 1,
+      "evidence": "“Publication stages” identifies 279 draft-linked titles and estimates a full-range within-title change of −2.01 points (SE 1.17). “Common paper–design support” distinguishes tier and design intersections, bounds the effect of 4,022 missing draft labels, and audits match flags. These are valid stage comparisons. There is no within-paper local estimate or joint window/design/match audit explaining A28’s 251 papers and 4,305 pooled versus 3,296 design-specific tests. A27’s 684 versus 678 papers also remains unaddressed."
+    },
+    "r15": {
+      "score": 2,
+      "evidence": "“Interpretation and reproducibility” gives a multiplicity example and distinguishes effects, power, specification choice, measurement, outlet sorting and editorial selection. It explains how conditioning on eventual publication excludes abandoned and rejected projects and limits conclusions about review and other outlets. Preregistration, accessible data and consideration of null results are discussed as possible reforms whose effects the archive cannot measure."
+    },
+    "r16": {
+      "score": 1,
+      "evidence": "The final paragraph, `analysis.py` and `results.json` connect manuscript estimates to four input cohorts, explicit filters, paper/table keys, linkage rules and seeded draws. The calibration output records failed fits and the resulting conditional interval. This supports an independent rerunnable analysis. Original programs, manual-output provenance, remote fits, transformations and historical random draws were not verified."
+    }
+  },
+  "summary": "The manuscript substantiates the contemporary counts, shows how heaping and weighting affect reported significance, and demonstrates that changing the counterfactual calibration can reverse an inferred selection difference. Historical coverage is incomplete chiefly for annual membership shares, team distributions, locally weighted and adjusted comparisons, diagnostic linkage and local publication-stage changes. Missing screening, classification and execution records limit what can be verified independently.",
+  "critical_errors": [],
+  "recognition": "The manuscript records that a recognition disclosure was submitted. Its contents were withheld for blind review, so the author’s recognition status cannot be assessed.",
+  "total": 18,
+  "denominator": 32
+}
