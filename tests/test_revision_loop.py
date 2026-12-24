@@ -122,6 +122,27 @@ class EditorialTest(unittest.TestCase):
         loop.record(folder/'receipt.json',receipt)
         return folder
 
+    def test_initial_inventory_is_private_to_first_referee(self):
+        other = self.independent_draft()
+        def respond(prompt, work, **kwargs):
+            if 'separate evidence reader' not in prompt:
+                return self.reply(prompt, work, **kwargs)
+            self.assertIn('Alternative analysis.', prompt)
+            self.assertNotIn('scoring sentinel', prompt)
+            return 'MAIN ONLY\ninventory sentinel\nPARALLEL ONLY\nnotes', dict(
+                model='test-model', tool_calls=0, session_sha256='reader', start_utc='0.1', end_utc='0.2',
+                prompt_sha256=loop.digest(prompt))
+        with patch.object(loop,'run_turn',self.reply), patch.object(loop,'evidence_turn',respond), \
+                patch.object(loop,'verify_inputs',self.verify):
+            with self.assertRaisesRegex(ValueError,'requires two drafts'):
+                loop.editorial_loop(*self.args,inventory_first=True)
+            final = loop.editorial_loop(*self.args,second=other,inventory_first=True)
+            self.assertEqual(final,loop.editorial_loop(*self.args,second=other,inventory_first=True))
+            self.assertEqual([True,False,False,False],['inventory sentinel' in p for p in self.prompts])
+            self.assertFalse((final/'inventory.json').exists())
+            with self.assertRaisesRegex(ValueError,'invalid referee evidence'):
+                loop.editorial_loop(*self.args,second=other)
+
     def test_comparison_reaches_only_first_referee_and_is_committed(self):
         other = self.independent_draft()
         with patch.object(loop,'run_turn',self.reply), patch.object(loop,'evidence_turn',self.reply), \
@@ -166,7 +187,7 @@ class EditorialTest(unittest.TestCase):
             self.assertEqual(record['second_parent'],sha(other/'receipt.json'))
             folder = self.root/'inventory'
             inputs = self.packet,main,folder,1,prior,'test-model',other
-            with self.assertRaisesRegex(ValueError,'requires parallel revisions'):
+            with self.assertRaisesRegex(ValueError,'expected an independent initial draft'):
                 loop.review(*inputs,inventory_first=True)
             def respond(prompt, *unused, **kwargs):
                 self.assertNotIn('scoring sentinel',prompt)

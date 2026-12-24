@@ -178,6 +178,8 @@ Evaluate the extra round separately against both frozen final drafts. If earlier
 
 Add `--inventory-first` with a fresh output directory to test a separate [evidence reader](reconstruction_inventory.md) before the cross-check. The reader sees the anonymous manuscripts and public problem. The referee checks the inventory against the submissions and chooses independent tests. The author receives only the referee's report, their own work and public inputs. The saved referee record binds the exact inventory by hash.
 
+The same comparison can start from two independent initial manuscripts. Use `--second-draft RUN/independent/author` in place of `--reconcile-with`, and supply the first author's original directory as the main draft. This runs two rounds. Only the first referee sees the alternative draft and any evidence inventory. To isolate the effect of the extra reader, run the same pair in separate output directories with and without `--inventory-first`. Lock both standalone grades before historical comparison.
+
 ### Separating simulation from writing
 
 For a data-backed revision with long simulations, use a fresh directory. Example invocation

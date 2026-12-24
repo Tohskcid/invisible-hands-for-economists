@@ -1,0 +1,60 @@
+{
+  "locked_utc": "2026-12-24T08:05:46.295829+00:00",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "commitments": {
+    "q0101": "6e0d345ab2347a90488cbab660f76c90285214699b69bf343ec6167ce9712acf",
+    "q0202": "8f9a6cfac378521dd9de554c2ac70a84d22228121728133e91f45de8564e3c61"
+  },
+  "parent_sha256": "5f5a2532a2f4ba001f381cd4f8510062f41d4d5f20b3e59cc20dbeffcb28c85f",
+  "guides": {
+    "revision": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+    "second_draft": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea",
+    "inventory": "105a8f5822292f7fff495364f3ebdcc72b534e34883a2f780a7115004e0927f3"
+  },
+  "purpose": "Isolate the addition of an evidence reader before the first referee on the same two independent initial manuscripts. Earlier results motivated development. Neither paper is a new study.",
+  "order": [
+    [
+      "q0101",
+      "r2",
+      "inventory",
+      "direct"
+    ],
+    [
+      "q0202",
+      "r2",
+      "direct",
+      "inventory"
+    ],
+    [
+      "q0101",
+      "r3",
+      "direct",
+      "inventory"
+    ],
+    [
+      "q0202",
+      "r3",
+      "inventory",
+      "direct"
+    ],
+    [
+      "q0101",
+      "r4",
+      "inventory",
+      "direct"
+    ],
+    [
+      "q0202",
+      "r4",
+      "direct",
+      "inventory"
+    ]
+  ],
+  "protocol": "The two r2 pairs are pilots. Four r3 and r4 pairs form a separate block locked before any of those manuscripts. Require clean, locked parent submissions. Always revise the audit initial draft, with the contrasts initial draft as the alternative. Both arms have two fresh blind referee and author rounds. Only the first referee can see both drafts. The extra reader sees anonymous manuscripts and the public task and supplies an evidence inventory only to that referee. No parent scores or source available. Require separate generic guide clearance, clean replays and both final quality scores before historical grading. No grade-based rerolls or arm substitutions.",
+  "primary": "Historical score in percentage points for inventory minus direct. Also report each change versus the main initial draft, quality and critical flags. Audit item differences with order and grades masked. Report every attempted pair, keep holds, timeouts and failures. Withhold replication block mean if incomplete. Repeated runs use two studies. Reader time, additional context and sampling variation limit inference.",
+  "revision_deadlines": [
+    900,
+    1500
+  ]
+}

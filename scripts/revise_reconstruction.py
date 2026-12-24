@@ -87,7 +87,7 @@ def blind_report(dest, prompt, model, parents, earliest, used):
 
 
 def review(packet, draft, folder, number, prior, model, second=None, *, parallel=False, inventory_first=False):
-    require(not inventory_first or (parallel and second is not None), 'inventory requires parallel revisions')
+    require(not inventory_first or second is not None, 'inventory requires two drafts')
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     prompt = referee_prompt(packet, draft, number, prior['output_sha256'], second, parallel=parallel)
     parents = {'parent': sha(draft / 'receipt.json')}
@@ -103,7 +103,7 @@ def review(packet, draft, folder, number, prior, model, second=None, *, parallel
             require(prior['revision']['parent_sha256'] != other['revision']['parent_sha256'],
                     'expected distinct revision paths')
         else:
-            require('revision' not in other, 'expected an independent initial draft')
+            require('revision' not in prior and 'revision' not in other, 'expected an independent initial draft')
         earliest = max(earliest, other['end_utc'])
         used.add(other['session_sha256'])
         parents.update(second_parent=sha(second/'receipt.json'),
@@ -400,7 +400,7 @@ def revise(packet, expected, commitment, draft, folder, number, report, model, *
 
 
 def editorial_loop(packet, expected, commitment, draft, output, model, stop_after='revise2', *,
-                   second=None, compute_seconds=None):
+                   second=None, compute_seconds=None, inventory_first=False):
     """Common driver for new batches and studies starting from a previous locked submission."""
     require(inventory(packet, expected) == expected, 'changed release')
     sessions = {checked_draft(draft, expected, commitment)['session_sha256']}
@@ -410,7 +410,11 @@ def editorial_loop(packet, expected, commitment, draft, output, model, stop_afte
     for number in (1, 2):
         folder = output / f'round{number}'
         prior = checked_draft(draft, expected, commitment)
-        report = review(packet, draft, folder, number, prior, model, second if number == 1 else None)
+        listed = inventory_first and number == 1
+        report = review(packet, draft, folder, number, prior, model, second if number == 1 else None,
+                        inventory_first=listed)
+        if listed:
+            sessions.add(read_record(folder/'inventory.json')['receipt']['session_sha256'])
         session = read_record(folder/'referee.json')['receipt']['session_sha256']
         require(session not in sessions, 'referee session reused')
         sessions.add(session)
@@ -435,12 +439,14 @@ def main():
     for name in ('frozen', 'packet', 'draft', 'output'):
         parser.add_argument(name, type=Path)
     parser.add_argument('--model', default='gpt-6.2-astra')
-    parser.add_argument('--reconcile-with', type=Path, help='One separate blind round comparing two verified round2 author directories')
-    parser.add_argument('--inventory-first', action='store_true', help='Have a separate reader compare evidence before reconciliation')
+    pair = parser.add_mutually_exclusive_group()
+    pair.add_argument('--reconcile-with', type=Path, help='One separate blind round comparing two verified round2 author directories')
+    pair.add_argument('--second-draft', type=Path, help='Show another initial draft to the first of two blind referees')
+    parser.add_argument('--inventory-first', action='store_true', help='Have a separate reader compare evidence before the first referee')
     parser.add_argument('--compute-seconds', type=int, help='Run the full simulation between the code and manuscript turns')
     args = parser.parse_args()
-    if args.inventory_first and not args.reconcile_with:
-        parser.error('--inventory-first requires --reconcile-with')
+    if args.inventory_first and not (args.reconcile_with or args.second_draft):
+        parser.error('--inventory-first requires --reconcile-with or --second-draft')
     if args.compute_seconds is not None and args.compute_seconds <= 0:
         parser.error('--compute-seconds must be positive')
     stamp, commitment, names = verify_freeze(args.frozen, args.packet.name)
@@ -461,6 +467,7 @@ def main():
                     'parallel author session reused')
         else:
             final = editorial_loop(args.packet, expected, commitment, draft, args.output, args.model,
+                                   second=args.second_draft, inventory_first=args.inventory_first,
                                    compute_seconds=args.compute_seconds)
         print('Verified', final / 'author')
 
