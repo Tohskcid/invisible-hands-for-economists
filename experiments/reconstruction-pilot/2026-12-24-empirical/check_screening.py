@@ -31,6 +31,19 @@ def check(root, runs):
         work, case = root/'reader-work'/key, root/'cases'/key
         checks = []
         row = rows[key] = dict(doi=candidate['target']['doi'], status='pending', reviews=checks)
+        for path in sorted(work.glob('support-*/receipt.json')):
+            turn = read(path)
+            stage = path.parent
+            require(sha(stage/'check.py')==turn['code'] and sha(stage/'checks.json')==turn['results']
+                    and sha(stage/'events.private.jsonl')==turn['turn']['events_sha256'],
+                    'changed support diagnostic')
+            if stage.name.endswith('-retry'):
+                previous = work/stage.name.removesuffix('-retry')/'receipt.json'
+                require(sha(previous)==turn['parent'] and read(previous)['turn']['end_utc']
+                        <= turn['turn']['start_utc'], 'unlinked support retry')
+            require(turn['turn']['session_sha256'] not in sessions, 'reused diagnostic session')
+            sessions.add(turn['turn']['session_sha256'])
+            row.setdefault('calculations',{})[stage.name] = sha(path)
         held = runs/(key+'-hold.json')
         if held.exists():
             require(read(held)['status']=='held' and not case.exists(), 'inconsistent source hold')
@@ -53,6 +66,9 @@ def check(root, runs):
                 row['status'] = 'review_'+saved['decision']
             require(c['candidate_sha256']==hashlib.sha256(encode(candidate).encode()).hexdigest(),
                     'wrong reviewed candidate')
+            if candidate.get('verify_support'):
+                require(c['support_check']['receipt_sha256'] in row['calculations'].values(),
+                        'missing reviewed diagnostic')
             for turn in saved['review_turns']:
                 receipt(work,turn)
             groups = saved['page_group_reviews']

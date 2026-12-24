@@ -5,7 +5,11 @@
     "q10611": {
       "doi": "10.3982/ecta19303",
       "status": "pending",
-      "reviews": []
+      "reviews": [],
+      "calculations": {
+        "support-0": "930252cf534e9fc44ae65bab0d906360f8e99a5d6585a8c2b9a602bc9a6b7e20",
+        "support-0-retry": "9256358cb7bfaf30e03b0e17bba9f814659c8e336316fc1a2cc47b06769bf326"
+      }
     },
     "q10671": {
       "doi": "10.3982/ecta19959",
@@ -15,8 +19,9 @@
     },
     "q10751": {
       "doi": "10.3982/ecta20579",
-      "status": "pending",
-      "reviews": []
+      "status": "source_hold",
+      "reviews": [],
+      "decision_sha256": "d904909483bfa786e09af49e511ac5b1c97803e8bcde2818de79d143e102539e"
     },
     "q10771": {
       "doi": "10.3982/ecta20612",
@@ -55,7 +60,12 @@
           "decision": "hold",
           "review_sha256": "dc06e4f060113bdd396bfa90e034a7450ec2b2b650c0841a8cc64c33064e7deb"
         }
-      ]
+      ],
+      "calculations": {
+        "support-0": "8f09450ce5e29ed061f92639b2f08cabb947dcd625e14dcca3bedcc2c4b4e990",
+        "support-1": "006035cd05132abcbfcdf1945110f47524bb9c7cbb2658bc025fbb0cd72b3271",
+        "support-1-retry": "f4249d0908fa3b09a548b964aa7a7578bd9a7b6495c69c47e1cb2cbb7740ce91"
+      }
     },
     "q10801": {
       "doi": "10.3982/ecta20830",
