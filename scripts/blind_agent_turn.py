@@ -112,7 +112,7 @@ def evidence_turn(prompt, cwd, *, model, images=(), stage='reader'):
     for seconds in deadlines:
         try:
             answer, receipt = run_turn(prompt, cwd, images=images, model=model, timeout=seconds,
-                                       judge=stage == 'judge')
+                                       evidence=True)
         except subprocess.TimeoutExpired as exc:
             failed.append({'reason': timeout_reason(exc), 'seconds': seconds})
             if len(failed) < len(deadlines):
@@ -198,7 +198,7 @@ def check_completion(result):
         raise RuntimeError(f'Codex exited {result.returncode}; no usable submission')
 
 
-def run_turn(prompt, cwd, *, images=(), model='gpt-6.2-astra', timeout=480, judge=False):
+def run_turn(prompt, cwd, *, images=(), model='gpt-6.2-astra', timeout=480, evidence=False):
     """Return the final text and a receipt. Reject tool activity or incomplete turns."""
     cwd = Path(cwd).resolve()
     if any(cwd.iterdir()):
@@ -209,7 +209,7 @@ def run_turn(prompt, cwd, *, images=(), model='gpt-6.2-astra', timeout=480, judg
             '-m', model, '-C', str(cwd)]
     for source in images:
         args.extend(['-i', str(Path(source).resolve())])
-    with model_slot(text_review=judge and not images, image_review=bool(images)):
+    with model_slot(text_review=evidence and not images, image_review=evidence and bool(images)):
         env = account_environment()
         started = datetime.now(timezone.utc).isoformat()
         initial = time.monotonic()

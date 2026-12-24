@@ -126,6 +126,16 @@ class ReconstructionTurns(unittest.TestCase):
                     submit(folder / 'packet', {}, 'digest', folder, 'audit', 'model', [480, 1200])
             self.assertEqual(author.call_count, 1)
 
+    def test_text_reader_can_use_review_slot_but_author_cannot(self):
+        with TemporaryDirectory() as tmp, patch('blind_agent_turn.model_slot') as slots, \
+                patch('blind_agent_turn.account_environment', side_effect=RuntimeError(PLAN_LIMIT)):
+            with self.assertRaisesRegex(RuntimeError, PLAN_LIMIT):
+                evidence_turn('task', Path(tmp), model='demo', stage='reader')
+            slots.assert_called_with(text_review=True, image_review=False)
+            with self.assertRaisesRegex(RuntimeError, PLAN_LIMIT):
+                run_turn('task', Path(tmp), model='demo')
+            slots.assert_called_with(text_review=False, image_review=False)
+
     def test_evidence_timeout_retries_but_never_rolls_a_new_verdict(self):
         interrupted = subprocess.TimeoutExpired(['sensitive-path'], 720, output=b'Reconnecting...')
         with patch('blind_agent_turn.time.sleep'), patch('blind_agent_turn.run_turn',
