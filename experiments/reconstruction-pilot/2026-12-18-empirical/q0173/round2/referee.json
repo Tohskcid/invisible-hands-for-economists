@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nIn “What the age gap permits,” the sign conclusion for fitted pair 22 survives an attempt to reverse it. The spending-jump outer interval lies strictly below zero and the retirement-jump outer interval lies strictly above zero. The smoothed spline preserves each integer-node value and slope, so the perturbations also establish genuine uncertainty about magnitude.\n\nThe six-year score law poses a different identification question. It preserves the generator’s cutoff jumps but removes the distance-two observations used in the sign proof. Apply equations (1)–(2) to the exact means at the retained ages under the same doubled bounds. Test whether zero spending jump or a reversal of the retirement jump is feasible. Give an admissible continuation for any claimed reversal, or an inequality excluding it. An outer interval crossing zero would leave the issue open. This comparison would show what coarsening does to identification even before sampling error enters.\n\nPATH B\n\nIn “Estimating the covariance,” the inversion switch counts reconcile with the totals: four gains and three losses take 991 inclusions to 992, then two gains and five losses take 992 to 989. The small net change concerns estimation under conditionally independent innovations. The released age cells have negative spending–retirement covariance on both sides nearest eligibility, which enters the contrast variance directly.\n\nRepeat the paired comparison for pair 22 with a feasible within-age dependence calibrated to those covariances. Preserve the fitted means, Bernoulli probabilities and normal spending marginals, and document which covariance values are attainable. Report the oracle-to-fully-estimated discordant counts and a paired uncertainty interval for the net change under each dependence specification. Draw 107 illustrates a decision switch, but changing the entire covariance matrix leaves the contribution of the cross term unresolved. Recompute that draw’s radius holding both diagonal entries and the window fixed.\n\nCHECKS\n\n“Optimized weights” contains a reporting error. In `optimum`, an iteration that reaches the cap computes `err` before the last weight update, then returns the updated weights with the old residual. Recompute the supporting-plane violation at the returned weights and identify which reported maxima change. The code separately evaluates the bias integral at the returned weights, so the stale diagnostic alone does not invalidate coverage counts.\n\nIn Table 1 the optimized inversion uses pilot-selected weights, while the optimized coverage experiment selects weights at each candidate. Both choices are reasonable. Apply both selectors to the survey under each calibration and check tail acceptance before comparing confidence sets. Keep the reduced replication counts visible alongside coverage comparisons. These checks are based on the supplied text, code and numerical summaries. No simulation was rerun.",
+  "receipt": {
+    "start_utc": "2026-12-24T07:37:24.346202+00:00",
+    "end_utc": "2026-12-24T07:37:53.088305+00:00",
+    "elapsed_seconds": 28.74,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 93057,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 684,
+      "reasoning_output_tokens": 146
+    },
+    "session_sha256": "832bf0b820a51197c7123c4846752a96882f1ea503c3efd95e8107579c1ec113",
+    "prompt_sha256": "36b81d76cc03eb4c31b5131f88fd9e9ac9c29d29e5ef5c8d65c5901f96e1a718",
+    "events_sha256": "f2d73a550ab4cb10a33d2e9127c5a8b4041b4c54b2080a732f9fd5e48ccf794c"
+  },
+  "parent": "3f99f80cc8a5e5f8b76967145bd77001beaaeee709a7cf174e0d865c9416fa6d"
+}

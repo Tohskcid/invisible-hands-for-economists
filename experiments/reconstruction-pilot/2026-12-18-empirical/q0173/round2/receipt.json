@@ -1,0 +1,48 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-24T07:56:02+00:00",
+  "end_utc": "2026-12-24T08:18:44.451102+00:00",
+  "elapsed_seconds": 1362.451102,
+  "deadline_seconds": 1500,
+  "usage": {
+    "input_tokens": 2919206,
+    "cached_input_tokens": 2872154,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 10093,
+    "reasoning_output_tokens": 2072
+  },
+  "tool_calls": 98,
+  "exec_wrappers": 64,
+  "wait_events": 1,
+  "events_sha256": "c61a91e0f211bf23c4984d135deb7c1cb0136cc9497461c41ccaff02e959523e",
+  "session_sha256": "4acfbbc513762fa4900f2a3f8eaf76f506e7ee41946221c748954b22fc7dab8f",
+  "prompt_sha256": "3755e2de9f80ef8cbad6d9fa811adb2d56a011793a31ec322c820fde4ea886f1",
+  "recovery": {
+    "source": "Preserved completed CLI stream and original revision files. No new author turn.",
+    "timing": "Conservative interval from observed process start (second resolution, rounded down with one second of margin) to private trace write. Includes logging overhead.",
+    "limitation": "Temporary in-session input copies did not survive validation failure. Require fresh replay against the frozen originals. Exploratory only.",
+    "event_review": "One completion-only wait during two recorded long-running commands. Both completed events preserved. One earlier simulation was interrupted and a later full run succeeded. Recheck under isolated replay."
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "a2a81801262cc4da18e2ae4a49adc4dda1f6fb72e1dba4f16812311ed35bb9c5",
+  "author_input_sha256": {
+    "public-task.json": "827138fd8770cdf3b46708920c3886ab7e41be9a866137b174bd42cf450ac41a",
+    "inputs/input-001.csv": "bdded0626872c3cd8bab3fe7be4551248c4105038444acb453c6c0e2a41590e0",
+    "inputs/input-002.txt": "5c32eeeadd40acfed671ee74d64d5d44a9935bd9b8b44f5ca4cfdc74de4e364c"
+  },
+  "output_sha256": {
+    "analysis.py": "142528035cf6b7123d1e09b1e55116ff9c206fe52290480ffa7dd57a7566b4d9",
+    "manuscript.tex": "abc20c615681b0e0f7d95f22fe3254ab32baa482005c3a5831bd36a904b81a4d",
+    "results.json": "81b70bdb46a0b20b091858b8b6244526c13f0344c9b5bb8f1fab731f0a539b36"
+  },
+  "revision": {
+    "round": 2,
+    "parent_sha256": "3f99f80cc8a5e5f8b76967145bd77001beaaeee709a7cf174e0d865c9416fa6d",
+    "report_sha256": "828df56d0b892a26ec3dc4cb0db8e59a14e94d40ee3f16fcdba4052cfbe4229b",
+    "protocol_sha256": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33"
+  },
+  "scope_audit": {
+    "recognition_comment_present": true
+  }
+}
