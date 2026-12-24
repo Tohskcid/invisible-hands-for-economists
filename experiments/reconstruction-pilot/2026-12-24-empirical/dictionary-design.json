@@ -1,0 +1,35 @@
+{
+  "locked_utc": "2026-12-24T10:10:49.174994+00:00",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "selection": "Continue the existing panel calibration with the same revised packet. Its unit condition cites the author-visible text dictionary. Treat an unpaginated, reviewed text input as one document for calibration conditions only. Keep page requirements for all paper claims, the original binding hold, existing review receipts and mandatory independent review on the revision. No new extraction or additional revision.",
+  "candidates": {
+    "q10901": "dc25125cb6032ae091e0c7a4fe380b209f80ca57bc9caec2dd0cce597da09476"
+  },
+  "guides": {
+    "audit": "59b238a6611d7fcf3bede9db070c145980d26d23aa6e4016e235225ea260aac4",
+    "coverage": "ab654b2e6689cf2f8a146dafd4606a964f4c44c8689584b304a2e3bdb90013e8",
+    "revision": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+    "second_draft": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea"
+  },
+  "screening": "Reuse only complete reading receipts matching the exact source pages and prompt. Curate a fresh calibration packet. Keep missing blocks in the full rubric. Require independent page-group review, verification of all public inputs, immutable freeze, and a separate leakage review of the generic guides with the approved task. No originals, previous scores, analyst notes or external data for authors.",
+  "arms": [
+    "A = new initial manuscript using audit",
+    "B = two blind revision rounds from A",
+    "C = two blind rounds from A, first reviewer may also see an independent initial manuscript using coverage. The revising author receives only the referee report and their own work."
+  ],
+  "primary": "Historical score C minus B in percentage points within each paper. Report all arms, quality, critical flags and attrition. Require clean reruns and lock all three standalone quality grades before comparison to the source. A revised packet after a hold must be logged separately. Extra compute and sampling differences limit attribution.",
+  "initial_deadlines": [
+    1500,
+    2100
+  ],
+  "revision_deadlines": [
+    900,
+    1500
+  ],
+  "parent_sha256": "b19c556da493495f224e019206d5c190767c9a8f83bc7b082e1325304a6006e9",
+  "reader": "c0e76bd20316dee143d024fc7db02642faaa68bcf761ec5144d924f958492ba8",
+  "gate": "3f5c1ea9022ff6097246cda4e37cf10645386b8a2f91a562df88420c908337a2",
+  "held_sha256": "7619e270f5d731f4b1ff577d6e7898f4ca60a8d0cdaea2f2f8d26b44f490c51f",
+  "revision_sha256": "f4cb779af669d0529fe6a1e5a4630233ac682fccfd9a47b7dd4414c1e7a6dee8"
+}

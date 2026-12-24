@@ -1,11 +1,11 @@
 {
   "queue_size": 50,
   "source_files": 84,
-  "intake_records": 17,
-  "readings": 17,
-  "pages": 855,
+  "intake_records": 18,
+  "readings": 18,
+  "pages": 909,
   "unresolved_pages": 4,
-  "wording_clear": 17,
+  "wording_clear": 18,
   "manifest_sha256": "13449dd7ec8da9977b2dd823239883883c8e9c06441a6b1600203291cad029b8",
   "stage": "Private intake only. A wording check does not approve author release. Unresolved pages still count as inspected.",
   "records": [
@@ -89,6 +89,15 @@
       "unresolved_pages": 0,
       "wording_review": "clear",
       "draft_sha256": "a12a808b4d3664cd59e2575f7278cc57b9572beef6a8be63ba82a314acf0db28"
+    },
+    {
+      "case": "q1019",
+      "doi": "10.1257/aer.101.1.304",
+      "status": "source-read-awaiting-materials",
+      "pages": 54,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "5b86f39b46e8121dfe20c726c7b49607a09a39bd3bb2e27427371fed763fa853"
     },
     {
       "case": "q1040",

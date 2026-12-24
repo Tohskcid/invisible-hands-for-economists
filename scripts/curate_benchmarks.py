@@ -19,6 +19,7 @@ from check_historical_prior_art import evaluate as historical_review
 
 CASE_ID = re.compile(r'(?:q|b|case|task|theory|empirical)-?[0-9]{1,12}')
 INPUT = re.compile(r'inputs/input-[0-9]+\.(csv|tsv|txt|dat)')
+FULL_TEXT_INPUT_BYTES = 200_000
 PUBLIC_KEYS = {'id', 'mode', 'question', 'conditions', 'available_inputs', 'required_outputs',
                'source_restrictions', 'neutrality_obligation'}
 
@@ -225,8 +226,15 @@ def inspect_case(root, case, case_id):
     require(isinstance(mappings, dict) and all(field in mappings for field in [
         'question', *(f'conditions.{k}' for k in public['conditions'])]), 'missing question or condition page mapping')
     for field, mapping in mappings.items():
-        require(mapping['source'] in pages and words(mapping['reason']), f'{field} lacks a verified source or necessity reason')
-        page_span(mapping['pages'], pages[mapping['source']])
+        sid = mapping['source']
+        total = pages.get(sid)
+        if (track == 'calibration' and field.startswith('conditions.') and sid in inputs
+                and sid.endswith('.txt') and paths[sid].stat().st_size <= FULL_TEXT_INPUT_BYTES):
+            # An unpaginated dictionary is a single document, checked and hashed with the public inputs.
+            require(b'\f' not in file_bytes(paths[sid]), 'expected unpaginated input documentation')
+            total = 1
+        require(total and words(mapping['reason']), f'{field} lacks a verified source or necessity reason')
+        page_span(mapping['pages'], total)
     primary = next(s['id'] for s in sources if s['role'] == 'main')
     for row in rubric:
         if isinstance(row, dict) and 'pages' in row:

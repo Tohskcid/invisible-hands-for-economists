@@ -15,11 +15,10 @@ import subprocess
 import tempfile
 
 from blind_agent_turn import PAUSE_REASONS, TurnTimeout
-from curate_benchmarks import (CASE_ID, INPUT, file_bytes, inspect_case, physical_pages, read_json, read_record, require,
-                               review_case, safe_path, sha, strings, words)
+from curate_benchmarks import (CASE_ID, FULL_TEXT_INPUT_BYTES, INPUT, file_bytes, inspect_case, physical_pages,
+                               read_json, read_record, require, review_case, safe_path, sha, strings, words)
 
 PAGES_PER_TURN = 6
-FULL_TEXT_INPUT_BYTES = 200_000
 
 
 def encode(value):

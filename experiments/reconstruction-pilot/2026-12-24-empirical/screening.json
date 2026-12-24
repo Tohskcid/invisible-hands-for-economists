@@ -26,7 +26,7 @@
     },
     "q10791": {
       "doi": "10.3982/ecta20787",
-      "status": "pending",
+      "status": "review_hold",
       "reviews": [
         {
           "feasibility": "pass",
@@ -34,13 +34,28 @@
           "group_holds": 9,
           "decision": "hold",
           "review_sha256": "f9ae83064013d99119018453bb8708e6eb8360d50f3578fdd2c6432f8c9cd373"
+        },
+        {
+          "feasibility": "pass",
+          "page_groups": 9,
+          "group_holds": 4,
+          "decision": "hold",
+          "review_sha256": "2f5e3a217c26467d1c7b0b11e1dff95be1753e5dfc7f039a0e927e04ee995061"
         }
       ]
     },
     "q10792": {
       "doi": "10.3982/ecta20787",
       "status": "pending",
-      "reviews": []
+      "reviews": [
+        {
+          "feasibility": "pass",
+          "page_groups": 9,
+          "group_holds": 9,
+          "decision": "hold",
+          "review_sha256": "dc06e4f060113bdd396bfa90e034a7450ec2b2b650c0841a8cc64c33064e7deb"
+        }
+      ]
     },
     "q10801": {
       "doi": "10.3982/ecta20830",

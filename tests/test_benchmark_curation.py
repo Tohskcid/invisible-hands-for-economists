@@ -224,6 +224,29 @@ class BenchmarkCurationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'separate'):
             gate.batch('export', self.manifest, self.author)
 
+    def test_only_calibration_conditions_may_cite_a_delivered_dictionary(self):
+        name = 'inputs/input-2.txt'
+        file = self.case/name
+        file.parent.mkdir()
+        file.write_text('One unit per good.')
+        self.public.update(available_inputs=[name], data_access_status='Unit definitions provided.')
+        self.curation.update(track='calibration', input_checks={name:'Unit definitions'})
+        fields = self.curation['field_sources']
+        original = fields['question']
+        fields['conditions.goods'] = dict(source=name,pages=[1,1],reason='Defines the unit.')
+        self.update()
+        self.review()
+        for field, source, span in [('question',name,[1,1]), ('conditions.goods',name,[1,2]),
+                                    ('conditions.goods','inputs/input-3.txt',[1,1])]:
+            fields[field] = dict(source=source,pages=span,reason='Unit')
+            self.update()
+            self.assertEqual(self.run_gate('inspect')['status'],'blocked')
+            fields[field] = original
+        fields['conditions.goods'] = dict(source=name,pages=[1,1],reason='Defines the unit.')
+        self.update()
+        file.write_text('Changed unit.')
+        self.assertIn('review hashes differ',self.run_gate('freeze')['reason'])
+
     def test_strict_data_requires_exact_historical_vintage_and_independent_file(self):
         filename = 'inputs/input-001.csv'
         data = self.case / filename
