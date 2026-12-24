@@ -9,8 +9,11 @@
 | [QJE 跨國成長](q0101/public-task.json)，第二組先用新指引 | [18/28](q0101/r2/audit/fidelity.json) | [18/28](q0101/r2/contrasts/fidelity.json) | 0 個百分點 | [7/8](q0101/r2/audit/quality.json) → [8/8](q0101/r2/contrasts/quality.json) | 0 → 1 |
 | [AER 發表偏誤](q0202/public-task.json)，第二組先用原指引 | [18/32](q0202/r2/audit/fidelity.json) | [17/32](q0202/r2/contrasts/fidelity.json) | −3.125 個百分點 | [7/8](q0202/r2/audit/quality.json) → [6/8](q0202/r2/contrasts/quality.json) | 0 → 2 |
 | QJE 第三組先用原指引 | [18/28](q0101/r3/audit/fidelity.json) | [18/28](q0101/r3/contrasts/fidelity.json) | 0 個百分點 | [8/8](q0101/r3/audit/quality.json) → [8/8](q0101/r3/contrasts/quality.json) | 0 → 0 |
+| AER 第三組先用新指引 | [17/32](q0202/r3/audit/fidelity.json) | [17/32](q0202/r3/contrasts/fidelity.json) | 0 個百分點 | [6/8](q0202/r3/audit/quality.json) → [7/8](q0202/r3/contrasts/quality.json) | 0 → 0 |
 
-### AER 的一分差距
+### AER 的分布校準與配對
+
+第三組的 16 項原文得分完全相同。[新指引稿](q0202/r3/contrasts/manuscript.pdf)在相同比較樣本上估計差距，品質評分高一分，但程式仍未產生正文引述的兩項配對筆數。[原指引稿](q0202/r3/audit/manuscript.pdf)比較兩個版本的總體比例，無法由此辨別同一篇文章之內的變化。
 
 [原指引稿](q0202/r2/audit/manuscript.pdf)用 1% 門檻以上的條件中位數校準分布，並明列上尾留存率固定的假設。[新指引稿](q0202/r2/contrasts/manuscript.pdf)用整體中位數，較容易受選擇性發表影響。兩者估計工具變數研究在第一個門檻下方缺少的機率質量，分別是 6.4 和 4.9 個百分點。[遮蔽次序與分數的複查](q0202/r2/changes.json)支持原指引稿在此項較完整。兩稿都沒單獨檢查統計量大於 5 的區域。
 

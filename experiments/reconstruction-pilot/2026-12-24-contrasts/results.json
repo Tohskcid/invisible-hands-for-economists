@@ -145,7 +145,38 @@
         }
       },
       "q0202/r3": {
-        "status": "not released"
+        "status": "scored",
+        "contrasts": {
+          "quality": [
+            7,
+            8,
+            0
+          ],
+          "fidelity": [
+            17,
+            32,
+            0
+          ]
+        },
+        "audit": {
+          "quality": [
+            6,
+            8,
+            0
+          ],
+          "fidelity": [
+            17,
+            32,
+            0
+          ]
+        },
+        "contrasts_minus_audit": {
+          "initial": 17,
+          "final": 17,
+          "maximum": 32,
+          "change_pp": 0.0,
+          "item_changes": {}
+        }
       },
       "q0101/r4": {
         "status": "not released"

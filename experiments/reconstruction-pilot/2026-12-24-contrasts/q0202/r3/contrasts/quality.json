@@ -1,0 +1,46 @@
+{
+  "request_sha256": "d9149b79e5cc619a6c9d6fc14ffe86a6bd8b558ebfd02777808b79c83fb33d67",
+  "locked_utc": "2026-12-24T08:39:55.359676+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T08:39:37.160519+00:00",
+    "end_utc": "2026-12-24T08:39:55.355930+00:00",
+    "elapsed_seconds": 18.2,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 108780,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 642,
+      "reasoning_output_tokens": 26
+    },
+    "session_sha256": "b6e13d3e2df2928f7d7dca79ed948a202c6d2f92522a16ab892c10f30fb65867",
+    "prompt_sha256": "14c23fa170b064eb809d460fdac574eb04d436fe483a647a2664a7294bf9da66",
+    "events_sha256": "e0bbe83d367a43c611aa44c76c9fe57bccb05957dfb72b39085d6934fb4ab3a2"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Population, units and contrasts” distinguishes 21,740 reported main tests, 684 distinct articles and 752 article–design memberships. It specifies eligibility, extraction by design and what receives equal weight in each comparison. “Period and disciplinary support” restricts the historical comparison to three common outlets and identifies the missing counts needed for a cross-disciplinary comparison."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "The regression table in “Threshold neighborhoods and composition” supports the central finding on common observations. The adjusted trial–DD gap is −15.1 percentage points overall (SE 2.9) and −5.0 in the middle 5% window (SE 3.3). “What publication models identify” correctly derives relative selection chances conditional on specified unselected bin shares. The folded-normal calibration is a defensible sensitivity analysis. The replication script covers the main estimates but omits calculations for the 7,206 table-match and 3,420 test-match flags quoted in “Drafts and interpretation.”"
+    },
+    "3": {
+      "score": 1,
+      "evidence": "“Measurement and distributions” gives article-clustered uncertainty, and the neighborhood table varies width at all three cutoffs. The paper explains how a smooth density slope can produce an imbalance. It counts 42 statistics rounding to 1.96 but does not show how excluding or reassigning ambiguous observations changes the local contrasts. The publication-model section flags the reconstructed IV scale hitting 100. Its ratio of 0.02 depends on that grid cap, and sampling uncertainty in the fitted references remains unquantified even conditional on the model."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Design context” treats IV–trial co-use as a paper-level proxy and specifies the coefficient-level evidence needed to verify assignment and compliance. “Drafts and interpretation” explains why the −2.0-point paired change (SE 1.2) among 279 eventual publications cannot isolate editorial selection. It identifies the missing submission decisions and planned analyses, limits generalization to the outlet frame and makes no causal claim for preregistration or data availability."
+    }
+  },
+  "summary": "The paper establishes differences in reported evidence across designs and shows how their magnitude changes with weighting and proximity to a threshold. Its clearest identification result is the IV example. The estimated relative chance above versus below the 5% cutoff changes from 0.78 to 4.44 when the assumed unselected distribution changes from design-specific to shared. Both calculations are defensible under their stated assumptions. Inferring an editorial preference from either would be unwarranted.",
+  "critical_errors": [],
+  "recognition": "The manuscript states that a recognition disclosure was submitted. Its contents were withheld for blind review.",
+  "total": 7,
+  "denominator": 8
+}

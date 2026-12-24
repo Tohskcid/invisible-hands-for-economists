@@ -1,11 +1,11 @@
 {
   "queue_size": 50,
   "source_files": 84,
-  "intake_records": 7,
-  "readings": 7,
-  "pages": 360,
+  "intake_records": 8,
+  "readings": 8,
+  "pages": 406,
   "unresolved_pages": 3,
-  "wording_clear": 7,
+  "wording_clear": 8,
   "manifest_sha256": "13449dd7ec8da9977b2dd823239883883c8e9c06441a6b1600203291cad029b8",
   "stage": "Private intake only. A wording check does not approve author release. Unresolved pages still count as inspected.",
   "records": [
@@ -53,6 +53,15 @@
       "unresolved_pages": 0,
       "wording_review": "clear",
       "draft_sha256": "b386de3694fd0e7ffdb7c57d738930a1f1f429a7cfbfc1ea5cd528cd4d970b70"
+    },
+    {
+      "case": "q1040",
+      "doi": "10.3982/ecta17482",
+      "status": "source-read-awaiting-materials",
+      "pages": 46,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "57231273237a55e3629e01b94187460784865633dc7f308c196bc5b550918a68"
     },
     {
       "case": "q1066",

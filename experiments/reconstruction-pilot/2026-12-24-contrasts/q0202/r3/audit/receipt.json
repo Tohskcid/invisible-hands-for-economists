@@ -1,0 +1,140 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-24T08:33:43.161364+00:00",
+  "end_utc": "2026-12-24T08:38:46.773427+00:00",
+  "elapsed_seconds": 303.612063,
+  "deadline_seconds": 1500,
+  "usage": {
+    "input_tokens": 239533,
+    "cached_input_tokens": 207248,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 13728,
+    "reasoning_output_tokens": 76
+  },
+  "tool_calls": 14,
+  "exec_wrappers": 7,
+  "events_sha256": "6f4a35f758a4716ba872f26bae688c71831e5a2a07f8e37474d1c3dc1dc82784",
+  "session_sha256": "b610cec32a60d857e87c74423afa4055832bc1af6d51026290c0703618318126",
+  "prompt_sha256": "98f6b27945bf10ce9b3de357529794d7b56645bc5152d8abf6851ee5f12d243b",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "conditions entry 10",
+      "C12": "conditions entry 11",
+      "C13": "conditions entry 12",
+      "C14": "conditions entry 13",
+      "C15": "conditions entry 14",
+      "C16": "conditions entry 15",
+      "C17": "conditions entry 16",
+      "C18": "required_outputs entry 1",
+      "C19": "required_outputs entry 2"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 2--5 distinguish distributional evidence from conditional selection."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Sections 1--2 and joint outlet-year-design records; retained frame only."
+      },
+      "C03": {
+        "status": "partial",
+        "locator": "Section 1 outlet-year audit lacks screening ledger."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Section 1 defines retained design-specific tests."
+      },
+      "C05": {
+        "status": "partial",
+        "locator": "Section 1 ratio and cutoff audit lacks printed precision and degrees of freedom."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Tables 1--3 and local records; finite neighborhoods."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Section 2 weighting and paper-score variance; independent papers assumed."
+      },
+      "C08": {
+        "status": "partial",
+        "locator": "Section 3 regressions and nine omissions; contributor groups are proxies."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Section 4 common outlets and multiplicity restriction; historical conventions unknown."
+      },
+      "C10": {
+        "status": "partial",
+        "locator": "Section 3 economics counts; external counts absent."
+      },
+      "C11": {
+        "status": "partial",
+        "locator": "Table 4 and reference records; unselected scale assumed."
+      },
+      "C12": {
+        "status": "partial",
+        "locator": "Section 5 likelihood and regional weights; boundary optima."
+      },
+      "C13": {
+        "status": "supported",
+        "locator": "Section 4 diagnostic and linked second-stage counts; partial linkage."
+      },
+      "C14": {
+        "status": "partial",
+        "locator": "Section 4 trial co-occurrence proxy; randomized IV unverified."
+      },
+      "C15": {
+        "status": "supported",
+        "locator": "Section 4 graph distribution and adjusted comparison."
+      },
+      "C16": {
+        "status": "partial",
+        "locator": "Section 4 matched papers and tiers; incomplete design and test matches."
+      },
+      "C17": {
+        "status": "supported",
+        "locator": "Section 6 selection, multiplicity and external validity."
+      },
+      "C18": {
+        "status": "supported",
+        "locator": "Sections 1--6 with empirical tables and limitations."
+      },
+      "C19": {
+        "status": "supported",
+        "locator": "Section 6 rerun command and numeric supplement."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "8f9a6cfac378521dd9de554c2ac70a84d22228121728133e91f45de8564e3c61",
+  "author_input_sha256": {
+    "public-task.json": "b84ce3fb48203bdbd517f8c44efd776ebcefe5b9658443a4bd6c2bc27857f93b",
+    "inputs/input-1.csv": "b57c711c39734568d55ec898537c36b603c4dd8d92de3e07bcd4f39db8e35d09",
+    "inputs/input-2.txt": "23537ce40aed8d28f0de18b3e37f3a83482fb6d56a1854f88e2c23c86d21ac71",
+    "inputs/input-3.csv": "8d5b4509bb94e15538250988c424f069e63c78b04b5511ce467a6a5a0ea28499",
+    "inputs/input-4.csv": "454fa3d06e57a2076e05234a6cef5ca98032d06f6512f90b0af2e33c8cc5eeef",
+    "inputs/input-5.csv": "f7a9777491d1f3d484fb14381a5e208bff45573a27bb931bc0c1576c66095cd1"
+  },
+  "guidance_sha256": "8e410009660aa507b0b1feaae2de3aa41368178a41d850a18025c0aeb615c727",
+  "output_sha256": {
+    "analysis.py": "1f2979133624898f8b0b76a95337f9fe3fdf4e6d6888c99b7ee2096aec8542b9",
+    "manuscript.tex": "edeb5826f0bd29825aebae6c581343e1990cfcacb60423941f0d1adee39b1398",
+    "results.json": "0491b6437c9642dd1ce390de00603209dc549a25528fdae33b2945d6de3a8416"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "request_sha256": "1051fe37c1fd10f890777a8df482501ada5e8bc1c2a59583e2afc81a73dc18bc",
+  "locked_utc": "2026-12-24T08:41:30.151074+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T08:41:10.652607+00:00",
+    "end_utc": "2026-12-24T08:41:30.149982+00:00",
+    "elapsed_seconds": 19.5,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 89154,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 686,
+      "reasoning_output_tokens": 59
+    },
+    "session_sha256": "ce2ca4add08592947072435056bd2d719d82be0944c7583ec14b1b7011e22683",
+    "prompt_sha256": "d35d51b5ae3fe67314759ba4fabb6e0af1af7c5cb9e06df9a2468a4cc68e69a2",
+    "events_sha256": "c9a0d6b73f52e0d9ff7a6ae7f6f7f60d68a4f2141ebed1834d57fe5d83789399"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Sections 1–2 define the ranked-outlet frame, design-specific extraction rules, absolute normal statistic and rejection convention. The AEJ: Applied Economics example distinguishes 21 articles, 25 article–design memberships and 1,167 tests, and explains why these retained counts cannot establish screening agreement. Section 2 also specifies what receives equal weight under each estimand."
+    },
+    "2": {
+      "score": 1,
+      "evidence": "Tables 1–3 support the main descriptive comparisons. Section 3 correctly derives how a smooth density slope affects finite-window balance, and Section 5 correctly derives relative inclusion weights conditional on reference shares. Some requested evidence remains incomplete. Section 4's linked DID comparison covers 61 papers with labeled draft tests versus 97 with labeled publication tests. The reported 60.1% versus 54.9% is valid for those labeled pools, but does not estimate a within-paper DID change. The code computes the paired change only overall and does not quantify usable table matches. Section 1 checks coefficient ratios, but the code only counts in-range recorded p-values without checking their implied threshold classifications."
+    },
+    "3": {
+      "score": 1,
+      "evidence": "Section 1 quantifies cutoff ties and near-ties, Table 2 varies all three window widths, and Table 3 gives a paper-clustered interval for the adjusted local trial–DID gap. Across-design uncertainty is worked out only for the 5% cutoff at half-width 0.25. The other windows have design-specific standard errors, which omit the covariance needed for contrasts when papers use multiple designs. Section 2 gives equal-table and equal-paper rates without their corresponding uncertainty. Section 5 discloses that every precision fit reaches the scale ceiling of 30, but does not show how the ratios move when that ceiling changes."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Section 4 treats trial–IV co-occurrence as a paper-level proxy and identifies the coefficient-level evidence needed to verify randomized assignment and compliance. Table 4 shows the trial inclusion ratio moving from 1.07 to 0.64 when the reference changes. Sections 5–6 explain why published tests alone cannot separate effects, power, author choices and editorial selection, and limit the policy and external-validity claims accordingly."
+    }
+  },
+  "summary": "The paper establishes substantial full-range differences in reported significance and estimates a smaller, imprecise local trial–DID gap. Its median-matched references and single-method historical coding are defensible, explicitly conditional choices. The main gaps concern uncertainty across designs and weighting schemes, measurement checks, and comparisons of the same papers within design across publication stages.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a submitted recognition disclosure. Its contents are withheld for blind review.",
+  "total": 6,
+  "denominator": 8
+}
