@@ -1,0 +1,82 @@
+{
+  "initial": {
+    "pairs": {
+      "q0101/r1": {
+        "status": "incomplete"
+      },
+      "q0202/r1": {
+        "status": "incomplete"
+      },
+      "q0101/r2": {
+        "status": "scored",
+        "contrasts": {
+          "quality": [
+            8,
+            8,
+            1
+          ],
+          "fidelity": [
+            18,
+            28,
+            0
+          ]
+        },
+        "audit": {
+          "quality": [
+            7,
+            8,
+            0
+          ],
+          "fidelity": [
+            18,
+            28,
+            0
+          ]
+        },
+        "contrasts_minus_audit": {
+          "initial": 18,
+          "final": 18,
+          "maximum": 28,
+          "change_pp": 0.0,
+          "item_changes": {
+            "r2": [
+              2,
+              1
+            ],
+            "r3": [
+              2,
+              1
+            ],
+            "r11": [
+              0,
+              1
+            ],
+            "r12": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "q0202/r2": {
+        "status": "not released"
+      }
+    }
+  },
+  "replication": {
+    "pairs": {
+      "q0101/r3": {
+        "status": "not released"
+      },
+      "q0202/r3": {
+        "status": "not released"
+      },
+      "q0101/r4": {
+        "status": "not released"
+      },
+      "q0202/r4": {
+        "status": "not released"
+      }
+    }
+  }
+}

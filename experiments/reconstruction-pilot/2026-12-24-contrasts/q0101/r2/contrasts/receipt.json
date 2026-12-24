@@ -1,0 +1,146 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-24T07:22:02.982858+00:00",
+  "end_utc": "2026-12-24T07:26:59.595902+00:00",
+  "elapsed_seconds": 296.613044,
+  "deadline_seconds": 1500,
+  "usage": {
+    "input_tokens": 171787,
+    "cached_input_tokens": 150797,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 13529,
+    "reasoning_output_tokens": 122
+  },
+  "tool_calls": 12,
+  "exec_wrappers": 6,
+  "events_sha256": "62cdeab3479d0f30696918be404a804c2c4afc4f5a3e06c49c637737d175ae83",
+  "session_sha256": "5a5ba987e682397635615ec03f3193b8ad195bb1d698e938f6913052e0c8e091",
+  "prompt_sha256": "3df89b914d09589525bf709d00f91a17e03c4194cedf4f32312d8651c867e8e4",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "required_outputs entry 1",
+      "C12": "required_outputs entry 2",
+      "C13": "required_outputs entry 3",
+      "C14": "required_outputs entry 4",
+      "C15": "required_outputs entry 5",
+      "C16": "required_outputs entry 6"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 3--4, comparisons conditional on productivity."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 1, marginal shares."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Section 1, positive-stock comparison proof."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Sections 2--4, dilution and calibration."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Section 3, orthogonality conditions."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Section 2, balanced ray."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Sections 1--2, wages and half-lives."
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Section 1, measurement and omitted GDP."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Section 3 and appendix, endpoint construction."
+      },
+      "C10": {
+        "status": "supported",
+        "locator": "Section 4, return regimes."
+      },
+      "C11": {
+        "status": "supported",
+        "locator": "Section 1, steady allocations and measurement."
+      },
+      "C12": {
+        "status": "supported",
+        "locator": "Section 3, levels table."
+      },
+      "C13": {
+        "status": "supported",
+        "locator": "Section 2, local and boundary dynamics."
+      },
+      "C14": {
+        "status": "supported",
+        "locator": "Section 3, growth table and grouped plots."
+      },
+      "C15": {
+        "status": "partial",
+        "locator": "Section 4, realized returns and histories unavailable."
+      },
+      "C16": {
+        "status": "supported",
+        "locator": "Sections 3--4 and appendix, selection and missing inputs."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": false,
+    "unexpected_or_duplicate": 0
+  },
+  "design_audit": {
+    "checks": [
+      "units",
+      "composition",
+      "specification"
+    ],
+    "reported": {
+      "units": {
+        "status": "supported",
+        "locator": "Section 3, endpoint changes and country comparisons."
+      },
+      "composition": {
+        "status": "supported",
+        "locator": "Section 3, equal-country nested samples."
+      },
+      "specification": {
+        "status": "supported",
+        "locator": "Section 3, common-sample nested and restricted regressions."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": false,
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "contrasts",
+  "release_receipt_sha256": "6e0d345ab2347a90488cbab660f76c90285214699b69bf343ec6167ce9712acf",
+  "author_input_sha256": {
+    "public-task.json": "6b573d5076e6c1087357caa02e8ca96ad7b87f4983591e919a4c9ef43e76b8ab",
+    "inputs/input-1.csv": "723e5649fe471aa9f469c4e7064f5b6ed8f4363a2e0927d04756d041760976de",
+    "inputs/input-2.txt": "e783d646ab7bc9b2125e5d1f4f4c0ea3aeb4eeaf1fdbf2d3051708a23e9372dd"
+  },
+  "guidance_sha256": "d8f2c118bb67cf01229d1a08b26cbe9364bc7e7ac30e932e0e37ea925532be9c",
+  "output_sha256": {
+    "analysis.py": "826bcf8611667d27123397eadb7f3214f55ea9fb1106535a9f45efee0fe3f53a",
+    "manuscript.tex": "a88c3dfc686fbd27b30a680cf850a3bc94ecc0d3225d671bbd3be43a6e7f3664",
+    "results.json": "606e44c2463a306f38f8c532491a4c195c1390cb739a3f0167bf97f07c444076"
+  }
+}

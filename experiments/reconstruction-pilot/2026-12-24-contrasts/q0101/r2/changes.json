@@ -1,0 +1,162 @@
+{
+  "request": {
+    "prompt_sha256": "7fc2cbf377de8802864e393cd3c7721ed301a0ff932a18c93adb7c8a7c7cccc1",
+    "before": {
+      "author": "519849a7efb87deed24e5052e6dbfa0368e839b0f1cce5f88cfd3717333fdaac",
+      "quality": "f1780eaf719bff4fce99970e89b629944840b2f1fd85e02d21f7f6c6a50097f4",
+      "fidelity": "b90a4b0ad2e3d6e7740cc0704a65c9849e00239ea72d24d5aecc8071af962c8f"
+    },
+    "after": {
+      "author": "40699b49b9922b45d4aa4bc995ea549595bf6d93e17472193dfc54d354f4302c",
+      "quality": "d1fccdb27bd50d25d456d62986faa64752b352b9a491962787f4fceb69467481",
+      "fidelity": "cd21c3747354cd7571dccf9c03603f4a75a64cff7f523147867008437db78c0a"
+    },
+    "score_changes": {
+      "r2": [
+        2,
+        1
+      ],
+      "r3": [
+        2,
+        1
+      ],
+      "r11": [
+        0,
+        1
+      ],
+      "r12": [
+        0,
+        1
+      ]
+    },
+    "side_before": "B"
+  },
+  "items": {
+    "r2": {
+      "finding": "B",
+      "reason": "A derives the schooling elasticity holding the recorded physical-investment share fixed. B also gives the deduction t/(1−t) when the true share is fixed, making both comparisons explicit.",
+      "A": [
+        [
+          "manuscript.tex",
+          19,
+          23
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          18,
+          20
+        ],
+        [
+          "manuscript.tex",
+          27,
+          29
+        ]
+      ]
+    },
+    "r3": {
+      "finding": "B",
+      "reason": "Both use the 98/75/22 memberships and calculate growth from working-age income endpoints. A lists Lesotho among the exclusions. B identifies its foreign earnings and explains why aggregate GDP growth would include labor-force expansion.",
+      "A": [
+        [
+          "manuscript.tex",
+          33,
+          33
+        ],
+        [
+          "manuscript.tex",
+          105,
+          106
+        ],
+        [
+          "analysis.py",
+          17,
+          22
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          31,
+          31
+        ],
+        [
+          "manuscript.tex",
+          101,
+          105
+        ],
+        [
+          "analysis.py",
+          11,
+          21
+        ]
+      ]
+    },
+    "r11": {
+      "finding": "A",
+      "reason": "A identifies the physical income share and explicitly relates capital income to the replacement value of the stock. Together these give the yield α/(K/Y) under marginal pricing. B names the needed quantities but leaves the ratio implicit. Neither supplies the stock histories or observed shares for the historical comparison.",
+      "A": [
+        [
+          "manuscript.tex",
+          19,
+          19
+        ],
+        [
+          "manuscript.tex",
+          102,
+          104
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          24,
+          24
+        ],
+        [
+          "manuscript.tex",
+          93,
+          97
+        ]
+      ]
+    },
+    "r12": {
+      "finding": "unresolved",
+      "reason": "A measures uncompensated loss against exposed capital and mentions event probabilities. B measures discounted compensation against asset value but leaves the incidence denominator unspecified. Neither supplies the seizure and book-value records needed to verify the two historical percentages.",
+      "A": [
+        [
+          "manuscript.tex",
+          102,
+          102
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          97,
+          97
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T07:42:14.343004+00:00",
+    "end_utc": "2026-12-24T07:42:37.404290+00:00",
+    "elapsed_seconds": 23.06,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 49686,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 544,
+      "reasoning_output_tokens": 65
+    },
+    "session_sha256": "cc7e05a4b5ae4e4283eccdaecafa438115dd5effef8e475c62da50dcd199b22b",
+    "prompt_sha256": "7fc2cbf377de8802864e393cd3c7721ed301a0ff932a18c93adb7c8a7c7cccc1",
+    "events_sha256": "bfab247dcd882cf496aca85484ac476e68c5344257547de489e4f0d7f4599087"
+  }
+}

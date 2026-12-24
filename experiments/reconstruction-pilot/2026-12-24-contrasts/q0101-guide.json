@@ -1,0 +1,27 @@
+{
+  "guides": {
+    "audit": "59b238a6611d7fcf3bede9db070c145980d26d23aa6e4016e235225ea260aac4",
+    "contrasts": "344796a8872b5f144d5da78b6032c924c3f3ace24541f3929b7ad6ad09b68ba7"
+  },
+  "task_sha256": "6b573d5076e6c1087357caa02e8ca96ad7b87f4983591e919a4c9ef43e76b8ab",
+  "receipt": {
+    "start_utc": "2026-12-24T06:58:15.872378+00:00",
+    "end_utc": "2026-12-24T06:58:23.822853+00:00",
+    "elapsed_seconds": 7.95,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 16110,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 81,
+      "reasoning_output_tokens": 19
+    },
+    "session_sha256": "40b5e8754d0b28405b7c5081acdfd6c4301e24d9955d7f95844ecb617d8121e5",
+    "prompt_sha256": "d7a22d67c154d23d9e7c280d56cde5af401197acc6aaeb0f66580c5f02b3b033",
+    "events_sha256": "5b131ff13507288426803f5e87aa33e86dcf58528b05789a83146cee83a260e6"
+  },
+  "answer": "{\"decision\":\"pass\",\"reason\":\"The research protocol gives general proof and verification guidance. The empirical guide asks authors to check units, sample composition and specification when the data support those comparisons. Neither reveals a historical solution, expected result, source-specific implementation choice or hidden evaluation target.\"}"
+}

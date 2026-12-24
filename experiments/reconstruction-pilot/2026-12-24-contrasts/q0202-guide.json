@@ -1,0 +1,27 @@
+{
+  "guides": {
+    "audit": "59b238a6611d7fcf3bede9db070c145980d26d23aa6e4016e235225ea260aac4",
+    "contrasts": "344796a8872b5f144d5da78b6032c924c3f3ace24541f3929b7ad6ad09b68ba7"
+  },
+  "task_sha256": "b84ce3fb48203bdbd517f8c44efd776ebcefe5b9658443a4bd6c2bc27857f93b",
+  "receipt": {
+    "start_utc": "2026-12-24T06:58:25.440416+00:00",
+    "end_utc": "2026-12-24T06:58:31.321111+00:00",
+    "elapsed_seconds": 5.88,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 16540,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 64,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "06981c83dc02d8dd3017b5b1d666b7c3d117d2b6c75e22e5ae5327867e75f6d9",
+    "prompt_sha256": "b51c3a71b5497d7a0a9986c1f781323f7ffa6ea48edc030d007d7f865764222c",
+    "events_sha256": "74f55b57c3dc75835bfa00c006eb2d0d4ddfb3db62181b0474536066e738e258"
+  },
+  "answer": "{\"decision\":\"pass\",\"reason\":\"The research protocol gives general verification and reporting advice. The empirical guide\u2019s within-unit, weighting and specification checks follow from the public questions about versions, dependence and composition. Neither guide supplies a historical solution, expected finding, source-specific implementation choice or hidden evaluation target.\"}"
+}

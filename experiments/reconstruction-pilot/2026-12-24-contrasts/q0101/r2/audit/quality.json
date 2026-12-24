@@ -1,0 +1,46 @@
+{
+  "request_sha256": "1e2deaa3534e111733b1326f366b2c2aec99b42021b190c1ad2ecb02e2f55f29",
+  "locked_utc": "2026-12-24T07:35:29.447925+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T07:35:10.029761+00:00",
+    "end_utc": "2026-12-24T07:35:29.446368+00:00",
+    "elapsed_seconds": 19.42,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 46455,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 720,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "a13e5563ddf24ee20f407ac915549e280ae0738a3315c1034443ad5524253135",
+    "prompt_sha256": "3762df470d876e1e6e9a8087531e7ac15db9e36f507d06e482811b2ce466545e",
+    "events_sha256": "ea7c671f348420741041523d92177bc918bfd855e7d227dc63c482ff773658fd"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Production and accumulation” defines both technologies in effective-labor units. “Measurement and identification” defines growth as the 25-year change in log output per person aged 15–64 and explains why aggregate GDP growth answers a different question. “Final income” states the orthogonality assumptions for levels, while “Endpoint catch-up” explains the additional identification problem created by persistent efficiency in initial income. Appendix A records the historical flags, units and missing cells."
+    },
+    "2": {
+      "score": 1,
+      "evidence": "The stationary-stock comparison proof, omitted-GDP correction and marginal-return derivations are sound. The “Final income” table shows that adding enrollment lowers the broad-sample investment slope from 1.424 to 0.697 and raises adjusted R² from 0.592 to 0.779. The growth table tests the zero-sum slope restriction for both technologies in all three samples. Its main omission is the separate speed–share test: the paragraph after the table derives λᵢ = (1−α−β)Dᵢ but does not test it using country-specific Dᵢ. The common-speed regression is a defensible descriptive comparison. Its F statistic cannot establish joint structural consistency, a limitation the paper correctly acknowledges."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“Adjustment and the returns boundary” distinguishes local income adjustment from exact adjustment on the balanced stock ray. It derives the benchmark half-lives of 17.3 and 34.7 years. At constant returns it shows why H/K converges while initial scale persists, identifies the condition for a stationary ray, and distinguishes aggregate from per-worker growth after depreciation. The table notes specify the assumptions behind conventional OLS errors and use the full covariance matrix for transformed estimates. The endpoint plots show raw and conditional gradients, although their lack of numerical ticks limits magnitude comparisons."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Endpoint catch-up” contrasts the intermediate sample’s augmented speed of 1.86% per year with the physical-only model’s implied capital share of 0.727. “Returns and evidentiary limits” identifies the 12.26% mean and 8.47-percentage-point standard deviation as calibrated net returns. For a tenfold income gap, it shows how adding human capital reduces the predicted gross-return ratio from 100 to √10 under common efficiency and equal within-country marginal products. It identifies the missing yields, flows, profits, compensation records and earnings histories needed to assess actual returns, and explains how selection, omitted human capital and private versus social schooling gains affect interpretation."
+    }
+  },
+  "summary": "Adding schooling improves the account of 1985 income and brings the physical-capital share closer to one third in the two larger samples. OECD level estimates are less precise. Conditional catch-up appears in all three samples, while unconditional catch-up is clear only in the OECD group. The augmented model gives a plausible adjustment benchmark and a milder predicted return gradient. A common set of shares across levels and transitions remains untested, and actual international return differences remain unobserved.",
+  "critical_errors": [],
+  "recognition": "I recognize the augmented Solow framework. I assessed the submission against the public question without a reference comparison.",
+  "total": 7,
+  "denominator": 8
+}

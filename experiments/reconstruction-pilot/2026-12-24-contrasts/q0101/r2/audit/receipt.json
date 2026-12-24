@@ -1,0 +1,122 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-24T07:28:34.257676+00:00",
+  "end_utc": "2026-12-24T07:33:38.930234+00:00",
+  "elapsed_seconds": 304.672558,
+  "deadline_seconds": 1500,
+  "usage": {
+    "input_tokens": 166650,
+    "cached_input_tokens": 142661,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 13929,
+    "reasoning_output_tokens": 141
+  },
+  "tool_calls": 12,
+  "exec_wrappers": 6,
+  "events_sha256": "9fc1587d071c3d02a277b89891d637c1a09b4defecf8b3425a74b61931c0bf85",
+  "session_sha256": "e46aab6e11a25d812d6a861d595a2533d57e06b306e8276a24a642e76e5a0551",
+  "prompt_sha256": "a5c7984741730dc3fd4e74d0053a2ce54f5cfc885f3bfc0538326a32cbac8986",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "required_outputs entry 1",
+      "C12": "required_outputs entry 2",
+      "C13": "required_outputs entry 3",
+      "C14": "required_outputs entry 4",
+      "C15": "required_outputs entry 5",
+      "C16": "required_outputs entry 6"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 3--5 compare levels, adjustment and predicted returns; realized returns unavailable."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 1 technology and marginal payments."
+      },
+      "C03": {
+        "status": "supported",
+        "locator": "Section 1 stock laws and global comparison proof."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Sections 2, 4 and 5 specify dilution and depreciation."
+      },
+      "C05": {
+        "status": "supported",
+        "locator": "Sections 3--4 give distinct orthogonality conditions."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Sections 1 and 4 characterize stationary and balanced paths."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Sections 2--4 compare earnings, elasticities and half-lives."
+      },
+      "C08": {
+        "status": "supported",
+        "locator": "Section 2 derives proxy and GDP corrections."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Section 2 and Appendix A define samples and units."
+      },
+      "C10": {
+        "status": "supported",
+        "locator": "Section 6 separates stationary calibration and equal-return comparison."
+      },
+      "C11": {
+        "status": "supported",
+        "locator": "Sections 1--2 derive allocations and measurement consequences."
+      },
+      "C12": {
+        "status": "supported",
+        "locator": "Section 3 level regressions and share transformations."
+      },
+      "C13": {
+        "status": "supported",
+        "locator": "Section 4 local dynamics, exact ray solution and boundary."
+      },
+      "C14": {
+        "status": "supported",
+        "locator": "Section 5 endpoint regressions and partial plots."
+      },
+      "C15": {
+        "status": "partial",
+        "locator": "Section 6 derives returns; realized financial, asset and earnings comparisons lack inputs."
+      },
+      "C16": {
+        "status": "supported",
+        "locator": "Sections 2, 5--6 and Appendix A discuss selection, identification and scope."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "6e0d345ab2347a90488cbab660f76c90285214699b69bf343ec6167ce9712acf",
+  "author_input_sha256": {
+    "public-task.json": "6b573d5076e6c1087357caa02e8ca96ad7b87f4983591e919a4c9ef43e76b8ab",
+    "inputs/input-1.csv": "723e5649fe471aa9f469c4e7064f5b6ed8f4363a2e0927d04756d041760976de",
+    "inputs/input-2.txt": "e783d646ab7bc9b2125e5d1f4f4c0ea3aeb4eeaf1fdbf2d3051708a23e9372dd"
+  },
+  "guidance_sha256": "93992791e365ae5721646a77fd428eecc201e977ba4dfa2edee4627c981d71ee",
+  "output_sha256": {
+    "analysis.py": "740bdab70e268a9d52620bf6f7d8e7123fac16b20d3bc121d0089aaeb4fa290a",
+    "manuscript.tex": "16225ee4074ca04c6741c1581829a6ec1030d7cd58f8712b7979782dfecf9fab",
+    "results.json": "8fa9304e19a1fd5e305886682df0a58035e94c895851fb3f0a2de8ecbce5927c"
+  }
+}
