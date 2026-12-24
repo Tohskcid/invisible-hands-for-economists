@@ -434,6 +434,21 @@
     ],
     "fidelity_sha256": "e116e15376586092f992182cd82eca4f07b9f820700655183c88003e768965f3"
   },
+  "2026-12-24-contrasts/q0202/r3/checked": {
+    "gap_linked": [
+      14,
+      26
+    ],
+    "unflagged": [
+      5,
+      6
+    ],
+    "full": [
+      19,
+      32
+    ],
+    "fidelity_sha256": "736b3e8d312d05bf6154fbfb31218ca80b05d3f629ab191302ef0db653163926"
+  },
   "2026-12-24-contrasts/q0202/r3/contrasts": {
     "gap_linked": [
       13,

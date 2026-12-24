@@ -56,6 +56,11 @@
 | AER 第二組 | [19/32](q0202/r2/editorial/direct/round2/fidelity.json) | [19/32](q0202/r2/checked/fidelity.json) | 0 個百分點 | [8/8](q0202/r2/checked/quality.json) | 1 |
 | QJE 第二組 | [21/28](q0101/r2/editorial/direct/round2/fidelity.json) | [20/28](q0101/r2/checked/fidelity.json) | −3.57 個百分點 | [8/8](q0101/r2/checked/quality.json) | 0 |
 | QJE 第三組 | [20/28](q0101/r3/editorial/direct/round2/fidelity.json) | [20/28](q0101/r3/checked/fidelity.json) | 0 個百分點 | [8/8](q0101/r3/checked/quality.json) | 0 |
+| AER 第三組 | [18/32](q0202/r3/editorial/direct/round2/fidelity.json) | [19/32](q0202/r3/checked/fidelity.json) | +3.125 個百分點 | [7/8](q0202/r3/checked/quality.json) | 0 |
+
+AER 第三組[加入重算的稿件](q0202/r3/checked/manuscript.pdf)在第 10 項多得一分。[匿名複核](q0202/r3/checked/changes.json)支持這個差異，因為它把四類研究設計的上尾分布都檢查到中位數與四分位數。這和同組的先列證據稿不同，雖然兩份都是 19/32，只有本次比較獲得複核支持。
+
+[獨立重算](q0202/r3/checked/replication/checks.json)涵蓋分析母體、研究設計差異及不同版本的比較。[品質評審](q0202/r3/checked/quality.json)指出，同一篇論文可能出現在多種設計中，分開計算的標準誤無法單獨說明兩種設計之差的精度。聯合抽樣只涵蓋 5% 門檻，品質由 8/8 降至 7/8。
 
 QJE 第二組的[獨立重算](q0101/r2/checked/replication/checks.json)包含樣本、收入回歸、淨報酬與追趕速度。[重算後的修訂稿](q0101/r2/checked/reading-copy.pdf)在第 14 項少得一分，但[遮蔽組別的複核](q0101/r2/checked/changes.json)判定兩稿對資本份額與報酬差異的解釋相當。保留原始分差，這一次無法確定內容有退步。
 

@@ -1,0 +1,86 @@
+{
+  "request": {
+    "prompt_sha256": "173c95b662c281f96a243c273db26c93df78c0606ac7d4771440f93a2fd9f64b",
+    "before": {
+      "author": "26a1930bc04f050126e8479d495a04b78d265a74a785322ef3736d4469522394",
+      "quality": "92bc93e2ebd949cc84bf4d965f659e925640484ebf278e41c2647d8c19124596",
+      "fidelity": "f9688d3f9bd840de4118652139bde153fa4730149313a668be15f82483e1799c"
+    },
+    "after": {
+      "author": "bf3aa4051791e1ed471ea791c50c39e8068c62bdb08169fa68e65a600c2d1e70",
+      "quality": "e51c696d52634b09f47949e3ea06410d52eb3828e8c3b41ccca9c086f89ec450",
+      "fidelity": "736b3e8d312d05bf6154fbfb31218ca80b05d3f629ab191302ef0db653163926"
+    },
+    "score_changes": {
+      "r10": [
+        1,
+        2
+      ]
+    },
+    "side_before": "A"
+  },
+  "items": {
+    "r10": {
+      "finding": "B",
+      "reason": "Both report observed and expected regional masses and distinguish percentage-point from proportional excess. A finds 44.4% above the DID 1% cutoff in a narrow window against 67.1% predicted. B gives stronger evidence about fit throughout the upper tail by checking its median and quartiles across all four designs. Under the shared lower-median calibration, every design’s fitted CDF at its observed upper-tail third quartile exceeds .997 against a target of .75. Neither reports a separate mass discrepancy for Z ≥ 5.",
+      "A": [
+        [
+          "manuscript.tex",
+          150,
+          157
+        ],
+        [
+          "manuscript.tex",
+          176,
+          187
+        ],
+        [
+          "manuscript.tex",
+          190,
+          192
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          141,
+          148
+        ],
+        [
+          "manuscript.tex",
+          167,
+          178
+        ],
+        [
+          "manuscript.tex",
+          183,
+          191
+        ],
+        [
+          "analysis.py",
+          163,
+          175
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T10:31:05.671469+00:00",
+    "end_utc": "2026-12-24T10:31:15.402292+00:00",
+    "elapsed_seconds": 9.73,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 45427,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 209,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "fc5eea282b00180582b6f9ac7298ed20870c0f659b7906d55aabf44df6dd07bf",
+    "prompt_sha256": "173c95b662c281f96a243c273db26c93df78c0606ac7d4771440f93a2fd9f64b",
+    "events_sha256": "396c957ee43476ad2ff59f8ffa21a2b829fb18ca9b5136cf18756b787717a2c7"
+  }
+}

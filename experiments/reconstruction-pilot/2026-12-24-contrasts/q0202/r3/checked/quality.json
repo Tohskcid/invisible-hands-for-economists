@@ -1,0 +1,46 @@
+{
+  "request_sha256": "5b882393e177b27866382cda61736b1f154b08cf7c37733c3aecd3459cd950c0",
+  "locked_utc": "2026-12-24T10:28:14.271052+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T10:27:53.302913+00:00",
+    "end_utc": "2026-12-24T10:28:14.264523+00:00",
+    "elapsed_seconds": 20.96,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 129245,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 732,
+      "reasoning_output_tokens": 44
+    },
+    "session_sha256": "db05094302701458e4c1a631901ab42bf3403d8da2a32c2956fd92867345b213",
+    "prompt_sha256": "61303e0f17d6bd14f7d8507c05510a0cf8d68f035dec8bda7b3ee134a13d4e55",
+    "events_sha256": "7dd3622a4215538d7162048f8977dcebf3dad507a4526fe06baab9caddb18112"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Sections 1–2 define the outlet-year frame, screening and extraction rules, and distinguish 21,740 main tests, 684 articles and 752 article–design memberships. The AEJ: Applied Economics example shows exactly what retained rows can verify and why an exclusion or disagreement audit needs the screening ledger. Section 2 defines the sampling unit under each weighting scheme. Section 5 states the normalization and assumptions for relative inclusion probabilities."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Section 3 correctly derives how a smooth density slope can produce unequal counts in a finite window. Section 5 derives the regional inclusion ratios and checks the fitted distributions against within-bin quartiles that were not used to fit the bin totals. Section 4 demonstrates that the pooled IV draft-to-publication increase becomes a decline with equal paper weights on identical rows. The supplied code and numeric output trace these results. One minor arithmetic error appears in the abstract: the unrounded rates give IV–trial gaps of 20.0 points overall and 5.5 within 0.25, rather than 20.1 and 5.6."
+    },
+    "3": {
+      "score": 1,
+      "evidence": "Section 1 counts cutoff ties and near-ties. Section 4 checks conflicting table links and missing design labels. Table 5 reports that 127 of 400 full-sample IV resamples reach infinite scale and explains the limiting ratio. The main omission concerns cross-design uncertainty at the 10% and 1% cutoffs. Table 2 and the supplement give within-design shares and marginal standard errors, but shared papers induce covariance, so those errors alone cannot establish the precision of a design difference. The joint gap bootstrap covers the 5% cutoff only. Section 2 also gives reweighted contemporary rates without their numerical standard errors."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Section 4 treats IV–trial co-occurrence as a paper-level proxy and specifies the coefficient-level assignment, take-up and outcome links needed to verify the intended comparison. It also explains why missing first-stage links cannot establish nonreporting. Sections 5–6 show that power, effect dispersion and reporting choices can generate similar published records. The shared trial inclusion ratio changes from 0.64 to 1.97 across calibrations, and the tail checks expose poor fit. The discussion appropriately limits claims about editors, other outlets and the effects of preregistration."
+    }
+  },
+  "summary": "The paper supports its main descriptive finding that the IV–trial rejection gap is substantially smaller near the 5% cutoff. It also shows how draft coverage and unequal contributions change publication-stage comparisons. Using a single historical method label and checking a single-design restriction is a defensible cohort choice, although it leaves sensitivity to counting all overlapping indicators unmeasured. The counterfactual estimates are informative as sensitivity analyses. Interpreting any one of them as an identified editorial preference would be incorrect.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a submitted recognition disclosure whose text was withheld for blind review. Its contents cannot be assessed.",
+  "total": 7,
+  "denominator": 8
+}

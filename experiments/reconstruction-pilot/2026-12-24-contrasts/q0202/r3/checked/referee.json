@@ -1,0 +1,24 @@
+{
+  "report": "PATH A\n\nSection 5’s four-region selection model has a testable implication beyond the lower-region quartiles in Table 5. Constant inclusion within each region preserves the conditional distribution of \\(Z\\) throughout that region. For each finite calibration in Tables 4–6, compare predicted and observed within-region quantiles above the calibration cutoff, especially in the open upper tail. Refit the scale in each paper bootstrap and report which discrepancies persist across designs. Agreement with the four regional counts is automatic once the inclusion weights are fitted. A failure on within-region shape would challenge the joint assumptions about effects and selection while leaving the descriptive counts intact.\n\nIn the precision-likelihood paragraph, the grid endpoint alone does not establish the claim that extreme observations drive the fit. Extend the profile, verify that fitted category totals satisfy the stated score equations, and repeat after omitting each paper in turn. Report whether the relative inclusion estimates stabilize and how much the most influential omission changes them.\n\nPATH B\n\nSection 4’s final version comparison changes paper coverage, table coverage and weighting simultaneously. On the papers contributing matched tables, first estimate the equal-paper change using all their tests. Then restrict to corresponding tables while retaining test weights within each paper. Finally apply equal table weights. Report paired uncertainty for the differences between these estimates. This would show which restriction accounts for the movement in the reported decline.\n\nThe matching code uses flagged draft rows and all eligible published rows in the linked tables. Audit whether additional valid draft rows share the retained source-table locators. Where those locators identify the table unambiguously, repeat the comparison using all its rows at both stages. State the coverage of any uniquely traceable test pairs separately. Pooled and equal-paper changes answer different questions, so disagreement between them is a reasonable consequence of weighting.\n\nCHECKS\n\nThe interval printed immediately after Table 3 is inconsistent with the unrounded local trial coefficient and clustered standard error in the supplement under the stated normal approximation. Regenerate its endpoints from the stored fit and round only at the end.\n\nThe abstract’s claim about smaller design differences near the threshold needs uncertainty for the *change in the gap*. Estimate the full and local IV–trial contrasts jointly in the same paper bootstrap, preserving papers that contribute to both designs. Report the interval for their difference across the stated window widths. Qualify windows that cross a neighboring significance cutoff, since their side counts can reflect behavior at both thresholds.",
+  "receipt": {
+    "start_utc": "2026-12-24T10:20:03.519570+00:00",
+    "end_utc": "2026-12-24T10:20:25.411264+00:00",
+    "elapsed_seconds": 21.89,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 113191,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 629,
+      "reasoning_output_tokens": 136
+    },
+    "session_sha256": "27378543ddd923d2e689a08114ba362b0b3411a9995402a33bda410d7373b356",
+    "prompt_sha256": "4df010085f3538d16081c7cdde6b0031805c7ed0fa2cbb9a84b6bc3fceb150dd",
+    "events_sha256": "707483be2a1bb85040709ce396c5a730095969749aac1b96044f6b12938dc62d"
+  },
+  "parent": "247f023c28304e8d845253a930499346ca840c620bbd7f7a1fa2571dce41d080",
+  "replication_sha256": "2f611ceabb1eaddbb7371bbb460824232f3bc17be2d0fcefed0ed600b555e876"
+}

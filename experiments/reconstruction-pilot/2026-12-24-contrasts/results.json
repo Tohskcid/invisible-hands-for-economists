@@ -604,6 +604,32 @@
         "change_pp": 0.0,
         "item_changes": {}
       }
+    },
+    "q0202/r3": {
+      "checked": {
+        "quality": [
+          7,
+          8,
+          0
+        ],
+        "fidelity": [
+          19,
+          32,
+          0
+        ]
+      },
+      "checked_minus_direct": {
+        "initial": 18,
+        "final": 19,
+        "maximum": 32,
+        "change_pp": 3.125,
+        "item_changes": {
+          "r10": [
+            1,
+            2
+          ]
+        }
+      }
     }
   }
 }
