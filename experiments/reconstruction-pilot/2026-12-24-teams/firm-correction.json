@@ -1,0 +1,7 @@
+{
+  "candidate": "q10687",
+  "candidate_sha256": "e552a40f5fa7f5434d7fcf8f0ef717bca5f1d4151b360281ee4134f7a3286a64",
+  "held_sha256": "d21ddecc1f4ba2c5d99e935943c8be147efa657ea0c63fbe8246d5ae52116f08",
+  "order": "Last supplementary slot only if fewer than two different papers pass. Preserve all previous holds, including q10686. No outcome-based selection.",
+  "scope": "After visual inspection of supplement pages 5 and 6, record uncertainty about comparability across two tests in private r10 and its missing-input entry. No change to the public task or data except release ID. Preserve all 24 points. Require new support checks, full page review, reconciliation and dispute veto."
+}

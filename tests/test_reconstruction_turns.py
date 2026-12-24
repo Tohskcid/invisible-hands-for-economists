@@ -96,6 +96,14 @@ class ReconstructionTurns(unittest.TestCase):
                 with self.subTest(changed=changed):
                     self.assertFalse(replay(ordered.replace('1.0,true',changed))['clean_replay_verified'])
             self.assertFalse(replay(ordered.replace('"a":1','"a":1,"a":1'))['clean_replay_verified'])
+            rows = '[{"v":1},{"v":2}]'
+            path.write_text(rows)
+            self.assertTrue(replay(rows)['clean_replay_verified'])
+            self.assertFalse(replay(rows,False)['clean_replay_verified'])
+            self.assertFalse(replay('[{"v":2},{"v":1}]')['clean_replay_verified'])
+            for invalid in ('[]','[{}]','[1]', '[{"v":1,"v":1}]','[{"v":NaN}]'):
+                path.write_text(invalid)
+                self.assertFalse(replay(invalid)['clean_replay_verified'])
 
     def test_simulation_replay_has_an_independent_deadline_and_records_the_regenerated_digest(self):
         with TemporaryDirectory() as tmp, patch.dict('os.environ', {'ECON_REPLAY_SECONDS':'750'}):

@@ -472,7 +472,7 @@ def revise(packet, expected, commitment, draft, folder, number, report, model, *
             evidence = raw if compute_seconds is None else stage
             for name in ANALYSIS:
                 shutil.copyfile(evidence/name, dest/name)
-            read_record(dest/'results.json')
+            exact_json(dest/'results.json')
         if empirical and compute_seconds is None:
             paper = (raw/PAPER).read_text()
             log = revision_log(paper)

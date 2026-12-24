@@ -18,7 +18,7 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def exact_json(path: Path) -> dict:
+def exact_json(path: Path) -> dict | list:
     """Compare objects unordered, arrays ordered, and numeric tokens without float coercion."""
     def unique(pairs):
         fields = dict(pairs)
@@ -35,8 +35,9 @@ def exact_json(path: Path) -> dict:
 
     value = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique,
                        parse_int=number, parse_float=number, parse_constant=invalid)
-    if not isinstance(value, dict):
-        raise ValueError("expected JSON object")
+    if not isinstance(value, dict) and not (isinstance(value, list) and value and
+                                            all(isinstance(row, dict) and row for row in value)):
+        raise ValueError("expected a JSON object or a nonempty array of records")
     return value
 
 
@@ -165,13 +166,20 @@ def run_replication(
         return {"reproducible": False, "clean_replay_verified": False, "missing_raw_inputs": missing_inputs,
                 "stale_artifacts": [], "numeric_discrepancies": [], "errors": errors, "commands": []}
 
+    def numeric_record(path):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        # Only the exact replay path also verifies every array element, token and position.
+        if exact_json_results and expected_path[0] in {n for n, _ in generated_paths} and isinstance(data, list):
+            return {str(i): row for i, row in enumerate(data)}
+        return data
+
     # Load canonical expected results if provided
     expected_numbers: dict[str, float | int] = {}
     if expected_path and not expected_path[1].is_file():
         errors.append(f"expected results file missing: {expected_path[0]}")
     if expected_path and expected_path[1].is_file():
         try:
-            exp_data = json.loads(expected_path[1].read_text(encoding="utf-8"))
+            exp_data = numeric_record(expected_path[1])
             if not isinstance(exp_data, dict):
                 raise ValueError("expected results must be a JSON object")
             numeric_source = exp_data.get("results", exp_data)
@@ -253,7 +261,7 @@ def run_replication(
             regenerated_results = replay_root / expected_path[0]
             if regenerated_results.is_file():
                 try:
-                    actual_data = json.loads(regenerated_results.read_text(encoding="utf-8"))
+                    actual_data = numeric_record(regenerated_results)
                     if not isinstance(actual_data, dict):
                         raise ValueError("regenerated results must be a JSON object")
                     actual_source = actual_data.get("results", actual_data)

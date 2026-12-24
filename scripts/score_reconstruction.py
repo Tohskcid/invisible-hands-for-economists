@@ -11,6 +11,7 @@ import tempfile
 
 from blind_agent_turn import evidence_turn
 from curate_benchmarks import read_record, require, sha, verify_freeze
+from run_replication import exact_json
 
 
 QUALITY = ['Clarity of model, estimand and scope', 'Validity of central derivations or evidence',
@@ -22,7 +23,8 @@ def results_evidence(path, limit=200_000):
     raw = path.read_text()
     if len(raw.encode()) <= limit:
         return raw
-    data = read_record(path)
+    exact_json(path)
+    data = json.loads(raw)
 
     def compact(value):
         return json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
