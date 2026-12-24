@@ -72,6 +72,9 @@ QJE 第三組[重算四項主張](q0101/r3/checked/replication/checks.json)，[�
 | QJE 第二組 | [18/28](q0101/r2/audit/fidelity.json) | [21/28](q0101/r2/editorial/direct/round2/fidelity.json) | [21/28](q0101/r2/editorial/inventory/round2/fidelity.json) | 0 個百分點 | 7/8 → 8/8、8/8 |
 | AER 第二組 | [18/32](q0202/r2/audit/fidelity.json) | [19/32](q0202/r2/editorial/direct/round2/fidelity.json) | [19/32](q0202/r2/editorial/inventory/round2/fidelity.json) | 0 個百分點 | [8/8](q0202/r2/editorial/direct/round2/quality.json) → [8/8](q0202/r2/editorial/inventory/round2/quality.json) |
 | QJE 第三組 | [18/28](q0101/r3/audit/fidelity.json) | [20/28](q0101/r3/editorial/direct/round2/fidelity.json) | [21/28](q0101/r3/editorial/inventory/round2/fidelity.json) | +3.57 個百分點 | 8/8 → 8/8、8/8 |
+| AER 第三組 | [17/32](q0202/r3/audit/fidelity.json) | [18/32](q0202/r3/editorial/direct/round2/fidelity.json) | [19/32](q0202/r3/editorial/inventory/round2/fidelity.json) | +3.125 個百分點 | 6/8 → 8/8、8/8 |
+
+AER 第三組兩份修訂稿都補上了不同研究設計的相對納入機率，評審都未指出重大錯誤。[直接盲審稿](q0202/r3/editorial/direct/round2/manuscript.pdf)與[先列證據稿](q0202/r3/editorial/inventory/round2/manuscript.pdf)的唯一分差在第 10 項。[匿名複核](q0202/r3/editorial/changes.json)認為兩稿表現相當。兩者都計算各區間的觀測比例、預期比例與差異，也都把超過 1% 顯著門檻的觀測合在一起，因此未單獨估計 Z ≥ 5 的區間。原始分差保留，但不能認定先列證據讓這一項寫得更好。
 
 QJE 第三組的兩份修訂稿都補強了成長回歸與跨模型參數比較。[直接盲審稿](q0101/r3/editorial/direct/round2/reading-copy.pdf)只畫出分箱平均值。[先列證據稿](q0101/r3/editorial/inventory/round2/reading-copy.pdf)另畫出調整控制變數前後的散布情形。[遮蔽組別的複核](q0101/r3/editorial/changes.json)支持這項差異。兩份稿件都沒有重大錯誤標記。
 
@@ -98,6 +101,9 @@ AER 第二組的[直接盲審稿](q0202/r2/editorial/direct/round2/manuscript.pd
 | QJE 第三組先列證據稿 | 4/8 | 17/20 | 21/28 |
 | AER 第二組初稿 | 14/26 | 4/6 | 18/32 |
 | AER 第二組直接盲審稿 | 14/26 | 5/6 | 19/32 |
+| AER 第三組初稿 | 13/26 | 4/6 | 17/32 |
+| AER 第三組直接盲審稿 | 13/26 | 5/6 | 18/32 |
+| AER 第三組先列證據稿 | 14/26 | 5/6 | 19/32 |
 | [退休資格三稿](../2026-12-18-empirical/q0173/baseline/fidelity.json)各自的分數 | 9/12 | 21/22 | 30/34 |
 
 QJE 第三組先列證據稿比初稿增加的 3 分全在未標記項。AER 第二組直接盲審稿少掉的 13 分中，12 分落在涉及已知缺口的項目。這些項目本來就占 26/32，還需逐項查看能否用公開資料補足部分論證。

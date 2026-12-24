@@ -1,0 +1,81 @@
+{
+  "request": {
+    "prompt_sha256": "2fc81598b38ceee9035f07633340d516d4f5242b584d94c601ec2d1508acc3e8",
+    "before": {
+      "author": "26a1930bc04f050126e8479d495a04b78d265a74a785322ef3736d4469522394",
+      "quality": "92bc93e2ebd949cc84bf4d965f659e925640484ebf278e41c2647d8c19124596",
+      "fidelity": "f9688d3f9bd840de4118652139bde153fa4730149313a668be15f82483e1799c"
+    },
+    "after": {
+      "author": "dbae3a376dd9460884ac17c14b5cdb1b1fb15a12eaa2af070f6b0be37345ff89",
+      "quality": "a1713ccd300ce74678a7ed442ff8bbd1d155d68dde7fa63a21b199ead9dd5de8",
+      "fidelity": "2a90bc57de9cb7598f9a57510fd0dc46ff1ce62b1aed2e9cc359ab14dc5b6b73"
+    },
+    "score_changes": {
+      "r10": [
+        1,
+        2
+      ]
+    },
+    "side_before": "A"
+  },
+  "items": {
+    "r10": {
+      "finding": "equivalent",
+      "reason": "Both compute observed and expected regional shares, percentage-point gaps and excess relative to expected mass under shared and design-specific calibrations. A checks the DID share just above the 1% cutoff (44.4% observed versus 67.1% predicted). B checks the trial median within the top region (fitted percentile 95 versus 50 expected). Both pool all values above the 1% cutoff, so neither measures excess mass separately at Z ≥ 5.",
+      "A": [
+        [
+          "analysis.py",
+          93,
+          101
+        ],
+        [
+          "manuscript.tex",
+          176,
+          187
+        ],
+        [
+          "manuscript.tex",
+          190,
+          192
+        ]
+      ],
+      "B": [
+        [
+          "analysis.py",
+          159,
+          177
+        ],
+        [
+          "manuscript.tex",
+          173,
+          186
+        ],
+        [
+          "manuscript.tex",
+          191,
+          191
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T10:16:35.458492+00:00",
+    "end_utc": "2026-12-24T10:16:49.049556+00:00",
+    "elapsed_seconds": 13.59,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 43240,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 197,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "c354c32d6c55207365fa9a91b4c05a303d0204b660e3a83b02f577838deaf697",
+    "prompt_sha256": "2fc81598b38ceee9035f07633340d516d4f5242b584d94c601ec2d1508acc3e8",
+    "events_sha256": "81712f4d6e7fcf293bfc1bfd58069146348004a107cb36371d27525a6e7cb565"
+  }
+}

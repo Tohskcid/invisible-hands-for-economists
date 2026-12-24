@@ -1,0 +1,46 @@
+{
+  "request_sha256": "80e2ee5f58d23abd2df3f9154ef69a3d8fb632cc4d99f4b660a11ba24ec999f8",
+  "locked_utc": "2026-12-24T10:11:46.493166+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T10:11:25.459169+00:00",
+    "end_utc": "2026-12-24T10:11:46.488730+00:00",
+    "elapsed_seconds": 21.03,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 106172,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 769,
+      "reasoning_output_tokens": 118
+    },
+    "session_sha256": "189dbe79394c59c3f554a0f8b765505809542211c64f411e3f154ca3b9c2e3da",
+    "prompt_sha256": "8dd5eb0dd9aee0df273fc204b14e65aee27de200c10fd2baf0269c1e66fad779",
+    "events_sha256": "6279f43458e1a2a19db8f89ebeb4b2e0e4a55115e4ebf580e7bdb4b044ff0866"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Sections 1–2 define the 25-outlet, two-year frame, the main specification retained for each design, and the distinction between 21,740 tests, 684 articles and 752 article–design memberships. The paragraph after Table 1 explains how equal table or paper weights change the target. Section 4 separately defines comparisons among linked papers, papers with the same design at both stages, and matched tables."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Tables 1–2 support the IV–DID reversal: IV is 1.9 percentage points higher overall, while 182/315 IV tests and 225/351 DID tests fall above the 5% cutoff within 0.10 of it. Section 5 correctly derives relative inclusion probabilities from observed and assumed regional shares, then checks a prediction beyond the fitted totals: the DID model predicts 67.1% above the 1% cutoff locally, versus 44.4% observed. The code and result records trace these calculations. Section 4’s historical single-label analysis and single-design restriction are defensible, though neither shows what happens when a record contributes to every flagged design."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Section 3 varies window width at all three cutoffs and jointly resamples papers, preserving dependence across designs. The narrow-window IV–DID interval spans −15.7 to +2.3 points, so the observed reversal leaves the population ordering uncertain. Section 1 counts exact ties and near-cutoff observations. Table 5 discloses that 127 of 400 IV resamples reach the infinite-scale limit. One omission is that the equal-table and equal-paper rates after Table 1 have no corresponding standard errors, although the manuscript gives a variance formula."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Section 4 treats IV estimates in the ten papers also using trials as a proxy and specifies the coefficient-level assignment, take-up and outcome links needed to verify the comparison. Sections 5–6 show how changing the assumed unselected distribution can reverse the estimated publication advantage. They explain why effects, precision, specification choice, author sorting and editorial decisions can produce similar records. The discussion of preregistration and null results stays within what a sample of eventual publications can establish."
+    }
+  },
+  "summary": "The paper answers the descriptive question and shows where inference depends on assumptions. Its matched-version analysis is particularly informative: on the same IV papers, the publication-minus-draft change moves from +3.6 points with test weighting to −2.0 with equal paper weights. The main remaining gaps are uncertainty for the alternative contemporary weights and the limited historical treatment of overlapping designs. The supplied code and results were assessed without execution.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a submitted recognition disclosure whose text was withheld for blind review. Its contents cannot be assessed.",
+  "total": 8,
+  "denominator": 8
+}

@@ -1,0 +1,26 @@
+{
+  "report": "PATH A\n\nHow much of the inferred publication advantage depends on how the unselected distribution is calibrated? Table 4 uses the published median to set the scale. Selection across significance regions can move that median even when inclusion is constant inside each region. On identical contemporary rows, compare the published-median calibration with a scale fitted to the distribution conditional on falling below the first cutoff. Use the same folded-normal family, admissible scales, cutoffs and reference category. Fit each calibration by design and pooled. Check its predictions for within-region quantiles that were not used in fitting. Under constant inclusion within a region, its conditional shape provides a check that matching regional totals cannot.\n\nPATH B\n\nDoes the draft-to-publication change within each design survive holding the contributing papers fixed? The final paragraph of Section 4 links papers across versions, but a linked paper can contribute labeled tests for a design in only one version. Even when it contributes in both, adding specifications changes its weight in pooled rates. For each design, compare the existing pooled contrast with a pooled contrast restricted to paper–design pairs observed in both versions. Then average the within-pair changes with equal paper weights. Repeat by eventual outlet tier. Movement at the first step measures sensitivity to which papers enter the comparison. Movement at the second measures sensitivity to how many tests each contributes.\n\nCHECKS\n\nFor Path A, start at `reference()` and the precision-likelihood block in `analysis.py`. Report observed and expected regional counts or shares, absolute and proportional departures, and binary and regional inclusion ratios under a common normalization. Repeat both calibrations on the precision model’s eligible rows, first with archived statistics and then with coefficient/error ratios. Check whether the conditional calibration admits a finite scale and whether widening the likelihood grid moves its optimum. Resample whole papers and report boundary fits. Poor within-region fit leaves the reference, the constant-inclusion assumption, or both in doubt. Even good fit leaves the link between test appearance and manuscript acceptance open.\n\nFor Path B, inspect `both`, `linkeddraft_record_method` and `paired`. Tabulate papers, tests and rejections by version for shared and version-specific paper–design pairs, with unlabeled rows accounted for separately. Report uncertainty from paired paper differences and the coverage of unambiguous table links. Where a table has several possible coefficient counterparts, compare table aggregates. Missing design labels and ambiguous links limit how much of a change can be attributed to revisions of the same test.",
+  "receipt": {
+    "start_utc": "2026-12-24T09:47:14.710642+00:00",
+    "end_utc": "2026-12-24T09:47:32.549328+00:00",
+    "elapsed_seconds": 17.84,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 183528,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 501,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "0b4c320c4e57237e11461786e06788ba7cd658f573ad541276bc2f698b0e50eb",
+    "prompt_sha256": "e8ce67ae235d022c02e44858d254464cd25f69ff11a1b0130b0ebffc0e816cd6",
+    "events_sha256": "653735713afbe780f67c715371c9b620cb0f7c32e962398053eb8df9bdd78c05"
+  },
+  "parent": "09b189fe22534aa34ee924c4a44425f036dbecc82d2f440ff454988c41d2c252",
+  "second_parent": "b46bbeca180fdff16d14a5c904f6453e620ab2676f1c88ffff4a71a216a4ad5b",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea",
+  "inventory_sha256": "a3d5de7ac55601df4708e68e052e15989fcd5f2905b0b8247a3fb8788afeb627"
+}

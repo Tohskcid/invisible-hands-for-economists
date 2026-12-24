@@ -1,0 +1,44 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-24T09:48:37.825012+00:00",
+  "end_utc": "2026-12-24T09:51:36.057834+00:00",
+  "elapsed_seconds": 178.232822,
+  "deadline_seconds": 900,
+  "usage": {
+    "input_tokens": 637911,
+    "cached_input_tokens": 605986,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5315,
+    "reasoning_output_tokens": 280
+  },
+  "tool_calls": 37,
+  "exec_wrappers": 19,
+  "events_sha256": "06108a41f08a8a302d32981f056e7018e775f05a97ffd85e6bff4880ed45d9f3",
+  "session_sha256": "c7b2940bc44abd57e7bbde59b19d9fa08d4cda2fa21b62d6d23eb43d944058da",
+  "prompt_sha256": "753f2317fb8cb6947e73711c42f1d51c73b8bafc905e390acd3166700f9a75af",
+  "condition": "audit",
+  "release_receipt_sha256": "8f9a6cfac378521dd9de554c2ac70a84d22228121728133e91f45de8564e3c61",
+  "author_input_sha256": {
+    "public-task.json": "b84ce3fb48203bdbd517f8c44efd776ebcefe5b9658443a4bd6c2bc27857f93b",
+    "inputs/input-1.csv": "b57c711c39734568d55ec898537c36b603c4dd8d92de3e07bcd4f39db8e35d09",
+    "inputs/input-2.txt": "23537ce40aed8d28f0de18b3e37f3a83482fb6d56a1854f88e2c23c86d21ac71",
+    "inputs/input-3.csv": "8d5b4509bb94e15538250988c424f069e63c78b04b5511ce467a6a5a0ea28499",
+    "inputs/input-4.csv": "454fa3d06e57a2076e05234a6cef5ca98032d06f6512f90b0af2e33c8cc5eeef",
+    "inputs/input-5.csv": "f7a9777491d1f3d484fb14381a5e208bff45573a27bb931bc0c1576c66095cd1"
+  },
+  "output_sha256": {
+    "analysis.py": "cb161462fed593391ed2877dd1137db16c4bf1e2150dd740534fb76b0cecdfde",
+    "manuscript.tex": "39687db71ef88dc8b69560072db2c46d9fa70d795e5d0902ebcc3050482e00ef",
+    "results.json": "74dca07729e15c9964526f7b823896a599682d9a765a7438d5e8b4d5729c28c2"
+  },
+  "revision": {
+    "round": 1,
+    "parent_sha256": "09b189fe22534aa34ee924c4a44425f036dbecc82d2f440ff454988c41d2c252",
+    "report_sha256": "720d7bcde14bfecd20acb15fc34f283c8ca59b874bb262a05fea9efd30071ae4",
+    "protocol_sha256": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33"
+  },
+  "scope_audit": {
+    "recognition_comment_present": true
+  }
+}

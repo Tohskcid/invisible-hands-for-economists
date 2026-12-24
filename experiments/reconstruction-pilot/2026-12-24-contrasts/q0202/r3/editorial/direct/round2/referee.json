@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nSection 5’s four-region model has a testable implication beyond the lower-region quartiles in Table 5. Constant inclusion within each region preserves the reference distribution’s shape within that region. For DID, Table 6’s design-specific weights rise from 2.08 to 4.57 across the one-percent cutoff, yet Table 2 places only 107 of 241 tests on the upper side in the narrowest window. Compute the model’s predicted upper share by integrating its fitted density over those exact half-windows. Compare prediction and observation in the same paper-bootstrap draws, refitting the scale each time, and repeat with cutoff ties excluded. A discrepancy would challenge that calibration and its implied publication ratio. The algebra showing that different references can reproduce the same regional totals would still hold.\n\nThe precision-likelihood paragraph attributes every upper-grid optimum to extreme ratios. The reported optima establish that the grid binds. To test the explanation, extend the profile, report residual discrepancies between fitted and observed bin counts, and show how the profile changes when each paper is omitted in turn. Keep the source of the boundary behavior open if influence is diffuse.\n\nPATH B\n\nSection 4’s matched-paper trial calculation is internally consistent. The fractions 635/1,595 and 739/1,925 support the reported pooled increase. The near-zero equal-paper change answers a different weighting question. The matched-table comparison introduces a further asymmetry: the code retains flagged draft rows but includes every valid published row in each linked table. Establish whether the flag covers every valid draft row in those tables. On the same unambiguous table pairs and with weights fixed, compare the reported change with one using every valid row at both stages. Report counts by side and paired uncertainty. This tests whether the decline depends on draft-row eligibility. Individual threshold crossings remain unresolved wherever the records lack unique test counterparts.\n\nCHECKS\n\nNarrow the abstract’s claim that design differences shrink near the threshold. The IV–DID gap is about 1.9 percentage points overall. At the five-percent cutoff with half-width .10, the reported fractions 182/315 and 225/351 give a gap of about −6.3 points. Its magnitude grows and its sign reverses. This is an exception to the general wording, compatible with the smaller trial–DID gap in Table 3. Report paper-clustered intervals for the **between-design contrasts** across cutoffs and widths. Resample shared papers jointly so the intervals account for covariance across designs and nested windows. The supplied summaries permit these arithmetic checks. Row-level inputs were unavailable for independent refitting.",
+  "receipt": {
+    "start_utc": "2026-12-24T10:04:28.049796+00:00",
+    "end_utc": "2026-12-24T10:04:48.197384+00:00",
+    "elapsed_seconds": 20.15,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 112792,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 596,
+      "reasoning_output_tokens": 58
+    },
+    "session_sha256": "6057cf053063aefe3348ceec17675f86f60c6f046cdc07335f4f1b22b4f920c6",
+    "prompt_sha256": "f68dcaccfa10d23fed68a83b6d87d6d4e970a9c60db463494831374c2900b048",
+    "events_sha256": "b1b6cb2abd026d140164fd93a486a17d37d577807aaa6355626ed5cad6ec21cb"
+  },
+  "parent": "247f023c28304e8d845253a930499346ca840c620bbd7f7a1fa2571dce41d080"
+}

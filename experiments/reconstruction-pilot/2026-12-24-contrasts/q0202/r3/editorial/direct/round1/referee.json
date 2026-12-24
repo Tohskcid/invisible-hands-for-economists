@@ -1,0 +1,25 @@
+{
+  "report": "PATH A\n\nTable 4 calibrates the unselected distribution to the published median. Selection across significance regions can move that median even when selection is constant inside each region. Test whether the inferred publication advantage depends on this choice. On identical contemporary rows, compare the existing calibration with a folded-normal scale fitted to the conditional distribution below the least stringent cutoff. Fit each calibration separately by design and with a shared scale. Hold cutoffs, weights and the normalization of relative inclusion probabilities fixed.\n\nCheck each fitted scale against conditional quantiles inside the lowest region that were unused in fitting. Under constant inclusion within that region, those quantiles provide a check even though its unselected probability mass is unknown. Report whether an admissible finite scale fits, how tightly the data constrain it, and which regional excesses or inclusion ratios change across calibrations. Poor conditional fit challenges the assumed shape. Good fit still leaves extrapolation into the upper tail open.\n\nPATH B\n\nDo the design-specific draft-to-publication comparisons reflect changes within papers reporting the same design at both stages? Section 4 links papers before grouping their tests by design. A paper can therefore contribute to a design’s publication rate even when its draft has no recorded label for that design. Different numbers of tests can also change a paper’s influence between versions.\n\nFor each design, restrict both versions to the intersection of their paper identifiers. First recompute pooled rates on that intersection to isolate the effect of changing paper coverage. Then calculate each paper’s publication-minus-draft difference and average those differences with equal paper weights. Compare the two estimates with paired uncertainty. Where table links permit, repeat within corresponding tables. A change after restricting papers implicates coverage. A change after fixing paper weights implicates unequal contributions. Within-table changes can still reflect added or removed specifications.\n\nCHECKS\n\nFor Path A, trace Table 4 to `reference()` in `analysis.py`. Report observed and fitted bin shares, absolute and proportional excesses, and relative inclusion probabilities under each calibration. Resample whole papers and refit the scales, recording boundary fits and failures. The subsequent precision likelihood changes both sample and model. Repeat the calibrations on its eligible rows before comparing them with that likelihood.\n\nFor Path B, compare `linkeddraft_record_method` with the grouping that produces `paired` in `analysis.py`. Tabulate tests, rejections and distinct papers by version and design before and after intersection. Retain unlabeled rows in overall totals and reconcile exclusions. Document table-link coverage and key multiplicity. Individual threshold crossings require uniquely identified test counterparts.",
+  "receipt": {
+    "start_utc": "2026-12-24T09:58:21.433451+00:00",
+    "end_utc": "2026-12-24T09:58:39.360673+00:00",
+    "elapsed_seconds": 17.93,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 182331,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 518,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "61e3d309f0b527890eb59a7e2660ff5f963b41029d6635f0e3a41e6143116ad8",
+    "prompt_sha256": "2db3db83490df0f37f8fc07d983cf36ae10f39b2342cfd6e753e06f6a965d690",
+    "events_sha256": "148a4eb2067d58853f678a3aa22ef5b5043feafb3c7648d0cfbc74cccb79ebcf"
+  },
+  "parent": "09b189fe22534aa34ee924c4a44425f036dbecc82d2f440ff454988c41d2c252",
+  "second_parent": "b46bbeca180fdff16d14a5c904f6453e620ab2676f1c88ffff4a71a216a4ad5b",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea"
+}

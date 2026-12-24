@@ -449,6 +449,36 @@
     ],
     "fidelity_sha256": "7004a621f86e82de938b08effc32b90a58c7a9963f9b57c8d037bcce33589b3a"
   },
+  "2026-12-24-contrasts/q0202/r3/editorial/direct/round2": {
+    "gap_linked": [
+      13,
+      26
+    ],
+    "unflagged": [
+      5,
+      6
+    ],
+    "full": [
+      18,
+      32
+    ],
+    "fidelity_sha256": "f9688d3f9bd840de4118652139bde153fa4730149313a668be15f82483e1799c"
+  },
+  "2026-12-24-contrasts/q0202/r3/editorial/inventory/round2": {
+    "gap_linked": [
+      14,
+      26
+    ],
+    "unflagged": [
+      5,
+      6
+    ],
+    "full": [
+      19,
+      32
+    ],
+    "fidelity_sha256": "2a90bc57de9cb7598f9a57510fd0dc46ff1ce62b1aed2e9cc359ab14dc5b6b73"
+  },
   "2026-12-24-contrasts/q0202/r4/audit": {
     "gap_linked": [
       13,

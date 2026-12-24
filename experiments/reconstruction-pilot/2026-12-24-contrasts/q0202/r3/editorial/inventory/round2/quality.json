@@ -1,0 +1,46 @@
+{
+  "request_sha256": "943e0a35910da5c6c0399032b1fc4c0fc58ec18d94d7a68f515c4ac2866f0c13",
+  "locked_utc": "2026-12-24T10:10:20.591934+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T10:10:00.666634+00:00",
+    "end_utc": "2026-12-24T10:10:20.577983+00:00",
+    "elapsed_seconds": 19.91,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 126719,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 662,
+      "reasoning_output_tokens": 67
+    },
+    "session_sha256": "a51c1e8da86a5eecefbfcf37950c4e7ef6ec70aa3b17d9593def7e6901610d58",
+    "prompt_sha256": "b730577a14b37441dbb9883ff6e82d3d79b77498c18f6e052b82c113b37749fb",
+    "events_sha256": "ab041da3ad612b634688dbc79bc7999b48cd46889e3350840497bc0d262344c8"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Section 1 defines the 25-outlet, two-year frame and explains which coefficient qualifies in each design. The AEJ: Applied Economics example distinguishes 21 articles, 25 article–design memberships and 1,167 tests, and identifies what only a screening ledger could verify. Sections 2–3 distinguish the overall rejection rate from the share above a cutoff conditional on falling inside a specified window."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Section 3's narrow-window IV–trial gap follows directly from 182/315 minus 216/394. Resampling the same papers across designs and windows supports the reported 17.1-point reduction from the full-sample gap. Section 5 correctly derives relative inclusion weights from observed and assumed region shares. Its design-specific and pooled Gaussian references are defensible sensitivity analyses. Section 4's historical sensitivity is narrower: dropping multi-design records tests their influence but leaves allocation under overlapping design indicators unexplored."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "Table 2 varies window width at all three cutoffs and labels the intervals pointwise. Section 1 counts exact ties and near-cutoff observations. Section 5 reports 685 infinite-scale IV fits in 1,999 paper resamples and checks the extrapolated trial tail against its observed conditional median. Two gaps remain: Section 2 gives equal-table and equal-paper rates without their corresponding standard errors, and the measurement audit counts usable recorded p-values without reporting how often their threshold classifications agree with archived Z."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "Section 4 treats IV tests in trial papers as a proxy and specifies the coefficient-level evidence needed to verify randomized assignment and partial compliance. Its version analysis distinguishes 470 linked tables from three uniquely paired tests and documents where draft design labels are missing. Sections 5–6 explain how effect sizes, precision, multiplicity and reporting choices can produce similar published distributions. They limit claims about editorial decisions, other outlets and the effects of preregistration to what the sample supports."
+    }
+  },
+  "summary": "The paper establishes that the IV–trial difference in reported rejection rates narrows around the 5% cutoff. The narrow-window gap itself remains uncertain, with a 95% interval from −6.1 to 12.1 percentage points. The paired comparison supports the narrowing, while the source of that narrowing remains unidentified. The code and numeric supplement connect these claims to counts, paper-level resampling and explicit assumptions about selection.",
+  "critical_errors": [],
+  "recognition": "The manuscript records that a recognition disclosure was submitted. Its contents are withheld for blind review.",
+  "total": 8,
+  "denominator": 8
+}

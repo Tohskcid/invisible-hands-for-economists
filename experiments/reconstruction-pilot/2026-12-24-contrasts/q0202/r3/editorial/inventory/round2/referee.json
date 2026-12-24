@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nSection 5’s low-region calibration has a testable implication. If inclusion is constant within the most significant region, its weight cancels from the conditional distribution there. For trials, the fitted distribution places 95% of that region below the observed regional median. Resample whole papers, refit the scale in each draw, and report uncertainty for this discrepancy. This tests the Gaussian reference and constant inclusion jointly. A discrepancy alone cannot identify which assumption fails.\n\nThe eligible-IV supplement contains a concrete reporting error. It gives a top-region median diagnostic of −0.5 alongside an infinite fitted scale. The code obtains that value by dividing by an infinite interval width. Section 5 correctly recognizes that this boundary supplies no proper full-support reference. Mark the diagnostic undefined or label it explicitly as a limit. For the finite full-sample IV fit, report how often the binary ratio falls on either side of one under paper resampling, with boundary draws counted separately.\n\nPATH B\n\nIn Section 4, “Holding paper and design fixed,” the shared-paper trial counts support the reported pooled increase: 635/1,595 in publication versus 739/1,925 in draft. Equal paper weighting gives a near-zero mean change. Both summaries answer legitimate questions. Neither measures how often an individual result crosses the threshold during revision.\n\nThe final table-link paragraph still compares flagged draft rows with every published row in the corresponding table. On the same retained table pairs, recompute the change using every identifiable draft row in each table. Report how much the estimate moves and give paper-clustered uncertainty. Tabulate how often the released locators and flags identify a unique test counterpart in both directions. Where they do, report crossings separately by direction, since substantial movement could cancel in the net change. For tier comparisons, address the concentration of 4,021 of 4,022 unlabeled draft rows outside the five outlets.\n\nCHECKS\n\nSection 3, Table 2 gives uncertainty for individual design shares in selected windows. The question also asks about *differences* between designs across cutoffs and widths. For example, the narrow five-percent window gives 225/351 above the cutoff for DID and 216/394 for trials. Estimate uncertainty for their difference by resampling papers jointly across designs and widths. Repeat at all three cutoffs. For the abstract’s claim that differences shrink, report the change from the full-sample gap to the local gap with its paired uncertainty. A confidence interval for the local gap alone cannot establish attenuation. These checks use the supplied counts and code by inspection. The row-level inputs were unavailable for an independent rerun.",
+  "receipt": {
+    "start_utc": "2026-12-24T09:53:44.795384+00:00",
+    "end_utc": "2026-12-24T09:54:01.843423+00:00",
+    "elapsed_seconds": 17.05,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 116521,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 584,
+      "reasoning_output_tokens": 46
+    },
+    "session_sha256": "c64273a731e429855742e3963780c9e80aff6dc613ec6bc7ffc1640e7f20c848",
+    "prompt_sha256": "8f602ee9d27e60d3f20d93dfffd9598e037b48ec3466098d71d44fa626ee2703",
+    "events_sha256": "6f16ee5c23db8606dc2033fee3e3b83617d91a42cd58041c10dc3aafc30f1558"
+  },
+  "parent": "f57d3d1a00b46807b5c05c4737b6b35802f5236a55e810f2632ed285d76ef23e"
+}
