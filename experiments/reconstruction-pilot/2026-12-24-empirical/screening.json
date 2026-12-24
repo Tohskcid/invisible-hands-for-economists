@@ -1,0 +1,132 @@
+{
+  "studies": 8,
+  "packets": 11,
+  "cases": {
+    "q10611": {
+      "doi": "10.3982/ecta19303",
+      "status": "pending",
+      "reviews": []
+    },
+    "q10671": {
+      "doi": "10.3982/ecta19959",
+      "status": "source_hold",
+      "reviews": [],
+      "decision_sha256": "57fe61a79d03bd68f328274c20f826a9cdff55ff9c8fb338bd0bbcf07435f755"
+    },
+    "q10751": {
+      "doi": "10.3982/ecta20579",
+      "status": "pending",
+      "reviews": []
+    },
+    "q10771": {
+      "doi": "10.3982/ecta20612",
+      "status": "source_hold",
+      "reviews": [],
+      "decision_sha256": "f50fc03afc41cc7926506955b12a236d2dac6c6c7a0e5b36580beffd6d8d7eec"
+    },
+    "q10791": {
+      "doi": "10.3982/ecta20787",
+      "status": "pending",
+      "reviews": [
+        {
+          "feasibility": "pass",
+          "page_groups": 9,
+          "group_holds": 9,
+          "decision": "hold",
+          "review_sha256": "f9ae83064013d99119018453bb8708e6eb8360d50f3578fdd2c6432f8c9cd373"
+        }
+      ]
+    },
+    "q10792": {
+      "doi": "10.3982/ecta20787",
+      "status": "pending",
+      "reviews": []
+    },
+    "q10801": {
+      "doi": "10.3982/ecta20830",
+      "status": "review_hold",
+      "reviews": [
+        {
+          "feasibility": null,
+          "page_groups": 16,
+          "group_holds": 16,
+          "decision": "hold",
+          "review_sha256": "ddec5b14fdcada431913072d8aa0ec209489b39550fb9e3637f3faa4a7668daf"
+        },
+        {
+          "feasibility": null,
+          "page_groups": 16,
+          "group_holds": 13,
+          "decision": "hold",
+          "review_sha256": "fb6bcf829ff4269c6a56f1484a0b4f61eb6e526f94bf62e203791a95f76fe31f"
+        }
+      ]
+    },
+    "q10802": {
+      "doi": "10.3982/ecta20830",
+      "status": "review_hold",
+      "reviews": [
+        {
+          "feasibility": "hold",
+          "page_groups": 0,
+          "group_holds": 0,
+          "decision": "hold",
+          "review_sha256": "c92e4294dec5c2e4d35ae5e3734935df3c44d703099a7824a3b8d8e4a581cb2e"
+        },
+        {
+          "feasibility": "hold",
+          "page_groups": 0,
+          "group_holds": 0,
+          "decision": "hold",
+          "review_sha256": "514ad8377417e2f4f36bf78106d839710ccedfe43e440329835640c6bdd25243"
+        }
+      ]
+    },
+    "q10811": {
+      "doi": "10.3982/ecta20942",
+      "status": "review_hold",
+      "reviews": [
+        {
+          "feasibility": null,
+          "page_groups": 12,
+          "group_holds": 12,
+          "decision": "hold",
+          "review_sha256": "8a624a10cd2844f8945d14ffd37dc9752152df6906a7c7409ed31deb39603667"
+        },
+        {
+          "feasibility": null,
+          "page_groups": 12,
+          "group_holds": 12,
+          "decision": "hold",
+          "review_sha256": "a030be71d7ca05481747ffd13055ccc65bc6ed257ea34e0779abf9a922b5c654"
+        }
+      ]
+    },
+    "q10812": {
+      "doi": "10.3982/ecta20942",
+      "status": "pending",
+      "reviews": [
+        {
+          "feasibility": "pass",
+          "page_groups": 12,
+          "group_holds": 9,
+          "decision": "hold",
+          "review_sha256": "8e35cab2c7195d2b5efe61c1de7ab16a8b1ef22ab73da2df5b1503dbc5377bc1"
+        }
+      ]
+    },
+    "q10901": {
+      "doi": "10.3982/ecta21248",
+      "status": "pending",
+      "reviews": [
+        {
+          "feasibility": "pass",
+          "page_groups": 7,
+          "group_holds": 5,
+          "decision": "hold",
+          "review_sha256": "7619e270f5d731f4b1ff577d6e7898f4ca60a8d0cdaea2f2f8d26b44f490c51f"
+        }
+      ]
+    }
+  }
+}
