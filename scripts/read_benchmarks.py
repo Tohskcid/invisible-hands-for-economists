@@ -374,6 +374,31 @@ def review_packet(work, public, record, inputs, batches, names, checked, model, 
     return review
 
 
+def reconcile_pages(work, batches, notes, turns, questions, model):
+    """Re-read disputed private claims on the original images before a new packet is drafted."""
+    for sid, pages in questions.items():
+        require(sid in notes and isinstance(pages,dict) and pages, 'invalid source for reconciliation')
+        for label, question in pages.items():
+            n = int(label)
+            require(str(n)==label and 1<=n<=len(notes[sid]) and words(question), 'invalid disputed page')
+            old = notes[sid][n-1]
+            require(old['pages']==[n,n] and old.get('readable',True), 'cannot override an unreadable page')
+            block, images = next((group,files) for name,group,files in batches if name==sid and n in group)
+            prompt = (READ+'\nRecheck this physical page independently. Treat the old note and challenge as '
+                      'fallible. Distinguish literal claims, transcription errors and unresolved conflicts. '
+                      'Attribute printed statements explicitly. Keep complete coverage. Do not guess which '
+                      'implementation was used or decide release.\n'+encode(dict(old=old,challenge=question))
+                      +page_prompt(sid,{n:block[n]}))
+            result,receipt = ask(work,f'recheck-{sid}-{n}',prompt,[images[list(block).index(n)]],model)
+            entry, = result['pages']
+            require(entry['page']==n and entry['readable'] is True and entry['appendix'] is old['appendix']
+                    and words(entry['note']), 'unresolved disputed page')
+            require(receipt['turn']['session_sha256'] not in {x['turn']['session_sha256'] for x in turns},
+                    'reader session reused')
+            turns.append(receipt)
+            old['note'] = entry['note']
+
+
 def prepare(root, candidate, cases, work, model):
     case_id = candidate['id']
     destination = safe_path(cases, case_id)
@@ -434,6 +459,9 @@ def prepare(root, candidate, cases, work, model):
                     note['readable'] = False
                 notes[sid].append(note)
             read_turns.append(turn)
+        if candidate.get('disputed_pages'):
+            require(not pending and isinstance(candidate['disputed_pages'],dict), 'invalid page reconciliation')
+            reconcile_pages(work,batches,notes,read_turns,candidate['disputed_pages'],model)
         evidence = {'candidate': candidate, 'page_notes': notes, 'author_data': inputs}
         if pending:
             pending = pending + [f'{sid} physical page {entry["pages"][0]}: unresolved after high-resolution review.'

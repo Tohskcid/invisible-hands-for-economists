@@ -1,0 +1,8 @@
+{
+  "version": "teams-specialist-v2",
+  "development": ["q0101"],
+  "followup": "Use q0202 only if q0101 closes before its grades. The first eligible new release also tests the same development-only policy. The three primary arms stay fixed.",
+  "selection": "One independent tool-free adviser chooses one of two generic specialists. It sees only numeric aggregate quality, coverage, serious-error counts, sessions and unresolved outcomes. Its free text never enters any paper. No repeat article hashes across training and follow-up.",
+  "intervention": "An extra blind specialist reviews submitted evidence across all routes for coverage losses or inference errors. Start from the existing first integration and two independent votes. Require a separate second synthesis and two fresh votes. Grade all arms together after locking them. If the original panel accepted on its first round, this adds a revision as well as a specialist.",
+  "analysis": "Compare adapted minus teams within each eligible task. Exploratory. Never choose the best arm retrospectively."
+}

@@ -1,0 +1,171 @@
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
+import compare_reconstruction as c
+from read_benchmarks import reconcile_pages
+
+
+class Comparison(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.trial = object.__new__(c.Trial)
+        self.trial.root = self.root
+        self.trial.packet = self.root/'public'
+        self.trial.model = 'model'
+        self.trial.release = 'release'
+        self.trial.sources = ['source']
+        self.trial.verified = Mock()
+
+    def test_reject_leaks_duplicate_paths_and_unknown_votes(self):
+        for text,fields in [
+            ('{"routes":["cluster","Cluster "]}',dict(routes=2)),
+            ('{"keep":["F"]}',dict(keep={'A','B'})),
+            ('{"report":"look up https://sample.org"}',dict(report=None)),
+            ('{"report":"a","private":"X"}',dict(report=None)),
+            ('{"decision":"maybe"}',dict(decision=('accept','revise')))]:
+            with self.subTest(text=text),self.assertRaises(ValueError):
+                c.parse_reply(text,fields)
+
+    @patch('read_benchmarks.ask')
+    def test_source_dispute_rechecks_the_image_without_overriding_a_hold(self,ask):
+        notes = {'main':[dict(pages=[1,1],note='first',appendix=False),
+                         dict(pages=[2,2],note='second',appendix=False)]}
+        args = (self.root,[('main',{1:'p1',2:'p2'},['img1','img2'])],notes,[],
+                {'main':{'2':'check attribution'}},'model')
+        response = dict(page=2,note='attributed',appendix=False,readable=False)
+        ask.return_value = (dict(pages=[response]),{'turn':dict(session_sha256='s')})
+        with self.assertRaisesRegex(ValueError,'unresolved'):
+            reconcile_pages(*args)
+        self.assertEqual(notes['main'][1]['note'],'second')
+        response['readable'] = True
+        reconcile_pages(*args)
+        self.assertEqual(ask.call_args.args[3],['img2'])
+        self.assertEqual([n['note'] for n in notes['main']],['first','attributed'])
+        with self.assertRaisesRegex(ValueError,'session reused'):
+            reconcile_pages(*args)
+
+    @patch('compare_reconstruction.shutil.which',return_value='/Users/test/bin/pdflatex')
+    def test_compiler_does_not_exempt_adjacent_private_files(self,which):
+        c.check_command('cat /Users/test/bin/pdflatex | head -c 500')
+        for path in ('/Users/test/bin/pdflatex.keys','/Users/test/bin/notes','../sealed/source'):
+            with self.assertRaises(ValueError):
+                c.check_command('cat '+path)
+
+    def test_independent_routes_editor_replan_and_fresh_panel(self):
+        inputs, votes = {}, []
+        def note(path,instruction,evidence,**fields):
+            if path.stem=='planner':
+                return {'routes':list('abcd')}
+            if path.stem=='replan':
+                return {'route':'e'}
+            if path.stem.startswith('cross'):
+                self.assertNotIn('reports',evidence)
+                return {'report':'disagreement'}
+            if path.stem=='editor':
+                first = len(evidence['papers'])==4
+                return dict(decision='research' if first else 'integrate',keep=['C','E'],report='verify')
+            votes.append(path)
+            self.assertEqual(set(evidence),{'anonymous'})
+            return dict(decision='revise' if len(votes)==1 else 'accept',report='check')
+        def write(folder,brief):
+            inputs[folder.name] = brief
+            return {'anonymous':'article '+folder.name}
+        self.trial.note,self.trial.draft = note,write
+        last,decision = self.trial.teams(self.root)
+        self.assertEqual([inputs[x] for x in 'ABCDE'],list('abcde'))
+        self.assertNotIn('article A',inputs['integration1'])
+        self.assertIn('article C',inputs['integration1'])
+        self.assertIn('article E',inputs['integration1'])
+        self.assertIn('objections',inputs['integration2'])
+        self.assertEqual((last.name,decision,len(set(votes))),('integration2','accept',4))
+
+    def test_original_role_order_and_rework_cap(self):
+        notes = []
+        self.trial.inputs = {'public-task.json':'hash'}
+        self.trial.draft = lambda folder,brief: {'draft':folder.name}
+        def reviewer(path,*args,**kwargs):
+            notes.append(path.stem)
+            return {'report':'check','decision':'revise'}
+        self.trial.note = reviewer
+        paper,decision = self.trial.original(self.root)
+        self.assertEqual(notes,['planning','data_cleaning','model','validation','interpretation',
+                                'reviewer','coordination','reviewer','coordination'])
+        self.assertEqual((paper.name,decision),('writing2','revise'))
+
+    def lock(self,arm):
+        out = self.root/arm
+        dest = out/'final'
+        (dest/'author').mkdir(parents=True)
+        (dest/'verification').mkdir()
+        receipt = dest/'author/receipt.json'
+        verification = dest/'verification/verification.json'
+        for f in (receipt,verification):
+            f.write_text('{}')
+        c.record(out/'locked.json',dict(release='release',model='model',final='final',verdict='accept',
+                                         receipt=c.sha(receipt),verification=c.sha(verification)))
+
+    @patch('compare_reconstruction.audit_sessions',return_value=({},'chain'))
+    @patch('compare_reconstruction.score')
+    def test_all_final_locks_then_all_quality_then_fidelity(self,score,audit):
+        calls = []
+        def judge(frozen,paper,folder,model,phase='both'):
+            arm = folder.name
+            self.assertTrue((self.root/'grade-lock.json').is_file())
+            if phase=='both':
+                self.assertTrue((self.root/'quality-lock.json').is_file())
+            calls.append((phase,arm))
+            folder.mkdir(parents=True,exist_ok=True)
+            g = dict(model=model,session_sha256=phase+arm,tool_calls=0)
+            c.record(folder/('quality.json' if phase=='quality' else 'fidelity.json'),dict(judge=g,critical_errors=[]))
+            return {'fidelity':[1,2]}
+        score.side_effect = judge
+        self.lock('current')
+        self.lock('original')
+        with self.assertRaises((ValueError,FileNotFoundError)):
+            c.grade(self.trial)
+        score.assert_not_called()
+        self.lock('teams')
+        result = c.grade(self.trial)
+        self.assertEqual(set(result),set(c.ARMS))
+        self.assertEqual(calls,[(phase,arm) for phase in ('quality','both') for arm in c.ARMS])
+        (self.root/'teams/final/author/receipt.json').write_text('{"changed":1}')
+        with self.assertRaisesRegex(ValueError,'different final'):
+            c.grade(self.trial)
+
+    def test_brief_changes_cannot_reuse_author(self):
+        path = self.root/'author'
+        path.mkdir()
+        c.record(path/'receipt.json',dict(brief_sha256=c.digest('original')))
+        with self.assertRaisesRegex(ValueError,'brief changed'):
+            c.submit(self.root,{'a':'1','b':'2'},'release',self.root,'audit','model',[10],brief='changed')
+
+    @patch('compare_reconstruction.blind_report')
+    def test_adviser_only_sees_aggregates_and_cannot_recycle_an_article(self, report):
+        old = self.root/'old'
+        old.mkdir()
+        c.record(old/'grade-lock.json',{a:dict(model='m',release='old',sources=['pdf1']) for a in c.ARMS})
+        with self.assertRaisesRegex(ValueError,'duplicate source'):
+            c.recommend([old],self.root/'decision','m','different-name',['pdf1'])
+        report.assert_not_called()
+        row = dict(quality=[3,4],fidelity=[5,10],cost=dict(sessions=10),verdict='revise',
+                   critical_errors=dict(quality=1,fidelity=1),answer='sensitive')
+        c.record(old/'results.json',{a:row for a in c.ARMS})
+        for a in c.ARMS:
+            folder = old/'scores'/a
+            folder.mkdir(parents=True)
+            for phase in ('quality','fidelity'):
+                score,maximum = row[phase]
+                c.record(folder/(phase+'.json'),dict(total=score,denominator=maximum,
+                         judge=dict(session_sha256=a+phase),critical_errors=['sensitive']))
+        report.return_value = ('{"policy":"coverage","reason":"sensitive"}',{})
+        self.assertEqual(c.recommend([old],self.root/'decision','m','new',['pdf2']),'coverage')
+        prompt = report.call_args.args[1]
+        self.assertNotIn('sensitive',prompt)
+        self.assertNotIn('pdf1',prompt)
+        self.assertIn('50',prompt)

@@ -45,6 +45,39 @@ With `--second-draft --inventory-first`, a separate blind reader also inspects b
 
 Add `--replication-check` to a data-backed batch to have an independent analyst recompute two to four claims from the first revision in each branch. Only the second referee receives the findings after a clean rerun. With paired drafting, both branches get this check so that the comparison still measures the extra draft under a common review procedure.
 
+## Independent research teams
+
+Use [the three-arm comparison](experiments/reconstruction-pilot/2026-12-24-teams/README.md) on one independently reviewed, frozen empirical release. The control follows the original serial research roles under a closed evidence policy. The current workflow uses the default two revisions. The new workflow gives each team a distinct research brief. A fresh author recomputes the integrated paper from the selected evidence.
+
+```mermaid
+flowchart TD
+    P[Approved public question and data] --> O[Original roles under blind conditions]
+    P --> C[Current two-round blind review]
+    P --> R[Planner assigns four independent routes]
+    R --> T[Four separate manuscripts and analyses]
+    T --> X[Replay each submission and cross-review anonymously]
+    X --> E[Editor checks disagreements and selects evidence]
+    E -->|one additional route if needed| B[New brief and independent submission]
+    B --> X
+    E --> I[Integrate and independently replay]
+    I --> V[Two fresh committee votes]
+    V -->|one revision if requested| I
+    V -->|record final verdict| L[Lock every final submission]
+    O --> L
+    C --> L
+    L --> Q[Lock all independent quality scores]
+    Q --> G[Separate reference grading]
+    G -->|development aggregates only| A[Independent architecture reviewer]
+    A --> H[Separate specialist experiment on another study]
+```
+
+```bash
+python3 scripts/run_research_team.py compare output/study/frozen/q001 output/trials
+python3 scripts/run_research_team.py compare output/study/frozen/q002 output/trials --adapt-from output/trials/q001
+```
+
+Repeat the same command to resume. Use separate private directories for different protocols. The optional fourth arm tests a fixed specialist chosen by a tool-free adviser using only numeric development summaries. Its explanation never enters a research brief. The original three submissions remain fixed. Each case stores verdicts, verification records, quality and reference locks, and a results file. A revision cap can leave unresolved objections.
+
 ## Original research flow
 
 ```mermaid

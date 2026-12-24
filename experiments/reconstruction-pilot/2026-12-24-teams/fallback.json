@@ -1,0 +1,11 @@
+{
+  "allocation": "Append q10681 after the four previously registered fresh candidates. Use it only if fewer than two distinct studies pass. All existing review and grading gates apply.",
+  "source": "10.3982/ECTA20134",
+  "data": "10.5281/zenodo.8336416",
+  "candidate_sha256": "6cc81b00d0be7083eecc48097fb35801f6e38b164a24ac059c3f12bb98614b9a",
+  "archive_sha256": "2f40d00e897981e3f3a2af77bbb69851d2818aa807b4f42f6f7d616790ca647a",
+  "data_sha256": "755a3ae5a74220363307489a03ff05929ca84e3b4e001d6bfa31ae0e7698b03e",
+  "data_checks": "7938 observations, 2646 firms, one row per wave. Treat group strings as opaque identifiers and recode them. Only the firm application is available for empirical analysis. All withheld components remain in the denominator.",
+  "blocked_metadata": "24bbb907878aeee96cc382b8697c1101f5c308eff64bdfcb2e11415bd9b35a9e",
+  "reason": "q10681 blocked before extraction for unresolved appendix inventory. Verified external appendix A-D and all 34 page records. Use corrected q10682."
+}

@@ -1,0 +1,16 @@
+{
+  "protocol": "three-arm-v1",
+  "before_scores": true,
+  "old": ["q0101", "q0202"],
+  "fresh_priority": ["q10902", "q10793", "q10611", "q10813"],
+  "allocation": "First two different studies that pass the frozen release and blind instructions review in priority order. No previously authored study is fresh. Record all holds. Case IDs with prior private curation are eligible only if never given to an author. Do not release rejected versions.",
+  "model": "gpt-6.2-astra",
+  "arms": {
+    "original": "Blinded adaptation of original empirical role order. Freeze the data instead of external search, acquisition or a novelty review. Serial design, exploration, validation, interpretation, writing, independent review and PI decision with one bounded rework.",
+    "current": "Default audit author with two independent blind revision rounds.",
+    "teams": "Planner allocates four distinct routes. Separate authors independently compute and write. Anonymous cross-reviews, editor, one optional new route, integration, independent committee with at most one revise-and-resubmit and a fresh vote."
+  },
+  "gates": "Same frozen public files only. Tool-free reviewers. Verify build and replay for every submission. No arm scores until all final submissions locked. All quality scores before any source comparison per study. Record unmet verdicts without claiming acceptance. Missing outputs stay missing. One prespecified retry after author timeout at 1500 then 2100 seconds. Existing revision limits apply.",
+  "metric": "Full frozen rubric percent, report paired percentage point changes by study and cohort. Keep standalone quality, critical errors, agent costs and gap-linked coverage separate. No best-of selection.",
+  "adaptation": "A separate agent receives aggregate metrics from completed development cases only. No papers, questions, rubrics, identifiers, command output or free text. Test a general change as a separately versioned experiment, never mutate the locked comparison. No feedback from fresh cases before the holdout is closed."
+}

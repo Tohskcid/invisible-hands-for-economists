@@ -13,7 +13,6 @@ import json
 import shutil
 import subprocess
 import sys
-import sys
 import time
 import uuid
 import zipfile
@@ -201,10 +200,8 @@ def record_contribution_branch(root: Path, round_number: int, reason: str, sourc
     return path.relative_to(root).as_posix()
 
 
-def prompt(root: Path, contract: dict, role: str, round_dir: Path, handoff_path: Path,
-           prior: list[dict], tasks: list[dict], rework: dict | None, ids: dict[str, str]) -> str:
-    relative_handoff = handoff_path.relative_to(root).as_posix()
-    role_instructions = {
+def role_instruction(role: str) -> str:
+    return {
         "literature": "Search verified primary sources, read nearest full texts where accessible, compare claims/results and publication dates; decide duplication, extension, or abandonment before methods. For an original-publication goal, search for a distinct estimand, mechanism, setting, or data advantage within the frozen question. Add contribution_probe to research/topic-survey.json with nearest_result, proposed_delta, field_significance, discriminating_test, failure_condition, and feasible_evidence. An updated endpoint alone is not a substantive contribution. Write the survey and draft proposed claims, works, and comparisons in research/prior-art-review.json; leave independent_review to the separately dispatched reviewer. Include both files in your handoff. Do not invent access; unresolved access blocks design.",
         "prior_art_review": "Independently audit the literature agent's nearest-work full texts, publication dates, proposed claim comparisons, contribution_probe where present, and topic decision. Read the actual sources, not only the prior handoff. Create or update independent_review in research/prior-art-review.json, include this file in the handoff, and write an honest reject/block if evidence is missing. Never modify research/topic-survey.json or author claims to manufacture clearance.",
         "planning": "Freeze a feasible estimand or theorem, assumptions, design, stop conditions, and source/data needs. Preserve the original question.",
@@ -217,14 +214,19 @@ def prompt(root: Path, contract: dict, role: str, round_dir: Path, handoff_path:
         "writing": "Produce a complete economics manuscript in LaTeX, with evidence-backed sections, clear limitations, full proof appendix where relevant, and package inputs.",
         "review": "Act as a fresh independent AI referee. Read the frozen manuscript, source audit and evidence, not author reasoning or prior handoffs. Do not edit author artifacts. Create or update research/substantive-review.json, include it in the handoff, and give candid verdicts and critical issues; reject if novelty or validity fails. For each failed dimension, explain the closest prior claim or competing explanation and the specific evidence or test needed to overturn the objection. If design repair requires new sources or data, set rework_stage to literature or data; otherwise use design.",
         "coordination": "Act as accountable PI. Inspect actual agent artifacts and receipts, adjudicate handoffs, and write research/team.json only for genuinely accepted hash-bound handoffs. Include exactly the mode-required roles from check_research_team.py; prior_art_review and exploration are separately audited, not team.json roles. Research roles use native CLI thread IDs. The whole-paper review role uses its assigned reviewer_id alias in team.json agent_id so it matches substantive-review.json; also record its distinct native CLI thread ID as native_agent_id from the receipt. Bind its handoff to research/substantive-review.json. Preserve unresolved defects and do not mark failed reviews as passing.",
-    }
+    }[role]
+
+
+def prompt(root: Path, contract: dict, role: str, round_dir: Path, handoff_path: Path,
+           prior: list[dict], tasks: list[dict], rework: dict | None, ids: dict[str, str]) -> str:
+    relative_handoff = handoff_path.relative_to(root).as_posix()
     return (
         f"You are a separate Codex CLI research agent, role={role}, round={round_dir.name}. "
         f"Project root: {root}. Read {Path(__file__).resolve().parent.parent / 'SKILL.md'} and relevant references. "
         f"Frozen contract: {json.dumps(contract, ensure_ascii=False)}. "
         f"Current gate tasks: {json.dumps(tasks, ensure_ascii=False)}. Rework plan: {json.dumps(rework, ensure_ascii=False)}. "
         f"Prior verified handoffs: {json.dumps(prior, ensure_ascii=False)}. Actual agent IDs: {json.dumps(ids, ensure_ascii=False)}. "
-        f"Task: {role_instructions[role]} Write only role-owned files and {relative_handoff}; do not alter research/contract.json or contract-input.json. "
+        f"Task: {role_instruction(role)} Write only role-owned files and {relative_handoff}; do not alter research/contract.json or contract-input.json. "
         "For manuscript delivery, research/package.json must declare protocol_version='2', prior_art_review and exploration_ledger. "
         f"Your handoff JSON must have role='{role}', status='complete' or 'blocked', findings, unresolved_issues, next_action, "
         f"and artifacts=[{{'path': project-relative file, 'sha256': current SHA-256}}]. At least one artifact must be a separate role note under {round_dir.relative_to(root).as_posix()}/{role}/. "
@@ -429,11 +431,14 @@ def run(root: Path, contract_path: Path, agent_command: str, max_rounds: int) ->
 
 
 def main() -> int:
+    if sys.argv[1:2] == ['compare']:
+        from compare_reconstruction import main as compare
+        return compare(sys.argv[2:])
     if sys.argv[1:2] == ['reconstruct']:
         # Never launch literature search or send a full project tree into a blind paper task.
         from run_reconstruction_batch import main as reconstruct
         return reconstruct(sys.argv[2:])
-    parser = argparse.ArgumentParser(description=__doc__, epilog='For a frozen-paper study use reconstruct --help.')
+    parser = argparse.ArgumentParser(description=__doc__, epilog='Frozen papers: reconstruct --help or compare --help.')
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--contract", type=Path, required=True, help="Path relative to --root")
     parser.add_argument("--agent-command", default="codex", help="Codex-compatible CLI executable")

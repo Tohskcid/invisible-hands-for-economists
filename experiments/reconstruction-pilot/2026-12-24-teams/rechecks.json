@@ -1,0 +1,13 @@
+{
+  "rule": "Two follow-up versions after documented private discrepancies. Each requires new extraction and all approval gates, including fresh source-image review. Preserve every earlier hold. A passing earlier version takes precedence. Use q10903 only if q10902 fails. Use q10683 only if q10682 fails. Count each original once.",
+  "q10683": {
+    "candidate_sha256": "b4e6b9fa525133cfd935f6cca1bec4b1b4c012627477f2f04554c375b55aed0d",
+    "audit_sha256": "e37c2bdfa5c9601b9a83de09cba2c01d20ab11e6934ebc91ea6ee93dcf683cac",
+    "change": "Retain the entire firm panel. Separately verify the archive member and the printed notice. Request independent joint coverage checks. Re-read article page 24."
+  },
+  "q10903": {
+    "candidate_sha256": "04d9ae9dc83843302dca9cb8e1e087f8e71b40f914df1b27a7914db63c8a8b9b",
+    "previous_hold_sha256": "9065f061146a7831f8927db5e9663d48364cb3bb258a59234818de48e308400a",
+    "change": "Re-read the original images on article pages 4, 6, 17, 18 and 25. Distinguish printed claims and mathematical support. Require neutral empirical wording."
+  }
+}
