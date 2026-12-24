@@ -306,6 +306,38 @@ class ReconstructionTurns(unittest.TestCase):
         self.assertEqual(rows['A']['allowed_scores'], [0, 1, 2])
         self.assertEqual(rows['B']['allowed_scores'], [0, 0.75, 1.5])
 
+    def test_batch_resumes_only_matching_verified_artifacts(self):
+        with TemporaryDirectory() as tmp, patch('verify_reconstruction_output.run_replication') as replay, \
+                patch('verify_reconstruction_output.subprocess.run') as build:
+            root = Path(tmp)
+            output = root/'verification'
+            output.mkdir()
+            files = ['manuscript.tex','analysis.py','results.json']
+            for name in files:
+                (root/name).write_text(name)
+            receipt = root/'receipt.json'
+            receipt.write_text(json.dumps({'release_receipt_sha256':'lock',
+                                           'output_sha256':{n:sha(root/n) for n in files}}))
+            pdf = output/'manuscript.pdf'
+            pdf.write_bytes(b'preserved')
+            checked = {'receipt_sha256':sha(receipt),'clean_data_replay':True,'tex_exit':0,'pdf_sha256':sha(pdf)}
+            (output/'verification.json').write_text(json.dumps(checked))
+            def resume():
+                return verify_inputs(root, [], 'lock', root, output, resume=True)
+            self.assertEqual(resume(), checked)
+            pdf.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError,'checkpoint changed'):
+                resume()
+            pdf.write_bytes(b'preserved')
+            receipt.write_text(receipt.read_text()+'\n')
+            with self.assertRaisesRegex(ValueError,'checkpoint changed'):
+                resume()
+            (root/'analysis.py').write_text('changed')
+            with self.assertRaisesRegex(ValueError,'unverified submission'):
+                resume()
+            replay.assert_not_called()
+            build.assert_not_called()
+
     def test_incomplete_second_pass_cannot_leave_a_verified_pdf(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -55,7 +55,7 @@ def process(root, candidate, folder, model, author_timeout, condition='audit', r
         expected = {n: stamp['files']['public/' + n] for n in files}
         limits = [author_timeout] if retry_timeout is None else [author_timeout, retry_timeout]
         receipt = submit(Path(export) / key, expected, commitment, folder, condition, model, limits)
-        original = verify(frozen, submitted, safe_path(folder, 'verification'))
+        original = verify(frozen, submitted, safe_path(folder, 'verification'), resume=True)
         require(original.get('pdf_sha256') and (len(files) == 1 or original['clean_data_replay']),
                 'primary draft failed verification')
         target, control = folder, None
@@ -72,7 +72,7 @@ def process(root, candidate, folder, model, author_timeout, condition='audit', r
             independent.mkdir(exist_ok=True, mode=0o700)
             alternative = 'audit' if condition == 'coverage' else 'coverage'
             submit(packet, expected, commitment, independent, alternative, model, limits)
-            other = verify(frozen, independent/'author', independent/'verification')
+            other = verify(frozen, independent/'author', independent/'verification', resume=True)
             require(other.get('pdf_sha256') and (len(files) == 1 or other['clean_data_replay']),
                     'independent draft failed verification')
             # Keep the intervention separate from the ordinary two-round control.

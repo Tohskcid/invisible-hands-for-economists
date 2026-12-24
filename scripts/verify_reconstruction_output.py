@@ -21,24 +21,34 @@ def replay_deadline():
     return seconds
 
 
-def verify(frozen, submission, output):
+def verify(frozen, submission, output, *, resume=False):
     _, commitment, names = verify_freeze(frozen, frozen.name)
-    return verify_inputs(frozen / 'public', names, commitment, submission, output)
+    return verify_inputs(frozen / 'public', names, commitment, submission, output, resume=resume)
 
 
-def verify_inputs(public, names, commitment, submission, output):
+def verify_inputs(public, names, commitment, submission, output, *, resume=False):
     """Build and replay only against the inputs checked by the caller's release adapter."""
+    receipt_hash = sha(submission / 'receipt.json')
     receipt = read_record(submission / 'receipt.json')
     require(receipt['release_receipt_sha256'] == commitment, 'wrong frozen packet')
     if names:
         require(receipt['author_input_sha256'] == {n: sha(public / n) for n in names}, 'author inputs changed')
     require('manuscript.tex' in receipt['output_sha256'], 'missing manuscript commitment')
+    for name, digest in receipt['output_sha256'].items():
+        require(name in ('manuscript.tex', 'analysis.py', 'results.json') and sha(submission / name) == digest,
+                'unverified submission file')
+    checkpoint = output / 'verification.json'
+    if resume and checkpoint.is_file():
+        previous = read_record(checkpoint)
+        if 'receipt_sha256' in previous and previous.get('pdf_sha256') and previous.get('tex_exit') == 0:
+            require(previous['receipt_sha256'] == receipt_hash and sha(output/'manuscript.pdf') == previous['pdf_sha256'],
+                    'verification checkpoint changed')
+            if 'analysis.py' not in receipt['output_sha256'] or previous.get('clean_data_replay') is True:
+                return previous
     output.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        for name, digest in receipt['output_sha256'].items():
-            require(name in ('manuscript.tex', 'analysis.py', 'results.json') and sha(submission / name) == digest,
-                    'unverified submission file')
+        for name in receipt['output_sha256']:
             shutil.copyfile(submission / name, root / name)
         for name in names:
             dest = root / name
@@ -76,7 +86,8 @@ def verify_inputs(public, names, commitment, submission, output):
             checked['pdf_sha256'] = sha(output / 'manuscript.pdf')
         else:
             (output / 'manuscript.pdf').unlink(missing_ok=True)
-    (output / 'verification.json').write_text(json.dumps(checked, indent=2) + '\n')
+    checked['receipt_sha256'] = receipt_hash
+    checkpoint.write_text(json.dumps(checked, indent=2) + '\n')
     return checked
 
 
