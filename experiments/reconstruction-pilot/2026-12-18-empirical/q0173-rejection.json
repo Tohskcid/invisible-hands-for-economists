@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-12-24T07:04:23.877848+00:00",
+  "case": "q0173",
+  "branch": "round1",
+  "status": "initial revision rejected",
+  "reason": "An unrecognized tool event was detected after a completed turn. The previous runner discarded the temporary session record. Its tool type and exposure cannot be verified. No manuscript, author receipt or grade from this turn is used.",
+  "followup": "One exploratory continuation from the unchanged baseline, independent draft, first referee report and request. Keep the original rejection in the denominator of planned comparisons. Report the continuation separately, never as a complete prespecified pair.",
+  "locked": {
+    "referee.json": "8ec1a7680e46e37c1aecba548a50f324aa5e981ad24782881d59ef5b74380c07",
+    "request.json": "c9e666975af51c1e8cea0f6846fb42263f05d53b0c0c53f17e26973aceec0079"
+  }
+}
