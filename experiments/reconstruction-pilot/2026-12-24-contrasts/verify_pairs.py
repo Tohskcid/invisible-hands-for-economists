@@ -47,12 +47,14 @@ def verify():
         reviews[k] = session(review['receipt'],design['locked_utc'],True)
     def check(path, start):
         rec = read(path/'receipt.json')
-        v = read(path/'verification.json')
         key = path.parent.parent.name
         require(rec['condition']==path.name and 'revision' not in rec
                 and rec['release_receipt_sha256']==design['commitments'][key]
                 and rec['author_input_sha256']['public-task.json']==sha(HERE/key/'public-task.json')
                 and rec['deadline_seconds'] in design['author_deadlines'], 'wrong author treatment')
+        return files(path,rec,start)
+    def files(path,rec,start):
+        v = read(path/'verification.json')
         require(sha(path/'analysis.py')==rec['output_sha256']['analysis.py']
                 and v['receipt_sha256']==sha(path/'receipt.json') and v['clean_data_replay']
                 and v['tex_exit']==0 and not v['replay_errors'], 'failed replay or changed submission')
@@ -67,6 +69,16 @@ def verify():
             require(v['pdf_sha256']==public_pdf_sha(path/'manuscript.pdf')
                     and rec['output_sha256']['manuscript.tex']==sha(path/'manuscript.tex'), 'changed manuscript')
         return session(rec,start)
+    def grades(pair,first,last,end,entry):
+        for grade in ['quality','fidelity']:
+            for arm in (first,last):
+                g = read(pair/arm/(grade+'.json'))
+                end = session(g['judge'],end,True)
+                require(end<=g['locked_utc'] and sum(i['score'] for i in g['items'].values())
+                        ==g['total']<=g['denominator'], 'score or lock mismatch')
+                end = g['locked_utc']
+                entry.setdefault(arm,{})[grade]=[g['total'],g['denominator'],len(g['critical_errors'])]
+        return end
     result = {}
     for name, plan in [('initial',design),('replication',replication)]:
         pairs = {}
@@ -87,14 +99,7 @@ def verify():
             require(read(a/'receipt.json')['author_input_sha256']==read(b/'receipt.json')['author_input_sha256'],
                     'different inputs')
             entry = pairs[label] = {'status':'scored'}
-            for grade in ['quality','fidelity']:
-                for arm in (first,last):
-                    g = read(pair/arm/(grade+'.json'))
-                    end = session(g['judge'],end,True)
-                    require(end<=g['locked_utc'] and sum(i['score'] for i in g['items'].values())
-                            ==g['total']<=g['denominator'], 'score or lock mismatch')
-                    end = g['locked_utc']
-                    entry.setdefault(arm,{})[grade]=[g['total'],g['denominator'],len(g['critical_errors'])]
+            end = grades(pair,first,last,end,entry)
             entry['contrasts_minus_audit'] = paired_change(a,b)
             check_audit(pair,a,b,session,end)
         block = result[name] = {'pairs':pairs}
@@ -104,6 +109,67 @@ def verify():
                 require(len(changes)==2,'unbalanced paper')
                 block[k] = sum(changes)/2
             block['mean_pp'] = sum(block[k] for k in design['commitments'])/len(design['commitments'])
+    early = read(HERE/'early-inventory.json')
+    require(early['parent_sha256']==sha(HERE/'replication.json') and early['commitments']==design['commitments']
+            and early['model']==design['model'] and early['reasoning']==design['reasoning']
+            and all(sha(HERE.parents[2]/'references'/f'reconstruction_{n}.md')==v for n,v in early['guides'].items()),
+            'early review plan mismatch')
+    reviews = {}
+    editorial = {}
+    for k,rep,first,last in early['order']:
+        pair = HERE/k/rep
+        folder = pair/'editorial'
+        if not folder.exists():
+            continue
+        if k not in reviews:
+            check = read(HERE/k/'editorial-guide.json')
+            require(json.loads(check['answer'])['decision']=='pass' and check['guides']==early['guides']
+                    and check['task_sha256']==sha(HERE/k/'public-task.json'), 'wrong editorial clearance')
+            reviews[k] = session(check['receipt'],early['locked_utc'],True)
+        primary, other = pair/'audit', pair/'contrasts'
+        initial = read(primary/'receipt.json')
+        if rep!='r2':
+            require(min(initial['start_utc'],read(other/'receipt.json')['start_utc']) >= early['locked_utc'],
+                    'replication started before plan')
+        end = max(reviews[k], *(read(a/'fidelity.json')['locked_utc'] for a in (primary,other)))
+        for arm in (first,last):
+            parent = primary
+            for number in (1,2):
+                path = folder/arm/f'round{number}'
+                links = dict(parent=sha(parent/'receipt.json'))
+                if number==1:
+                    links.update(second_parent=sha(other/'receipt.json'),comparison_guide=early['guides']['second_draft'])
+                if number==1 and arm=='inventory':
+                    inv = read(path/'inventory.json')
+                    require(set(inv)==set(links)|{'guide','report','receipt'} and inv['guide']==early['guides']['inventory']
+                            and all(inv[n]==v for n,v in links.items()), 'wrong inventory')
+                    end = session(inv['receipt'],end,True)
+                    links['inventory_sha256'] = sha(path/'inventory.json')
+                else:
+                    require(not (path/'inventory.json').exists(), 'unexpected extra reader')
+                ref = read(path/'referee.json')
+                require(set(ref)==set(links)|{'report','receipt'} and all(ref[n]==v for n,v in links.items()),
+                        'wrong editorial referee')
+                end = session(ref['receipt'],end,True)
+                receipt = read(path/'receipt.json')
+                chain = dict(round=number,parent_sha256=links['parent'],report_sha256=sha(path/'referee.json'),
+                             protocol_sha256=early['guides']['revision'])
+                require(receipt['revision']==chain and receipt['condition']=='audit'
+                        and receipt['author_input_sha256']==initial['author_input_sha256']
+                        and receipt['release_receipt_sha256']==early['commitments'][k]
+                        and receipt['deadline_seconds'] in early['revision_deadlines']
+                        and read(path/'request.json')==dict(chain,model=early['model'],prompt_sha256=receipt['prompt_sha256']),
+                        'invalid revision')
+                end = files(path,receipt,end)
+                parent = path
+        record = editorial[k+'/'+rep] = {}
+        end = grades(folder,first+'/round2',last+'/round2',end,record)
+        x,y = folder/'direct/round2',folder/'inventory/round2'
+        check_audit(folder,x,y,session,end)
+        record.update(inventory_minus_direct=paired_change(x,y), direct_minus_initial=paired_change(primary,x),
+                      inventory_minus_initial=paired_change(primary,y))
+    if editorial:
+        result['editorial'] = editorial
     return result
 
 

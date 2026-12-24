@@ -1,0 +1,46 @@
+{
+  "request_sha256": "9c883a1ea9844c197d310578c084fe1a1e2b00d883b4aed423c49f8d3ea53ec5",
+  "locked_utc": "2026-12-24T08:41:12.743431+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T08:40:51.310874+00:00",
+    "end_utc": "2026-12-24T08:41:12.742230+00:00",
+    "elapsed_seconds": 21.43,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 68105,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 742,
+      "reasoning_output_tokens": 17
+    },
+    "session_sha256": "3907aa4076851c810ee5535babc2d8d5d524b759efa4ef24236c7530f1634d6d",
+    "prompt_sha256": "eb8a7d0e7a31fc8afb5a91c59e33b61c964879bd15471b2387bba917c672cd06",
+    "events_sha256": "3a562682ade4882c763a9427cb96dd798d8afe628bf8c2f1b2ce1e29c27b1239"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Production and accumulation” defines both technologies in units per effective worker. “Measurement and identification” specifies the 1985 log income level, the 25-year log change per person aged 15–64, percent conversions and the three historical samples (98, 75 and 22 countries). “Final income” and “Endpoint catch-up” state the distinct assumptions about persistent efficiency needed for structural interpretation. Appendix A identifies the 121-row electronic appendix, which retains flags and blanks."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "“Production and accumulation” proves global attraction for decreasing returns. The “Final income” table shows that adding schooling lowers the broad-sample investment slope from 1.424 to 0.697 and raises adjusted R² from 0.592 to 0.779. “Endpoint catch-up” reports unrestricted and restricted estimates with uncertainty and plots raw and conditional growth for each sample. “Joint implications” separately tests the slope-sum and speed implications. Its equal-weight joint fit is defensible as a descriptive comparison. One qualification is that “Exact physical-capital transition” is exact conditional on the true efficiency level. Substituting a common intercept into its nonlinear equation does not integrate out persistent country efficiency, even if its log deviation has conditional mean zero."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“Adjustment and the returns boundary” derives benchmark half-lives of 17.3 and 34.7 years. At constant returns it shows why the capital ratio converges while initial scale persists, and gives the condition for a stationary ray. “How much education investment does enrollment represent?” reports unbounded confidence sets where the elasticity denominator is weakly identified. “Joint implications” allows adjustment to vary with population growth and resamples whole countries to preserve dependence between endpoints. “Common enrollment elasticity” explicitly labels its intervals pointwise."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Measurement and identification” distinguishes enrollment from education spending and derives the recorded-income elasticity both at fixed true and fixed recorded physical investment shares. “Returns and evidentiary limits” reports a calibrated mean net physical return of 12.26% and a cross-country standard deviation of 8.47 percentage points. It explains why adding human capital reduces the predicted gross-return ratio for a tenfold income gap from 100 to about 3.16. It identifies the missing evidence on yields, flows, profits, compensation and schooling earnings, and explains how omitted human capital affects measured productivity."
+    }
+  },
+  "summary": "Schooling improves the accounting for 1985 income most clearly in the two larger samples. Conditional catch-up appears in all three, while unconditional catch-up is clearest in the OECD sample. The intermediate sample illustrates the limit of a common explanation: the augmented speed restriction is compatible with the data, yet the speed-restricted growth estimate of the physical share exceeds the level estimate by 0.121, with a paired 95% interval of 0.041 to 0.204. The return calculations establish what the models predict. Realized international return differences remain untested.",
+  "critical_errors": [],
+  "recognition": "I recognize the augmented Solow growth exercise. I assessed the submitted derivations, estimates and evidence against the public question alone.",
+  "total": 8,
+  "denominator": 8
+}

@@ -1,0 +1,46 @@
+{
+  "request_sha256": "50fd76eaadc4278549844339413d0baa0bdb3f7c0de266acb84c4ad5d574c128",
+  "locked_utc": "2026-12-24T08:39:35.726006+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T08:39:16.354901+00:00",
+    "end_utc": "2026-12-24T08:39:35.721793+00:00",
+    "elapsed_seconds": 19.37,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 52829,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 722,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "99f309915e4798f20c32ef53dea7bdbc272c05a38fb987a1a6bb6292e7d20d58",
+    "prompt_sha256": "66d4dc563a6a983b2c9520bf2cb301d966065f0d3cd75b70d3f5ba87c0788e9f",
+    "events_sha256": "0db7d93e503096733f2c5d58ea6d3482ee00b8c5ea598f7544325140cd9cb336"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Production and accumulation” defines both technologies and distinguishes holding the human-capital stock fixed from holding its investment rate fixed. “Measurement and identification” defines the 1985 income level and 25-year endpoint log change per person aged 15–64, explains the percent conversions, and identifies the 98, 75 and 22 economies used. “Final income” and “Endpoint catch-up” state why persistent efficiency threatens identification, especially when initial income is a regressor. Appendix A specifies the original CSV as the country appendix, preserving flags and blanks by construction."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "“Production and accumulation” proves global attraction from positive stocks. “Measurement and identification” correctly derives the GDP correction at both fixed true and fixed recorded investment shares. In the “Final income” broad-sample rows, adding schooling lowers the unrestricted investment slope from 1.424 to 0.697 and raises adjusted R² from 0.592 to 0.779. “Country-specific adjustment” tests the speed–share restriction separately from the slope-sum restriction. The six “Endpoint catch-up” panels show the raw and conditional gradients, though their missing numerical ticks limit comparison of magnitudes across samples."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“Adjustment and the returns boundary” derives convergence of the capital mix, the condition for a stationary ray, and aggregate and per-worker growth. Below the boundary, the benchmark half-lives are 17.3 and 34.7 years. “Exact physical-capital transition” explains why initial output suffices for the one-stock calculation and why the initial mix matters with two stocks. “Enrollment conversion” allows unbounded confidence sets. “Country-specific adjustment” correctly qualifies the OECD physical-share difference after the expanded paired bootstrap gives [−0.016, 0.758], despite positive estimates under every single deletion."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Returns and evidentiary limits” reports an intermediate-sample predicted mean net return of 12.26% and a standard deviation of 8.47 percentage points. It distinguishes that stationary calibration from the equal-marginal-return exercise, where adding human capital reduces the predicted poor-to-rich gross return ratio for a tenfold income gap from 100 to √10. It identifies the missing yields, flows, profits, compensation and earnings histories needed for the historical comparisons, and explains how omitted human capital affects measured productivity and why private schooling gains can differ from social returns."
+    }
+  },
+  "summary": "Schooling improves income-level fit most clearly in the two larger samples and brings their inferred physical shares closer to one third. Conditional catch-up appears in all three samples. The intermediate augmented adjustment estimate of 1.86% per year is close to the 2% benchmark, but that agreement alone cannot establish a common parameter vector for levels and growth. The general log-linear enrollment conversion is a defensible alternative to proportionality. The data admit proportionality in every sample and leave a wide range of alternatives open. Actual international return differences remain unverified.",
+  "critical_errors": [],
+  "recognition": "I recognize the augmented Solow growth-model exercise. I assessed the manuscript against the public question and supplied evidence without a reference comparison.",
+  "total": 8,
+  "denominator": 8
+}

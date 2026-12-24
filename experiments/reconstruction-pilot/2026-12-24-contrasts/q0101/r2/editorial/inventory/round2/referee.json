@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nDoes the slow physical-capital adjustment in the abstract survive an exact transition? In “Country-specific adjustment,” the broad physical-only row is internally consistent. The free multiplier of .078 and physical share of .820 imply a departure of about −.102. That calculation tests the speed restriction within the local approximation. Section 1 also supplies an exact scalar transition that applies to every positive starting stock in the physical-only model. Fit that transition to the same endpoints under the same common-efficiency assumption, first fixing the benchmark share and then estimating it. Compare predicted growth errors by initial income and report uncertainty for the estimated share. This would show whether finite initial gaps can explain the apparent failure of the benchmark. The two-stock comparison requires a separate qualification because initial output leaves the capital mix undetermined.\n\nPATH B\n\nDoes the earnings comparison in the last paragraph of “Enrollment conversion” survive its own accounting assumptions? The broad slopes imply \\(b\\approx1.049\\) and \\(\\eta\\approx.62\\), consistent with the table. The stated earnings benchmark, however, fixes the physical share at one third, while the paragraph compares it with human shares from fits that estimate the physical share freely. Keep the fixed-share illustration. For the unrestricted comparison, express the fitted human payment as a fraction of total labor earnings and propagate the covariance of both estimated shares. The OECD point estimate deserves particular attention because its fitted physical share is furthest from the benchmark. Also check at \\(\\eta=1\\) that the inverted slope test recovers the augmented level equation’s zero-sum test statistic. Acceptance of proportionality and precise identification of conversion are separate claims.\n\nCHECKS\n\nThe country appendix is an actual deliverable gap in the supplied manuscript. It describes ten columns and points to a CSV, but contains no country rows. Include the complete table or attach the CSV explicitly as the appendix, preserving excluded countries and blanks. The raw CSV and dictionary are named but their contents are absent from the review material, so row-level calculations remain unverified here.\n\nIn “Country-specific adjustment,” the influence ranking concerns fitted values, while the substantive claims concern speed and share differences. Refit after deleting each country in turn and report the range of those quantities. For the OECD augmented physical-share difference, the reported lower bootstrap endpoint is only .008. Check its stability across additional paired draws and report how often the level-share denominator approaches zero. This is an uncertainty check on a positive point estimate, not evidence of a calculation error.",
+  "receipt": {
+    "start_utc": "2026-12-24T08:21:46.762797+00:00",
+    "end_utc": "2026-12-24T08:22:04.813523+00:00",
+    "elapsed_seconds": 18.06,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 48031,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 510,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "c4354b2988627bd288082362c2ea23eb5b8df0e6923980d10ad8eef48a7e7e80",
+    "prompt_sha256": "037796a727807a94ef1cd665ef033e5eb70c2522aa57e27660c139f1b9b8890e",
+    "events_sha256": "4fa977472742e6aade2c42d3cd7fe2da78c28272a78bc4388395bbc0ad5195c0"
+  },
+  "parent": "271c5aa53265cbc900c47d5b33aa861d6d74bae777ba82f832517ecd627c1d19"
+}

@@ -1,0 +1,8 @@
+{
+  "round": 1,
+  "parent_sha256": "519849a7efb87deed24e5052e6dbfa0368e839b0f1cce5f88cfd3717333fdaac",
+  "report_sha256": "7759b2d0086c75acea4ca44911da93826773ba0c5e47b87519885feb1cacadd8",
+  "protocol_sha256": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+  "prompt_sha256": "075cdc62199523d85b3b151737a8cc7cad0c0c785ff9af390b28c4fa3a635f94",
+  "model": "gpt-6.2-astra"
+}

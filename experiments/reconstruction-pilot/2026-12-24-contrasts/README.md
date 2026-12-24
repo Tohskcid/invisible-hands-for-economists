@@ -34,6 +34,18 @@
 
 [雙稿修訂實驗](early-inventory.json)另用每組相同的兩篇初稿測試兩輪盲審。對照組直接交給審稿者，另一組先請獨立讀稿者整理兩稿各自的證據。兩組只在第一輪讓審稿者看另一稿。作者只收到自己的稿件、資料與審稿意見。結果和上表初稿比較分開計算。
 
+## 雙稿修訂的配對結果
+
+兩組都從原指引初稿出發，另一份獨立稿只供審稿參考。第二組用於試跑，第三、四組另計。還原分數以相同的完整分母計算。
+
+| 配對 | 主初稿 | 直接盲審兩輪 | 先列證據再盲審兩輪 | 額外讀稿者的分差 | 獨立品質依序 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| QJE 第二組 | [18/28](q0101/r2/audit/fidelity.json) | [21/28](q0101/r2/editorial/direct/round2/fidelity.json) | [21/28](q0101/r2/editorial/inventory/round2/fidelity.json) | 0 個百分點 | 7/8 → 8/8、8/8 |
+
+QJE 第二組的[直接盲審稿](q0101/r2/editorial/direct/round2/reading-copy.pdf)和[先列證據稿](q0101/r2/editorial/inventory/round2/reading-copy.pdf)都比主初稿高 **10.71 個百分點**。增加的三分來自資本產出比與邊際報酬的關係、徵收風險與投資者實得報酬，以及用同一組結構參數解釋收入水準與收斂速度的限制。兩組都缺少核對歷史徵收率和補償率所需的原始紀錄。兩稿的 14 項得分完全相同，因此[差異清單](q0101/r2/editorial/changes.json)為空，未另請評審判定優劣。
+
+[證據清單](q0101/r2/editorial/inventory/round1/inventory.json)只送到[第一位審稿者](q0101/r2/editorial/inventory/round1/referee.json)。[第二位審稿者](q0101/r2/editorial/inventory/round2/referee.json)檢查修訂稿。第二輪有一份私有原稿附上完整 CSV，公開閱讀版移除該附錄與附件，保留[兩版本雜湊](q0101/r2/editorial/inventory/round2/edition.json)。
+
 [配對結果](results.json)中，每項評分按得分、分母、重大問題數排列。差距一律以新指引減原指引。執行 `python3 verify_pairs.py` 可在不呼叫模型的情況下核對配對、交稿雜湊和評分順序，重建計分表。完整觀測值的重跑需使用私有題包。
 
 離線檢查需安裝 Poppler 的 `pdfdetach`。除了核對每份公開 PDF 的雜湊，程式也會拒絕帶有附件的版本，以免內嵌原始觀測資料。逐頁查看、文字檢查與檔案來源審查仍需另外執行。

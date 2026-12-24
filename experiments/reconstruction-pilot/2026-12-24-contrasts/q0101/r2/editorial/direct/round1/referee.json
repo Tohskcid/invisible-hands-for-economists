@@ -1,0 +1,25 @@
+{
+  "report": "PATH A\n\nCan the capital shares inferred from final income also explain the pace of catch-up? “Adjustment and the returns boundary” derives a closure fraction that varies with each country’s population growth. “Endpoint catch-up” estimates a common initial-income slope. Its reported restriction test concerns the sum of input slopes and leaves the link between shares and speed untested.\n\nWithin each historical sample, fit the finite-horizon equation for each technology using country-specific dilution. First allow the multiplier linking dilution to adjustment speed to be estimated freely. Then constrain it to the value implied by the growth equation’s capital shares. Finally, test whether those shares can also satisfy the final-income equation. Report the change in residual scale at each step. This separates a failure of the speed restriction from a disagreement between level and growth estimates. Persistent efficiency correlated with initial income or large departures from stationarity could produce either discrepancy, so rejection would concern the joint assumptions.\n\nPATH B\n\nDoes enrollment identify the human-capital share precisely enough to support the comparison with earnings? “Measurement and identification” allows education investment to respond nonproportionally to enrollment, but “Final income” reports share estimates only under proportionality. A positive schooling slope can coexist with considerable uncertainty about the resources invested.\n\nFor each sample, use the unrestricted augmented level equation to recover the physical and human shares from the investment and dilution slopes. Then use the schooling slope to estimate the enrollment elasticity of education investment. Compare the admissible shares and their uncertainty with those obtained under proportionality. If the dilution and investment slopes permit a human-capital contribution arbitrarily close to zero, the elasticity may be weakly identified even when schooling improves fit.\n\nCHECKS\n\nFor Path A, use the endpoint log change and identical flagged countries throughout. In the displayed transition equation, apply each country’s closure fraction to the entire initial income gap, including the common efficiency term. Report the distribution of implied speeds and resample whole country records so the level and growth estimates retain their shared endpoint.\n\nFor Path B, start from the unrestricted H rows in “Final income” and their full coefficient covariance matrices in `results.json`. Construct a confidence set for the enrollment elasticity by testing candidate values against the implied linear restriction on the slopes. Report any unbounded set or conflict with feasible shares. Education spending is unavailable, so this check measures what the income equation can identify under its stated assumptions.",
+  "receipt": {
+    "start_utc": "2026-12-24T08:28:39.453550+00:00",
+    "end_utc": "2026-12-24T08:28:55.944216+00:00",
+    "elapsed_seconds": 16.49,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 65603,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 482,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "8563372c35bf8c4b75de9f80df639a30fb2e50190806afa18698fec9327e5755",
+    "prompt_sha256": "b1810a32e01bced1749b73f5ab77e2e1aa24da1d4c37c92f03a2867f7e8becfb",
+    "events_sha256": "d99d314eddeaeae066eff3002f8d1d8910d051eb75da74d6d82b2585b0ff5fc3"
+  },
+  "parent": "519849a7efb87deed24e5052e6dbfa0368e839b0f1cce5f88cfd3717333fdaac",
+  "second_parent": "40699b49b9922b45d4aa4bc995ea549595bf6d93e17472193dfc54d354f4302c",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea"
+}
