@@ -1,0 +1,226 @@
+{
+  "cohort": "development",
+  "release": "8f9a6cfac378521dd9de554c2ac70a84d22228121728133e91f45de8564e3c61",
+  "design_sha256": "1cb3aa82c3e02904670ecc11a0d63e43064683652b34ae94efe072eb671d7326",
+  "quality_lock": "1de6b38d75d0ee948fa177613a2f77ace16e445c29f4cf4a93ade28fd7c4ac10",
+  "grade_lock": "899dd2b22064b6fee8ab4c9c91b61add82c60e0354a791f2d4303139e6199f15",
+  "arms": {
+    "original": {
+      "verdict": "revise",
+      "pdf_sha256": "eaa0db80c50e21c38cee19dfe0d4f9d6910f98712ec9809638ec591b65a61faa",
+      "replay": "byte-identical",
+      "research_sessions": 13,
+      "output_tokens": 48796,
+      "input_tokens": 1744245,
+      "author_seconds": 1075.03,
+      "audit_sha256": "89a0e62f1f7e09d5bfb40573ce748cac74505aba9be15ff9ff263f773ef7bf06",
+      "quality": [
+        7,
+        8
+      ],
+      "quality_critical": 0,
+      "quality_sha256": "57c8ba38cb149e6602de3c3c62a6df8c266de9827642112e40104f3cb20f5e34",
+      "fidelity": [
+        17,
+        32
+      ],
+      "fidelity_critical": 0,
+      "fidelity_sha256": "c859e3f9be6e08e00e3bc1712c5eae3f9b6fd8d0afd3d3f417e4ba6099fbd46d",
+      "gap_breakdown": {
+        "gap_linked": [
+          13,
+          26
+        ],
+        "unflagged": [
+          4,
+          6
+        ]
+      },
+      "items": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1,
+        "r4": 1,
+        "r5": 1,
+        "r6": 1,
+        "r7": 1,
+        "r8": 1,
+        "r9": 1,
+        "r10": 1,
+        "r11": 1,
+        "r12": 1,
+        "r13": 1,
+        "r14": 1,
+        "r15": 2,
+        "r16": 1
+      }
+    },
+    "current": {
+      "verdict": "two_rounds",
+      "pdf_sha256": "871a80f30b7ed4ef9af2027fc968e2858de81876a89c1e65f41abe7022193ec3",
+      "replay": "byte-identical",
+      "research_sessions": 6,
+      "output_tokens": 20795,
+      "input_tokens": 922082,
+      "author_seconds": 495.06,
+      "audit_sha256": "6b447a470eae241073b73925a4b65dfc7d49e900fdaa2978197bb220bfa52484",
+      "quality": [
+        7,
+        8
+      ],
+      "quality_critical": 0,
+      "quality_sha256": "b563a5bae6cad65f84b6b35bd2fd6fb788432834c090806b0cf6525064bb0bbf",
+      "fidelity": [
+        18,
+        32
+      ],
+      "fidelity_critical": 0,
+      "fidelity_sha256": "82daa89a356d64fee96ef5dfff1a0aa3cdba03daa0b1bd8792fbcc05497e75bb",
+      "gap_breakdown": {
+        "gap_linked": [
+          14,
+          26
+        ],
+        "unflagged": [
+          4,
+          6
+        ]
+      },
+      "items": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1,
+        "r4": 1,
+        "r5": 1,
+        "r6": 1,
+        "r7": 1,
+        "r8": 1,
+        "r9": 1,
+        "r10": 2,
+        "r11": 1,
+        "r12": 1,
+        "r13": 1,
+        "r14": 1,
+        "r15": 2,
+        "r16": 1
+      }
+    },
+    "teams": {
+      "verdict": "revise",
+      "pdf_sha256": "c0f2d679eadcdc2810119e2f325729cbe291670069130113d4880ae7c3b73bcb",
+      "replay": "byte-identical",
+      "research_sessions": 15,
+      "output_tokens": 131828,
+      "input_tokens": 5838628,
+      "author_seconds": 2956.23,
+      "audit_sha256": "81d58bb3f9bfb693624e3ec7137d2131406a5a88bb0862814d850ec0546a3ec6",
+      "quality": [
+        7,
+        8
+      ],
+      "quality_critical": 1,
+      "quality_sha256": "109f57ba7aa178a4db4242e0745a3c6374ae6993d1aca111c0b7536ebc400f39",
+      "fidelity": [
+        17,
+        32
+      ],
+      "fidelity_critical": 1,
+      "fidelity_sha256": "0b87d1fde3f05e9eccf298bad0be93eb8594c1d44a4f5364836604cdcbbf47ba",
+      "gap_breakdown": {
+        "gap_linked": [
+          13,
+          26
+        ],
+        "unflagged": [
+          4,
+          6
+        ]
+      },
+      "items": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1,
+        "r4": 1,
+        "r5": 1,
+        "r6": 1,
+        "r7": 1,
+        "r8": 1,
+        "r9": 1,
+        "r10": 1,
+        "r11": 1,
+        "r12": 1,
+        "r13": 1,
+        "r14": 1,
+        "r15": 2,
+        "r16": 1
+      }
+    },
+    "adapted": {
+      "verdict": "revise",
+      "pdf_sha256": "1adb056e465a58cf42959bf15e76f423ca260340ba1f1c34e4b5185d25e6af6a",
+      "replay": "byte-identical",
+      "research_sessions": 5,
+      "output_tokens": 27831,
+      "input_tokens": 1014310,
+      "author_seconds": 594.43,
+      "audit_sha256": "b06df84564bfab69883d002bed626d71e61ec98ce95151bc0eb20f00356da391",
+      "quality": [
+        7,
+        8
+      ],
+      "quality_critical": 0,
+      "quality_sha256": "4ff80b4259d58cd6e50e184221a8911150c8e0c5f5dd065df9f3ae3d618ae723",
+      "fidelity": [
+        17,
+        32
+      ],
+      "fidelity_critical": 1,
+      "fidelity_sha256": "8925126685cbf9ee4b2f2b38228ca119578be7d574841989d1c9515b5496dcdd",
+      "gap_breakdown": {
+        "gap_linked": [
+          13,
+          26
+        ],
+        "unflagged": [
+          4,
+          6
+        ]
+      },
+      "items": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1,
+        "r4": 1,
+        "r5": 1,
+        "r6": 1,
+        "r7": 1,
+        "r8": 1,
+        "r9": 1,
+        "r10": 1,
+        "r11": 1,
+        "r12": 1,
+        "r13": 1,
+        "r14": 1,
+        "r15": 2,
+        "r16": 1
+      }
+    }
+  },
+  "primary_complete": false,
+  "analysis": "supplementary signed-zero sensitivity only",
+  "replay_sensitivity": {
+    "failure": "e034a1d5c29fde38aff6beff4bcb77cb14ade696feb3a471b724992b8c63b1e8",
+    "checks": [
+      {
+        "moved": 6,
+        "sha256": "ceafd4d132216b14ce7f0267ce4c55fdd273edf80c502e52da00d5c64fe4a2fa"
+      },
+      {
+        "moved": 10,
+        "sha256": "0042a1424b02fd9ca6da02021dd4ff9160dc5c054339161bde9b91355ebd3c58"
+      }
+    ]
+  },
+  "policy": "coverage",
+  "feedback_sha256": "794eae07aaa4b705caa7ec3e47c8cd57719689447b7490eb5e10761aa5d86d31"
+}

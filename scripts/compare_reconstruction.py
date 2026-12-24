@@ -282,13 +282,44 @@ def audit_sessions(out, model, used):
     return totals, digest(encode(hashes))
 
 
-def grade(trial):
+def check_flags(root, papers, model, used):
+    """Post-lock evidence checks only. Findings stay outside grades and author folders."""
+    checks = root/'flag-checks'
+    checks.mkdir(mode=0o700, exist_ok=True)
+    reports = {}
+    phases = ('quality', 'fidelity')
+    grades = {(arm, phase): read_record(root/'scores'/arm/(phase+'.json'))
+              for arm in papers for phase in phases}
+    earliest = max(g['locked_utc'] for g in grades.values())
+    for (arm, phase), grade_record in grades.items():
+        for i, flag in enumerate(grade_record['critical_errors'], 1):
+            paper = papers[arm]
+            evidence = blind_evidence(paper, read_record(paper/'receipt.json')['output_sha256'])
+            prompt = (RULES + '\nCheck one fallible allegation against the supplied manuscript, code and output. '
+                      'Locate both sides, verify units, denominators and rounding. Quote the exact output key '
+                      'and show the calculation for any numeric discrepancy. Missing data, excerpted values '
+                      'or a claim needing external facts imply unresolved. Do not rescore the paper. '
+                      'Return {"decision":"supported" or "contradicted" or "unresolved","evidence":"brief justification"}.\n'
+                      + encode(dict(allegation=flag, submission=evidence)))
+            key = f'{arm}-{phase}-{i}'
+            text, turn = blind_report(checks/(key+'.json'), prompt, model,
+                                      dict(results=sha(root/'results.json')), earliest, used)
+            used.add(turn['session_sha256'])
+            reports[key] = parse_reply(text, dict(decision=('supported','contradicted','unresolved'), evidence=None))
+    return reports
+
+
+def grade(trial, *, audit=False):
     root = trial.root
     locks, used, papers = {}, set(), {}
     reviews = root/'scores'
     barrier = root/'grade-lock.json'
     require(barrier.exists() or not reviews.exists(), 'premature grading')
     arms = (*ARMS,'adapted') if (root/'adaptation.json').exists() else ARMS
+    if audit:
+        require(all(p.is_file() for p in (barrier, root/'quality-lock.json', root/'results.json')) and
+                all((reviews/a/(p+'.json')).is_file() for a in arms for p in ('quality','fidelity')),
+                'flag checks require all locked scores')
     for arm in arms:
         folder = root/arm
         lock = read_record(folder/'locked.json')
@@ -321,6 +352,8 @@ def grade(trial):
         results[arm] = dict(scores,critical_errors=errors,verdict=locks[arm]['verdict'],cost=locks[arm]['cost'])
     require(len({s['fidelity'][1] for s in results.values()})==1, 'rubric changed across arms')
     checkpoint(root/'results.json',results)
+    if audit:
+        return check_flags(root, papers, trial.model, used)
     return results
 
 
@@ -380,6 +413,8 @@ def run(frozen, results, model, stage, development=()):
     with safe_path(root,'.study.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
         trial = Trial(frozen,root,model)
+        if stage=='check-flags':
+            return grade(trial, audit=True)
         if stage!='grade' and not (root/'grade-lock.json').exists():
             require(not (root/'scores').exists(), 'cannot revise after grading')
             if development:
@@ -402,7 +437,7 @@ def main(argv=None):
     parser.add_argument('frozen',type=Path,help='one independently approved frozen study')
     parser.add_argument('results',type=Path,help='private parent directory, one subdirectory per study')
     parser.add_argument('--model',default='gpt-6.2-astra')
-    parser.add_argument('--stage',choices=('all',*ARMS,'grade'),default='all')
+    parser.add_argument('--stage',choices=('all',*ARMS,'grade','check-flags'),default='all')
     parser.add_argument('--adapt-from',type=Path,action='append',default=[],
                         help='completed development case directory, adds a separate adapted arm')
     args = parser.parse_args(argv)

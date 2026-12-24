@@ -74,7 +74,10 @@ flowchart TD
 ```bash
 python3 scripts/run_research_team.py compare output/study/frozen/q001 output/trials
 python3 scripts/run_research_team.py compare output/study/frozen/q002 output/trials --adapt-from output/trials/q001
+python3 scripts/run_research_team.py compare output/study/frozen/q002 output/trials --stage check-flags
 ```
+
+After every score is locked, `check-flags` sends each critical allegation and the anonymous submission to a fresh reviewer. The reviewer checks whether the submission supports or contradicts the allegation, or leaves it unresolved. The private `flag-checks` receipts stay separate from the frozen scores. Verify disputed numbers against the underlying files before interpreting error counts.
 
 Repeat the same command to resume. Use separate private directories for different protocols. The optional fourth arm tests a fixed specialist chosen by a tool-free adviser using only numeric development summaries. Its explanation never enters a research brief. The original three submissions remain fixed. Each case stores verdicts, verification records, quality and reference locks, and a results file. A revision cap can leave unresolved objections.
 

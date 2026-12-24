@@ -211,6 +211,29 @@ class Comparison(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'different final'):
             c.grade(self.trial)
 
+    @patch('compare_reconstruction.blind_report')
+    @patch('compare_reconstruction.blind_evidence',return_value={'manuscript.tex':'anonymous text'})
+    def test_flag_review_does_not_rewrite_grades_or_send_rubrics(self, evidence, report):
+        with self.assertRaisesRegex(ValueError, 'all locked scores'):
+            c.grade(self.trial, audit=True)
+        report.assert_not_called()
+        paper = self.root/'author'
+        paper.mkdir()
+        c.record(paper/'receipt.json',dict(output_sha256={}))
+        scores = self.root/'scores/teams'
+        scores.mkdir(parents=True)
+        c.record(scores/'quality.json',dict(critical_errors=[],locked_utc='1'))
+        c.record(scores/'fidelity.json',dict(critical_errors=['check units'],locked_utc='2',items='private rubric'))
+        c.record(self.root/'results.json',dict(teams='locked'))
+        report.return_value = ('{"decision":"unresolved","evidence":"unit absent"}',dict(session_sha256='new'))
+        used = {'judge'}
+        flags = c.check_flags(self.root, {'teams':paper}, 'model', used)
+        self.assertEqual(flags['teams-fidelity-1']['decision'], 'unresolved')
+        self.assertIn('new', used)
+        self.assertNotIn('private rubric', report.call_args.args[1])
+        self.assertEqual(report.call_args.args[4], '2')
+        self.assertEqual(c.read_record(self.root/'results.json'),dict(teams='locked'))
+
     def test_brief_changes_cannot_reuse_author(self):
         path = self.root/'author'
         path.mkdir()
