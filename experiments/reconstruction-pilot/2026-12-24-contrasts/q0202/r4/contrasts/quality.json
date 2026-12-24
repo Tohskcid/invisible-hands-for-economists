@@ -1,0 +1,49 @@
+{
+  "request_sha256": "ead7c03c39798ee9128fa272e97dc1075ebbd736444bbface6609662d9af1923",
+  "locked_utc": "2026-12-24T09:22:00.671177+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:21:32.862075+00:00",
+    "end_utc": "2026-12-24T09:22:00.668778+00:00",
+    "elapsed_seconds": 27.81,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 46553,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 937,
+      "reasoning_output_tokens": 154
+    },
+    "session_sha256": "d402cfac54d000da78a5d359d76d4f2a52af229c9f71a4b96c7cf1678c11a38f",
+    "prompt_sha256": "7a52d51b0144bbc0edfb643cd73afbdba2c83742a30b99cab31790b48e33f3f0",
+    "events_sha256": "dd98c4ff4a7e18aac93deda1bb7ef704d450deb90c5cc04e854143ce9a5299f0"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Frame, measurement and comparison plan” defines the outlet-year frame, screening exclusions, design-specific extraction rules and primary estimand: the share of retained main-specification tests crossing a cutoff. “Published tests” distinguishes 21,740 tests, 684 articles and 752 article–design memberships. “Composition and dependence” explains how equal table or article weights redistribute influence, including within mixed-design articles."
+    },
+    "2": {
+      "score": 1,
+      "evidence": "The headline IV and trial rejection rates agree with `results.json/current`, and “Publication stage” correctly distinguishes the pooled test comparison from the equally weighted change within 279 papers. The selection equation and normalized chance ratios are valid conditional on the stipulated reference. Coverage is incomplete: “Published tests” summarizes the full distributions with selected quantiles and cutoffs, and “Composition and dependence” reports how controls change design gaps without reporting the associations for the team characteristics themselves. The first-table, coding and contributor restrictions are computed for the full sample only. The threshold table also miscopies one standard error."
+    },
+    "3": {
+      "score": 1,
+      "evidence": "“Published tests” varies window width at all three cutoffs and explains why a sloping density can give unequal counts in a finite window. The measurement and historical sections assess rounding and single-flag sensitivity. However, the local table gives a clustered SE for only one design contrast per row and little uncertainty for each design’s own above-cutoff share. The selection section acknowledges weak scale identification near the uniform limit but gives no uncertainty interval for the IV reversal. In one-paper outlet–design cells, `analysis.py/summary` returns a zero clustered SE although between-paper uncertainty is inestimable."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“What selection would rationalize the distribution?” shows explicitly that multiple candidate distributions can generate the same published shares. The IV chance ratio moves from 4.44 to 0.78 when the reference changes, illustrating how much the conclusion depends on the latent effect distribution. The paper explains the role of effect units and precision. “Periods, instruments and graphical checks” treats trial–IV co-occurrence as a paper-level proxy, and “Publication stage” limits its revision claim to eventual publications. The closing discussion treats preregistration and consideration of nulls as practices whose impacts are unmeasured here."
+    }
+  },
+  "summary": "The paper answers the main descriptive question: 57.4% of IV tests and 37.3% of trial tests cross the 5% cutoff, while the local comparisons depend on window width and carry appreciable uncertainty. Its shared and design-specific half-normal calibrations are defensible sensitivity analyses. Inferring an actual editorial preference from either calibration would be incorrect, and the paper explains why. The main gaps concern distributional detail, local subgroup analyses and uncertainty in the extrapolated selection ratios.",
+  "critical_errors": [
+    "In the “Published tests” threshold table, the 1% cutoff with half-width 0.25 gives the trial-minus-DiD SE as 3.0 points. The corresponding `results.json/local` entry gives 3.32, which rounds to 3.3.",
+    "The one-paper cells in `results.json/journal_id_design` report zero clustered SEs. For example, outlet 5 has 28 trial tests from one paper. That cell supports a descriptive rejection rate but cannot estimate variation across papers."
+  ],
+  "recognition": "The manuscript records a recognition disclosure whose text was withheld for blind review. Its contents cannot be assessed.",
+  "total": 6,
+  "denominator": 8
+}

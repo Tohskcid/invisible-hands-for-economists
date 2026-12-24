@@ -1,0 +1,19 @@
+{
+  "request": {
+    "prompt_sha256": "ae9750a397d1730c19332426595b21986e2eda2bed5975680438f01dd4b24b28",
+    "before": {
+      "author": "6434e504744989aded0918f0f0369fa38b40cf490f0d8516b91fb9d7012126a3",
+      "quality": "68448e570a97cfde728ce51abb6a6795629e48d82f8913ab02f6a18c3ffcffaf",
+      "fidelity": "c2bf0de378cd78b65a6d915e1c7c90d5a5ed9c10d34099c5f838019438baeae2"
+    },
+    "after": {
+      "author": "f6739d5a987ef28a3c68f8fc81ca50bba8fc2568f160ad4a026a1428569faa9f",
+      "quality": "736938e667675971b7ee89b6a31bb4b369a0352176c9f3a10dd2ca2fb49fca71",
+      "fidelity": "190fbd98a591295ca9f7285bce1aa1bc5b48fabe92b38b19894cec23d274f15e"
+    },
+    "score_changes": {},
+    "side_before": "A"
+  },
+  "items": {},
+  "receipt": null
+}

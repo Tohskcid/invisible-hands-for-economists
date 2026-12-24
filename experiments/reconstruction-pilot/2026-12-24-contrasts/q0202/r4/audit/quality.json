@@ -1,0 +1,46 @@
+{
+  "request_sha256": "62e35afa72cbb70c60a4497a73395999824375e23ce72d25e4d8d7058f3bbd61",
+  "locked_utc": "2026-12-24T09:20:20.214190+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:20:02.797793+00:00",
+    "end_utc": "2026-12-24T09:20:20.212434+00:00",
+    "elapsed_seconds": 17.41,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 108673,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 605,
+      "reasoning_output_tokens": 36
+    },
+    "session_sha256": "e869ddbe0a0f2cb8cc71df6821d67dcfb689ce15464b16cf8b2141c93bac7563",
+    "prompt_sha256": "dc68ba805edf3e8fbbda5d997a684f4b5eae03a21e20a70e781db6b711c4a06f",
+    "events_sha256": "4f8b50c1363fde7a40da4cd05f57f6b4b272abd467bdba6410c91421801ebba8"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Frame and measurement” defines the outlet-years, screening exclusions, design-specific extraction rules and two-sided normal cutoff. Table 1 distinguishes 21,740 tests, 684 articles and 752 article–design memberships. Its accompanying text defines all four weighting schemes. Table 2 separately defines the probability of landing above a cutoff conditional on entering its neighborhood."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "Tables 1–3 connect design rates, local counts and common-outlet historical comparisons to identifiable calculations in analysis.py. Table 3’s recorded-method and exclusive-row analyses are defensible ways to assess overlapping design labels. Table 4 correctly derives relative inclusion weights conditional on specified reference masses. One qualification concerns the abstract’s statement that differences shrink locally. At the 5% cutoff with half-width 0.10, the overall spread shrinks, but the absolute DID–IV gap grows from 1.9 to 6.3 percentage points and reverses direction."
+    },
+    "3": {
+      "score": 1,
+      "evidence": "Table 2 varies the width at all three cutoffs, explains how a smooth density slope affects finite windows, and uses whole-paper bootstrap contrasts. “Frame and measurement” identifies 124 classification disagreements among 1,011 valid probability reports. It does not show how using those probabilities, changing the treatment of ties, or excluding rounding-sensitive rows changes the local design contrasts. Table 4 varies the reference but gives no sampling intervals for excess masses or ratios when the reference median is estimated."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Reference distributions and publication” explains why the trial ratio moves from 1.07 to 0.64 under a shared reference and identifies preservation of the published median as an assumption. “Diagnostics and research context” treats trial–IV overlap as a paper-level proxy. “Publication stages” discloses 4,022 unlabeled draft tests and distinguishes version averages from matched-coefficient changes. The final section limits editorial and policy claims to what eventual publications can establish."
+    }
+  },
+  "summary": "The paper supports substantial differences in overall rejection rates and shows how weighting, composition and window width change the comparisons. Its median-calibrated references answer the counterfactual question as sensitivity analyses. The main unresolved empirical issue is how much the observed reporting-format discrepancies affect the near-cutoff results.",
+  "critical_errors": [],
+  "recognition": "The manuscript records a recognition disclosure whose text was withheld for blind review. The assessment uses only the supplied submission.",
+  "total": 7,
+  "denominator": 8
+}

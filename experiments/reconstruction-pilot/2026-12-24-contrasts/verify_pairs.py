@@ -69,9 +69,9 @@ def verify():
             require(v['pdf_sha256']==public_pdf_sha(path/'manuscript.pdf')
                     and rec['output_sha256']['manuscript.tex']==sha(path/'manuscript.tex'), 'changed manuscript')
         return session(rec,start)
-    def grades(pair,first,last,end,entry):
+    def grades(pair,arms,end,entry):
         for grade in ['quality','fidelity']:
-            for arm in (first,last):
+            for arm in arms:
                 g = read(pair/arm/(grade+'.json'))
                 end = session(g['judge'],end,True)
                 require(end<=g['locked_utc'] and sum(i['score'] for i in g['items'].values())
@@ -99,7 +99,7 @@ def verify():
             require(read(a/'receipt.json')['author_input_sha256']==read(b/'receipt.json')['author_input_sha256'],
                     'different inputs')
             entry = pairs[label] = {'status':'scored'}
-            end = grades(pair,first,last,end,entry)
+            end = grades(pair,(first,last),end,entry)
             entry['contrasts_minus_audit'] = paired_change(a,b)
             check_audit(pair,a,b,session,end)
         block = result[name] = {'pairs':pairs}
@@ -163,13 +163,64 @@ def verify():
                 end = files(path,receipt,end)
                 parent = path
         record = editorial[k+'/'+rep] = {}
-        end = grades(folder,first+'/round2',last+'/round2',end,record)
+        end = grades(folder,(first+'/round2',last+'/round2'),end,record)
         x,y = folder/'direct/round2',folder/'inventory/round2'
         check_audit(folder,x,y,session,end)
         record.update(inventory_minus_direct=paired_change(x,y), direct_minus_initial=paired_change(primary,x),
                       inventory_minus_initial=paired_change(primary,y))
     if editorial:
         result['editorial'] = editorial
+    trial = read(HERE/'replication-check.json')
+    require(trial['parent_sha256']==sha(HERE/'early-inventory.json')
+            and all(trial[k]==early[k] for k in ('commitments','model','reasoning','revision_deadlines'))
+            and all(sha(HERE.parents[2]/'references'/f'reconstruction_{n}.md')==v for n,v in trial['guides'].items())
+            and sorted(trial['order'])==sorted(row[:2] for row in early['order']), 'changed numerical check plan')
+    clearances, checked = {}, {}
+    for k,rep in trial['order']:
+        pair = HERE/k/rep
+        path = pair/'checked'
+        if not path.exists():
+            continue
+        if k not in clearances:
+            guide = read(HERE/k/'check-guide.json')
+            require(guide['task_sha256']==sha(HERE/k/'public-task.json') and guide['guides']==trial['guides']
+                    and json.loads(guide['answer'])['decision']=='pass','missing numerical check clearance')
+            clearances[k] = session(guide['receipt'],trial['locked_utc'],True)
+        parent = pair/'editorial/direct/round1'
+        control = pair/'editorial/direct/round2'
+        require(k+'/'+rep in editorial and (rep=='r2' or
+                read(control/'referee.json')['receipt']['start_utc']>=trial['locked_utc']), 'late check design')
+        analysis = path/'replication'
+        audit = read(analysis/'receipt.json')
+        ref = read(path/'referee.json')
+        end = session(audit['turn'],max(clearances[k],read(control/'fidelity.json')['locked_utc']))
+        require(audit['parent']==ref['parent']==sha(parent/'receipt.json')
+                and audit['guide']==trial['guides']['replication_check']
+                and audit['turn']['deadline_seconds']==trial['checker_deadline']
+                and audit['code']==sha(analysis/'check.py') and audit['results']==sha(analysis/'checks.json')
+                and set(ref)=={'parent','replication_sha256','report','receipt'}
+                and ref['replication_sha256']==sha(analysis/'receipt.json'), 'unlinked numerical checks')
+        end = session(ref['receipt'],end,True)
+        receipt = read(path/'receipt.json')
+        chain = dict(round=2,parent_sha256=ref['parent'],report_sha256=sha(path/'referee.json'),
+                     protocol_sha256=trial['guides']['revision'])
+        require(receipt['revision']==chain and receipt['condition']=='audit'
+                and receipt['author_input_sha256']==read(parent/'receipt.json')['author_input_sha256']
+                and receipt['release_receipt_sha256']==trial['commitments'][k]
+                and receipt['deadline_seconds'] in trial['revision_deadlines']
+                and read(path/'request.json')==dict(chain,model=trial['model'],prompt_sha256=receipt['prompt_sha256']),
+                'invalid checked revision')
+        record = checked[k+'/'+rep] = {}
+        end = grades(pair,('checked',),files(path,receipt,end),record)
+        check_audit(path,control,path,session,end)
+        record['checked_minus_direct'] = paired_change(control,path)
+    if checked:
+        result['checks'] = checked
+    block = {k+'/'+rep for k,rep,*_ in replication['order']}
+    require(block=={k+'/'+rep for k in design['commitments'] for rep in ('r3','r4')}, 'unbalanced replication')
+    for pairs,metric in [(editorial,'inventory_minus_direct'),(checked,'checked_minus_direct')]:
+        if block<=pairs.keys():
+            result[metric+'_mean_pp'] = sum(pairs[key][metric]['change_pp'] for key in sorted(block))/len(block)
     return result
 
 

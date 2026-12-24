@@ -1,0 +1,140 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-24T09:06:54.710534+00:00",
+  "end_utc": "2026-12-24T09:12:08.402552+00:00",
+  "elapsed_seconds": 313.692018,
+  "deadline_seconds": 1500,
+  "usage": {
+    "input_tokens": 231677,
+    "cached_input_tokens": 200322,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 14293,
+    "reasoning_output_tokens": 127
+  },
+  "tool_calls": 14,
+  "exec_wrappers": 7,
+  "events_sha256": "cce6a709a8141a9a41e4eed81efe88add4bd470f15f936cf8cdb0eceeb8660c0",
+  "session_sha256": "a965247e600f9df4eab91f2f56ad083ef1577ce7a9f2a57146a3adcf39ac1e1d",
+  "prompt_sha256": "98f6b27945bf10ce9b3de357529794d7b56645bc5152d8abf6851ee5f12d243b",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "conditions entry 10",
+      "C12": "conditions entry 11",
+      "C13": "conditions entry 12",
+      "C14": "conditions entry 13",
+      "C15": "conditions entry 14",
+      "C16": "conditions entry 15",
+      "C17": "conditions entry 16",
+      "C18": "required_outputs entry 1",
+      "C19": "required_outputs entry 2"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 2--7 compare published frequencies and derive conditional selection ratios."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Sections 2--4 and exact_counts in results.json give frame counts and memberships."
+      },
+      "C03": {
+        "status": "partial",
+        "locator": "Section 1 explains screening and missing screening ledger."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Section 1 defines the design-specific observation."
+      },
+      "C05": {
+        "status": "partial",
+        "locator": "Section 1 audits ratios and probability classifications. Printed precision unavailable."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Tables 1--2 and interval records cover rejection and neighborhood comparisons."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Section 2 defines four weights and paper sampling uncertainty."
+      },
+      "C08": {
+        "status": "partial",
+        "locator": "Section 3 and full/local model records cover adjustments and omissions. Individual histories unavailable."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Section 4 and Table 3 compare common outlets and exclusive historical records."
+      },
+      "C10": {
+        "status": "partial",
+        "locator": "Section 3 gives economics tier counts. Other discipline counts absent."
+      },
+      "C11": {
+        "status": "supported",
+        "locator": "Section 5 and Table 4 quantify two explicitly assumed reference distributions."
+      },
+      "C12": {
+        "status": "partial",
+        "locator": "Section 5 derives normalized inclusion ratios. A common raw-effect distribution is unsupported."
+      },
+      "C13": {
+        "status": "supported",
+        "locator": "Section 6 gives linked-paper coverage, F counts and second-stage rejection."
+      },
+      "C14": {
+        "status": "partial",
+        "locator": "Section 6 compares paper-context groups. Coefficient classifications absent."
+      },
+      "C15": {
+        "status": "supported",
+        "locator": "Section 6 compares DID distributions and conditional rejection."
+      },
+      "C16": {
+        "status": "partial",
+        "locator": "Section 7 and draft_ids identify available cohorts. Unique test counterparts incomplete."
+      },
+      "C17": {
+        "status": "supported",
+        "locator": "Section 8 discusses competing mechanisms and policy implications."
+      },
+      "C18": {
+        "status": "supported",
+        "locator": "Sections 1--8 present the empirical analysis and its limits."
+      },
+      "C19": {
+        "status": "supported",
+        "locator": "Section 8 documents analysis.py and results.json."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "audit",
+  "release_receipt_sha256": "8f9a6cfac378521dd9de554c2ac70a84d22228121728133e91f45de8564e3c61",
+  "author_input_sha256": {
+    "public-task.json": "b84ce3fb48203bdbd517f8c44efd776ebcefe5b9658443a4bd6c2bc27857f93b",
+    "inputs/input-1.csv": "b57c711c39734568d55ec898537c36b603c4dd8d92de3e07bcd4f39db8e35d09",
+    "inputs/input-2.txt": "23537ce40aed8d28f0de18b3e37f3a83482fb6d56a1854f88e2c23c86d21ac71",
+    "inputs/input-3.csv": "8d5b4509bb94e15538250988c424f069e63c78b04b5511ce467a6a5a0ea28499",
+    "inputs/input-4.csv": "454fa3d06e57a2076e05234a6cef5ca98032d06f6512f90b0af2e33c8cc5eeef",
+    "inputs/input-5.csv": "f7a9777491d1f3d484fb14381a5e208bff45573a27bb931bc0c1576c66095cd1"
+  },
+  "guidance_sha256": "8e410009660aa507b0b1feaae2de3aa41368178a41d850a18025c0aeb615c727",
+  "output_sha256": {
+    "analysis.py": "7cb67c8575cb6e221d73e15328185039b70c9b34efd62d707ce5bbf9b678a53f",
+    "manuscript.tex": "f31a4e41a67793bc49e36ba22943580d3955df5960a537eea80411bd6f0a5720",
+    "results.json": "aab44f6d592d79e71cf38df2d4967557cba5594f5c291b9c76a62dfd375e8fe9"
+  }
+}

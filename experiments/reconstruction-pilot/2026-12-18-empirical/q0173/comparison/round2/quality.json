@@ -1,0 +1,48 @@
+{
+  "request_sha256": "cd12c66a845731289b2c3aa211c290625785298397d41e261a4fa7d47d2e30ac",
+  "locked_utc": "2026-12-24T09:19:48.779347+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:19:26.620424+00:00",
+    "end_utc": "2026-12-24T09:19:48.777479+00:00",
+    "elapsed_seconds": 22.16,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 61982,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 884,
+      "reasoning_output_tokens": 140
+    },
+    "session_sha256": "fbd50e35429f73ce599f3838be8453b4059d03fd6dab62548a469badb78d34cb",
+    "prompt_sha256": "b5df94f786ac50ddb309f880a99a25686709632a405a86264737cc1c7f7184ef",
+    "events_sha256": "c9339ce37288eab53e335beb82d067999b6ad5a80e920617611e4cec87c5b6e3"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "Section 1 defines both jumps, assigns score zero to the eligible side, and derives the cutoff complier effect under continuity of potential means, exclusion, consistency and monotonicity. Equations (1)–(2) characterize compatible ratios through four independent side extensions, enforcing the propensity range, checking endpoint attainment and excluding a zero denominator. This also specifies what the estimand means across an age gap."
+    },
+    "2": {
+      "score": 1,
+      "evidence": "Equation (3) derives the finite-design bias allowance and conditional variance. Section 3 retains the covariance from overlapping response windows, extends the bias calculation to derivative jumps, and states conditions for equivalent oracle inclusion probabilities at the n^(−2/5) scale. Table 2 completes the curvature experiment. The appendix reports every calibrated population, but ‘Reporting precision’ gives only 192 local and 32 optimized draws per population against 50,000 requested for each. Moreover, 6,749 of 11,520 simulated optimizations reached the iteration cap. Recomputing the bias at the returned weights supports inference for those weights but does not establish their optimality."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "The sparse-retirement example following (5) shows why diffuse weights alone cannot justify uniform Gaussian inference when the true ratio diverges. Equation (6) gives a feasible conservative alternative using design-only weights and a common outcome variance envelope. ‘Shape and existence’ treats empty sets, unbounded branches and the additional conditions for a crossing with varying windows. ‘A separate grid experiment’ derives persistent sampling variance and limits its coverage and window claims to the specified sequences. ‘Comparison design’ documents the positive-weight support checks after undersmoothing and for bias estimation."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "The age-cell display gives 372 observations at −1 and 527 at +1, with retirement rising from .250 to .626 and mean log spending falling from 9.850 to 9.782. Section 4 identifies the role of age trends in that contrast. Table 1 shows that both curvature-adjusted local sets include zero, while both global intervals exclude it under their functional forms. Table 3 reports false-value inclusion alongside coverage at the truth. ‘Generating populations’ identifies the remaining right-hand gap after jittering, and ‘Nested samples and propensity contrasts’ explains why changing the fitted retirement jump also changes curvature, variance and the generating effect."
+    }
+  },
+  "summary": "The identification argument and conservative confidence procedure answer the weak-take-up question, including across gaps. The survey supports a rise in retirement near eligibility, while the spending conclusion depends on extrapolation and functional form. The main shortfall is the precision of the calibrated comparisons. At 95% coverage, the reported Monte Carlo standard errors are about 1.6 percentage points for local fits and 3.9 for optimized fits. The supplied code connects the tables to the calculations. Entries omitted from the results excerpt remain independently unverified.",
+  "critical_errors": [
+    "No calibrated population reached the requested 50,000 replications on either grid. The paper discloses this shortfall. Its optimized coverage table measures the performance of the returned numerical weights, with exact minimax performance unresolved."
+  ],
+  "recognition": "The manuscript records a recognition disclosure whose text was withheld for blind review. No reference comparison was used.",
+  "total": 7,
+  "denominator": 8
+}

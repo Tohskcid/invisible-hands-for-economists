@@ -226,9 +226,43 @@
         }
       },
       "q0202/r4": {
-        "status": "not released"
+        "status": "scored",
+        "audit": {
+          "quality": [
+            7,
+            8,
+            0
+          ],
+          "fidelity": [
+            17,
+            32,
+            0
+          ]
+        },
+        "contrasts": {
+          "quality": [
+            6,
+            8,
+            2
+          ],
+          "fidelity": [
+            17,
+            32,
+            2
+          ]
+        },
+        "contrasts_minus_audit": {
+          "initial": 17,
+          "final": 17,
+          "maximum": 32,
+          "change_pp": 0.0,
+          "item_changes": {}
+        }
       }
-    }
+    },
+    "q0101": 1.7857142857142858,
+    "q0202": 0.0,
+    "mean_pp": 0.8928571428571429
   },
   "editorial": {
     "q0101/r2": {

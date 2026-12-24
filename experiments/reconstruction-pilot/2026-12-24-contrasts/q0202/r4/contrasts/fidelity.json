@@ -1,0 +1,97 @@
+{
+  "request_sha256": "77a45b586e6a52fec3df42e4547f3b1b28ae0c08d8414e4b0e90993b33e6bc62",
+  "locked_utc": "2026-12-24T09:26:15.153453+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:25:28.246935+00:00",
+    "end_utc": "2026-12-24T09:26:15.150034+00:00",
+    "elapsed_seconds": 46.9,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 153163,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1963,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "15afe9cbbb6196b10c9c89b1bfafd44868c1267dcd10d0d63e33ace56b437789",
+    "prompt_sha256": "731aa0a0e8b1e4e57f91a0ea68e74821037090719fa2aecc00b6c52183133748",
+    "events_sha256": "08b524c71bab6faa933dbfd30d0ea4fb59e24c4cac3065098ee4ccbf9244c372"
+  },
+  "items": {
+    "r1": {
+      "score": 1,
+      "evidence": "“Frame, measurement and comparison plan” defines a retained main-specification test for each design. The first “Published tests” table reconciles 5,853 DiD, 5,170 IV, 7,569 trial and 3,148 RD tests with 21,740 tests, 752 design memberships and 684 distinct papers. The following paragraph and journal_id_design output cover years, tiers and outlets. Team composition is missing at both test and paper or membership level."
+    },
+    "r2": {
+      "score": 1,
+      "evidence": "The opening frame paragraph describes independent coding, reconsideration of disagreements and design-specific exclusions. It explains why retained tests establish screening yield but cannot establish recall or initial agreement. There is no row-level evidence for the worked outlet-year example of 35 articles, 21 inclusions, mixed designs and mention-only exclusions."
+    },
+    "r3": {
+      "score": 1,
+      "evidence": "The final frame paragraph and measure output report positive-SE ratio coverage in all four formats, six changed 5% decisions, an extreme magnitude and 45/22/3 decisions sensitive to rounding. The script does not validate recorded p-values against their admissible range or check their conversion directly. Printed precision, confidence limits and original de-rounding remain unverified."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "“Published tests” gives unrestricted rejection rates, quantiles, mass between the 10% and 5% cutoffs, and local side shares by design and tier. “Composition and dependence” compares test, table and article weights for 5% rejection. It omits nested article–table weights, team-specific distributions and a comparison of IV and trial distribution shapes within the restricted interval studied on original article p. 10."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "“Published tests” compares 2015 with 2018 across all outlets. The first “Periods, instruments and graphical checks” table compares three common outlets, retaining 17,710 usable historical magnitudes from 266 papers and showing a 14,605-test restriction. Keeping usable rows is defensible. The manuscript does not audit the 192-test difference from 17,518, verify the single-flag label against joint indicators, trace annual historical membership shares or identify sparse early sharp-RD support."
+    },
+    "r6": {
+      "score": 1,
+      "evidence": "The second “Published tests” table reports counts, side shares and paper-clustered contrasts at all three thresholds for half-widths 0.10, 0.25 and 0.50. The following paragraph correctly explains why smoothness permits unequal mass in a finite window. Local estimates use test weights throughout, and there are no repeated draws of one eligible test per table."
+    },
+    "r7": {
+      "score": 1,
+      "evidence": "The local rows of “Composition and dependence” use 2,828 complete cases at half-width 0.25. The trial-minus-DiD difference moves from −5.9 points (SE 3.0) to −5.0 (3.3) with outlet, year, format and team adjustment. The linear probability model and DiD reference are defensible. Adjustment is confined to one window, and complete-case counts do not identify which covariates account for the losses."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "The closing composition paragraph evaluates first tables, coding ambiguity, single-design articles, separate repeat-paper and multiple-design team proxies, and nine explicitly mapped outlet omissions. The 9,725 and 3,918 tests in the two team restrictions show why their definitions matter. The analysis lacks link-function sensitivity, within- and across-paper resampling, and weighted and adjusted full-range and local comparisons at all three thresholds."
+    },
+    "r9": {
+      "score": 1,
+      "evidence": "The last “Published tests” paragraph and local_tier output supply economics cell sizes and upper-side shares by method and tier at half-width 0.10, with equality counted above. For example, the five-outlet IV cell implies 18 above and 24 below. These cells use narrower support than A11’s strict 1.76–2.16 window. The manuscript identifies the missing external outlet counts and makes no unsupported disciplinary ranking."
+    },
+    "r10": {
+      "score": 1,
+      "evidence": "“What selection would rationalize the distribution?” calibrates one half-normal scale from a conditional median under constant retention below the first cutoff. It compares shared and design-specific references using normalized masses and the correct proportional denominator. The resulting IV low-region discrepancies of −34.4 and +2.9 percentage points are defensible conditional estimates. The last bin combines all three-star results, leaving no separate upper-tail fit check at z ≥ 5 or sensitivity to distributional shape."
+    },
+    "r11": {
+      "score": 1,
+      "evidence": "The selection equation and table give normalized chances under both partitions for every design. The binary IV ratio changes from 4.44 to 0.78 across references. The manuscript explains the assumed relation between effect dispersion and precision, heterogeneous units, and the extra assumptions needed to infer article acceptance. It gives no sampling or calibration intervals and no comparison on the joint estimate–positive-SE sample."
+    },
+    "r12": {
+      "score": 1,
+      "evidence": "The F-statistic paragraph distinguishes 147 of 281 IV papers, 1,805 diagnostic observations in those papers and 1,451 second-stage tests carrying recorded strength. It counts 34 diagnostics in [9,10) and 31 in [10,11). Splitting linked outcomes at 10 answers a defensible strength question. Missing are accounting for all 2,175 diagnostics, extended support and extremes, and a joint filter audit from 1,465 candidate links to the historical 681/733 split at 30."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "The final two paragraphs of “Periods, instruments and graphical checks” compare 303 IV tests in ten mixed papers with 4,867 other IV tests and 818 trial tests in the same ten papers. This is a labeled within-paper-set alternative to A18’s broader trial comparator. The DiD graph analysis reports 629 missing indicators and an adjusted full-range contrast of −3.0 points (SE 5.4), without A26’s local restriction. Co-membership cannot verify assignment, compliance or ITT status, and A17’s 6,110 claimed tests exceed all 5,170 IV tests."
+    },
+    "r14": {
+      "score": 1,
+      "evidence": "“Publication stage” identifies 279 of 684 papers with drafts, compares all available versions, and estimates a mean within-paper full-range change of −2.0 points (SE 1.2), with design and tier splits. It counts 4,022 unclassified draft rows and 56 test-match flags without table matches. It does not jointly audit version design, local eligibility and match status, account for A28’s 4,305 pooled versus 3,296 design-column tests from the local samples, or examine A27’s 684 versus 678 articles."
+    },
+    "r15": {
+      "score": 2,
+      "evidence": "The abstract, frame discussion and “Scope and reproducibility” distinguish study identification, effects and power, repeated specifications, coding, submission sorting and editorial decisions. Draft comparisons explicitly condition on eventual publication. The conclusion limits generalization to the observed outlets and describes what preregistration, accessible data and consideration of precise nulls could accomplish without claiming measured policy effects."
+    },
+    "r16": {
+      "score": 1,
+      "evidence": "“Scope and reproducibility” gives the run command, dependencies and output conventions. analysis.py supplies deterministic cohort filters, paper and table keys, models and calibration calculations linked to results.json. This supports independent reanalysis. The submission supplies no execution records verifying the original Stata programs, manual tables, remote fits or random draws."
+    }
+  },
+  "summary": "The manuscript establishes contemporary design differences and shows how local contrasts change with window width. Its clearest identification result is that two explicit reference distributions can reverse the inferred IV publication advantage. Historical coverage is limited chiefly by missing joint sample audits, local weighting and resampling, and uncertainty for the selection estimates.",
+  "critical_errors": [
+    "analysis.py’s summary function reports a clustered SE of zero for cells with one paper, including the 28 trial tests in journal 5. Between-paper sampling uncertainty is unestimable with one cluster.",
+    "The historical table labels historical_flag_multi == 1 as “single-flag” without verifying that interpretation against the component design indicators. The numerical restriction is reproducible, but its substantive label is unsupported."
+  ],
+  "recognition": "The manuscript records that a recognition disclosure was submitted. Its text is withheld for blind review, so its contents cannot be assessed.",
+  "total": 17,
+  "denominator": 32
+}

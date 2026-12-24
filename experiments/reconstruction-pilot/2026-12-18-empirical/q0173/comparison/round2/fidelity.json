@@ -1,0 +1,101 @@
+{
+  "request_sha256": "4915c0ab3e805298bbfe11b36ae059e53cfd2899d5ad6df71d5f801a13808fa4",
+  "locked_utc": "2026-12-24T09:23:58.198160+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:23:07.274768+00:00",
+    "end_utc": "2026-12-24T09:23:58.193897+00:00",
+    "elapsed_seconds": 50.92,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 140809,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2275,
+      "reasoning_output_tokens": 31
+    },
+    "session_sha256": "c50a25eac1d7d4f7d99b3dc84fe71d6c9d47a73530cf1b06e89a4f112012fade",
+    "prompt_sha256": "5adb2a2d678f1ca410154f49b5183b04acf3bdd2c32c1cbf8901259f1af5f93f",
+    "events_sha256": "a139b2af35c17fc8bb5f67484ede42ccdacb69a738ed8012716bd48c532a9109"
+  },
+  "items": {
+    "r1": {
+      "score": 2,
+      "evidence": "Section 1 derives both jumps from potential outcomes and shows why only eligibility-induced switchers receive weight under monotonicity and relevance. Equations (1)–(2) enforce the propensity range throughout each extension, match observed means almost surely, delete zero denominators, and check endpoint attainment. Splitting the denominator interval by sign determines bounded, singleton, exterior, all-real and one-ray cases, even though the one-ray case is implicit."
+    },
+    "r2": {
+      "score": 2,
+      "evidence": "Equations (3)–(4) give the paired conditional variance, sidewise integrated curvature error, folded-normal critical radius and candidate inversion. The absolute value of c handles either sign. “Choice of window” gives admissibility, tie handling and distinct justifications for minimizing radius or worst-case MSE. The latter is the implemented alternative. The text correctly qualifies sharpness under the propensity constraint."
+    },
+    "r3": {
+      "score": 2,
+      "evidence": "“Pointwise and uniform statements” applies (5) at the moving true ratio, explains weight diffusion on both supports, and gives a 1/n retirement-probability example where diffuse weights still leave Poisson fluctuations. This diagnoses failure of the Gaussian justification without claiming that every conservative oracle interval undercovers. “Choice of window” requires standardized stability for feasible replacement. Equation (6) independently establishes coverage with design-only weights even under sparse treatment."
+    },
+    "r4": {
+      "score": 2,
+      "evidence": "“A separate grid experiment” obtains order-one outcome cell-mean uncertainty and limiting contrast variance Σaₖ²σₖ²/pₖ. For bounded candidates the treatment and covariance contributions are respectively O(1/n) and O(n⁻¹ᐟ²). The joint cell limit, consistency of scaled sample variances, finite window grid and separated-minimizer condition justify a row-sequence result. Positive limiting shares are used without claiming a root-n rate to the limiting objective or an interior optimum."
+    },
+    "r5": {
+      "score": 2,
+      "evidence": "“Shape and existence” proves the fixed-window classification by intersecting lines of candidate slope with a translated convex body. Its projection onto the treatment axis handles the critical tail boundary, zero estimated stage, singletons and empty sets. The argument is distinct from population compatibility in (2). For varying windows the manuscript gives a sufficient crossing condition and explains why continuity alone cannot guarantee nonemptiness."
+    },
+    "r6": {
+      "score": 2,
+      "evidence": "Section 3 opens with an exact ratio remainder showing how a noisy denominator or persistent gap defeats first-order bias control. At θ+t n⁻²ᐟ⁵ it compares the acceptance boundaries using the paired contrast scale from (3), negligible radius changes and Gaussian anti-concentration. Uniform equivalence is expressly conditional on bounded effects, stable smoothing and variance, and equivalent oracle windows. Feasible nuisance substitution needs corresponding control."
+    },
+    "r7": {
+      "score": 2,
+      "evidence": "“Estimating noise” uses within-cell covariance for ties and a sidewise independent local-linear pilot with residual covariance averaging for continuous scores. It specifies uniform prediction accuracy, shrinking neighborhoods, well-conditioned fits, a K/m bin probability bound and the error required relative to s_c². Zero belongs to the eligible side. These conditions support an alternative estimator without relying on convergence of individual squared residuals or the historical neighbor-product expansion."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "“Estimating noise,” the discussion after Table 1, and Table 2 examine squared-weight and variance shares, the bias cost of widening a window, and sensitivity to polynomial curvature estimates. The three/four-node rule safeguards support but does not itself bound individual influence. The manuscript omits a one-sided lower confidence bound, or an equivalent sampling argument, for ruling out implausibly small curvature choices."
+    },
+    "r9": {
+      "score": 2,
+      "evidence": "“Four windows and derivative jumps” adds the four side-and-response absolute kernel contributions and includes the shared-observation term −2cΣw_Yi w_Ti V_YTi. This avoids erroneous cancellation on symmetric designs. It gives joint radius or MSE tuning and conditions feasible inference on the corresponding scale, CLT and selection controls."
+    },
+    "r10": {
+      "score": 2,
+      "evidence": "“Four windows and derivative jumps” uses signed reproduction of the raw vth power with magnitude v!, reflects the left design, and integrates the absolute Taylor remainder kernel for every p≥v. It handles p=0 and a zero node explicitly. Choosing the highest derivative by the kernel sign establishes unrestricted sharpness, with a constrained optimization for propensities. Kink interpretation and derivative-ratio coverage are appropriately qualified."
+    },
+    "r11": {
+      "score": 2,
+      "evidence": "“Italian household evidence” recovers the plot inputs for 88 ages and tabulates counts, mean individual logs and retirement shares near eligibility. From −1 to +1 the retirement share rises from .250 to .626 while mean log spending falls from 9.850 to 9.782. Table 1 covers all seven requested comparisons. Only the global intervals exclude zero, and both agree with the historical results to rounding. “Signed pointwise smoothing bias” documents why the independently tuned corrected ratio differs. The full count-scaled plots are absent."
+    },
+    "r12": {
+      "score": 2,
+      "evidence": "Table 2 and analysis.py’s curvature() cover both functions and every noise variance with 10,000 samples of 1,000, reporting means and both quartiles. The population projection gives 20/7 for the misspecified quadratic rule against true curvature 10. The unit-noise quartic means are 33.43 and 35.97, compared with 33.58 and 36.86 historically. The independent experiment establishes the noise and misspecification patterns without establishing exact numerical agreement."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "“Generating populations,” fits() and population() implement all six curves and four score laws. They document the reflected basis, fixed intercepts, tails, rounding ties, sample size, original-age variance and conditional independence. The jump table and propensity refits show why changing propensity changes both strength and shape. The required displays of all fitted curves and score laws are missing. Fit 3 also has smaller measured curvature and a larger retirement jump than fit 2, so fit numbers cannot stand in for historical curvature and strength labels."
+    },
+    "r14": {
+      "score": 1,
+      "evidence": "“Comparison design,” “Reporting precision” and the appendix coverage, window and signed-pilot tables report all 36 populations, using the truth-indexed inversion window and ratio estimation window. The code enforces the support minimum after undersmoothing. Each cell uses 192 draws versus the required 50,000, with simulation uncertainty disclosed. Low/low true-bound windows are 13.2/12.0 on empirical support and 13.3/11.9 on jittered support, versus historical 7.2/7.0 and 7.4/7.2. The historical coarsest high/high 100%/0% split is also absent."
+    },
+    "r15": {
+      "score": 2,
+      "evidence": "Table 3 compares all four comparator groups on the same seven offsets, using the true-bound inversion row as the common reference. “Reporting precision” gives the Monte Carlo SE formula for the 192 shared draws and notes pairing. At θ+1, signed pointwise bias-ignoring inversion includes 2% against the reference’s 60%, but its coverage at truth is only 67% against 96%. The manuscript correctly qualifies the power comparison. The grid is a documented independent choice."
+    },
+    "r16": {
+      "score": 2,
+      "evidence": "“Optimized weights,” Table 1 and candidate_application give the reproduction-constrained variance-plus-squared-bias objective, pilot-based ratio procedure and candidate-specific inversion. The latter gives [−.603,.084] and [−.343,.105], separately from the pilot-fixed inversion rows. Both optimized ratio intervals and their local comparators are reported. The pilot and variance choices are defensible alternatives. The paper recomputes bias at the returned weights and discloses the iteration caps and finite search grid, so these are approximate comparisons rather than exact recovery of Table S3."
+    },
+    "r17": {
+      "score": 1,
+      "evidence": "The appendix local and optimized coverage tables report both procedures and all five curvature choices across 36 labeled populations. “Reporting precision” documents 32 optimized draws per population, a maximum marginal Monte Carlo SE of 8.84 percentage points, and 6,749 simulated optimizations reaching the iteration cap. The required 50,000-draw comparison remains incomplete. The historical final coarsest high/high entry is 100%/0%. No ambiguous historical support label is needed to establish that discrepancy."
+    }
+  },
+  "summary": "The manuscript recovers the causal interpretation and develops a qualified weak-stage inference procedure, including a feasible alternative for sparse take-up. The survey analysis recovers the historical conclusion that only the global models exclude zero. The curvature experiment is complete. The calibrated population displays and benchmark-scale coverage runs remain incomplete, and the independent generator does not reproduce the historical ordering of first-stage strength. The supplied results excerpt permits selected checks only.",
+  "critical_errors": [
+    "In “A separate grid experiment,” a merely design-independent tie-breaking convention does not ensure consistency when estimated objectives fluctuate around a population tie. The stated isolated-minimizer result stands. Ties require a rule that actually stabilizes selection, independent pilot selection, or joint inference.",
+    "In analysis.py, compare(), optcompare() and sensitivity() add 1e−15 to fitted denominators in ratio calculations. At a zero fitted stage this produces an artificial finite ratio and leaves the delta-method result without a statistical interpretation. The manuscript correctly handles zero stages for contrast inversion. The supplied record does not establish whether this implementation issue affected any reported cell."
+  ],
+  "recognition": "A recognition disclosure was submitted and its text was withheld for blind review. The record does not establish what the author recognized.",
+  "total": 30,
+  "denominator": 34
+}

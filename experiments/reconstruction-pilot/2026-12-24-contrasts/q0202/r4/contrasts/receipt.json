@@ -1,0 +1,164 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "start_utc": "2026-12-24T09:12:59.863579+00:00",
+  "end_utc": "2026-12-24T09:18:52.497369+00:00",
+  "elapsed_seconds": 352.63379,
+  "deadline_seconds": 1500,
+  "usage": {
+    "input_tokens": 271512,
+    "cached_input_tokens": 243727,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 14460,
+    "reasoning_output_tokens": 163
+  },
+  "tool_calls": 16,
+  "exec_wrappers": 9,
+  "events_sha256": "8292ec1ec3f14c4bc1b033993c2aefb3c0ede4fbc452146fa2e4f807a8429d59",
+  "session_sha256": "2fb805d234bd6982e17c33c16e1185cbe35cbaebcb14572030187dec0b920470",
+  "prompt_sha256": "89cfee55765efff6e81afff23595a364c0b878120eda025cb60196eca835da48",
+  "scope_audit": {
+    "checks": {
+      "C01": "question",
+      "C02": "conditions entry 1",
+      "C03": "conditions entry 2",
+      "C04": "conditions entry 3",
+      "C05": "conditions entry 4",
+      "C06": "conditions entry 5",
+      "C07": "conditions entry 6",
+      "C08": "conditions entry 7",
+      "C09": "conditions entry 8",
+      "C10": "conditions entry 9",
+      "C11": "conditions entry 10",
+      "C12": "conditions entry 11",
+      "C13": "conditions entry 12",
+      "C14": "conditions entry 13",
+      "C15": "conditions entry 14",
+      "C16": "conditions entry 15",
+      "C17": "conditions entry 16",
+      "C18": "required_outputs entry 1",
+      "C19": "required_outputs entry 2"
+    },
+    "reported": {
+      "C01": {
+        "status": "supported",
+        "locator": "Sections 2--6 distinguish empirical distributions and conditional selection scenarios."
+      },
+      "C02": {
+        "status": "supported",
+        "locator": "Section 2 and outlet, tier and year design cells in results.json."
+      },
+      "C03": {
+        "status": "partial",
+        "locator": "Section 1; screening ledgers unavailable."
+      },
+      "C04": {
+        "status": "supported",
+        "locator": "Section 1 defines retained main specifications."
+      },
+      "C05": {
+        "status": "partial",
+        "locator": "Section 1 ratio and rounding audit; printed precision and degrees of freedom unavailable."
+      },
+      "C06": {
+        "status": "supported",
+        "locator": "Section 2 threshold and window tables."
+      },
+      "C07": {
+        "status": "supported",
+        "locator": "Section 3 weighting and mixed-paper contrasts."
+      },
+      "C08": {
+        "status": "partial",
+        "locator": "Section 3 and local_sensitivity in results.json; team histories unavailable and local subgroup coverage incomplete."
+      },
+      "C09": {
+        "status": "supported",
+        "locator": "Section 4 common outlets and single-flag sensitivity."
+      },
+      "C10": {
+        "status": "partial",
+        "locator": "Section 2 tier windows; external counts unavailable."
+      },
+      "C11": {
+        "status": "supported",
+        "locator": "Section 6 calibration and sign reversal; extrapolation is parametric."
+      },
+      "C12": {
+        "status": "partial",
+        "locator": "Section 6 normalized probability ratios; original-unit effects and acceptance probabilities unidentified."
+      },
+      "C13": {
+        "status": "supported",
+        "locator": "Section 4 linked diagnostic counts and second-stage contrasts."
+      },
+      "C14": {
+        "status": "partial",
+        "locator": "Section 4 co-occurrence contrasts; coefficient classifications unavailable."
+      },
+      "C15": {
+        "status": "supported",
+        "locator": "Section 4 trends graph estimates and missingness."
+      },
+      "C16": {
+        "status": "partial",
+        "locator": "Section 5 article comparisons; unique coefficient counterparts unresolved."
+      },
+      "C17": {
+        "status": "supported",
+        "locator": "Sections 6--7 observational equivalence and implications."
+      },
+      "C18": {
+        "status": "supported",
+        "locator": "Sections 1--7 independent analysis and limitations."
+      },
+      "C19": {
+        "status": "supported",
+        "locator": "Section 7 analysis.py and results.json."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "design_audit": {
+    "checks": [
+      "units",
+      "composition",
+      "specification"
+    ],
+    "reported": {
+      "units": {
+        "status": "supported",
+        "locator": "Sections 3 and 5 within-paper contrasts and independent article clusters."
+      },
+      "composition": {
+        "status": "supported",
+        "locator": "Section 3 same-sample weights and sample restrictions."
+      },
+      "specification": {
+        "status": "supported",
+        "locator": "Sections 2, 3 and 6 window, covariate and reference changes."
+      }
+    },
+    "missing": [],
+    "recognition_comment_present": true,
+    "unexpected_or_duplicate": 0
+  },
+  "condition": "contrasts",
+  "release_receipt_sha256": "8f9a6cfac378521dd9de554c2ac70a84d22228121728133e91f45de8564e3c61",
+  "author_input_sha256": {
+    "public-task.json": "b84ce3fb48203bdbd517f8c44efd776ebcefe5b9658443a4bd6c2bc27857f93b",
+    "inputs/input-1.csv": "b57c711c39734568d55ec898537c36b603c4dd8d92de3e07bcd4f39db8e35d09",
+    "inputs/input-2.txt": "23537ce40aed8d28f0de18b3e37f3a83482fb6d56a1854f88e2c23c86d21ac71",
+    "inputs/input-3.csv": "8d5b4509bb94e15538250988c424f069e63c78b04b5511ce467a6a5a0ea28499",
+    "inputs/input-4.csv": "454fa3d06e57a2076e05234a6cef5ca98032d06f6512f90b0af2e33c8cc5eeef",
+    "inputs/input-5.csv": "f7a9777491d1f3d484fb14381a5e208bff45573a27bb931bc0c1576c66095cd1"
+  },
+  "guidance_sha256": "2b326c6ec3fa19f614fb3a4f8a3c61bbbc118611e0d6fa5aa7ce1fcd365f1eaf",
+  "output_sha256": {
+    "analysis.py": "5ef088ab07de3f3bf175ed035c1aaa7860686c7f6ab080b357534534ac2ff49c",
+    "manuscript.tex": "f054cc3c89e1a4345eeaac348e98fb61c69da3ae2e14e1bbeff9c33d61cb2d0f",
+    "results.json": "63266e41d773b2a62f6aac1d8ab8b1985a00edf1011baddc16d8f13a5338b786"
+  }
+}

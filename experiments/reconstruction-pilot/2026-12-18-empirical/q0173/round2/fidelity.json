@@ -1,0 +1,101 @@
+{
+  "request_sha256": "6ddcef6bef0e4647a4eb8e48140d7c44e20a0ba1646f8760118724ac56550fd3",
+  "locked_utc": "2026-12-24T09:22:38.715461+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:21:52.008385+00:00",
+    "end_utc": "2026-12-24T09:22:38.712435+00:00",
+    "elapsed_seconds": 46.7,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 177784,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1999,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "8ac2791fb5f470d389bbf3fc3cc818723c91fb878756d7303e3300cc1d9269d7",
+    "prompt_sha256": "a8338d662379be75628a5a757f3fa7cef1f5de0de16d6f59c4d131f64483e256",
+    "events_sha256": "7d37a7459b478f15ed5e7cd1a2c1ae1c9f73e3688e334c8061b75998937354e3"
+  },
+  "items": {
+    "r1": {
+      "score": 2,
+      "evidence": "Section 1 derives the two jumps from potential outcomes and shows why monotonicity and a nonzero first stage select cutoff compliers. Equations (1)–(2) impose the propensity range throughout each extension and test endpoint attainability. Splitting the denominator interval at zero determines singleton, bounded, one-ray, exterior and all-real cases."
+    },
+    "r2": {
+      "score": 2,
+      "evidence": "Equations (3)–(4) retain the paired covariance, bound finite-design bias by (B_Y+|c|B_T)L and invert a folded-normal test. “Choice of window” specifies admissibility and tie handling. Minimizing worst-case MSE is a justified alternative to the historical radius minimizer. The manuscript correctly qualifies sharpness under the propensity range restriction."
+    },
+    "r3": {
+      "score": 2,
+      "evidence": "“Pointwise and uniform statements” evaluates (5) at the moving truth, explains weight dispersion on both score designs and uses propensities 0 and 1/n to expose a Poisson obstruction even with diffuse weights. “Choice of window” requires standardized fit and bias stability for feasible replacement. Equation (6) supplies a separate design-weighted coverage guarantee when Gaussian calibration lacks justification."
+    },
+    "r4": {
+      "score": 2,
+      "evidence": "“A separate grid experiment” derives the limiting variance Σa_k²σ_k²/p_k for bounded candidates. Outcome cell means retain order-one noise, while the treatment and covariance terms in contrast variance are O(1/n) and O(n^(−1/2)). A cellwise CLT and consistent scaled variances support inference on a finite window grid with a separated optimum. The conclusion is confined to the specified sequences."
+    },
+    "r5": {
+      "score": 2,
+      "evidence": "“Shape and existence” represents the fixed-window acceptance inequality by lines meeting a translated convex body. Its intersection with the zero-denominator axis handles critical boundaries, half-lines and empty or singleton degeneracies. For varying windows the manuscript gives a crossing condition and explains why continuity alone supplies neither nonemptiness nor the fixed-window classification."
+    },
+    "r6": {
+      "score": 2,
+      "evidence": "Section 3 opens with an exact ratio remainder that exposes weak-denominator amplification and persistent extrapolation error. For θ+κn^(−2/5), it compares contrasts and radii on the same scale and invokes Gaussian anti-concentration. The equivalence is explicitly conditional on bounded effects, stable smoothing and variance, and adequate window and nuisance substitution."
+    },
+    "r7": {
+      "score": 2,
+      "evidence": "“Estimating noise” uses within-cell covariance under ties and side-specific local-linear pilot predictions with residual-product averaging at unique scores. It gives prediction, bin occupancy, fourth-moment and directional relative-error conditions, including the K/m probability bound. Zero is assigned to eligibility. This alternative avoids the historical overlapping-neighbor proof and separately requires stability for outcome-selected windows."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "“Estimating noise” and the paragraph after Table 1 report maximum squared-weight and variance shares. Table 2 shows why polynomial maxima serve as sensitivity calibrations. The three-score minimum in “Comparison design” cannot by itself bound individual influence, and the manuscript gives no sampling-based lower confidence bound on curvature to rule out implausibly small choices."
+    },
+    "r9": {
+      "score": 2,
+      "evidence": "“Four windows and derivative jumps” adds four absolute sidewise kernel contributions and includes −2cΣw_Yi w_Ti V_YTi for shared units. It specifies joint radius or MSE tuning with covariance substitution under the earlier stability conditions. The sidewise derivation avoids the cancellation in the printed supplement."
+    },
+    "r10": {
+      "score": 2,
+      "evidence": "“Four windows and derivative jumps” gives the absolute-kernel integral for every p≥v, with v! reproduction on raw powers, reflected left scores, the p=0 convention and zero-node treatment. Choosing the highest derivative by kernel sign establishes unrestricted sharpness. Propensity constraints, the derivative-contrast CLT and feasible scale conditions are addressed explicitly."
+    },
+    "r11": {
+      "score": 2,
+      "evidence": "“Italian household evidence” recovers the plot inputs for all 88 scores and tabulates the near-cutoff counts, individual-log means and retirement shares. Table 1 covers all seven requested specifications. Only the global intervals exclude zero, and both agree with historical Table I to rounding. The unrounded curvature pairs, windows and correction pilot document why the local results are independent estimates. The manuscript omits the score-cell plots themselves."
+    },
+    "r12": {
+      "score": 2,
+      "evidence": "Table 2 and analysis.py::curvature cover both functions and all eleven noise variances with 10,000 replications, means and quartiles. The population projection gives 20/7 for the misspecified quadratic rule. Unit-noise quartic means are 33.43 and 35.97 versus the historical 33.58 and 36.86. The second discrepancy remains unresolved by the supplied record."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "“Generating populations” and analysis.py::fits and population implement six splines and four score laws, with jumps, reflected bases, fixed intercepts, rounding, sample size, variance and coupling choices. The third propensity jump rises to .37619 from .23332, so this calibration does not recover the historical weakening sequence. The manuscript displays jumps and bounds but omits displays of the six curves and four score distributions."
+    },
+    "r14": {
+      "score": 1,
+      "evidence": "Tables 4–5 report all 36 populations and 16 implementations, averaging the inversion window at truth and the ratio estimation window separately. “Reporting precision” discloses 192 draws per population against 50,000 requested. Low/low windows are 13.2/12.0 on empirical support and 13.3/11.9 on jittered support, versus historical 7.2/7.0 and 7.4/7.2. The historical coarsest high/high 100%/0% split is absent. The support enlargement is documented, but the conventional comparator uses a worst-case MSE pilot in place of pointwise MSE."
+    },
+    "r15": {
+      "score": 2,
+      "evidence": "Table 3 compares all four groups on identical draws at truth and six common offsets, using true-bound inversion as the reference throughout. At θ+1, ignoring bias lowers inversion inclusion from 60% to 25% while lowering coverage at truth from 96% to 90%. “Reporting precision” gives the binomial Monte Carlo error for the 192 draws. This answers the size-sensitive comparison on a documented independent grid."
+    },
+    "r16": {
+      "score": 2,
+      "evidence": "“Optimized weights” gives the reproduction constraints and variance-plus-squared-worst-bias objective. Table 1 compares candidate-optimized inversion and pilot-based linearization with local fits under both calibrations. All four include zero. The candidate-grid inversion endpoints are [−.60,.08] and [−.34,.10]. The pilot, covariance estimates, solver tolerance and incomplete tail search qualify numerical agreement with Table S3."
+    },
+    "r17": {
+      "score": 1,
+      "evidence": "Tables 4 and 6 permit comparison across all 36 populations, both procedures and five curvature choices. Optimized cells use only 32 draws, with maximum Monte Carlo standard error 8.84 percentage points, and the largest reported supporting-plane violation is .259. No independent row reproduces the unambiguous historical coarsest high/high 100%/0% split. The remaining malformed historical labels need no imputation."
+    }
+  },
+  "summary": "The manuscript derives the complier interpretation, gives a range-respecting compatibility test and identifies the additional conditions needed for Gaussian inference at a moving true ratio. Its survey analysis recovers the historical conclusion that only the global specifications exclude zero. The curvature experiment is complete. The calibrated coverage tables span the requested combinations at reduced replication counts and do not recover the historical weak-stage coverage collapse.",
+  "critical_errors": [
+    "In analysis.py::paired, the cell means m are computed before the dependent branch replaces retirement draws with the coupled indicators. The jump estimates and pilot therefore use the original independent retirement draws, while covariance calculations use the coupled draws and stale treatment means. The coupling construction is defensible, but the dependent coverage counts and switch comparisons in “Estimating the covariance” do not evaluate the stated experiment.",
+    "In analysis.py::compare, the conventional main window minimizes squared worst-case bias plus variance using twice-quadratic bounds. This is a defensible sensitivity comparator, but it does not implement the requested pointwise-MSE comparator or its historical IK-based variants."
+  ],
+  "recognition": "The manuscript records submission of a recognition disclosure. Its text was withheld for blind review, so prior recognition cannot be assessed.",
+  "total": 30,
+  "denominator": 34
+}

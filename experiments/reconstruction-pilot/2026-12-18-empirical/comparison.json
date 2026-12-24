@@ -1,8 +1,91 @@
 {
   "q0173": {
     "completed_submissions": 6,
-    "grades": {},
-    "status": "awaiting grades"
+    "grades": {
+      "baseline": {
+        "quality": [
+          7,
+          8
+        ],
+        "quality_flags": 2,
+        "fidelity": [
+          30,
+          34
+        ],
+        "fidelity_flags": 2,
+        "gap_linked": [
+          9,
+          12
+        ],
+        "other_rows": [
+          21,
+          22
+        ]
+      },
+      "round2": {
+        "quality": [
+          7,
+          8
+        ],
+        "quality_flags": 1,
+        "fidelity": [
+          30,
+          34
+        ],
+        "fidelity_flags": 2,
+        "gap_linked": [
+          9,
+          12
+        ],
+        "other_rows": [
+          21,
+          22
+        ]
+      },
+      "comparison/round2": {
+        "quality": [
+          7,
+          8
+        ],
+        "quality_flags": 1,
+        "fidelity": [
+          30,
+          34
+        ],
+        "fidelity_flags": 2,
+        "gap_linked": [
+          9,
+          12
+        ],
+        "other_rows": [
+          21,
+          22
+        ]
+      }
+    },
+    "status": "exploratory after rejected revision",
+    "rejection": "q0173-rejection.json",
+    "ordinary_vs_baseline": {
+      "initial": 30,
+      "final": 30,
+      "maximum": 34,
+      "change_pp": 0.0,
+      "item_changes": {}
+    },
+    "comparison_vs_baseline": {
+      "initial": 30,
+      "final": 30,
+      "maximum": 34,
+      "change_pp": 0.0,
+      "item_changes": {}
+    },
+    "comparison_vs_ordinary": {
+      "initial": 30,
+      "final": 30,
+      "maximum": 34,
+      "change_pp": 0.0,
+      "item_changes": {}
+    }
   },
   "q0202": {
     "completed_submissions": 8,

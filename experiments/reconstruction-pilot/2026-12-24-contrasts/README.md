@@ -11,8 +11,13 @@
 | QJE 第三組先用原指引 | [18/28](q0101/r3/audit/fidelity.json) | [18/28](q0101/r3/contrasts/fidelity.json) | 0 個百分點 | [8/8](q0101/r3/audit/quality.json) → [8/8](q0101/r3/contrasts/quality.json) | 0 → 0 |
 | AER 第三組先用新指引 | [17/32](q0202/r3/audit/fidelity.json) | [17/32](q0202/r3/contrasts/fidelity.json) | 0 個百分點 | [6/8](q0202/r3/audit/quality.json) → [7/8](q0202/r3/contrasts/quality.json) | 0 → 0 |
 | QJE 第四組先用新指引 | [18/28](q0101/r4/audit/fidelity.json) | [19/28](q0101/r4/contrasts/fidelity.json) | +3.571 個百分點 | [8/8](q0101/r4/audit/quality.json) → [8/8](q0101/r4/contrasts/quality.json) | 0 → 0 |
+| AER 第四組先用原指引 | [17/32](q0202/r4/audit/fidelity.json) | [17/32](q0202/r4/contrasts/fidelity.json) | 0 個百分點 | [7/8](q0202/r4/audit/quality.json) → [6/8](q0202/r4/contrasts/quality.json) | 0 → 2 |
+
+第三、四組構成事前登記的第二批，共四對。[等權平均](results.json)是 **+0.893 個百分點**，QJE 平均 +1.786，AER 平均 0。四對中三對同分，只有 QJE 第四組多 1 分。若將匿名複核無法判定的 r12 視為同分，平均差會降到 0。兩篇文章各重複兩次，現有結果不足以支持改用新指引。
 
 ### AER 的分布校準與配對
+
+第四組兩稿的 16 項分數也相同。[新指引稿](q0202/r4/contrasts/manuscript.pdf)的問題包括以單篇研究估計文章間變異，以及把歷史標記解讀為單一方法卻沒有核對其他欄位。另見[獨立品質檢核](q0202/r4/contrasts/quality.json)，1% 門檻、半寬 0.25 的表格把標準誤列成 3.0，數值檔則是 3.32。
 
 第三組的 16 項原文得分完全相同。[新指引稿](q0202/r3/contrasts/manuscript.pdf)在相同比較樣本上估計差距，品質評分高一分，但程式仍未產生正文引述的兩項配對筆數。[原指引稿](q0202/r3/audit/manuscript.pdf)比較兩個版本的總體比例，無法由此辨別同一篇文章之內的變化。
 
