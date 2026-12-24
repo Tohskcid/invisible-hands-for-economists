@@ -274,7 +274,14 @@ class ReconstructionTurns(unittest.TestCase):
             return data_receipt('\n'.join(map(json.dumps,events)),'model',now,now,60,'hash')
         self.assertEqual(parse(command)['exec_wrappers'],0)
         self.assertEqual(parse(start,command,done)['exec_wrappers'],1)
+        begin = {'type':'item.started','item':{'type':'command_execution','id':'job'}}
+        finish = dict(begin,type='item.completed')
+        wait = dict(done,item=dict(wrapper,tool='wait',id='wait1'))
+        self.assertEqual(parse(start,begin,done,wait,finish)['wait_events'],1)
         for bad in [(start,command),(done,command),(start,done),(start,command,done,done),
+                    (start,command,done,wait),(begin,wait,finish),(start,begin,done,wait,wait,finish),
+                    (start,begin,done,wait,command),(start,begin,done,dict(wait,type='item.started'),finish),
+                    (start,begin,done,dict(wait,item=dict(wait['item'],extra='unknown')),finish),
                     (dict(start,item=dict(wrapper,tool='search')),command,done),
                     (start,command,dict(done,item=dict(wrapper,extra='unknown'))),
                     (start,command,dict(start,item={'type':'web_search'}),done)]:

@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -40,30 +41,35 @@ def exact_json(path: Path) -> dict:
 
 
 def run_command(command: list[str], cwd: Path, env: dict | None = None, timeout: int = 300) -> dict:
-    started_at = time.time()
+    started_at = time.monotonic()
     try:
-        completed = subprocess.run(
-            command,
-            cwd=cwd,
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            check=False,
-        )
+        with subprocess.Popen(command, cwd=cwd, env=env, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True, start_new_session=True) as proc:
+            try:
+                stdout, stderr = proc.communicate(timeout=timeout)
+            except (subprocess.TimeoutExpired, KeyboardInterrupt):
+                # Stop simulation workers as well as the sandbox launcher.
+                if os.name == 'posix':
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                else:
+                    proc.kill()
+                raise
         return {
             "command": command,
-            "exit_code": completed.returncode,
-            "duration_seconds": round(time.time() - started_at, 3),
-            "passed": completed.returncode == 0,
-            "stdout": completed.stdout[-4000:],
-            "stderr": completed.stderr[-4000:],
+            "exit_code": proc.returncode,
+            "duration_seconds": round(time.monotonic() - started_at, 3),
+            "passed": proc.returncode == 0,
+            "stdout": stdout[-4000:],
+            "stderr": stderr[-4000:],
         }
     except subprocess.TimeoutExpired:
         return {
             "command": command,
             "exit_code": -1,
-            "duration_seconds": round(time.time() - started_at, 3),
+            "duration_seconds": round(time.monotonic() - started_at, 3),
             "passed": False,
             "stdout": "",
             "stderr": f"command timed out after {timeout} seconds",

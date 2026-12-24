@@ -17,6 +17,7 @@ Verifies the 10 engineering acceptance scenarios:
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -119,6 +120,19 @@ class HarnessOptimizationAcceptanceTests(unittest.TestCase):
         report = json.loads(res.stdout)
         self.assertFalse(report["valid"])
         self.assertTrue(report["skipped"])
+
+    @unittest.skipUnless(os.name == 'posix', 'POSIX process groups')
+    def test_replication_timeout_releases_worker_lock(self):
+        import fcntl
+        worker = ("import fcntl, time; f = open('worker.lock','w'); "
+                  "fcntl.flock(f, fcntl.LOCK_EX); f.write('ready'); f.flush(); time.sleep(10)")
+        launcher = f"import subprocess,sys; subprocess.run([sys.executable,'-c',{worker!r}])"
+        report = replication_runner.run_command([sys.executable, '-c', launcher], self.root, timeout=1)
+        self.assertFalse(report['passed'])
+        self.assertIn('timed out', report['stderr'])
+        with (self.root/'worker.lock').open() as handle:
+            self.assertEqual(handle.read(), 'ready')
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
     # --- Scenario 2: Code vs results discrepancy, stale tables, missing raw input ---
     def test_scenario_2_code_results_discrepancy_and_stale_table_and_missing_raw(self):

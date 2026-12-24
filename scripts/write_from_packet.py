@@ -88,18 +88,23 @@ def data_receipt(stdout, model, start, finish, timeout, prompt_hash):
     sessions = [e['thread_id'] for e in events if e['type'] == 'thread.started']
     require(len(done) == len(sessions) == 1, 'missing completed data author session')
     # New CLI streams wrap commands in exec events. Check both layers, including unfinished calls.
-    opened, closed = set(), set()
+    opened, closed, waits, running = set(), set(), set(), set()
     calls = []
     for event in events:
         if not event['type'].startswith('item.'):
             continue
         item = event['item']
         if item['type'] == 'tool_call':
-            require(set(item) == {'type','tool','id'} and item['tool'] == 'exec'
+            require(set(item) == {'type','tool','id'} and item['tool'] in ('exec','wait')
                     and isinstance(item['id'], str) and item['id'], 'unexpected author tool wrapper')
             key = item['id']
-            if event['type'] == 'item.started':
-                require(key not in opened, 'duplicate exec wrapper')
+            if item['tool'] == 'wait':
+                # The CLI emits a completion-only wait while a background command is still running.
+                require(event['type'] == 'item.completed' and opened and running
+                        and key not in opened | waits | running, 'unlinked wait event')
+                waits.add(key)
+            elif event['type'] == 'item.started':
+                require(key not in opened | waits, 'duplicate exec wrapper')
                 opened.add(key)
             else:
                 require(event['type'] == 'item.completed' and key in opened - closed, 'unmatched exec wrapper')
@@ -107,13 +112,20 @@ def data_receipt(stdout, model, start, finish, timeout, prompt_hash):
         else:
             require(item['type'] in ('command_execution','file_change','agent_message','reasoning'),
                     'unexpected author tool; review data exposure before using manuscript')
+            if item['type'] == 'command_execution' and item.get('id'):
+                if event['type'] == 'item.started':
+                    running.add(item['id'])
+                elif event['type'] == 'item.completed':
+                    running.discard(item['id'])
         if event['type'] == 'item.completed':
             calls.append(item['type'])
-    require(opened == closed and (not opened or 'command_execution' in calls), 'incomplete exec evidence')
+    require(not running and opened == closed and (not opened or 'command_execution' in calls),
+            'incomplete exec evidence')
     return {'model': model, 'reasoning': 'medium', 'start_utc': start.isoformat(), 'end_utc': finish.isoformat(),
             'elapsed_seconds': (finish-start).total_seconds(), 'deadline_seconds': timeout, 'usage': done[0]['usage'],
             'tool_calls': sum(c not in ('agent_message','reasoning') for c in calls),
-            'exec_wrappers': len(closed), 'events_sha256': hashlib.sha256(stdout.encode()).hexdigest(),
+            'exec_wrappers': len(closed), 'wait_events': len(waits),
+            'events_sha256': hashlib.sha256(stdout.encode()).hexdigest(),
             'session_sha256': hashlib.sha256(sessions[0].encode()).hexdigest(),
             'prompt_sha256': prompt_hash}
 
