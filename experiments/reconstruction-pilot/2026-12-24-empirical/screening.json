@@ -129,7 +129,7 @@
     },
     "q10812": {
       "doi": "10.3982/ecta20942",
-      "status": "pending",
+      "status": "review_hold",
       "reviews": [
         {
           "feasibility": "pass",
@@ -137,12 +137,19 @@
           "group_holds": 9,
           "decision": "hold",
           "review_sha256": "8e35cab2c7195d2b5efe61c1de7ab16a8b1ef22ab73da2df5b1503dbc5377bc1"
+        },
+        {
+          "feasibility": "pass",
+          "page_groups": 12,
+          "group_holds": 9,
+          "decision": "hold",
+          "review_sha256": "168bf5828d3b8ca58543eb581b385eaba60de543177b55d9ac85a7948ec3b4ee"
         }
       ]
     },
     "q10901": {
       "doi": "10.3982/ecta21248",
-      "status": "pending",
+      "status": "review_hold",
       "reviews": [
         {
           "feasibility": "pass",
@@ -150,6 +157,13 @@
           "group_holds": 5,
           "decision": "hold",
           "review_sha256": "7619e270f5d731f4b1ff577d6e7898f4ca60a8d0cdaea2f2f8d26b44f490c51f"
+        },
+        {
+          "feasibility": "pass",
+          "page_groups": 7,
+          "group_holds": 3,
+          "decision": "hold",
+          "review_sha256": "e8b206eaef8c1b1c76720adb039fe4a081505aa6d3660fdba1651cf9f87aa37f"
         }
       ]
     }

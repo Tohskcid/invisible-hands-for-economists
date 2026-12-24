@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "3f2d1fd4a62b44f90e8d724e95004ed10bed62616ab870dee4f4ece7538dd9b4",
+  "cells_verified": 1209,
+  "controls": 38,
+  "pre_years": [
+    1970,
+    1987
+  ],
+  "post_years": [
+    1988,
+    2000
+  ],
+  "rank": 18,
+  "retained": 3,
+  "treated_full_residual_variance": 0.0,
+  "treated_truncated_variance": 4.088669,
+  "controls_truncated_variance": 60.978681
+}
