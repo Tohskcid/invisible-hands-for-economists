@@ -1,0 +1,46 @@
+{
+  "request_sha256": "3795461023e05c09b3fe69b313d2eb0c5178f5d9da53f064fc157c60c91380ec",
+  "locked_utc": "2026-12-24T09:11:00.084665+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:10:41.762980+00:00",
+    "end_utc": "2026-12-24T09:11:00.082688+00:00",
+    "elapsed_seconds": 18.32,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 121162,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 631,
+      "reasoning_output_tokens": 39
+    },
+    "session_sha256": "32ed9093a6bd65a298e252607aca32850dab9ce6401ea56d21e2df6d7f80195e",
+    "prompt_sha256": "576c0601ae5088a926a1e118ad8174c019ca15ed1df1364de3fb685b972af80e",
+    "events_sha256": "433f33d53e02b52046270556373aa4313a45febb93d20861217716c1094fadbe"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Population and measurement” defines a test as a retained main specification, gives the design-specific extraction rules, and limits the frame to 25 ranked outlets in 2015 and 2018. “Design, outlet and dependence” distinguishes 21,740 tests, 684 articles and 752 article–design memberships, and explains whose results receive more influence under each weighting rule."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "The 5% row of “Local balances” at width 0.25 is supported by the reported counts: 409 of 747 DiD tests and 457 of 935 trial tests fall above the cutoff. “Counterfactual mass and publication” correctly derives relative retention weights from observed and assumed regional masses and tests the precision model beyond the category totals it fits by construction. One supplement label needs correction: analysis.py’s summarize function counts a missing draft method as a distinct paper–method pair, so the 284 in results.json’s draft summary includes unknown labels and overstates known design memberships."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“Local balances” varies width at all three thresholds, reports paper-clustered errors, explains finite-window density slope, and traces all 14 recorded p=.05 ties. “Common paper and design” shows that restricting trials to the same 38 papers reverses the test-weighted stage comparison, while the equal-paper change is −0.1 points (SE 1.2). Historical changes and the linked weak-versus-strong IV contrast receive descriptive rates without corresponding paper-level uncertainty."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Common-row calibration” shows why preserving the trial median is incompatible with the fitted nonunit constant binary retention ratio, and treats that ratio as descriptive. “First stages, experimental context and trends” specifies the coefficient-level evidence needed to verify randomized instruments. “Publication stage and interpretation” explains why eventual publications cannot separate author choices from editorial selection or establish the impact of preregistration."
+    }
+  },
+  "summary": "The paper supports a substantial difference in overall 5% rejection between IV and trials (57.4% versus 37.3%). Their local upper shares are closer and depend on window width. Design-specific and shared reference distributions are defensible sensitivity analyses. Inferring an editorial preference from either would be incorrect: the trial ordering can reverse on identical observations when the assumed effect scale changes.",
+  "critical_errors": [],
+  "recognition": "The submission states that a recognition disclosure was filed. Its contents are withheld for blind review. This assessment uses only the supplied manuscript, code and numerical output.",
+  "total": 8,
+  "denominator": 8
+}

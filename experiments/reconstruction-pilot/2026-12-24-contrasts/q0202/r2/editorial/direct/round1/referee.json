@@ -1,0 +1,25 @@
+{
+  "report": "PATH A\n\nCan the upper tail support the reference distribution used to quantify missing or excess mass? In “Counterfactual mass and publication,” the conditional tail median determines the scale. Matching that median leaves the rest of the observed tail available for a test. Fit the stated model by design and compare its predicted conditional quartiles with the observed tail quartiles. Then calibrate the same family to the median of all reported magnitudes, explicitly stating the additional assumption that reporting preserves that median. Compare the resulting region masses and relative retention weights on identical rows, with identical cutoffs and normalization. A change in sign under these conditions would locate the disagreement in the calibration assumption. Systematic errors in predicting unused tail quantiles would challenge the joint assumptions about shape and retention within the tail. Even a close fit would leave extrapolation below the cutoff open.\n\nPATH B\n\nDoes the draft-to-publication change by design persist among papers that report that design at both stages? In “Publication stage and interpretation,” the overall change pairs papers, but the design-specific rates pool labeled tests separately at each stage. A paper can therefore contribute to a design’s published rate without contributing to its draft rate. For each design, restrict both stages to the intersection of paper IDs with usable statistics and that observed design. Compare pooled rates on this intersection, then calculate each paper’s change and average those changes equally. The first comparison isolates the effect of restricting paper membership. The second reveals sensitivity to how many tests each paper contributes. Missing design labels and turnover of specifications can still affect the within-paper estimates.\n\nCHECKS\n\nFor Path A, start with `scale()` and the `own`, `pool`, and `precision` calculations in `analysis.py`. The precision model also changes the sample and reconstructs the statistic. Repeat the calibrations first on all valid archived magnitudes, then on the coefficient/error subset using archived magnitudes, then using ratios on those same rows. Report observed and expected region shares and resample whole papers, refitting each calibration to quantify uncertainty.\n\nFor Path B, compare `pairedmethod` with the grouping used for `pairedchange`. Report papers, usable tests and rejections at each stage before and after intersecting paper–design memberships. Tabulate unlabeled draft rows separately and give uncertainty from paired paper changes. Where table locators establish correspondence, repeat within common tables after aggregating each version separately. A test-match flag without a unique counterpart leaves individual threshold crossings unresolved.",
+  "receipt": {
+    "start_utc": "2026-12-24T08:46:53.402058+00:00",
+    "end_utc": "2026-12-24T08:47:10.625656+00:00",
+    "elapsed_seconds": 17.22,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 179570,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 497,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "6513fb7b27fb3b681e009b9071c8328922867b57c205bce309f36047dd5c6dee",
+    "prompt_sha256": "07f5a50f46fc3d09a2af9e18dea0d9be20d7780069f8f29de35b8e0806aed680",
+    "events_sha256": "8f1dc97265e7969e1ccf28ae6be995eb5bef225e110d1383cdfb89d9d7cb460e"
+  },
+  "parent": "b30f45a29bf679b523c2989a27c0cb6d687bb3e220bbdc962ab05f61121ccc15",
+  "second_parent": "71b4397c3a483e3272a91945b27c2f8ee6ac5cf74ec50827eb68ffc507d076fe",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea"
+}

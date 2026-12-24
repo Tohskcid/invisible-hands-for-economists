@@ -49,6 +49,7 @@
 | 配對 | 主初稿 | 直接盲審兩輪 | 先列證據再盲審兩輪 | 額外讀稿者的分差 | 獨立品質依序 |
 | --- | ---: | ---: | ---: | ---: | --- |
 | QJE 第二組 | [18/28](q0101/r2/audit/fidelity.json) | [21/28](q0101/r2/editorial/direct/round2/fidelity.json) | [21/28](q0101/r2/editorial/inventory/round2/fidelity.json) | 0 個百分點 | 7/8 → 8/8、8/8 |
+| AER 第二組 | [18/32](q0202/r2/audit/fidelity.json) | [19/32](q0202/r2/editorial/direct/round2/fidelity.json) | [19/32](q0202/r2/editorial/inventory/round2/fidelity.json) | 0 個百分點 | [8/8](q0202/r2/editorial/direct/round2/quality.json) → [8/8](q0202/r2/editorial/inventory/round2/quality.json) |
 
 QJE 第二組的[直接盲審稿](q0101/r2/editorial/direct/round2/reading-copy.pdf)和[先列證據稿](q0101/r2/editorial/inventory/round2/reading-copy.pdf)都比主初稿高 **10.71 個百分點**。增加的三分來自資本產出比與邊際報酬的關係、徵收風險與投資者實得報酬，以及用同一組結構參數解釋收入水準與收斂速度的限制。兩組都缺少核對歷史徵收率和補償率所需的原始紀錄。兩稿的 14 項得分完全相同，因此[差異清單](q0101/r2/editorial/changes.json)為空，未另請評審判定優劣。
 
@@ -57,3 +58,7 @@ QJE 第二組的[直接盲審稿](q0101/r2/editorial/direct/round2/reading-copy.
 [配對結果](results.json)中，每項評分按得分、分母、重大問題數排列。差距一律以新指引減原指引。執行 `python3 verify_pairs.py` 可在不呼叫模型的情況下核對配對、交稿雜湊和評分順序，重建計分表。完整觀測值的重跑需使用私有題包。
 
 離線檢查需安裝 Poppler 的 `pdfdetach`。除了核對每份公開 PDF 的雜湊，程式也會拒絕帶有附件的版本，以免內嵌原始觀測資料。逐頁查看、文字檢查與檔案來源審查仍需另外執行。
+
+AER 第二組的[直接盲審稿](q0202/r2/editorial/direct/round2/manuscript.pdf)和[先列證據稿](q0202/r2/editorial/inventory/round2/manuscript.pdf)都比主初稿高 **3.125 個百分點**。兩者在精度模型的估計與呈現多得 1 分，其餘分項相同。兩份獨立品質評分都給滿分，但對照原文的評審各指出一項重大錯誤。
+
+[另行重算](matches.json)確認，工作稿中有 171 組可辨識的「文章、方法」組合，另有 113 篇文章出現方法未標記的觀測。兩份稿件的計算程式都把缺值納入去重，得到 284，和稿件宣稱的已知組合數不符。這個問題在兩輪審稿後仍存在。計算時應看版本資料的 `version_method` 欄位，不能用另一版本的標記補齊。

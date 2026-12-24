@@ -1,0 +1,12 @@
+{
+  "clean_data_replay": true,
+  "replay_errors": [],
+  "replay_match": "byte-identical",
+  "replay_deadline_seconds": 3600,
+  "replay_elapsed_seconds": 484.098,
+  "replay_timed_out": false,
+  "regenerated_results_sha256": "3906c84839f54d3b81de81bd7f56ed85a3b7415fa014ccae24916b04c4d31f73",
+  "tex_exit": 0,
+  "pdf_sha256": "6007bdccd1048c5cb4049e011fc2184ca0cb5a8c8e6fe615f5ebfe6e333b64d2",
+  "receipt_sha256": "ce9faf8e09fedc1b89fc0930be9f0ac4f09ee0742dc6eb40333cdabcb4828f6e"
+}

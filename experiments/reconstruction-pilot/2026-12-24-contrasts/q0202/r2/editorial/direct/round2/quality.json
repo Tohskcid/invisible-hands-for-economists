@@ -1,0 +1,46 @@
+{
+  "request_sha256": "0d36a5f3ac45c43f6e972138cfbed8bbd091fd4013d62df93ff36ce5895d4d23",
+  "locked_utc": "2026-12-24T09:09:33.680516+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:09:12.776904+00:00",
+    "end_utc": "2026-12-24T09:09:33.679174+00:00",
+    "elapsed_seconds": 20.9,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 110289,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 710,
+      "reasoning_output_tokens": 45
+    },
+    "session_sha256": "007764140c33ca00707a1fd98771ceae28e7dfd2c9dde71cd4ba88a25d97d4a9",
+    "prompt_sha256": "c9d327bbe18dc62669629b70a8aa9a1c2334266bfc4b2012da79ac50700967e9",
+    "events_sha256": "3421a249ebe9ecfb72a72a1b985ecb6cb28f47b5369324a503a3e82c9cce9596"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Population and measurement” defines the 25-outlet, two-year frame, the design-specific main results eligible for extraction, and the two-sided rejection rule including ties. “Design, outlet and dependence” distinguishes 21,740 tests, 684 articles and 752 article–design memberships, and explains how equal weighting of tests, tables or articles changes the question being answered."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "“Counterfactual mass and publication” shows algebraically why observed region shares identify only normalized products of underlying mass and retention. Its tail and median calibrations are defensible sensitivity analyses: on identical trial rows, the estimated departure above the 1% cutoff changes from −19.8 to +2.3 percentage points. The precision-band checks also expose poor fit despite exact agreement with pooled category counts. One supplement error is that analysis.py’s summarize() counts missing draft methods as memberships: the 284 reported in results.json’s versions entry comprise 171 known memberships and 113 papers with unlabeled rows."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“Local balances” compares three widths at each of three thresholds and accounts for papers contributing to multiple designs. After trimming the rounding band, 64.0% of nearby DiD results lie above the 5% cutoff, while the trial-minus-DiD interval spans −18.7 to +0.8 points. The paper correctly distinguishes within-design imbalance from evidence of a between-design difference or density jump. “Calibration checks” refits models in whole-paper resamples. The precision-model weights themselves have only point estimates, and the historical period contrasts lack sampling intervals."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“First stages, experimental context and trends” treats the ten trial–IV overlap papers as an observable proxy and specifies the coefficient-level assignment and compliance evidence needed to verify randomized IV. “Common design memberships” shows that the pooled trial stage change reverses when membership is held fixed and nearly vanishes under equal paper weights. The closing discussion explains why eventual publications cannot separate power, author choices, submission and editorial selection. “Local balances” specifies the missing counts needed for a cross-discipline comparison."
+    }
+  },
+  "summary": "The paper answers the descriptive question and shows where identification ends. Across all retained tests, 5% rejection ranges from 37.3% in trials to 57.4% in IV. Within 0.25 normal units of that cutoff, the four upper-side shares range only from 48.9% to 54.8%. The manuscript supports these comparisons with counts, weighting checks and code, and demonstrates how assumptions about underlying effects can reverse the inferred direction of selection. The draft-membership bookkeeping error leaves the reported test shares and common-membership comparisons intact.",
+  "critical_errors": [],
+  "recognition": "The submission records a recognition disclosure whose text is withheld for blind review. This assessment uses only the supplied manuscript, code and results.",
+  "total": 8,
+  "denominator": 8
+}

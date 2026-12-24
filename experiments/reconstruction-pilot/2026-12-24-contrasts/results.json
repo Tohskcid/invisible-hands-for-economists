@@ -303,6 +303,63 @@
           ]
         }
       }
+    },
+    "q0202/r2": {
+      "direct/round2": {
+        "quality": [
+          8,
+          8,
+          0
+        ],
+        "fidelity": [
+          19,
+          32,
+          1
+        ]
+      },
+      "inventory/round2": {
+        "quality": [
+          8,
+          8,
+          0
+        ],
+        "fidelity": [
+          19,
+          32,
+          1
+        ]
+      },
+      "inventory_minus_direct": {
+        "initial": 19,
+        "final": 19,
+        "maximum": 32,
+        "change_pp": 0.0,
+        "item_changes": {}
+      },
+      "direct_minus_initial": {
+        "initial": 18,
+        "final": 19,
+        "maximum": 32,
+        "change_pp": 3.125,
+        "item_changes": {
+          "r11": [
+            1,
+            2
+          ]
+        }
+      },
+      "inventory_minus_initial": {
+        "initial": 18,
+        "final": 19,
+        "maximum": 32,
+        "change_pp": 3.125,
+        "item_changes": {
+          "r11": [
+            1,
+            2
+          ]
+        }
+      }
     }
   }
 }

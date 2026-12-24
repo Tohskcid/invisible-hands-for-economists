@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+% Recognition: No source identification or outside material used.
+% PATH A: Common-row calibration, median CDF and precision-band residuals following the two weight tables.
+% PATH B: Common paper and design, excluded trial papers and common-paper all-located-table benchmark.
+% CHECKS: Local balances, paired measurement transitions; Composition and specification, ambiguity-filtered rates.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs}
+\title{What published test statistics reveal about causal evidence in economics}
+\author{Working paper}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Across 21,740 main results in 684 articles, the fraction crossing the two-sided 5\% cutoff ranges from 37\% in trials to 57\% in instrumental variables. The corresponding fractions among results within 0.25 standard-normal units of the cutoff range from 49\% to 55\%. Equal weighting of papers raises rejection rates in all four designs. Across 279 eventual publications with drafts, the equal-paper change from draft to publication is $-2.0$ percentage points (SE 1.2). Conditional publication weights can be calculated, but even their ordering depends on assumptions about underlying effects.
+\end{abstract}
+
+\section{Population and measurement}
+The frame consists of 25 leading economics and finance outlets chosen by ten-year citation rank, in 2015 and 2018. Text search followed by independent coding by two investigators and reconsideration of disagreements selected actual design applications. Structural equation models, matching-based difference-in-differences (DiD), and instruments implementing fuzzy regression discontinuity (RD) fall outside the respective comparison groups. A retained row answers a question about what readers encounter among designated main results. An article with several main specifications supplies several rows. Controls, constants, balance, placebos, robustness checks and heterogeneity analyses are excluded. DiD contributes designated treatment contrasts, instrumental variables (IV) second-stage coefficients, and RD preferred bandwidth estimates or optimal bandwidth estimates when the preference is unclear. Under partial compliance, assignment effects enter trials and IV effects enter IV. The two parameters can differ even in one experiment.
+
+The archive supports reconstruction of retained sets. For example, the American Economic Review in 2015 contributes 271 DiD results from eight articles. Without search hits, excluded articles, initial votes and adjudications one cannot estimate search recall, false inclusions or inter-coder agreement from these survivors.
+
+Let $Z$ be the archived absolute statistic and $c_a=\Phi^{-1}(1-a/2)$. Use finite $Z\geq0$ and rejection $Z\geq c_a$, including ties. A coefficient and positive standard error give $|b/s|$, a two-sided exact $p$ gives $\Phi^{-1}(1-p/2)$, and a symmetric normal interval of level $1-a$ gives $s=(U-L)/(2c_a)$. Asymmetric intervals, inequalities on $p$, rounded errors, and unknown reference degrees of freedom need further information. A reported $t$ can be mapped via its finite-sample tail if the degrees of freedom are known. Regression sample size alone does not determine them.
+
+Of 19,743 coefficient, 960 statistic, 1,014 probability and 23 interval rows, respectively 19,345, 917, 1,011 and 23 have a usable recorded probability. Comparing $p\leq.05$ with the normal cutoff gives 2, 0, 124 and 0 discordances. These are alternative archive measurements, potentially derived from one another. Forty-two statistics lie within .005 of the cutoff, the ambiguous band for rounding a statistic to hundredths. That bound does not cover rounding of the numerator and denominator separately. Among 20,539 usable coefficient/error pairs, nine ratios differ from $Z$ by more than .01. Original printed precision and exact ties before rounding cannot be recovered.
+
+\section{Design, outlet and dependence}
+\begin{center}
+\begin{tabular}{lrrrrrrrr}\toprule
+Design&Tests&Papers&$Q_{25}$&Median&$Q_{75}$&10\%&5\%&1\%\\\midrule
+DiD&5853&241&1.00&2.14&3.70&62.9&55.5&40.5\\
+IV&5170&281&1.21&2.18&3.46&66.1&57.4&39.7\\
+Trial&7569&145&.62&1.44&2.57&45.1&37.3&25.0\\
+RD&3148&85&.77&1.75&3.13&52.8&45.2&32.4\\\bottomrule
+\end{tabular}
+\end{center}
+The final three columns give cumulative rejection percentages. Their first difference puts 7.5, 8.7, 7.8 and 7.6 percent between the 10\% and 5\% cutoffs. All four supports start at zero. The 95th percentiles are 10.82, 9.20, 7.48 and 10.05, with maxima from 1,676 to over 16 million. Tail means would put extraordinary weight on a few ratios. IV leads DiD at 5\% but trails it at 1\%.
+
+The 752 paper--design memberships exceed the 684 distinct titles. In 2015 and 2018 the respective counts (tests, papers, memberships) are (11211,299,327) and (10529,385,425). The five-outlet tier contributes (3954,113,126), the remainder (17786,571,626). Rejection at 5\% is 49.8 versus 47.7 percent across tiers and 48.0 versus 48.2 percent across years. Outlet by year by design cells are in the numerical supplement.
+
+Within each design, equal table weights give rejection percentages 60.4, 63.4, 42.8 and 51.1 in the order above. Equal paper weights give 61.3, 64.8, 43.4 and 53.7. Equalizing tables within equally weighted papers gives 62.5, 65.2, 44.0 and 56.6. Thus a randomly selected test favors papers or tables with more estimates and lower average rejection. For weights $w_i$, the independent-paper standard error is approximately $\sqrt{\sum_j[\sum_{i\in j}w_i(y_i-\bar y_w)]^2}/\sum_i w_i$. It allows arbitrary covariance within title. Test-weighted standard errors in points are 2.28, 2.19, 2.16 and 2.97, versus 1.90, 1.68, 2.04 and 3.16 with equal paper weights. They describe variation under resampling comparable articles, conditional on the outlet frame. Tables require the pair (title ID, local table). Source numbering can combine titles across years. Columns and repeated rows are not independent articles.
+
+\section{Local balances}
+For $Z\in[c-h,c+h)$ estimate the percentage in the upper half. Parentheses give paper-cluster standard errors in points. Smoothness implies limiting balance for a positive continuous density, but a decreasing density alone produces less than half above a finite-width cutoff.
+\begin{center}
+\begin{tabular}{rrcccc}\toprule
+Level (\%)&$h$&DiD&IV&Trial&RD\\\midrule
+10&.10&55.6(3.7)&56.9(3.7)&51.2(3.0)&54.4(4.7)\\
+10&.25&58.0(2.4)&57.2(2.6)&52.4(1.8)&52.2(2.8)\\
+10&.50&58.5(1.8)&59.3(2.0)&50.0(1.5)&50.9(2.0)\\
+5&.10&64.1(3.9)&57.8(3.0)&54.8(3.5)&53.8(4.2)\\
+5&.25&54.8(2.5)&54.4(2.1)&48.9(1.9)&50.8(2.6)\\
+5&.50&53.2(2.1)&54.0(1.7)&46.8(1.6)&47.1(2.4)\\
+1&.10&44.4(3.5)&49.8(3.0)&52.4(3.5)&44.4(4.4)\\
+1&.25&41.1(2.3)&43.5(1.9)&46.1(2.4)&42.6(3.6)\\
+1&.50&43.5(2.0)&40.0(1.7)&39.9(1.8)&40.2(2.6)\\\bottomrule
+\end{tabular}
+\end{center}
+At 5\% and $h=.25$ the lower/upper counts are 338/409, 355/423, 478/457 and 185/191. Trial minus DiD is $-5.9$ points (SE 3.0, allowing covariance across designs within paper). The narrowest window shows a larger DiD imbalance. Windows overlap across specifications and the wider ones can include another threshold. These comparisons do not separately establish a density jump. Within the five outlets the four upper shares are 50.8, 47.7, 47.9 and 49.1 percent versus 55.5, 55.5, 49.1 and 51.1 elsewhere. The tier RD result uses just 53 observations. A comparable political science (1995--2007) or sociology (2003--2005) calculation needs below/above counts with identical windows, sidedness, tie handling, test inclusion and outlet labels, plus paper clusters for inference. Neither discipline supplies such observations or leading-group counts.
+
+On rows with usable probabilities, lower/upper counts for $h=.10$ at 5\% change from 125/220 to 128/242 (DiD), 133/181 to 134/180 (IV), 176/213 to 169/213 (trial), and 61/73 to 61/73 (RD) when evaluated on the probability scale. The narrow DiD imbalance persists. For probability-format rows alone the counts change from 43/30 to 39/51: 90 enter the window and 73 leave. Across the full support 117 probability-format rows move from below to at or above the cutoff and seven move back. Within this format, upward/downward crossings number 61/3, 6/0, 43/4 and 7/0 by design. All 14 exact $.05$ entries move from outside the window below it to its upper half under inclusive rejection. Coefficient-format rows add one window member and have two downward crossings overall; statistic and interval rows retain their classifications. This comparison uses the same rows on each scale, so changes reflect measurement and the tie rule.
+
+\section{Composition and specification}
+Linear probability projections compare designs relative to DiD. In the full sample the IV, trial and RD contrasts in percentage points are $+1.9,-18.1,-10.2$. Adding tier, year and reporting format gives $+0.5,-18.2,-10.6$; the tier coefficient is $+4.6$ (SE 3.1). Replacing tier by journal effects and adding team size, female share, mean career years, editor indicator, high-ranked affiliation and doctorate shares gives $+1.1,-15.1,-12.5$ (SE 2.9, 2.9, 3.5). Missing career dates remove 71 rows and three titles. Raw contrasts on these 21,669 rows are $+1.9,-18.2,-10.3$. The analogous fully adjusted local contrasts are $+0.5,-5.0,-3.5$ (SE 3.3, 3.3, 3.9; 2,828 rows in 508 titles). Controls absorb observed composition and can themselves reflect choices made after seeing estimates. Team coefficients per unit in the stated order are $-.04,-1.42,-.09,-4.43,-9.87,-3.02$ points. Affiliation share has SE 3.31 points per unit. These are between-team associations.
+
+Using only the lowest retained table number raises full-range rejection to 62, 63, 44 and 53 percent, with local upper shares 57, 56, 46 and 60. Removing flagged ambiguous rows gives full rates 56, 57, 37 and 45; restricting to single-design papers gives 54, 58, 37 and 46. Teams averaging more than one sampled paper give 53, 52, 35 and 54; those with design-use score above one give 63, 55, 40 and 45. These overlapping proxies cannot identify within-author switching.
+
+For separate outlet omissions we use codebook IDs: five-outlet tier (4,5,18,22,23), finance (12,13,14,25), macro including growth and international (3,11,16), broad applied, policy, general and econometric outlets (1,2,6,7,9,21,24), development (10), experimental (8), labor including human resources (15,17), public (19), urban (20). This partitions venues by editorial subject as a proxy for field; actual article fields can cross groups. Across the nine omissions the full rates range from 53.8--56.6, 55.8--58.7, 35.4--38.2 and 43.7--46.2. Trial rejection stays below IV under every omission. This mapping is an analytical convention.
+
+\section{Historical comparison}
+Restrict both periods to the American Economic Review, Journal of Political Economy and Quarterly Journal of Economics. Use the historical archive's own IDs and assigned method. Among 17,883 early rows (266 titles) 173 lack usable statistics. In 2005--2011 the four row counts were 3868, 7679, 4794 and 1542, versus 755, 700, 1470 and 416 recently (96 titles). IV fell from 43 to 21 percent of rows while trials rose from 27 to 44 percent. Overall median $Z$ stayed at 2.00 and rejection changed from 51.6 to 51.0 percent. Within-design rates changed from 54.6, 60.0, 36.2 and 49.7 to 54.2, 61.6, 44.5 and 50.5. Composition thus offsets much of the trial increase. Restricting early records to multiplicity indicator one yields 54.0, 61.1, 38.6 and 44.0 percent. Overlapping historical flags need not identify which coefficient implements which design. Reconstructing historical coding decisions or treating the two archives as a panel would require additional evidence.
+
+\section{Counterfactual mass and publication}
+Let $o_k$ be the observed proportions in the four consecutive regions cut by $c_{.10},c_{.05},c_{.01}$. For latent masses $q_k>0$ and retention chances $w_k$, $o_k=q_kw_k/\sum q_jw_j$. Any positive reference fits exactly with $w_k\propto o_k/q_k$, scaled down to at most one. Conversely any positive weights yield $q_k\propto o_k/w_k$. Absolute publication chances and the sign of differential selection are therefore unidentified.
+
+For a numerical reference assume a centered normal distribution of signed standardized effects plus independent unit normal noise, giving folded-normal scale $s\geq1$. Assume retention is constant above the 1\% cutoff $c$. Match the observed conditional tail median $m$ by $[1-\Phi(m/s)]/[1-\Phi(c/s)]=1/2$. This uses the shape within the tail; its total population mass and extrapolation below $c$ are imposed. The median limits the influence of extreme ratios. Scales are 3.49, 3.11, 3.39 and 3.39 by design, or 3.32 jointly. The table gives observed minus expected mass in points, followed by the percentage change relative to expected mass, from least to most significant.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}\toprule
+Reference&\multicolumn{4}{c}{Point difference}&\multicolumn{4}{c}{Relative difference (\%)}\\\midrule
+DiD own&0.8&1.2&3.5&-5.5&2&18&31&-12\\
+IV own&-6.4&1.9&5.6&-1.1&-16&28&46&-3\\
+Trial own&17.7&1.3&0.8&-19.8&47&21&7&-44\\
+RD own&10.0&1.1&1.3&-12.4&27&17&11&-28\\
+DiD shared&-0.9&0.9&3.2&-3.2&-2&14&27&-7\\
+IV shared&-4.1&2.2&6.0&-4.1&-11&33&51&-9\\
+Trial shared&16.9&1.2&0.6&-18.8&45&19&5&-43\\
+RD shared&9.2&1.0&1.1&-11.4&24&16&10&-26\\\bottomrule
+\end{tabular}
+\end{center}
+For instance, the trial-specific model expects 44.8 percent beyond the highest cutoff versus 25.0 observed. Such deficits can equally signal a misspecified effect distribution. A sharp-null reference instead expects just 1 percent there and reverses every highest-region deficit.
+
+\paragraph{Common-row calibration.}
+Hold fixed the 20,539 rows used in the precision model below and measure evidence by the absolute coefficient-to-error ratio. As an alternative to constant retention in the upper tail, suppose selection preserves the population median of the magnitude. Then $s=\mathrm{median}(|b/s_e|)/\Phi^{-1}(.75)$, where $s_e$ is the reported error. This restriction can fail if analysts preferentially retain large magnitudes. A shared reference applies the pooled calibration to each design, thereby treating differences in underlying power across designs as departures from the reference.
+
+The table reports the observed-to-reference odds ratio below versus above the 5\% cutoff on identical rows. Parentheses give pointwise 95\% percentile intervals from 399 resamples of whole papers with replacement, refitting the scales and weights jointly across designs.
+\begin{center}\small
+\begin{tabular}{lcccc}\toprule
+&Own tail&Own median&Shared tail&Shared median\\\midrule
+DiD&1.01 (0.82,1.27)&0.92 (0.86,0.96)&0.95 (0.80,1.13)&0.71 (0.61,0.84)\\
+IV&0.84 (0.65,1.16)&0.88 (0.80,0.94)&0.92 (0.73,1.16)&0.69 (0.58,0.80)\\
+Trial&2.11 (1.60,2.67)&0.93 (0.86,1.00)&2.07 (1.66,2.54)&1.55 (1.36,1.78)\\
+RD&1.54 (1.15,2.05)&1.00 (0.95,1.04)&1.54 (1.21,1.94)&1.16 (0.94,1.42)\\
+\bottomrule\end{tabular}\end{center}
+For the trial median calibration, the reference median $m=1.458$ lies below the cutoff $c$. Write $q=F(c)=.635$ for the reference share below $c$. With constant retention $w=.930$ below and one above, the selected CDF at $m$ is $.5w/(qw+1-q)=.487$. Preserving the median requires $w=1$ under this rule. The median column therefore compares regional odds descriptively. A joint retention interpretation requires allowing retention to vary within regions, for example across the portions below and above $m$ within the lower region. The data do not determine that variation.
+
+For trials the design-specific binary ratio crosses one when only the calibration changes. Sharing the median scale restores a below-cutoff advantage. Replacing ratios with archived magnitudes on these rows changes any observed regional share by at most 0.23 percentage points and any binary weight by less than .024. Within the design-specific fitted tails, empirical minus predicted conditional first quartiles range from $-.16$ to $-.06$ standard-normal units. Third quartiles exceed predictions by 1.12, 1.04, .96 and 1.90 units. Thus matching the tail median misses substantial dispersion even inside the calibration region. The observed tail shape supplies no denominator of unreported tests.
+
+To exploit the paired measurements, let $u_i$ equal the positive standard error divided by its paper--design median among usable rows. Suppose effects in those median-error units have distribution $N(0,\tau^2)$ independently of $u_i$, estimates are conditionally normal with their stated errors, and selection depends only on the region. Scaling prevents a change of measurement units for an entire paper from changing the fit. Outcomes within papers can still use different units. The model implies $Z_i$ is folded normal with scale $\sqrt{1+(\tau/u_i)^2}$ before selection. With region probabilities $q_{ik}$ from that law, the published conditional category probability is $w_kq_{ik}/\sum_l w_lq_{il}$. Maximizing its conditional log likelihood equates fitted to observed category totals (differentiate in $\log w_k$). Fix the last weight to one. Precision variation changes the fitted probabilities even at fixed weights. The table gives point estimates conditional on the assumed effect scale. Binary weights refer to below versus above 5\%; four-region columns list the first three relative to the fourth.
+\begin{center}
+\begin{tabular}{lrrcr c}\toprule
+&Rows&Binary, $\tau=1$&Four, $\tau=1$&Binary, $\tau=2$&Four, $\tau=2$\\\midrule
+DiD&5445&.17&.10,.22,.42&.41&.38,.69,1.05\\
+IV&4819&.15&.09,.26,.45&.39&.35,.83,1.14\\
+Trial&7189&.45&.38,.57,.78&1.19&1.51,1.75,1.94\\
+RD&3086&.33&.25,.46,.65&.86&.98,1.38,1.60\\\bottomrule
+\end{tabular}
+\end{center}
+Aggregate fit conceals a systematic discrepancy. Split rows at $u<1$, $u=1$ and $u>1$. At $\tau=1$ the observed minus fitted percentage above the 1\% cutoff for $u<1$ is $-24.4,-17.1,-18.6,-21.9$ points (SE 3.2, 2.0, 2.4, 4.3); for $u>1$ it is $+24.0,+15.9,+16.9,+20.5$ (3.1, 1.9, 2.2, 4.2). At $\tau=2$ the respective differences are $-25.2,-17.9,-18.5,-21.9$ (3.2, 2.1, 2.5, 4.3) and $+25.3,+17.0,+17.0,+20.7$ (3.2, 2.0, 2.3, 4.2). Errors cluster residuals by paper after linearizing the fitted weight equations. The model overpredicts strong evidence for relatively precise estimates and underpredicts it for imprecise ones. These discrepancies challenge the joint effect and selection assumptions at both scales.
+
+The same trial observations favor opposite binary orderings under the two scales. Effects may covary with precision through outcome choice, intervention size or study planning. The median-error unit itself comes from selected records. All such weights describe relative representation of results; attributing them to journal decisions alone requires equal upstream retention and comparable submission opportunities.
+
+\section{First stages, experimental context and trends}
+A numeric nonnegative diagnostic $F$ links to 147 of 281 IV titles (52.3\%). This is documented coverage. The 2,175 available diagnostics have quartiles 16.11, 29.78 and 83.68; 275 are below ten. There are 68 in $[8,10)$ and 69 in $[10,12)$, little imbalance at this width. Multiple diagnostics from the same paper need not refer to the same second stage. Use only the separately recorded coefficient link: rejection is 47.9\% among 144 with $0\leq F<10$, 61.0\% among 1,307 with $F\geq10$, and 56.4\% among 3,719 without a usable link. Instrument relevance affects precision and weak-instrument inference, while availability of the link can be selective.
+
+Ten papers contain both trial and IV rows. Their IV rejection rate is 38.3\% (303 tests), compared with 58.5\% (4,867) for remaining IV rows. Trial rates are 33.7\% (818) inside and 37.8\% (6,751) outside the overlap. To compare randomized instruments with observational instruments requires verifying the assignment mechanism for each instrument, compliance, common sample and outcome, the intention-to-treat contrast and the corresponding first and second stages. Dividing an assignment effect by a take-up contrast changes its scale and propagates first-stage uncertainty.
+
+Among DiD rows with known graph status, the median falls from 2.30 without to 2.09 with a trends graph. Rejection falls from 59.4\% (914 rows) to 54.7\% (4,310); 629 rows lack status. Conditional on journal, year, format and team controls the graph coefficient is $-3.3$ points (SE 5.5; 5,202 rows). Graph presence reveals neither the strength of a pretrend nor what would have been reported without the graph.
+
+\section{Publication stage and interpretation}
+Eligible drafts predate submission, or publication by two years when submission dates are unavailable. Retrieval favored dates near the applicable cutoff and established series at similar dates. Drafts exist for 279 of 684 eventual publications (opaque IDs in the supplement). The 9,287 draft results have median 1.879 and 48.0\% rejection versus 1.878 and 48.1\% for all published results. Among the same 279 papers the 8,594 published tests give 46.6\%. Taking each paper's change in rejection share and averaging gives $-2.0$ points (SE 1.2). The change permits both new and removed results.
+
+Within these papers, draft to publication rates are 60.1 to 54.9, 51.4 to 53.6, 38.4 to 36.3 and 44.2 to 45.0 percent by design. Draft denominators with known method are 1412, 1358, 1925 and 570; 4,022 unknown labels enter only pooled comparisons. Outside the five outlets rates move from 47.4 to 45.7 and inside from 52.7 to 52.4. Flags mark 7,206 draft rows as table matches and 3,420 as test matches. Table locators allow within-paper table comparisons when present. A flag alone does not identify a unique counterpart among several published coefficients. Joining by paper and counting all pairs would overweight large tables. Missing labels and selective draft retrieval limit even the within-paper comparison.
+
+\paragraph{Common paper and design.}
+Among eventual publications with drafts, 4,022 unlabeled draft tests come from 113 papers, including 109 with no labeled draft result. Before intersection, draft/published paper counts by design are 61/97, 58/108, 38/66 and 14/34. Published test counts are 2,144, 2,136, 3,016 and 1,298. Restricting each design to papers with observed tests of that design at both stages gives the following counts and rejection percentages. The last column averages publication minus draft differences equally across papers (points, with across-paper standard error).
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+&Papers&Draft/published tests&Draft (\%)&Published (\%)&Change (SE)\\\midrule
+DiD&61&1412/1159&60.1&58.2&$-4.3$ (3.6)\\
+IV&58&1358/1046&51.4&55.0&$-2.0$ (2.5)\\
+Trial&38&1925/1595&38.4&39.8&$-0.1$ (1.2)\\
+RD&13&554/358&43.1&48.0&$+4.3$ (2.2)\\\bottomrule
+\end{tabular}\end{center}
+The 28 excluded trial papers contribute 1,421 published tests with 32.4\% rejection. In 23 papers all draft results lack design labels (902 published trial tests, 35.7\% rejection); five have another observed draft design and no labeled draft trial (519 tests, 26.8\%). Removing those published rows raises the published share by 3.5 points while retaining all 1,925 labeled draft tests. Holding design membership fixed reverses the pooled trial decline. For IV, changing the weight from tests to papers reverses the increase on the intersection. Inside the five-outlet tier the equal-paper changes are $+0.5,+2.2,-4.1,+5.7$ points (SE 3.0, 6.6, 4.1, 4.2) from only 16, 9, 7 and 4 paired papers. Elsewhere the changes are $-6.0,-2.8,+0.8,+3.7$ (SE 4.8, 2.7, 1.1, 2.7). Across all designs, including unknown labels, the tier changes are $-0.2$ (2.2) inside and $-2.3$ (1.3) outside.
+
+For flagged table matches with both locators, group draft results by paper and destination table, and compare with the published mean for that paper and table. Average differences equally across destination tables within each paper, then across papers. Across designs this gives $-3.4$ points (SE 1.3, 510 tables in 239 papers). Requiring the same design within the destination gives $-6.4,-5.5,-1.2,+6.4$ points (SE 3.4, 3.1, 2.4, 5.3) in 58, 50, 35 and 11 papers. On those same 239 papers, first averaging within every locatable table at each stage, then equally over tables within papers and equally over paper changes, gives $-4.3$ points (SE 1.3). This benchmark omits 1,315 draft rows without a source-table locator. The matched estimate additionally restricts the tables and pools draft rows by destination: 20 of 510 destinations have multiple distinct source tables (maximum five). A destination may combine or retain only part of a draft table. Neither restriction establishes coefficient identity. Missing design labels, changing specifications and retrieval conditional on eventual publication leave editorial effects unresolved.
+
+Higher power, larger effects, smaller errors, more opportunities to choose outcomes, analyst discretion, author sorting and selective submission or acceptance can all increase the published rejection share. A calibrated smooth unselected density would constrain a sharp discontinuity, but rounding and finite neighborhoods limit that argument. The frame contains neither abandoned analyses nor rejected studies. No ranking of causal validity or extrapolation to other outlets follows from these distributions. Preregistered outcomes, accessible data and analysis plans would permit checking specification changes; explicit consideration of null results would reduce one incentive to suppress them. Their causal impact is unmeasured here.
+
+\paragraph{Reproduction and limits.}
+Run \texttt{python3 -I analysis.py} with NumPy and pandas beside the supplied inputs. The script writes \texttt{results.json}. Group summaries give rows, titles, memberships, valid rows, quartiles and cumulative rejection shares in that order. Local entries give lower count, upper count, upper fraction and clustered error. Regression entries record sample sizes and coefficient/error pairs. The \texttt{common\_reference} entries give observed and expected regional shares, absolute and proportional departures, four weights normalized to the highest region, and the binary below/above ratio. Their percentile intervals quantify sampling uncertainty conditional on calibration. The \texttt{bands} entries give observed and fitted shares and residual standard errors by precision band. The \texttt{window\_transitions} matrices cross archived rows with probability-derived columns in four ordered bins split at $c-.10,c,c+.10$, by format, design and exact $.05$ status. Individual histories, excluded records, external discipline counts, original entries and editorial decisions are unavailable.
+
+\appendix
+\section{Regional masses on the precision-model sample}
+All entries use reconstructed magnitudes. In increasing order of significance, each tuple gives four regional values. $O$ and $Q$ denote observed and reference percentages, $\Delta=O-Q$ is in percentage points, and $D=100(O/Q-1)$ is the proportional departure in percent. Relative weights are $(1+D_k/100)/(1+D_4/100)$. All calculations use unrounded shares. Observed percentages for DiD, IV, trial and RD respectively are (35.6, 7.1, 15.1, 42.2), (32.9, 9.0, 17.7, 40.4), (54.3, 7.5, 12.5, 25.7), (47.1, 7.6, 12.9, 32.3).
+\begin{center}\scriptsize
+\begin{tabular}{llrrr}\toprule
+Design&Reference&$Q$&$\Delta$&$D$\\\midrule
+DiD&own tail&36.2, 6.3, 11.4, 46.1&-0.6, 0.8, 3.7, -3.9&-1.7, 12.2, 32.9, -8.4\\
+DiD&own median&38.2, 6.6, 11.8, 43.4&-2.6, 0.5, 3.4, -1.2&-6.9, 7.6, 28.7, -2.9\\
+DiD&shared tail&37.5, 6.5, 11.6, 44.4&-1.9, 0.6, 3.5, -2.2&-5.0, 9.3, 30.2, -5.0\\
+DiD&shared median&43.9, 7.2, 12.6, 36.3&-8.2, -0.2, 2.6, 5.9&-18.8, -2.4, 20.3, 16.1\\
+IV&own tail&39.5, 6.7, 12.0, 41.8&-6.6, 2.2, 5.7, -1.4&-16.7, 33.1, 47.9, -3.3\\
+IV&own median&38.5, 6.6, 11.8, 43.0&-5.6, 2.4, 5.9, -2.7&-14.6, 35.7, 50.0, -6.2\\
+IV&shared tail&37.5, 6.5, 11.6, 44.4&-4.5, 2.5, 6.1, -4.0&-12.1, 38.6, 52.5, -9.1\\
+IV&shared median&43.9, 7.2, 12.6, 36.3&-10.9, 1.7, 5.1, 4.1&-24.9, 23.7, 40.9, 11.2\\
+Trial&own tail&37.0, 6.4, 11.5, 45.1&17.3, 1.1, 0.9, -19.4&46.8, 17.8, 8.1, -43.0\\
+Trial&own median&55.3, 8.2, 13.1, 23.4&-1.0, -0.7, -0.7, 2.4&-1.9, -8.2, -5.0, 10.1\\
+Trial&shared tail&37.5, 6.5, 11.6, 44.4&16.8, 1.1, 0.8, -18.7&44.9, 16.6, 7.2, -42.1\\
+Trial&shared median&43.9, 7.2, 12.6, 36.3&10.4, 0.3, -0.1, -10.6&23.8, 4.0, -0.9, -29.2\\
+RD&own tail&37.5, 6.5, 11.6, 44.4&9.6, 1.2, 1.3, -12.1&25.7, 18.2, 11.2, -27.3\\
+RD&own median&47.3, 7.6, 12.9, 32.2&-0.2, 0.0, 0.0, 0.1&-0.3, 0.6, 0.2, 0.3\\
+RD&shared tail&37.5, 6.5, 11.6, 44.4&9.6, 1.2, 1.3, -12.1&25.7, 18.2, 11.2, -27.3\\
+RD&shared median&43.9, 7.2, 12.6, 36.3&3.3, 0.4, 0.3, -4.0&7.4, 5.5, 2.8, -11.0\\
+\bottomrule\end{tabular}\end{center}
+\end{document}

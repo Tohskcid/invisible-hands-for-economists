@@ -30,6 +30,8 @@ AER 的[初稿](q0202/baseline/fidelity.json)得到 17/32。[一般盲審](q0202
 
 [雙稿組第一輪](q0173/comparison/round1/manuscript.pdf)共 15 頁。[乾淨環境重跑](q0173/comparison/round1/verification.json)耗時 405.76 秒，結果逐位元組一致。每個一般模擬格點使用 192 次抽樣，每個最佳化格點沿用前 32 次。與原訂的 50,000 次仍有很大差距。
 
+[雙稿組第二輪](q0173/comparison/round2/manuscript.pdf)沿用上述模擬規模，另在相同樣本交叉比較權重與推論規則。15 頁稿件的[獨立重跑](q0173/comparison/round2/verification.json)耗時 484.10 秒，數值檔逐位元組相同。
+
 ## AER 追加一輪交叉審查
 
 [事前固定的追加設計](reconcile-design.json)是在得知兩組差異之後提出，屬於開發實驗。[指引檢查](reconcile-review.json)通過後，[新審稿者](q0202/reconciled/referee.json)讀兩份匿名終稿和支持材料。作者從一般組終稿出發，只收到自己的稿件與程式、公開題包和新審稿意見。兩人都沒收到前面各輪的分數、原文或評分意見。

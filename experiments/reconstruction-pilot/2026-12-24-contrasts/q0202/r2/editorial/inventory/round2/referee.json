@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nIn “Common-row calibration,” can the fitted retention rule preserve the median used to estimate the reference distribution? For trials, the reported reference median lies below the 5% cutoff. If retention is constant on each side, every observation up to that median receives the below-cutoff weight. Ask whether the weighted distribution still places half its mass there when the two weights differ. This is a consistency issue for interpreting both assumptions as one selection model. The observed-to-expected odds ratio remains meaningful as a descriptive comparison under the chosen reference. State which interpretation the table supports and what freedom it requires for retention to vary within regions.\n\nThe precision model offers a separate falsification test. Its fitting equations match aggregate category totals by construction. For each assumed effect scale, compare observed and fitted category shares across bands of the normalized standard error within each design, with uncertainty clustered by paper. Those comparisons can reveal a failure that the aggregate fit conceals. Retain the unrestricted nonidentification argument regardless of the outcome.\n\nPATH B\n\nIn “Publication stage and interpretation,” the trial comparison changes from a decline to an increase when published rows are restricted to the 38 papers with trial labels at both stages. All 1,925 labeled draft rows survive that restriction, while published rows fall from 3,016 to 1,595. Show the published rejection share among the excluded papers and distinguish papers with unlabeled drafts from those whose recorded draft designs differ. This would show how much of the reversal comes from the composition of the published comparison group.\n\nFor the matched-table paragraph, recompute the all-table change on the same 239 papers using the same table weighting before restricting to linked tables. Report how often several draft tables map to one destination. This separates the effect of changing papers from the effect of restricting tables. Both weighting choices answer reasonable questions. The abstract should identify the equal-paper estimate and its uncertainty since the reported change of −2.0 points has an SE of 1.2.\n\nCHECKS\n\n“Composition and specification” contains a rounding error. The supplied ambiguity-filtered IV share is 0.5749454, which rounds directly to 57% at the paragraph’s stated precision. Generate the displayed percentages from unrounded values.\n\nIn “Local balances,” connect the measurement audit to the narrow-window result. On identical rows with usable probabilities, compare window membership and side of cutoff using archived magnitudes and probability-derived magnitudes, separating exact cutoff probabilities and reporting formats. The 124 discordances among probability-format rows make their direction and design concentration consequential. The raw inputs were unavailable for independent execution here.",
+  "receipt": {
+    "start_utc": "2026-12-24T09:03:57.528289+00:00",
+    "end_utc": "2026-12-24T09:04:18.381806+00:00",
+    "elapsed_seconds": 20.85,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 111149,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 648,
+      "reasoning_output_tokens": 118
+    },
+    "session_sha256": "59c159067a6c4e30ab682868a65c92111bbd14f5f577946388bfbb398f7a7648",
+    "prompt_sha256": "cfa83d02cb32e9e5a41ccd5b27e13f8f3620a7192efc8be6096ac5dcd9c2ece7",
+    "events_sha256": "cfc0f6891e552b5951ed1e1df72ab892dffc48bc5072ea1653cfd63f15917a83"
+  },
+  "parent": "ae8a45fcdd67a54f9a9d1cbacf69a878314d18b9ad4ea9b9f7756f87393dec4e"
+}

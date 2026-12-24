@@ -1,0 +1,26 @@
+{
+  "report": "PATH A\n\nHow much of the inferred difference in publication chances comes from the assumption used to estimate the unselected distribution? In “Counterfactual mass and publication,” the regional mass table uses all valid archived statistics, while the precision model requires a coefficient and a positive standard error. Moving between tables changes the sample, the measurement and the model together.\n\nStart with rows having both a valid archived magnitude and a finite coefficient-to-error ratio. Using the ratio throughout, compare the existing tail-median calibration with a calibration that assumes selection preserves the overall median. Fit each by design and with a shared scale. Report observed and expected regional shares, their absolute and proportional differences, and relative retention weights using the same reference category and binary orientation throughout. Retain the precision model on these same rows. A change in ordering when only the calibration changes would locate the disagreement in the assumed reference distribution.\n\nPATH B\n\nDo design-specific draft-to-publication differences persist within the same papers using the same observed design? In “Publication stage and interpretation,” the paper-level pairing holds titles fixed overall, but the design-specific rates pool tests separately at each stage. A paper can therefore contribute to a design’s published rate even when its draft has no usable label for that design.\n\nFor each design, intersect the paper IDs contributing labeled tests at both stages. First recompute the test-weighted rates on that intersection. Then calculate each paper’s change in rejection share and average those changes equally, reporting uncertainty across papers. This sequence separates the effect of changing which papers qualify from the effect of weighting papers by their test counts. Repeat the paired comparison by eventual outlet tier. Missing labels may make the common-design sample selective, and tests can enter or disappear even within a paired paper.\n\nCHECKS\n\nFor Path A, inspect `scale()` and the `precision` loop in `analysis.py`. Check the fitted tail model against conditional tail quantiles unused in calibration. For each reference, resample whole papers and refit the scale and weights. Compare the common-row results using archived magnitudes and reconstructed ratios to isolate measurement sensitivity. Poor tail fit would weaken extrapolation. Good fit within the observed tail would still leave its unselected population share unresolved.\n\nFor Path B, compare the grouping that produces `pairedmethod` with the paper-level subtraction in `pairedchange`. Tabulate tests and distinct papers at each stage before and after intersection, including the number lost through missing labels. Where table locators establish a correspondence, repeat the comparison within matched tables after aggregation. A change confined to the broader comparison would implicate composition. Attributing any remaining change to editorial decisions would require evidence beyond these eventual publications.",
+  "receipt": {
+    "start_utc": "2026-12-24T08:58:19.099635+00:00",
+    "end_utc": "2026-12-24T08:58:35.785906+00:00",
+    "elapsed_seconds": 16.69,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 180746,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 535,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "b06c541827d46dacb51ac942c9dce0fc3960f3cff507822e3fb61030233e45f2",
+    "prompt_sha256": "8c9588296a2f11e4fa863297a91b2056ac612170678867c36f37dfbc64544d8a",
+    "events_sha256": "8b42fc9fbe1710346bc7a8596bffc27734e35d7cbf95cbd2187e65d425c7555a"
+  },
+  "parent": "b30f45a29bf679b523c2989a27c0cb6d687bb3e220bbdc962ab05f61121ccc15",
+  "second_parent": "71b4397c3a483e3272a91945b27c2f8ee6ac5cf74ec50827eb68ffc507d076fe",
+  "comparison_guide": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea",
+  "inventory_sha256": "41b52ccd973f1612aaba84c1b5977b96b0e1d3a2785d5a55c85f7157f987b2bb"
+}

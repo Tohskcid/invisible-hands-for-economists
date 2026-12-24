@@ -1,0 +1,28 @@
+{
+  "guides": {
+    "revision": "7f7f44e2a889fa64ea4c61edf620265dc91dbb2c9a220d4338a539fd8dff5f33",
+    "second_draft": "129439aca0686cff10709dd2e23c761b26bdb2460ecbb64bee2fed0d34ffcaea",
+    "inventory": "105a8f5822292f7fff495364f3ebdcc72b534e34883a2f780a7115004e0927f3"
+  },
+  "task_sha256": "b84ce3fb48203bdbd517f8c44efd776ebcefe5b9658443a4bd6c2bc27857f93b",
+  "receipt": {
+    "start_utc": "2026-12-24T08:45:44.823265+00:00",
+    "end_utc": "2026-12-24T08:45:50.269676+00:00",
+    "elapsed_seconds": 5.45,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 16604,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 41,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "d584ab553abaa38399e40f1a14aeb59a48df43ea50d2d5c394edc435a404b628",
+    "prompt_sha256": "00c762ff82c90b7a81165da032f8962ba4babbc2893229b5849d1309975bb7d9",
+    "events_sha256": "2bbd55e8b2460d954b863fde86b0435c611e3aa82e08c75d7c2b25898126dc95"
+  },
+  "answer": "{\"decision\":\"pass\",\"reason\":\"The guides describe general review and comparison procedures without revealing results, source identifiers, specific historical methods, or a hidden answer beyond the approved public task.\"}"
+}

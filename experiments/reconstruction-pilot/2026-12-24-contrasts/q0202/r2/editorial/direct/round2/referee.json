@@ -1,0 +1,23 @@
+{
+  "report": "PATH A\n\nIn “Counterfactual mass and publication,” the population-median calibration and the interpretation of the resulting retention weights need a joint consistency check. For trials, the observed median lies in the lowest region. The fitted reference assigns half its mass below that median and 56.0% to the whole region. Constant retention within the region preserves the ratio of those masses. With the observed region share of 54.9%, the model therefore predicts about 49.0% below the calibration median. Check the predicted cumulative probability against both sides of the empirical median, allowing for ties. Repeat by design. The regional mass comparison remains meaningful as a sensitivity analysis. Interpreting the weights as constant retention probabilities adds a restriction that matching regional totals alone cannot verify.\n\nThe precision model offers a separate falsification test. Its fitting equations match category totals across all precision levels. Compare observed and predicted category shares *within* bands of normalized standard error for each assumed effect scale, with uncertainty clustered by paper. This tests whether the same weights describe both more and less precise estimates.\n\nPATH B\n\nIn “Common design memberships,” the trial counts support the reported reversal. The pooled share rises from 739/1,925 to 635/1,595 on common papers, while the mean paper change is nearly zero. Both estimates answer legitimate questions. The linked-table comparison changes the sample again, retaining 35 of the 38 common trial papers and 11 of the 13 common RD papers. Recalculate the all-table change on exactly those retained papers before comparing it with the linked-table change. This distinguishes the effect of dropping papers from the effect of comparing particular tables.\n\nThe test-match flag also permits a check without unique coefficient counterparts. Within the same draft tables, compare initial rejection shares for flagged and unflagged tests, reporting how many tables contain both. Differential matching would qualify any inference about which draft results persist. Individual threshold crossings remain unresolved.\n\nCHECKS\n\n“Composition and specification” reports 54% rejection for RD among repeat contributors. The supplied fraction, 0.5346341, rounds to 53%. Correct that entry. In “Local balances,” test whether the narrow-window DiD excess survives excluding the stated rounding band. Report the counts removed from each side and the revised paper-clustered contrast with trials. The 42 near-cutoff observations are an archive-wide count and do not establish their influence on this particular comparison. These checks derive from the supplied script, tables and summaries. The underlying CSV rows were unavailable for independent execution.",
+  "receipt": {
+    "start_utc": "2026-12-24T08:52:17.891768+00:00",
+    "end_utc": "2026-12-24T08:52:42.022278+00:00",
+    "elapsed_seconds": 24.13,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 103715,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 802,
+      "reasoning_output_tokens": 284
+    },
+    "session_sha256": "751a8ebb5e9b8d1820105babc39e65c9bf6a5042f87d238fccd8033998d1d876",
+    "prompt_sha256": "2aa415e220190a5cac43d96b2da1ad5f05fafe4549c44cdf99ffca38536a48d8",
+    "events_sha256": "0204bd9fd772cd8edfd92ab5f69f1301e1c9b4771db107c0f81c74e499ebf533"
+  },
+  "parent": "12dafb0ccbd5a8439774c25557a3db809e33e0002c6767ca7ebfe313b5ab37ce"
+}
