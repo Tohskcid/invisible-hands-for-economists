@@ -309,7 +309,38 @@ def review_intake(path, work, model):
         write(path, intake)
 
 
+def review_feasibility(work, public, inputs, names, model):
+    """Check what a researcher can infer without the source or private field descriptions."""
+    visible = {}
+    for name, data in inputs.items():
+        if isinstance(data, str):
+            visible[name] = data
+        else:
+            visible[name] = {'rows': data['rows'], 'columns': {
+                k: {f: v[f] for f in ('min', 'max', 'missing', 'levels') if f in v}
+                for k, v in data['columns'].items()}}
+    prompt = """Review a calibration task from the perspective of a researcher with no source access.
+For each mandatory research question identify the available measurements and keys. Tables represented by
+profiles will be supplied in full. Do not assume unreported row-level matches or definitions. Check for
+answer cues or prescribed analysis choices. Hold if a required input is missing, definitions are materially
+ambiguous or the task leaks an answer. Disclosed unavailable extensions outside the requested scope are
+allowed. Do not solve the task, identify the source, or use tools. Give a finding for every public file.
+Return {"decision":"pass|hold","sufficiency":"specific findings","leakage":"specific findings",
+"input_findings":{"public-task.json":"...","inputs/...":"..."}}.
+"""
+    result, turn = ask(work, 'feasibility', prompt + encode({'public-task.json':public, **visible}), [], model)
+    require(turn['turn']['tool_calls'] == 0, 'feasibility reviewer used tools')
+    return decision(result, names), turn
+
+
 def review_packet(work, public, record, inputs, batches, names, checked, model, revised):
+    extra = {}
+    if record.get('track') == 'calibration' and inputs:
+        check, turn = review_feasibility(work, public, inputs, names, model)
+        extra['feasibility'] = {'findings': check, 'receipt': turn}
+        if check['decision'] == 'hold':
+            return {**check, **extra, 'reviewer': f'Codex {model}, public feasibility review',
+                    'checked_sha256': checked, 'review_turns': [turn], 'page_group_reviews': []}
     revision_scope = ('\nOther page groups are assigned to separate reviewers. Inspect this group against the full '
                       'task and rubric. Distinguish a real omission from material on another checked page. '
                       'Inspect enough to identify any remaining leakage after the curator revised the draft.'
@@ -329,7 +360,9 @@ def review_packet(work, public, record, inputs, batches, names, checked, model, 
         final = decision(final, names)
         if any(p['decision'] == 'hold' for p in parts):
             final['decision'] = 'hold'
-    review = {**final, 'reviewer': f'Codex {model}, independent fresh review turns', 'checked_sha256': checked,
+    if extra:
+        review_turns.insert(0, extra['feasibility']['receipt'])
+    review = {**final, **extra, 'reviewer': f'Codex {model}, independent fresh review turns', 'checked_sha256': checked,
               'review_turns': review_turns, 'page_group_reviews': parts}
     return review
 
@@ -416,7 +449,15 @@ def prepare(root, candidate, cases, work, model):
             return 'source-read-awaiting-materials'
         if audits:
             evidence['private_numeric_audits'] = audits
-        base_prompt = DRAFT + '\n' + encode(evidence)
+        instructions = DRAFT
+        if candidate.get('track') == 'calibration' and inputs:
+            instructions += """
+Calibration scope takes precedence over instructions to ask for the full paper in public. Keep the full
+paper in the PRIVATE rubric. Every public requirement must be feasible using only the released materials.
+Supply definitions in public where essential. The author cannot see private provenance or audits.
+Never turn the original robustness menu, sample repairs or unavailable extensions into required work.
+"""
+        base_prompt = instructions + '\n' + encode(evidence)
         prompt = base_prompt
         for attempt in range(2):
             draft, turn = ask(work, 'revise' if attempt else 'extract', prompt, [], model)
@@ -457,7 +498,8 @@ def prepare(root, candidate, cases, work, model):
                       'choice or calibration convention cannot be independently recovered from the primitives, '
                       'reward valid alternatives instead of putting the privileged route or result into the task. '
                       'Record genuine remaining infeasibility. Return a complete replacement draft.\n'
-                      + encode({'held_draft': draft, 'independent_findings': review['page_group_reviews']}))
+                      + encode({'held_draft': draft, 'independent_findings': review['page_group_reviews']
+                                or [review['feasibility']['findings']]}))
 
 
 def run(manifest, model):

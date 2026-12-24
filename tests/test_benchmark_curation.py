@@ -17,6 +17,30 @@ def write(path, record):
 
 
 class BenchmarkCurationTests(unittest.TestCase):
+    def test_calibration_feasibility_precedes_and_cannot_replace_source_review(self):
+        names = ['public-task.json', 'inputs/input-1.csv', 'inputs/input-2.txt']
+        inputs = {names[1]: {'rows': 12, 'columns': {'x': {'min': 2, 'role_and_provenance':'secret'}}},
+                  names[2]: 'public dictionary'}
+        record = {'track':'calibration', 'withheld':['secret']}
+        result = dict(sufficiency='file coverage', leakage='no cue',
+                      input_findings=dict.fromkeys(names,'checked'))
+        def check(_, label, prompt, images, model):
+            if label == 'feasibility':
+                self.assertNotIn('secret', prompt)
+                self.assertIn('public dictionary', prompt)
+                self.assertIn('"min"', prompt)
+                self.assertFalse(images)
+                return dict(result, decision=outcome), {'turn': {'tool_calls':0}}
+            self.assertIn('secret', prompt)
+            return dict(result, decision='hold'), {'turn': {'tool_calls':1}}
+        for outcome, count in [('hold',0), ('pass',1)]:
+            with patch.object(reader, 'ask', side_effect=check):
+                review = reader.review_packet(None, {}, record, inputs, [('main',{1:'text'},[1])],
+                                              names, {}, 'model', revised=False)
+                self.assertEqual(review['decision'], 'hold')
+                self.assertEqual(len(review['page_group_reviews']), count)
+                self.assertEqual(len(review['review_turns']), count+1)
+
     def test_nested_file_findings_preserve_each_section(self):
         review = {'decision': 'hold', 'sufficiency': 'missing primitive', 'leakage': 'no answer',
                   'input_findings': {'public-task.json': {'question': 'clear', 'model': 'missing distribution'}}}

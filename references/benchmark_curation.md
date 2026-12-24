@@ -137,6 +137,10 @@ The model stages use the existing ChatGPT account. They check its login status a
 
 For an experiment, use `scripts/write_from_packet.py FROZEN_CASE EXPORTED_CASE OUTPUT --condition coverage` to add the [coverage instructions](reconstruction_coverage.md). Use `--rounds 0 --condition standard` to reproduce the original control in a fresh result directory. In the paired November trial, these instructions alone yielded lower or equal historical coverage on both new tasks. Use a fresh held-out paper to test any proposed author change.
 
+### Checking whether the task can be solved
+
+For a new calibration packet with supplied data, a separate reader first checks each public requirement against the public dictionary, inputs and numeric profiles. The reader receives no original pages, private variable descriptions, reference scores or historical coding decisions. A hold goes back to the curator under the same one-revision limit. A pass still requires the full independent original-page review. A column profile alone cannot establish that records link across tables. Keep unavailable extensions in the private scoring denominator and disclose the limits of the public data.
+
 ### Two blind editorial rounds
 
 The batch default is `--rounds 2 --condition audit`. A signed initial draft is preserved under `author/`. The [editorial protocol](reconstruction_revision.md) asks for two distinct approaches and a concrete comparison. A new referee then stress-tests the revised work. Each referee receives only the public task, the current paper without full-line comments, and its analysis and results if available. A fresh author receives that report and the current work. The second referee cannot see the first report. No referee can use tools. No quality or historical evaluation enters this loop.

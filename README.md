@@ -217,6 +217,8 @@ The [two-round study](experiments/reconstruction-pilot/2026-12-17-revisions/READ
 
 The [empirical experiments](experiments/reconstruction-pilot/2026-12-18-empirical/README.md) test a second independent draft, distinguish reproducible data comparisons from manuscript scores, and trace disputed judgments to numbered passages.
 
+The [paired experiments](experiments/reconstruction-pilot/2026-12-24-contrasts/README.md) compare author instructions and test when a separate evidence reader helps. The [new empirical intake](experiments/reconstruction-pilot/2026-12-24-empirical/README.md) tracks the new papers and explains which packets are withheld before writing.
+
 ## Research roadmap
 
 See the [harness optimization research plan](docs/research/harness-optimization-plan.md) (Traditional Chinese) for the proposed implementation work packages, controlled evaluation, milestones, and acceptance criteria grounded in the reconstruction pilot.
