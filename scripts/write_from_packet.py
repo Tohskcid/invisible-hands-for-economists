@@ -51,7 +51,7 @@ def check_ledger(manuscript, checks, *, design=False):
 
 
 @model_slot()
-def data_turn(prompt, work, model, timeout):
+def data_turn(prompt, work, model, timeout, private):
     """Data authors use a fresh writable directory and the existing research CLI sandbox."""
     args = ['codex', 'exec', '--ephemeral', '--ignore-user-config', '--skip-git-repo-check', '--json',
             '-s', 'workspace-write', '--disable', 'multi_agent', '-m', model, '-C', str(work),
@@ -71,12 +71,11 @@ def data_turn(prompt, work, model, timeout):
             raise
         result = subprocess.CompletedProcess(args, proc.returncode, stdout, stderr)
     check_completion(result)
-    try:
-        events = json_events(result.stdout)
-    except json.JSONDecodeError:
-        # Preserve the exact stream for inspection in the caller's private workspace.
-        (work/'malformed.private.jsonl').write_text(result.stdout)
-        raise
+    # Preserve rejected sessions outside the author's temporary directory too.
+    private.mkdir(mode=0o700, exist_ok=True)
+    with (private/'events.private.jsonl').open('x') as trace:
+        trace.write(result.stdout)
+    events = json_events(result.stdout)
     require(not any(e['type']=='turn.failed' or
                     (e['type']=='error' and not str(e.get('message','')).startswith('Reconnecting'))
                     for e in events), 'data author did not complete cleanly')
@@ -92,7 +91,7 @@ def data_turn(prompt, work, model, timeout):
             'tool_calls': sum(c not in ('agent_message','reasoning') for c in calls),
             'events_sha256': hashlib.sha256(result.stdout.encode()).hexdigest(),
             'session_sha256': hashlib.sha256(sessions[0].encode()).hexdigest(),
-            'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest()}, result.stdout
+            'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest()}
 
 
 def write(frozen, packet, output, condition, model, timeout):
@@ -177,7 +176,7 @@ def write_checked_packet(packet, expected, commitment, output, condition, model,
                        'save self-contained Python analysis.py and numeric results.json, and write the final paper '
                        'to manuscript.tex. Use the provided filenames and assemble all publishable tables in the TeX.')
             try:
-                run, trace = data_turn(prompt, work, model, timeout)
+                run = data_turn(prompt, work, model, timeout, output)
             except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
                 partial = output / 'incomplete'
                 for name in ('manuscript.tex', 'analysis.py', 'results.json'):
@@ -186,7 +185,6 @@ def write_checked_packet(packet, expected, commitment, output, condition, model,
                         partial.mkdir(mode=0o700, exist_ok=True)
                         shutil.copyfile(path, partial / name)
                 raise
-            (output/'events.private.jsonl').write_text(trace)
             require(all(not (work/n).is_symlink() and sha(work/n)==v for n,v in expected.items()), 'input changed')
             for name in ['manuscript.tex','analysis.py','results.json']:
                 path = work/name

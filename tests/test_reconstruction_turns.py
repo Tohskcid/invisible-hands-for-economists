@@ -230,7 +230,7 @@ class ReconstructionTurns(unittest.TestCase):
             (packet/'inputs').mkdir()
             (packet/'inputs/x.csv').write_text('x\n1\n')
             names['inputs/x.csv'] = sha(packet/'inputs/x.csv')
-            def write_draft(prompt, work, model, timeout):
+            def write_draft(prompt, work, model, timeout, private):
                 self.assertIn('Empirical design checks', prompt)
                 self.assertIn('Compare groups.',prompt)
                 self.assertEqual({str(p.relative_to(work)) for p in work.rglob('*') if p.is_file()},set(names))
@@ -239,7 +239,7 @@ class ReconstructionTurns(unittest.TestCase):
                     '% DESIGN units | partial | table 1\n% DESIGN composition | open | no weights\nPaper')
                 (work/'results.json').write_text('{}')
                 (work/'analysis.py').write_text('pass')
-                return {}, 'trace'
+                return {}
             dest = Path(tmp)/'out'
             with patch('write_from_packet.data_turn',side_effect=write_draft):
                 receipt = write_checked_packet(packet,names,'id',dest,'contrasts','model',60)
@@ -250,6 +250,25 @@ class ReconstructionTurns(unittest.TestCase):
             self.assertNotIn('DESIGN',visible)
             self.assertIn('disclosure submitted',visible)
 
+    def test_rejected_revision_keeps_private_evidence_without_accepting_the_turn(self):
+        from revise_reconstruction import produce
+        events = ('{"type":"thread.started","thread_id":"test"}\n'
+                  '{"type":"item.completed","item":{"type":"unknown"}}\n'
+                  '{"type":"turn.completed","usage":{}}\n')
+        with TemporaryDirectory() as tmp, patch('write_from_packet.account_environment', return_value={}), \
+                patch('write_from_packet.subprocess.Popen') as popen:
+            source = Path(tmp)
+            for name in ('public-task.json','observations.csv','analysis.py','results.json','manuscript.tex'):
+                (source/name).write_text('test')
+            proc = popen.return_value.__enter__.return_value
+            proc.returncode = 0
+            proc.communicate.return_value = events, ''
+            with self.assertRaisesRegex(ValueError, 'unexpected author tool'):
+                produce('task', source, ['public-task.json','observations.csv'], source, source, 'model', 10)
+            self.assertEqual((source/'response/events.private.jsonl').read_text(), events)
+            self.assertEqual((source/'response/analysis.py').read_text(), 'test')
+            self.assertFalse((source/'response/run.json').exists())
+
     def test_incomplete_data_author_keeps_work_without_a_submission(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -259,7 +278,7 @@ class ReconstructionTurns(unittest.TestCase):
             (packet / 'inputs/input-1.csv').write_text('x\n1\n')
             names = ['public-task.json', 'inputs/input-1.csv']
             frozen = {'files': {'public/' + name: sha(packet / name) for name in names}}
-            def interrupted(prompt, work, model, timeout):
+            def interrupted(prompt, work, model, timeout, private):
                 (work / 'analysis.py').write_text('partial work')
                 raise subprocess.TimeoutExpired([], timeout)
             with patch('write_from_packet.verify_freeze', return_value=(frozen, 'id', names)), \
