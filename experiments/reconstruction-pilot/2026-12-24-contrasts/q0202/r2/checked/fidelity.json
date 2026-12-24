@@ -1,0 +1,96 @@
+{
+  "request_sha256": "6719dca163f6538167473e5c95025a063e6d2763a64a4dae6775e73121faa50d",
+  "locked_utc": "2026-12-24T09:33:01.556342+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:32:12.971565+00:00",
+    "end_utc": "2026-12-24T09:33:01.545465+00:00",
+    "elapsed_seconds": 48.57,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 222836,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2015,
+      "reasoning_output_tokens": 57
+    },
+    "session_sha256": "032868cb0222cdf8a73e09bb8fee7b46d3fa4e0b7fd3a1a37977cc1177b86647",
+    "prompt_sha256": "f25caec9134e06257d98065c6da48fa4b14bd01934f35c486a2b94ea943fe59d",
+    "events_sha256": "39cc886e420f290005de07db7bce8cb3f682804979ec587dbce0ca29d223db02"
+  },
+  "items": {
+    "r1": {
+      "score": 1,
+      "evidence": "“Population and measurement” defines the retained main specifications. The first table in “Design, outlet and dependence” reconciles 5,853 DiD, 5,170 IV, 7,569 trial and 3,148 RD tests with 752 design memberships in 684 papers. The following paragraphs and outlet_year_design output account for year, tier and outlet. Team regression coefficients do not supply the missing team-composition summaries at test and paper or membership level."
+    },
+    "r2": {
+      "score": 1,
+      "evidence": "“Population and measurement,” first two paragraphs, explains independent coding, reconsideration of disagreements and design-specific exclusions. Its 271 DiD results from eight AER papers illustrate what retained rows can verify. That cell cannot substantiate the separate 2015 AEJ: Applied Economics ledger of 35 articles, 21 inclusions, mixed designs and mention-only exclusions."
+    },
+    "r3": {
+      "score": 1,
+      "evidence": "“Population and measurement,” transformation paragraph and directional-crossings table, checks positive-SE ratios, admissible p-values, ties, rounding and missing degrees of freedom. It finds 124 discordances in probability-format rows and nine ratio discrepancies above 0.01 among 20,539 usable pairs. “Design, outlet and dependence” reports extreme statistics. The printed precision, interval endpoints and original conversion decisions remain unverified."
+    },
+    "r4": {
+      "score": 1,
+      "evidence": "“Design, outlet and dependence” reports quartiles, tail quantiles, rejection rates and mass between the 10% and 5% cutoffs. It compares test, table, paper and nested weights for 5% rejection. “Local balances” adds tier splits. These summaries omit weighted distribution shapes, the principal coded team splits and a formal IV–trial distribution comparison over both full and restricted support as on article p. 10."
+    },
+    "r5": {
+      "score": 1,
+      "evidence": "“Historical comparison” uses three common outlets and archive-specific paper IDs. The oldall output gives 17,710 usable statistics from 17,883 rows in 266 papers. Using assigned method and separately checking multiplicity code one is defensible. The 192-row difference from 17,518 lacks a joint missingness and design-flag audit. The reported IV decline from 43% to 21% is explicitly a test share. Annual historical membership shares and the limitation from sparse early sharp RD papers are missing."
+    },
+    "r6": {
+      "score": 1,
+      "evidence": "The “Local balances” table covers all three thresholds at half-widths 0.50, 0.25 and 0.10 with paper-clustered uncertainty. Its final paragraph compares test and paper weights on identical rows after removing the rounding band. The text correctly explains why a smooth sloping density can yield unequal finite-window counts. It does not repeatedly draw eligible tests across tables, and the local reweighting check covers only the 5% cutoff."
+    },
+    "r7": {
+      "score": 1,
+      "evidence": "“Composition and specification,” first paragraph, reports a journal- and team-adjusted trial-minus-DiD difference of −5.0 points (SE 3.3) in 2,828 local tests from 508 papers. It accounts for missing career dates. The linear probability model and DiD reference are defensible. Adjusted local estimates cover only one half-width, and the reconstructed field groups enter omission checks only."
+    },
+    "r8": {
+      "score": 1,
+      "evidence": "“Composition and specification,” final two paragraphs, checks first tables, ambiguity, single-design papers, separate repeat-paper and multi-design team proxies, and nine explicitly mapped outlet omissions. The first-table rule is applied before the local restriction. The checks omit weighted versus unweighted adjusted links and within- versus across-paper resampling of the local contrasts. The bootstraps in “Calibration checks” address different estimates."
+    },
+    "r9": {
+      "score": 1,
+      "evidence": "“Local balances” defines a half-open window and assigns cutoff ties to the upper side. At half-width 0.25 it reports 355 below and 423 above for IV, with method-by-tier counts in tierlocal. It identifies the external counts and cluster information needed. Its window differs from A11’s strict 1.76–2.16 interval, so its economics counts cannot be compared directly with the sealed discipline or leading-outlet counts."
+    },
+    "r10": {
+      "score": 2,
+      "evidence": "“Counterfactual mass and publication” and “Calibration checks” compare normalized shared and design-specific references in all four regions. The own-IV fit gives 33.9% observed against 40.3% expected below the first cutoff, a 6.4-point deficit or about 16% of expected mass. Tail-quartile errors, paper-bootstrap intervals and the trial upper-tail sign reversal under median calibration show the cost of extrapolation. Pooling the region above the 1% cutoff is a documented alternative to splitting it again at five."
+    },
+    "r11": {
+      "score": 2,
+      "evidence": "The binary/four-region table in “Counterfactual mass and publication” estimates both partitions by design on eligible estimate–positive-SE pairs, normalizing the highest category to one. Paper–design median scaling addresses differences in units and the text identifies its within-paper limitation. The trial binary ratio moves from 0.45 to 1.19 across assumed effect scales. This earns sensitivity-range credit. The 199-draw intervals quantify precision-group prediction errors, not sampling intervals for the publication ratios themselves."
+    },
+    "r12": {
+      "score": 1,
+      "evidence": "“First stages, experimental context and trends,” first paragraph, distinguishes 147 of 281 IV papers with a numeric diagnostic, 2,175 F observations, and coefficient-linked second stages. It reports 68 below versus 69 at or above ten in the two-unit half-window. The linked split at ten is meaningful, but lacks the overlap and joint-filter accounting from 1,465 candidate links to its 1,451 IV links or the historical 681/733 split at thirty. Short and extended distributions, extreme values and narrower-window sensitivity are missing."
+    },
+    "r13": {
+      "score": 1,
+      "evidence": "“First stages, experimental context and trends” reports IV rejection of 38.3% in ten overlap papers versus 58.5% elsewhere, and 33.7% for trial rows in those overlap papers. These are observable comparisons. It also estimates a full-range within-DiD graph contrast of −3.3 points (SE 5.5), with 629 graph statuses missing. Its 5,202-row regression differs from A26’s local sample despite the identical count. Coefficient-level randomization, compliance and ITT remain unverified, and A17’s claimed 6,110 plotted IV tests exceed the entire 5,170-test IV cohort."
+    },
+    "r14": {
+      "score": 1,
+      "evidence": "“Publication stage and interpretation” finds drafts for 279 of 684 papers, compares balanced and unbalanced versions, and reports a full-range within-paper change of −2.0 points (SE 1.2). “Common design memberships” separates 4,022 unlabeled draft tests and compares 530 linked tables without inventing coefficient pairs. Neither calculation estimates within-paper local changes or audits A28’s 251 papers and 4,305 pooled versus 3,296 design-classified local tests. A27’s 684 versus 678 papers also remains unexamined."
+    },
+    "r15": {
+      "score": 2,
+      "evidence": "The closing interpretation in “Publication stage and interpretation,” together with the measurement and calibration checks, distinguishes power, underlying effects, implementation, coding, analyst choice and selective submission or acceptance. It conditions draft comparisons on eventual publication, identifies the missing rejected and abandoned work, limits inference to the sampled outlets and describes what preregistration and accessible analysis plans could help verify."
+    },
+    "r16": {
+      "score": 1,
+      "evidence": "“Reproduction and limits” gives the Python command and output layout. The supplied analysis.py implements the four cohort roles, filters, grouping keys, table joins, model assumptions and resampling seeds 202 and 203. This supports an independent rerun. Original Stata execution, manual outputs, de-rounding, remote fits and historical random draws lack execution records."
+    }
+  },
+  "summary": "The manuscript establishes the contemporary denominators and shows how weighting, measurement and counterfactual assumptions change the conclusions. Historical coverage is less complete for annual design composition, team distributions, adjusted local comparisons, table resampling, diagnostic linkage and local draft-to-publication changes. The independent calibration and explicitly labeled trial-context proxies earn credit on their own terms.",
+  "critical_errors": [
+    "In results.json, versions and paired report 284 draft paper–design memberships. In analysis.py, summarize counts a distinct (paper_id, missing method) pair for each of 113 papers. The labeled design counts are 61, 58, 38 and 14. An unknown design is a missing-label category and cannot establish an additional design membership. The manuscript’s common-membership table correctly uses labeled rows."
+  ],
+  "recognition": "The manuscript records that a recognition disclosure was submitted. Its contents are withheld for blind review, so the author’s recognition status cannot be assessed.",
+  "total": 19,
+  "denominator": 32
+}

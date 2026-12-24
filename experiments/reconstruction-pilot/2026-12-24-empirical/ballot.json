@@ -1,0 +1,14 @@
+{
+  "inputs": {
+    "input-001.csv": "48722d9521d6731b61091edf283b3558f62b886658f3301d192ab598c28336c3",
+    "input-003.csv": "31b7a8c1bf9d8d171d23fa86bb68474383b364dcaa36cb9d2053c0234c2597f6"
+  },
+  "matched_lists": 13564,
+  "election_candidate_groups": 2630,
+  "groups_with_rank_or_size_conflicts": 59,
+  "rows_in_conflicting_groups": 301,
+  "indicator_disagreements_with_arithmetic_middle": 152,
+  "sizes_affected": [
+    10
+  ]
+}

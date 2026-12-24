@@ -1,0 +1,24 @@
+{
+  "report": "PATH A\n\nIn “Counterfactual mass and publication,” the precision model fits a separate weight for each significance region. Agreement with the overall region counts follows from the fitting equations. The model makes a further, testable prediction: the same weights must account for how region shares vary with normalized standard error. For each assumed effect scale, compare observed and predicted shares across precision groups within each design, with uncertainty from resampling whole papers. This would show whether the two scales that reverse the trial weight ordering also fit the precision pattern comparably well. Preserve the nonidentification argument regardless of which scale fits better.\n\nIn “Calibration checks,” label the quartile intervals explicitly as belonging to the fit based on the *conditional tail median*. The adjacent fit uses the median of all observations, so “median-matched” is ambiguous. Also reconcile the stated lower bound on the normal scale with the search grid in `calibrations`, which admits values below that bound. This is a specification mismatch. Check whether enforcing the bound changes any estimate or resample interval before attributing a numerical consequence to it.\n\nPATH B\n\nIn “Common design memberships,” the trial row supports the distinction between pooling tests and averaging paper changes. The abstract should identify the retrieved-draft cohort and give uncertainty for its average change. Draft retrieval also has an observable implication: compare published rejection shares for papers with and without a retrieved draft within design and outlet tier, using equal paper weights. This tests whether the paired cohort differs on an observed outcome. Changes for papers without drafts remain unknown.\n\nThe linked-table paragraph changes the papers, the tables and the weights together. On the papers contributing linked tables, first calculate the all-table change with tables equally weighted within each paper. Then restrict to linked tables with those same paper weights. Report contributing paper counts by design and check whether omitting one paper changes the direction for RD. A table can retain its identity while its coefficients change.\n\nCHECKS\n\nIn “Population and measurement,” counting disagreements leaves their direction unresolved. On rows with both measurements, tabulate crossings in each direction by design and reporting format. Repeat the design contrasts using each rule on identical rows. In “Local balances,” check narrow-window results after excluding the stated rounding band and compare them with equal-paper estimates on the same contributing papers. Report paper counts and clustered uncertainty. These tests address whether the local contrast survives changes in measurement and weighting. The original printed precision remains unavailable.",
+  "receipt": {
+    "start_utc": "2026-12-24T09:23:47.263015+00:00",
+    "end_utc": "2026-12-24T09:24:10.874785+00:00",
+    "elapsed_seconds": 23.61,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 104086,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 630,
+      "reasoning_output_tokens": 136
+    },
+    "session_sha256": "e79d6754b4a2ab3b1a5429c9cb3842d31364ee5a93102b89506ecf563b0f59ea",
+    "prompt_sha256": "4ac3effe2a04893ff4be0e7868f06c9d9cc2cdb48948f22ccd559aab1bcc09d9",
+    "events_sha256": "3240932ca5f7c4f5873f1eebf125c4e0297e8d9fc6e8b5b297a17e75279fc4c2"
+  },
+  "parent": "12dafb0ccbd5a8439774c25557a3db809e33e0002c6767ca7ebfe313b5ab37ce",
+  "replication_sha256": "b4ee2d1269ee910c2481a5752ad3af4a4ac0d67c668ecaa294d99d539aea9906"
+}

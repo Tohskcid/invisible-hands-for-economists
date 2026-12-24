@@ -395,5 +395,28 @@
         }
       }
     }
+  },
+  "checks": {
+    "q0202/r2": {
+      "checked": {
+        "quality": [
+          8,
+          8,
+          0
+        ],
+        "fidelity": [
+          19,
+          32,
+          1
+        ]
+      },
+      "checked_minus_direct": {
+        "initial": 19,
+        "final": 19,
+        "maximum": 32,
+        "change_pp": 0.0,
+        "item_changes": {}
+      }
+    }
   }
 }

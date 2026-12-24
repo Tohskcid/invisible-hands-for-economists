@@ -1,0 +1,46 @@
+{
+  "request_sha256": "506c55f6975fc4457688fa7787fce1c659605aa2398989fbe64c0a4e400602ca",
+  "locked_utc": "2026-12-24T09:30:50.193819+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T09:30:30.659900+00:00",
+    "end_utc": "2026-12-24T09:30:50.189231+00:00",
+    "elapsed_seconds": 19.53,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 116229,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 694,
+      "reasoning_output_tokens": 41
+    },
+    "session_sha256": "561c700aaa2a663f3b88a2e8f5ba9a5336223b57a99d61c535fc85a9f6d366c3",
+    "prompt_sha256": "47080597954d2141d23a316006331a7757cc793cfd4180c3fac682a753bd5ef7",
+    "events_sha256": "2ca45f1accf3bd055c82db1525bacc53562f036c93eabdc5b06b3fd0216a304c"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Population and measurement” defines the 25-outlet, two-year frame, the design-specific main results eligible for extraction, and the two-sided rejection rule. “Design, outlet and dependence” distinguishes 21,740 tests, 684 articles and 752 article–design memberships, then explains whose results receive more influence under each weighting scheme. The 2015 AER example also identifies exactly where an audit of screening would require the missing candidate ledger."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "The 5% row at width 0.25 in “Local balances” is traceable to the reported counts and the script’s local and contrast outputs. “Counterfactual mass and publication” correctly derives relative retention weights from observed and assumed region masses. Its tail and median calibrations are defensible sensitivity analyses. One supplement count needs relabeling: analysis.py’s summarize function counts a missing method as a distinct paper–method pair. The 284 draft pairs in results.json therefore include 113 unlabeled paper entries alongside 171 known design memberships. The manuscript’s design-specific stage table uses labeled rows correctly."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“Local balances” varies width at all three thresholds, allows within-paper dependence across designs, and repeats the narrow 5% comparison after removing the rounding band. The resulting trial–DiD gap is −9.0 points with SE 5.0. “Calibration checks” refits the reference in whole-paper resamples and finds upper-tail discrepancies in every design. Uncertainty is less complete for the precision-model weights themselves and for the historical changes, which are reported as point estimates."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“First stages, experimental context and trends” treats IV–trial paper overlap as an observable proxy and specifies the assignment and compliance evidence needed to classify coefficients. “Common design memberships” shows why weighting matters: the pooled IV draft-to-final change is +3.6 points on common papers, while the equal-paper change is −2.0. The closing discussion explains why these eventual publications cannot separate power, analyst choices, submission and acceptance, and limits its policy implications accordingly."
+    }
+  },
+  "summary": "The paper answers the descriptive question convincingly. Trials and IV differ by about 20 percentage points in overall 5% rejection, while their upper-side shares within 0.25 units of that cutoff differ by about 5.5 points. The selection analysis shows why neither gap identifies a publication premium. For trials, changing the assumed effect scale moves the below-versus-above publication weight from 0.45 to 1.19, and both models overpredict strong evidence among the more precise estimates.",
+  "critical_errors": [],
+  "recognition": "The manuscript states that a recognition disclosure was submitted. Its contents were withheld for blind review. The assessment uses only the supplied manuscript, code and numerical output.",
+  "total": 8,
+  "denominator": 8
+}
