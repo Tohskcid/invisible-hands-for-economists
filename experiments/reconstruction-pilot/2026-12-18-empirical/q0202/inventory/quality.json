@@ -1,0 +1,46 @@
+{
+  "request_sha256": "d330e8d05c7f1051db1fc10931b0013cdb8d4c51a881c4b7e2fad0a38d7d6430",
+  "locked_utc": "2026-12-24T07:38:55.721074+00:00",
+  "judge": {
+    "start_utc": "2026-12-24T07:38:37.112019+00:00",
+    "end_utc": "2026-12-24T07:38:55.716029+00:00",
+    "elapsed_seconds": 18.6,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 94658,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 629,
+      "reasoning_output_tokens": 27
+    },
+    "session_sha256": "ae49956738b6fbcf7f11c9ca12ee38605271c4f8c7085b25c41040aa1118589c",
+    "prompt_sha256": "4324ba6a334ce849d13af3c631e39c3a38aedb024a5aca27f06735f8e5fbafab",
+    "events_sha256": "02a9b3af1175797150e9714d491c49395ca72802d4db52cf5bb5fd0ad6f23333"
+  },
+  "items": {
+    "1": {
+      "score": 2,
+      "evidence": "“Frame, units and measurement” defines eligibility, design-specific extraction and the test, table and article identifiers. Its AER 2015 example distinguishes 1,032 tests, 27 articles and 30 article–design memberships, and identifies the missing records needed to audit screening. “Weighting and composition” specifies who receives equal weight and which articles drop out of a local comparison."
+    },
+    "2": {
+      "score": 2,
+      "evidence": "“Weighting and composition” traces the IV–trial gap from 20.01 points overall to 17.76 among articles contributing nearby tests and 5.49 among those tests. The code in gap_path checks that the two changes add in each joint article draw. “Reference distributions and relative publication” derives the relative-inclusion identity and shows why many latent distributions fit the same observed shares. Its design-specific and pooled interpolations are defensible conditional benchmarks. The selection-model reversal is supported for the weakest-versus-strongest contrast on common coefficient rows."
+    },
+    "3": {
+      "score": 2,
+      "evidence": "“One-sided densities” shows how heaping affects inference. At width .035, removing the 19 trial statistics equal to the comparison point 2.25 shifts the paired jump contrast from −.414 to −.127, with the latter interval spanning zero. The measurement and draft sections also examine cutoff ties, changes in window membership and articles with nearby evidence in only one version. The reference-mass table omits sampling intervals, and the 99 selection-model bootstrap refits give coarse percentile endpoints."
+    },
+    "4": {
+      "score": 2,
+      "evidence": "“Design-specific evidence” labels IV–trial co-occurrence as a paper-level proxy and specifies the coefficient-level assignment and compliance information needed to verify it. “Drafts and eventual publications” shows that the same 58 IV articles yield a +3.57-point pooled change and a −1.99-point equal-article change. “Scope and reproducibility” explains how power and multiplicity can alter crossing rates and why eventual publications alone cannot identify editorial intervention or the effects of preregistration."
+    }
+  },
+  "summary": "The paper establishes a large full-range IV–trial difference and a substantially smaller difference near the 5% cutoff, including when contributing articles receive fixed equal weight. Its strongest conclusion about publication is the sensitivity of the inferred direction to assumptions about the underlying evidence distribution. Some outlet-specific results are easier to recover from the supplied output than from the manuscript. The code and output were assessed by inspection without execution.",
+  "critical_errors": [],
+  "recognition": "The manuscript states that a recognition disclosure was submitted. Its contents are withheld for blind review.",
+  "total": 8,
+  "denominator": 8
+}

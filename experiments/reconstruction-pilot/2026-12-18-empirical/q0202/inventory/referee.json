@@ -1,0 +1,26 @@
+{
+  "report": "PATH A\n\nThe abstract reports that the rejection-rate gap between instrumental variables and randomized trials narrows near the cutoff. “Weighting and composition” leaves open how much of that narrowing comes from articles dropping out. For each article and design, tabulate tests and rejections both overall and inside the window. Reconstruct the gap first from all tests, then from all tests in articles contributing to the window, then from their nearby tests. The successive changes must sum to the headline change in each joint article resample. On those same contributing articles, compare giving each article equal influence before and after window restriction. Report how local influence varies with the fraction of each article’s tests inside the window. If narrowing disappears when membership and article weights are held fixed, limit the claim to the pooled test distribution.\n\nPATH B\n\nIn “Reference distributions and relative publication,” the fitted weights reproduce pooled region counts by construction. What observable prediction supports interpreting those weights as relative inclusion chances? On identical coefficient reports with finite estimates and positive standard errors, fit the model once using only region membership and once retaining within-region magnitudes with the stated tail censoring. Hold the precision scale, region boundaries and normalization fixed. At a common effect dispersion, check whether the two criteria yield the same weights. Then estimate dispersion separately and compare observed and predicted counts by precision and on each side of each cutoff. Refit in whole-article resamples and refine the dispersion grid around candidate maxima. Persistent local discrepancies would challenge the joint assumptions about effects, precision and inclusion. Agreement would leave their separate contributions open.\n\nCHECKS\n\nRetain the side counts, repeated-value sensitivity and off-threshold comparisons in “One-sided densities.” For its narrow trial comparison, request a paired interval for the difference after removing comparison-point ties. The draft gives only the resulting point estimates. Retain the same-row measurement transitions and the explicit equal-latent-mass assumption for finite-window publication ratios.\n\nIn “Threshold regions within the same articles,” retain the mapped-table region shares and counts of articles with nearby tests in only one version. Amend the IV row of the preceding version table by showing crossings and denominators at each stage for articles labeled IV at both stages, first pooling tests and then weighting articles equally. A change after restricting articles or changing weights reflects a different estimand. A discrepancy on identical rows with identical weights and cutoff rules requires correction.\n\nQualify the abstract’s article-weighting claim as applying to full-sample rejection rates. Withdraw any interpretation of version differences as individual test crossings without unique counterparts. The underlying CSV rows were unavailable for independent recalculation here.",
+  "receipt": {
+    "start_utc": "2026-12-24T07:33:36.225167+00:00",
+    "end_utc": "2026-12-24T07:33:54.329427+00:00",
+    "elapsed_seconds": 18.1,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 179913,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 525,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "4181d68161f7572cd53450ede3624324e0d8aa03d0d4245702553ddb2fa1ca85",
+    "prompt_sha256": "102d05ce23777779d295007e13749f1c14e1b2fce621f2a9e06ca5e8f10768f9",
+    "events_sha256": "57ae2baaef3fa5cdb75aa880f165894982bed5247cfa77e3b28b24d04db37595"
+  },
+  "parent": "4b877e372ff26b133608169ccbfae8843875896a9817b06d5a2089b0618677dc",
+  "second_parent": "abae7a0ab5fe71a9bbbeef0f9b352cd79cf23f51316890316e29a810d6703d15",
+  "comparison_guide": "7f70329ed2d6c352dc87e480ea53c91eb2669d1026f71b8b87d56000411c9045",
+  "inventory_sha256": "10982b8a553da984370283fc8654e69d25499e86f42be026719bad4c543953bb"
+}

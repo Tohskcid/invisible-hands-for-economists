@@ -1,0 +1,74 @@
+{
+  "archive_sha256": "f7a9777491d1f3d484fb14381a5e208bff45573a27bb931bc0c1576c66095cd1",
+  "multiplicity_equals_flag_sum": true,
+  "papers": 266,
+  "papers_by_multiplicity": {
+    "1": 223,
+    "2": 37,
+    "3": 6
+  },
+  "rows": 17883,
+  "rows_by_multiplicity": {
+    "1": 14771,
+    "2": 2395,
+    "3": 717
+  },
+  "single_design": {
+    "indicator": [
+      {
+        "method": 1,
+        "rejection_pct": 53.997071742313324,
+        "rows": 3462,
+        "valid": 3415
+      },
+      {
+        "method": 2,
+        "rejection_pct": 61.16843279419967,
+        "rows": 7238,
+        "valid": 7172
+      },
+      {
+        "method": 3,
+        "rejection_pct": 38.34250343878955,
+        "rows": 2961,
+        "valid": 2908
+      },
+      {
+        "method": 4,
+        "rejection_pct": 43.96396396396396,
+        "rows": 1110,
+        "valid": 1110
+      }
+    ],
+    "manual": [
+      {
+        "method": 1,
+        "rejection_pct": 53.997071742313324,
+        "rows": 3462,
+        "valid": 3415
+      },
+      {
+        "method": 2,
+        "rejection_pct": 61.10335195530726,
+        "rows": 7226,
+        "valid": 7160
+      },
+      {
+        "method": 3,
+        "rejection_pct": 38.5958904109589,
+        "rows": 2973,
+        "valid": 2920
+      },
+      {
+        "method": 4,
+        "rejection_pct": 43.96396396396396,
+        "rows": 1110,
+        "valid": 1110
+      }
+    ]
+  },
+  "single_design_label_disagreement": {
+    "papers": 1,
+    "rows": 12
+  }
+}

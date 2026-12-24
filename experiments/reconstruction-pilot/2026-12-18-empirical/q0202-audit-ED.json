@@ -1,0 +1,81 @@
+{
+  "request": {
+    "prompt_sha256": "d80275acd8d613dbc25a6d5eec45246907c6a00693f257e03fc066b4331878d9",
+    "before": {
+      "author": "e847034b31910bd4469377492944ed296512250923f8d05f5c0c56c1de2bced7",
+      "quality": "c984a58d09dcf264f49643b8ed3ddffa501e64bc66bd19958a566edcf75775aa",
+      "fidelity": "35329e86d5186ba5d9ad2390b6acaa0496da75822420efc0a0cba33c57049821"
+    },
+    "after": {
+      "author": "9a93b28d5de124cb9baaeca37209ca69447872aa7aa49d99e51a4c48e12c7325",
+      "quality": "f957ce6d775e715940361e9a1f8372d7090764aab5c22e836780971033e1f701",
+      "fidelity": "b96317489c8c06cf04420081a5300e266ed915103d0c54757120753d0955c305"
+    },
+    "score_changes": {
+      "r11": [
+        1,
+        2
+      ]
+    },
+    "side_before": "B"
+  },
+  "items": {
+    "r11": {
+      "finding": "A",
+      "reason": "Both report binary and four-region inclusion weights by design. On the same coefficient reports, A shows the weakest-to-strongest ratio moving from below one to above one in all four designs when the fit uses within-region magnitudes. A reports whole-article bootstrap intervals for those magnitude-fit ratios. Its binary ratios have only a tail-sensitivity check. B’s jackknife standard errors quantify held-out count discrepancies, leaving sampling uncertainty for its inclusion ratios unreported.",
+      "A": [
+        [
+          "manuscript.tex",
+          212,
+          226
+        ],
+        [
+          "manuscript.tex",
+          229,
+          240
+        ],
+        [
+          "analysis.py",
+          423,
+          440
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          225,
+          239
+        ],
+        [
+          "manuscript.tex",
+          241,
+          253
+        ],
+        [
+          "analysis.py",
+          412,
+          422
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T07:43:19.779633+00:00",
+    "end_utc": "2026-12-24T07:43:29.441074+00:00",
+    "elapsed_seconds": 9.66,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 61778,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 182,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "cedb9416297935be60bfd0eecc88cbe3db2ea5a48c8e4e7ec801eb1c13c99e13",
+    "prompt_sha256": "d80275acd8d613dbc25a6d5eec45246907c6a00693f257e03fc066b4331878d9",
+    "events_sha256": "0a9e47608fd38b2508b3d5d245920d01c9124e4d35bc2e0c357e694d5d998b47"
+  }
+}

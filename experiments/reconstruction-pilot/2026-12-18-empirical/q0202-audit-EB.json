@@ -1,0 +1,76 @@
+{
+  "request": {
+    "prompt_sha256": "32ce4d60c97e59792438740b8350fe75135f69b53150356bd031d661064a2e25",
+    "before": {
+      "author": "4b877e372ff26b133608169ccbfae8843875896a9817b06d5a2089b0618677dc",
+      "quality": "9963da3d1536b04f905714bf97b0ab731469dddff4926d7cdd20bea6bd88aa1c",
+      "fidelity": "e632fa9ace19c5c893b77bfc2a29ba3c4fa4a0cf000da5bb144c0e89b3ba1081"
+    },
+    "after": {
+      "author": "9a93b28d5de124cb9baaeca37209ca69447872aa7aa49d99e51a4c48e12c7325",
+      "quality": "f957ce6d775e715940361e9a1f8372d7090764aab5c22e836780971033e1f701",
+      "fidelity": "b96317489c8c06cf04420081a5300e266ed915103d0c54757120753d0955c305"
+    },
+    "score_changes": {
+      "r11": [
+        1,
+        2
+      ]
+    },
+    "side_before": "A"
+  },
+  "items": {
+    "r11": {
+      "finding": "B",
+      "reason": "A reports binary and four-region inclusion weights and shows sensitivity to tail treatment, but gives no sampling intervals for those weights. On identical coefficient rows, B shows that including within-region magnitudes moves the weakest-to-strongest ratio from below one to above one in every design. B also reports whole-article bootstrap intervals for the four-region fits and checks predicted counts against observed counts by precision. Its binary ratios still lack intervals.",
+      "A": [
+        [
+          "manuscript.tex",
+          210,
+          224
+        ],
+        [
+          "analysis.py",
+          100,
+          109
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          216,
+          226
+        ],
+        [
+          "manuscript.tex",
+          229,
+          242
+        ],
+        [
+          "analysis.py",
+          425,
+          440
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T07:45:10.987458+00:00",
+    "end_utc": "2026-12-24T07:45:18.830936+00:00",
+    "elapsed_seconds": 7.84,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 58576,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 165,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "2bddd253313ce4ed63ffe130206350c665daf54bc2e37ece82d02091e7cb42e2",
+    "prompt_sha256": "32ce4d60c97e59792438740b8350fe75135f69b53150356bd031d661064a2e25",
+    "events_sha256": "dda97369f4b85388a70ccae6863f33916b332f36d4e55f3c751c40011edb3d13"
+  }
+}

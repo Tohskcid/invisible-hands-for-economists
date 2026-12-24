@@ -1,0 +1,76 @@
+{
+  "request": {
+    "prompt_sha256": "1794f6ea65870c599c1cfe30d4cbcd3337a0e1f66c254274bf3105d34b32db0a",
+    "before": {
+      "author": "abae7a0ab5fe71a9bbbeef0f9b352cd79cf23f51316890316e29a810d6703d15",
+      "quality": "302a69dbc3edafba82234c664c676792e085f9f91a0393d6a26af602af4e5b8d",
+      "fidelity": "ba680039d6dcc7ba9ee73d4c733674ae97878c0ecc196e3098f3e821067a55f9"
+    },
+    "after": {
+      "author": "9a93b28d5de124cb9baaeca37209ca69447872aa7aa49d99e51a4c48e12c7325",
+      "quality": "f957ce6d775e715940361e9a1f8372d7090764aab5c22e836780971033e1f701",
+      "fidelity": "b96317489c8c06cf04420081a5300e266ed915103d0c54757120753d0955c305"
+    },
+    "score_changes": {
+      "r14": [
+        1,
+        2
+      ]
+    },
+    "side_before": "B"
+  },
+  "items": {
+    "r14": {
+      "finding": "A",
+      "reason": "Both report 279 publications with drafts and 4,022 draft tests lacking design labels. B compares full-range rejection rates within matched tables and shows how weighting reverses the IV comparison. A also traces 242 articles with matched tables to 154 with tests near the cutoff in both versions and 96 with nearby tests in the same labeled table and design. It reports paired changes and intervals for each restriction. Neither reconciliation of the historical article and test counts is established.",
+      "A": [
+        [
+          "manuscript.tex",
+          254,
+          270
+        ],
+        [
+          "manuscript.tex",
+          273,
+          275
+        ],
+        [
+          "manuscript.tex",
+          292,
+          304
+        ]
+      ],
+      "B": [
+        [
+          "manuscript.tex",
+          258,
+          274
+        ],
+        [
+          "analysis.py",
+          251,
+          266
+        ]
+      ]
+    }
+  },
+  "receipt": {
+    "start_utc": "2026-12-24T07:46:11.451924+00:00",
+    "end_utc": "2026-12-24T07:46:21.276896+00:00",
+    "elapsed_seconds": 9.83,
+    "deadline_seconds": 720,
+    "model": "gpt-6.2-astra",
+    "reasoning": "medium",
+    "tool_calls": 0,
+    "usage": {
+      "input_tokens": 59357,
+      "cached_input_tokens": 13312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 175,
+      "reasoning_output_tokens": 0
+    },
+    "session_sha256": "255464d3584b76456f3ff1e272d7ab102556c5da6bcf4008e5cdfbb9130f739c",
+    "prompt_sha256": "1794f6ea65870c599c1cfe30d4cbcd3337a0e1f66c254274bf3105d34b32db0a",
+    "events_sha256": "a52a4a4c69f14ff195341f0add55dbdd209834b8c12fb31a68ce26b4fdb8372b"
+  }
+}

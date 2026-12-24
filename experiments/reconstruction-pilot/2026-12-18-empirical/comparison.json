@@ -10,7 +10,7 @@
     "grades": {}
   },
   "q0202": {
-    "completed_submissions": 7,
+    "completed_submissions": 8,
     "grades": {
       "baseline": {
         "quality": [
@@ -116,6 +116,67 @@
             1
           ],
           "r14": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "inventory": {
+      "status": "development",
+      "grades": {
+        "inventory": {
+          "quality": [
+            8,
+            8
+          ],
+          "quality_flags": 0,
+          "fidelity": [
+            19,
+            32
+          ],
+          "fidelity_flags": 1,
+          "gap_linked": [
+            14,
+            26
+          ],
+          "other_rows": [
+            5,
+            6
+          ]
+        }
+      },
+      "vs_ordinary": {
+        "initial": 18,
+        "final": 19,
+        "maximum": 32,
+        "change_pp": 3.125,
+        "item_changes": {
+          "r11": [
+            1,
+            2
+          ]
+        }
+      },
+      "vs_comparison": {
+        "initial": 18,
+        "final": 19,
+        "maximum": 32,
+        "change_pp": 3.125,
+        "item_changes": {
+          "r14": [
+            1,
+            2
+          ]
+        }
+      },
+      "vs_direct": {
+        "initial": 18,
+        "final": 19,
+        "maximum": 32,
+        "change_pp": 3.125,
+        "item_changes": {
+          "r11": [
             1,
             2
           ]
