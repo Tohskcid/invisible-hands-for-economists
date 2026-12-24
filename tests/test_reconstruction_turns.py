@@ -347,6 +347,9 @@ class ReconstructionTurns(unittest.TestCase):
             proc.communicate.return_value = events, ''
             with self.assertRaisesRegex(ValueError, 'unexpected author tool'):
                 produce('task', source, ['public-task.json','observations.csv'], source, source, 'model', 10)
+            args = popen.call_args.args[0]
+            self.assertIn('sandbox_workspace_write.exclude_slash_tmp=true',args)
+            self.assertIn('sandbox_workspace_write.exclude_tmpdir_env_var=true',args)
             self.assertEqual((source/'response/events.private.jsonl').read_text(), events)
             self.assertEqual((source/'response/analysis.py').read_text(), 'test')
             self.assertFalse((source/'response/run.json').exists())

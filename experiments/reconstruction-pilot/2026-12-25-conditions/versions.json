@@ -60,6 +60,16 @@
     "feasibility": "hold",
     "amendment_sha256": "6aa43a3372b9b7f7eb2fadbda3bf69a2c5f10102c5ba8a1aef5ece994f4b3acb"
   },
+  "q0206": {
+    "previous_study": "q0202",
+    "decision": "hold",
+    "review_sha256": "dfc5d75735957269b8e20dc989a42600fc8a01cc1c0f7395f1fbee5db03e90e2",
+    "task_sha256": "7ad7f462f0444204bfc95c3c601ef95588d7a3bde8290f4b9c794e900558f275",
+    "page_reports": 17,
+    "vetoes": 8,
+    "feasibility": "pass",
+    "amendment_sha256": "f0f6937966cea61f3fec99fd1389ec27f884861d14f7c6105fd0938eda925898"
+  },
   "q10907": {
     "previous_study": "q10906",
     "decision": "hold",
@@ -150,5 +160,25 @@
     "vetoes": 3,
     "feasibility": "pass",
     "candidate_sha256": "8cb9ef79f28bbcf15ca44156d129152b93f43b79527532104121bcefd697fee2"
+  },
+  "q10693": {
+    "previous_study": null,
+    "decision": "hold",
+    "review_sha256": "a103e88fc9fa9514adec7003bac7dac0ebc7d8ec5dfac89e523cbd4dbe31af1f",
+    "task_sha256": "bf9817a4e5a505f333fe1933b768e05aa7b0326eee212b21282b8f605abf3559",
+    "page_reports": 6,
+    "vetoes": 4,
+    "feasibility": "pass",
+    "candidate_sha256": "13b49ca71d88e45abca093e409e6ab742b17b5fa3cbd0d1f25176c61cce3829f"
+  },
+  "q10694": {
+    "previous_study": null,
+    "decision": "hold",
+    "review_sha256": "174a1ac55c6725a77c4dbd87f507e17bec609799dc6d79b4e362f58c210e4537",
+    "task_sha256": "094afca29cd1e823ffcddd6dc57350787da46a23b7912f57d994da204a197570",
+    "page_reports": 3,
+    "vetoes": 3,
+    "feasibility": "pass",
+    "candidate_sha256": "8afd3b8ac846c34f0d02ce7a3c459446bf529290c1ed03b440e721bf69ea4660"
   }
 }

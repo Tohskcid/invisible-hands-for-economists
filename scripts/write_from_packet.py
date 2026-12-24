@@ -55,6 +55,8 @@ def data_turn(prompt, work, model, timeout, private):
     """Data authors use a fresh writable directory and the existing research CLI sandbox."""
     args = ['codex', 'exec', '--ephemeral', '--ignore-user-config', '--skip-git-repo-check', '--json',
             '-s', 'workspace-write', '--disable', 'multi_agent', '-m', model, '-C', str(work),
+            '-c', 'sandbox_workspace_write.exclude_slash_tmp=true',
+            '-c', 'sandbox_workspace_write.exclude_tmpdir_env_var=true',
             '-c', 'web_search="disabled"', '-c', 'model_reasoning_effort="medium"', '-']
     env = account_environment()
     start = datetime.now(timezone.utc)
@@ -217,7 +219,9 @@ def write_checked_packet(packet, expected, commitment, output, condition, model,
                 dest = work/name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(packet/name, dest)
-            prompt += ('\nRead and write only inside this directory. Reconstruct the analysis from inputs, run it, '
+            prompt += ('\nRead and write only inside this directory. Use relative paths even for temporary '
+                       'files. Invoke tools by name. Do not inspect home, parent, cache or system directories. '
+                       'Reconstruct the analysis from inputs, run it, '
                        'save self-contained Python analysis.py and numeric results.json, and write the final paper '
                        'to manuscript.tex. Use the provided filenames and assemble all publishable tables in the TeX.')
             try:

@@ -68,6 +68,29 @@ class EditorialTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'unexpected file'):
             loop.editorial_loop(*self.args)
 
+    def test_empirical_revision_restricts_paths_but_preserves_old_requests(self):
+        (self.packet/'data.csv').write_text('x\n1\n')
+        self.expected['data.csv'] = sha(self.packet/'data.csv')
+        folder = self.root/'round'
+        folder.mkdir()
+        parent = sha(self.source/'receipt.json')
+        loop.record(folder/'referee.json',dict(report='review',parent=parent))
+        args = (*self.args[:4],folder,1,'review','test-model')
+        with patch.object(loop,'checked_draft'), patch.object(loop,'produce',side_effect=InterruptedError) as run:
+            for _ in range(2):
+                with self.assertRaises(InterruptedError):
+                    loop.revise(*args)
+                self.assertIn('Use relative paths',run.call_args.args[0])
+            path = folder/'request.json'
+            legacy = read_record(path)
+            self.assertTrue(legacy.pop('relative_paths'))
+            original = loop.author_prompt(1,self.packet,'review',self.source,True)
+            legacy['prompt_sha256'] = loop.digest(original)
+            path.write_text(json.dumps(legacy))
+            with self.assertRaises(InterruptedError):
+                loop.revise(*args)
+            self.assertEqual(run.call_args.args[0],original)
+
     def test_independent_claim_check_is_replayed_and_bound_to_second_review(self):
         with self.assertRaisesRegex(ValueError,'checks require data'):
             loop.editorial_loop(*self.args,replication_check=True)

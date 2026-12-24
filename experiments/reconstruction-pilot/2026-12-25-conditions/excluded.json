@@ -1,0 +1,26 @@
+{
+  "q0104": {
+    "withdrawn": "c843278e6200c7ef0725cb9b09f37651035fa0491766cae4cd0127cc2d9667d1",
+    "restart_at": 2,
+    "referee": "1713ab494fc8f17d5222a3f874778b6215d3c88a9eefc3dc4d4744e7ebdeccc3",
+    "excluded_sessions": 1,
+    "input_tokens": 226213,
+    "output_tokens": 3310
+  },
+  "q10910-B": {
+    "withdrawn": "b07999334c8eef30b715c40705350d1415f577b8674a0adb68c7fee8443bc2ba",
+    "restart_at": "B",
+    "planner": "07dbe11b9559dd38d29b4cd67d0e8b90bd61f58c6165e863184bb563be773eae",
+    "excluded_sessions": 1,
+    "input_tokens": 289458,
+    "output_tokens": 11187
+  },
+  "q10910": {
+    "withdrawn": "ff4bd734d765e2cf7d38e188d41392eb516d3211e7b32f5929b3f5f89eeb3f6e",
+    "restart_at": 1,
+    "referee": "c485bc579911e640c787a01b9e4a362fbb4e0661dcf7e1fbf87b76836199fcdd",
+    "excluded_sessions": 3,
+    "input_tokens": 629421,
+    "output_tokens": 9880
+  }
+}

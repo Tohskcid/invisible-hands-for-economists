@@ -437,6 +437,14 @@ def revise(packet, expected, commitment, draft, folder, number, report, model, *
                    'these computations only. Preserve supported results, disclose limitations and never include '
                    'record-level observations. No tools.\n' + (stage/'analysis.py').read_text()
                    + '\n' + results_evidence(stage/'results.json'))
+    # Preserve the prompt hash on previously committed revisions.
+    request_file = folder/'request.json'
+    if empirical and compute_seconds is None and (
+            not request_file.exists() or read_record(request_file).get('relative_paths')):
+        chain['relative_paths'] = True
+        prompt += ('\nUse relative paths in this folder only, including temporary files. Never list or '
+                   'access home, parent, cache, system or temporary directories. Invoke tools by name. '
+                   'Use Python standard library if an import fails. Do not search for packages.')
     request = dict(chain, prompt_sha256=digest(prompt), model=model)
     if not (folder/'request.json').exists():
         record(folder/'request.json', request)
