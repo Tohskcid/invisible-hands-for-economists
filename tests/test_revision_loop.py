@@ -69,6 +69,12 @@ class EditorialTest(unittest.TestCase):
             loop.editorial_loop(*self.args)
 
     def test_staged_simulation_runs_outside_author_turns_and_resumes(self):
+        self.check_staged_simulation(extend=False)
+
+    def test_extend_timed_out_simulation_without_resampling(self):
+        self.check_staged_simulation(extend=True)
+
+    def check_staged_simulation(self, extend):
         data = self.packet/'data.csv'
         data.write_text('x\n3\n')
         self.expected[data.name] = sha(data)
@@ -87,6 +93,8 @@ class EditorialTest(unittest.TestCase):
             return dict(model=model,session_sha256='analyst',prompt_sha256=loop.digest(prompt),
                         events_sha256=sha(trace),start_utc='1a',end_utc='1b')
         def execute(command,work,env,timeout):
+            if timeout==50:
+                return dict(passed=False,exit_code=-1,stderr='command timed out after 50 seconds')
             self.assertEqual(timeout,150)
             self.assertNotIn('TOKEN',env)
             self.assertEqual({x.name for x in work.iterdir()},{'analysis.py','public-task.json','data.csv'})
@@ -101,12 +109,22 @@ class EditorialTest(unittest.TestCase):
                 patch.object(loop,'data_turn',side_effect=prepare) as code, \
                 patch.object(loop,'run_command',side_effect=execute) as compute, \
                 patch.object(loop,'verify_inputs',verify):
+            if extend:
+                with self.assertRaisesRegex(RuntimeError,'production analysis failed'):
+                    loop.editorial_loop(*self.args,stop_after='revise1',compute_seconds=50)
+                with self.assertRaisesRegex(ValueError,'inspect failed production'):
+                    loop.editorial_loop(*self.args,stop_after='revise1',compute_seconds=50)
             for _ in range(2):
                 out = loop.editorial_loop(*self.args,stop_after='revise1',compute_seconds=150)
             self.assertEqual(len(self.prompts),2)
             self.assertIn('{"production":3}', self.prompts[-1])
             self.assertEqual(code.call_count,1)
-            self.assertEqual(compute.call_count,1)
+            self.assertEqual(compute.call_count,2 if extend else 1)
+            stage = out/'analysis-stage'
+            if extend:
+                self.assertEqual(read_record(stage/'extension.json')['timeout_sha256'],sha(stage/'failed.private.json'))
+            with self.assertRaisesRegex(ValueError,'production extension changed' if extend else 'analysis request changed'):
+                loop.editorial_loop(*self.args,stop_after='revise1',compute_seconds=151)
             (out/'analysis-stage/results.json').write_text('{}')
             with self.assertRaisesRegex(ValueError,'production evidence changed'):
                 loop.editorial_loop(*self.args,stop_after='revise1',compute_seconds=150)

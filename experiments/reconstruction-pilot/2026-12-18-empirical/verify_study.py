@@ -88,6 +88,11 @@ def verify(case, *, include_pending=False):
         stages.extend([comparison+'/round1',comparison+'/round2'])
     if staged:
         plan = read(HERE/'staged-design.json')
+        extension = read(HERE/'compute-extension.json')
+        require(extension['case']==case.name and extension['parent_sha256']==sha(HERE/'staged-design.json')
+                and extension['elapsed_seconds']>=extension['original_limit_seconds']==3600
+                and extension['compute_seconds']==extension['replay_seconds']==10800,
+                'incorrect production extension')
         clearance = read(HERE/'staged-review.json')
         guide = HERE.parents[2]/'references/reconstruction_simulation.md'
         failed = case/'comparison/round1'
@@ -152,13 +157,24 @@ def verify(case, *, include_pending=False):
                         and request['inputs']==expected and request['parent']==ref['parent']
                         and request['report']==sha(path/'referee.json') and request['model']==design['model']
                         and request['prompt_sha256']==code['turn']['prompt_sha256']==hashlib.sha256(prompt.encode()).hexdigest()
-                        and request['compute_seconds']==3600 and code['turn']['deadline_seconds']==900
+                        and request['compute_seconds']==(3600 if number==1 else 10800)
+                        and read(path/'verification.json')['replay_deadline_seconds']==extension['replay_seconds']
+                        and code['turn']['deadline_seconds']==900
                         and code['request']==sha(stage/'request.json') and code['code']==sha(path/'analysis.py')
                         and production['code_receipt']==sha(stage/'code.json')
                         and production['results']==submission['output_sha256']['results.json']
                         and chain['production_sha256']==sha(stage/'production.json')
                         and submission['tool_calls']==0 and submission['start_utc']>=code['turn']['end_utc'],
                         'unlinked production run or manuscript author')
+                if number==1:
+                    require(code['turn']['end_utc']<=extension['locked_utc']<=submission['start_utc']
+                            and code['code']==extension['code_sha256']
+                            and production['code_receipt']==extension['code_receipt']
+                            and production['extension_sha256']==sha(stage/'extension.json')
+                            and read(stage/'extension.json')=={k:extension[k] for k in
+                                ('compute_seconds','timeout_sha256','code_receipt')}, 'unlinked timeout')
+                else:
+                    require('extension_sha256' not in production, 'extra compute extension')
             else:
                 require('production_sha256' not in chain, 'unexpected staged workflow')
             require(chain['parent_sha256']==ref['parent']==sha(parent/'receipt.json') and chain['round']==number

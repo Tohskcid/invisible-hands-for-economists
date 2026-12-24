@@ -197,6 +197,8 @@ After each blind report the [code author](reconstruction_simulation.md) is asked
 
 A restart verifies the analysis request, code, private event digest and production result before reusing a successful computation. Keep smoke-test files, event streams, full results, and execution errors private. A missing or failed production receipt is never manuscript evidence.
 
+If the full calculation timed out, record the failure and register a longer deadline before resuming the same directory with a larger `--compute-seconds`. The runner allows one extension for a confirmed timeout. It keeps both the original request and failure, binds the new deadline to their code and failure receipts, and starts the same program from clean inputs. Set `ECON_REPLAY_SECONDS` separately. Report this continuation separately from completion under the original limit.
+
 ### Testing changes without giving authors the reference
 
 Use `--condition audit` on the batch or author command to test the [research and verification protocol](reconstruction_audit.md). Give each condition a different output directory. The author gets an ordered list of field positions generated solely from the public question, conditions, scope and output instructions. No reference-derived checklist, reviewer findings, earlier submissions or scores enter this list. The same protocol applies across fields. Inspect any new protocol against the public tasks for answer cues before testing. Keep the original frozen packet and grading rules fixed for comparisons.

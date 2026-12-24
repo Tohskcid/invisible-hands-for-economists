@@ -1,0 +1,30 @@
+{
+  "case": "q0382",
+  "locked_utc": "2026-12-24T09:00:31.927971+00:00",
+  "parent_sha256": "fb03171c5db3e7daa1e54531e44fd9ecf2d3c7227cb244e1b403840ecd64999f",
+  "code_receipt": "3e876453fcea5504fbe9930090216e8e2ebf4402d8bc307fbc2f432d91d75f71",
+  "code_sha256": "76c3cce191fcdb3e75d4c72692971680db0f3bbbcfad745886404826107a796d",
+  "timeout_sha256": "244dcfac3b7287040484608f10dd7e679ad527d611651c7fdcb9d1c4af30e06c",
+  "original_limit_seconds": 3600,
+  "elapsed_seconds": 3600.054,
+  "smoke_seed_wall_cpu_seconds": [
+    [
+      0,
+      5.4059,
+      5.3839
+    ],
+    [
+      499,
+      5.7196,
+      5.6899
+    ],
+    [
+      999,
+      5.4559,
+      5.4474
+    ]
+  ],
+  "compute_seconds": 10800,
+  "replay_seconds": 10800,
+  "protocol": "The original production attempt timed out. Retain this failure. Allow one exploratory cold restart with identical first-round code, inputs and all 1000 repetitions. Use a three-hour deadline per computation and per clean replay in both rounds. Timing probes have no role in manuscript evidence. Keep all model budgets, report locks, blind reviews and grading order unchanged."
+}

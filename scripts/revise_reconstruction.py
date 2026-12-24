@@ -261,7 +261,20 @@ def stage_analysis(packet, expected, draft, folder, ref, model, seconds):
     if not stage.exists():
         stage.mkdir(mode=0o700)
         record(stage/'request.json',request)
-    require(read_record(stage/'request.json')==request, 'analysis request changed')
+    original = read_record(stage/'request.json')
+    failure = stage/'failed.private.json'
+    extension = {}
+    if original != request:
+        # Extend a timed-out CPU run once, without resampling its code author.
+        limit = original['compute_seconds']
+        require(type(limit) is int and 0 < limit < seconds and original == dict(request, compute_seconds=limit)
+                and failure.is_file() and (stage/'code.json').is_file(), 'analysis request changed')
+        previous = read_record(failure)
+        require(previous['passed'] is False and previous['exit_code'] == -1
+                and previous['stderr'] == f'command timed out after {limit} seconds',
+                'only a production timeout can be extended')
+        retry = dict(code_receipt=sha(stage/'code.json'), timeout_sha256=sha(failure), compute_seconds=seconds)
+        failure = stage/'extension-failed.private.json'
     if not (stage/'code.json').exists():
         require(not (stage/'events.private.jsonl').exists(), 'inspect interrupted code author')
         with tempfile.TemporaryDirectory(prefix='research-code-') as tmp:
@@ -287,7 +300,13 @@ def stage_analysis(packet, expected, draft, folder, ref, model, seconds):
             and turn['start_utc']>=ref['receipt']['end_utc']
             and turn['session_sha256'] not in (ref['receipt']['session_sha256'],read_record(draft/'receipt.json')['session_sha256']),
             'unverified analysis stage')
-    require(not (stage/'failed.private.json').exists(), 'inspect failed production analysis')
+    require(not failure.exists(), 'inspect failed production analysis')
+    if original != request:
+        if not (stage/'extension.json').exists():
+            require(not (stage/'production.json').exists(), 'missing production extension')
+            record(stage/'extension.json', retry)
+        require(read_record(stage/'extension.json') == retry, 'production extension changed')
+        extension['extension_sha256'] = sha(stage/'extension.json')
     if not (stage/'production.json').exists():
         with tempfile.TemporaryDirectory(prefix='research-production-') as tmp:
             work = Path(tmp)
@@ -299,7 +318,7 @@ def stage_analysis(packet, expected, draft, folder, ref, model, seconds):
             run = run_command(['codex','sandbox','-P',':workspace','--',sys.executable,'-I',source.name],
                               work,env=env,timeout=seconds)
             if not run['passed']:
-                record(stage/'failed.private.json',run)
+                record(failure,run)
                 raise RuntimeError('production analysis failed or timed out')
             require(not (work/results.name).is_symlink() and sha(work/source.name)==code['code']
                     and all(not (work/n).is_symlink() and sha(work/n)==h for n,h in expected.items()),
@@ -307,9 +326,10 @@ def stage_analysis(packet, expected, draft, folder, ref, model, seconds):
             exact_json(work/results.name)
             shutil.copyfile(work/results.name,results)
             record(stage/'production.json',dict(code_receipt=sha(stage/'code.json'),results=sha(results),
-                                                 elapsed_seconds=run['duration_seconds']))
+                                                 elapsed_seconds=run['duration_seconds'], **extension))
     production = read_record(stage/'production.json')
-    require(production['code_receipt']==sha(stage/'code.json') and production['results']==sha(results),
+    require(production['code_receipt']==sha(stage/'code.json') and production['results']==sha(results)
+            and production.get('extension_sha256') == extension.get('extension_sha256'),
             'production evidence changed')
     return stage
 
