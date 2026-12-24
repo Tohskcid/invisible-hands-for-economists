@@ -250,6 +250,27 @@ class ReconstructionTurns(unittest.TestCase):
             self.assertNotIn('DESIGN',visible)
             self.assertIn('disclosure submitted',visible)
 
+    def test_exec_wrapper_does_not_hide_unapproved_tools(self):
+        from datetime import datetime, timezone
+        from write_from_packet import data_receipt
+        now = datetime.now(timezone.utc)
+        wrapper = {'type':'tool_call','tool':'exec','id':'call1'}
+        start = {'type':'item.started','item':wrapper}
+        done = {'type':'item.completed','item':wrapper}
+        command = {'type':'item.completed','item':{'type':'command_execution'}}
+        def parse(*items):
+            events = [{'type':'thread.started','thread_id':'test'}, *items,
+                      {'type':'turn.completed','usage':{}}]
+            return data_receipt('\n'.join(map(json.dumps,events)),'model',now,now,60,'hash')
+        self.assertEqual(parse(command)['exec_wrappers'],0)
+        self.assertEqual(parse(start,command,done)['exec_wrappers'],1)
+        for bad in [(start,command),(done,command),(start,done),(start,command,done,done),
+                    (dict(start,item=dict(wrapper,tool='search')),command,done),
+                    (start,command,dict(done,item=dict(wrapper,extra='unknown'))),
+                    (start,command,dict(start,item={'type':'web_search'}),done)]:
+            with self.assertRaises(ValueError):
+                parse(*bad)
+
     def test_rejected_revision_keeps_private_evidence_without_accepting_the_turn(self):
         from revise_reconstruction import produce
         events = ('{"type":"thread.started","thread_id":"test"}\n'

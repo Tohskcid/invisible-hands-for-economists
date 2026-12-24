@@ -75,23 +75,47 @@ def data_turn(prompt, work, model, timeout, private):
     private.mkdir(mode=0o700, exist_ok=True)
     with (private/'events.private.jsonl').open('x') as trace:
         trace.write(result.stdout)
-    events = json_events(result.stdout)
+    return data_receipt(result.stdout, model, start, datetime.now(timezone.utc), timeout,
+                        hashlib.sha256(prompt.encode()).hexdigest())
+
+
+def data_receipt(stdout, model, start, finish, timeout, prompt_hash):
+    events = json_events(stdout)
     require(not any(e['type']=='turn.failed' or
                     (e['type']=='error' and not str(e.get('message','')).startswith('Reconnecting'))
                     for e in events), 'data author did not complete cleanly')
     done = [e for e in events if e['type'] == 'turn.completed']
     sessions = [e['thread_id'] for e in events if e['type'] == 'thread.started']
     require(len(done) == len(sessions) == 1, 'missing completed data author session')
-    calls = [e['item']['type'] for e in events if e['type'] == 'item.completed']
-    require(set(calls) <= {'command_execution', 'file_change', 'agent_message', 'reasoning'},
-            'unexpected author tool; review data exposure before using manuscript')
-    finish = datetime.now(timezone.utc)
+    # New CLI streams wrap commands in exec events. Check both layers, including unfinished calls.
+    opened, closed = set(), set()
+    calls = []
+    for event in events:
+        if not event['type'].startswith('item.'):
+            continue
+        item = event['item']
+        if item['type'] == 'tool_call':
+            require(set(item) == {'type','tool','id'} and item['tool'] == 'exec'
+                    and isinstance(item['id'], str) and item['id'], 'unexpected author tool wrapper')
+            key = item['id']
+            if event['type'] == 'item.started':
+                require(key not in opened, 'duplicate exec wrapper')
+                opened.add(key)
+            else:
+                require(event['type'] == 'item.completed' and key in opened - closed, 'unmatched exec wrapper')
+                closed.add(key)
+        else:
+            require(item['type'] in ('command_execution','file_change','agent_message','reasoning'),
+                    'unexpected author tool; review data exposure before using manuscript')
+        if event['type'] == 'item.completed':
+            calls.append(item['type'])
+    require(opened == closed and (not opened or 'command_execution' in calls), 'incomplete exec evidence')
     return {'model': model, 'reasoning': 'medium', 'start_utc': start.isoformat(), 'end_utc': finish.isoformat(),
             'elapsed_seconds': (finish-start).total_seconds(), 'deadline_seconds': timeout, 'usage': done[0]['usage'],
             'tool_calls': sum(c not in ('agent_message','reasoning') for c in calls),
-            'events_sha256': hashlib.sha256(result.stdout.encode()).hexdigest(),
+            'exec_wrappers': len(closed), 'events_sha256': hashlib.sha256(stdout.encode()).hexdigest(),
             'session_sha256': hashlib.sha256(sessions[0].encode()).hexdigest(),
-            'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest()}
+            'prompt_sha256': prompt_hash}
 
 
 def write(frozen, packet, output, condition, model, timeout):
