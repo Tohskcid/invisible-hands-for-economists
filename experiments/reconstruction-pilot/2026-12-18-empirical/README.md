@@ -202,3 +202,5 @@ for k in q0101 theory; do
   python3 scripts/audit_reconstruction_changes.py "$P/2026-12-17-retest/$k" "$P/2026-12-17-revisions/$k/round2" "$P/2026-12-18-empirical/$k-audit.json"
 done
 ```
+
+離線檢查需安裝 Poppler 的 `pdfdetach`。除了核對每份公開 PDF 的雜湊，程式也會拒絕帶有附件的版本，以免內嵌原始觀測資料。逐頁查看、文字檢查與檔案來源審查仍需另外執行。

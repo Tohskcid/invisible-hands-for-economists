@@ -8,6 +8,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2]/'scripts'))
 from run_reconstruction_batch import paired_change
+from verify_reconstruction_output import public_pdf_sha
 from write_from_packet import research_checks
 from curate_benchmarks import read_record as read, require, sha
 
@@ -66,7 +67,7 @@ def verify(case, *, include_pending=False):
             require(sha(path/name)==receipt['output_sha256'][name], 'changed submission')
         check = read(path/'verification.json')
         require(check['clean_data_replay'] is True and check['replay_errors']==[] and check['tex_exit']==0
-                and sha(path/'manuscript.pdf')==check['pdf_sha256'], 'unsuccessful verification')
+                and public_pdf_sha(path/'manuscript.pdf')==check['pdf_sha256'], 'unsuccessful verification')
         if 'regenerated_results_sha256' in check:
             same = check['regenerated_results_sha256']==receipt['output_sha256']['results.json']
             require(check.get('replay_match', 'byte-identical')==('byte-identical' if same else 'json-content')

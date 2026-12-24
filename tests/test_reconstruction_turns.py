@@ -260,6 +260,15 @@ class ReconstructionTurns(unittest.TestCase):
             self.assertNotIn('DESIGN',visible)
             self.assertIn('disclosure submitted',visible)
 
+    def test_release_blocks_embedded_inputs_even_when_the_pdf_hash_matches(self):
+        from verify_reconstruction_output import public_pdf_sha, sha
+        path = Path(__file__)
+        with patch('subprocess.check_output', return_value=b'0 embedded files\n'):
+            self.assertEqual(public_pdf_sha(path), sha(path))
+        for output in (b'1 embedded files\n1: inputs/data.csv\n', b'', b'0 embedded files\nextra'):
+            with patch('subprocess.check_output', return_value=output), self.assertRaises(ValueError):
+                public_pdf_sha(path)
+
     def test_exec_wrapper_does_not_hide_unapproved_tools(self):
         from datetime import datetime, timezone
         from write_from_packet import data_receipt

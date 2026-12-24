@@ -7,6 +7,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2]/'scripts'))
 from curate_benchmarks import read_record as read, require, sha
 from run_reconstruction_batch import paired_change
+from verify_reconstruction_output import public_pdf_sha
 
 
 def check_audit(pair, a, b, session, end):
@@ -59,10 +60,11 @@ def verify():
             edition = read(path/'edition.json')
             require(edition['submitted_tex_sha256']==rec['output_sha256']['manuscript.tex']
                     and edition['submitted_pdf_sha256']==v['pdf_sha256']
-                    and edition['reading_sha256']=={n:sha(path/n) for n in ('reading-copy.tex','reading-copy.pdf')},
+                    and edition['reading_sha256']=={'reading-copy.tex':sha(path/'reading-copy.tex'),
+                                                    'reading-copy.pdf':public_pdf_sha(path/'reading-copy.pdf')},
                     'changed reading copy')
         else:
-            require(v['pdf_sha256']==sha(path/'manuscript.pdf')
+            require(v['pdf_sha256']==public_pdf_sha(path/'manuscript.pdf')
                     and rec['output_sha256']['manuscript.tex']==sha(path/'manuscript.tex'), 'changed manuscript')
         return session(rec,start)
     result = {}

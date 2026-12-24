@@ -14,6 +14,14 @@ from curate_benchmarks import read_record, require, sha, verify_freeze
 from run_replication import run_replication
 
 
+def public_pdf_sha(path):
+    """A private submission can attach its input data. Never ship such a PDF in a reading copy."""
+    listing = subprocess.check_output(['pdfdetach', '-list', str(path.resolve())], timeout=30,
+                                      env=dict(os.environ, LC_ALL='C'))
+    require(listing.strip() == b'0 embedded files', 'public PDF contains attachments or cannot be checked')
+    return sha(path)
+
+
 def replay_deadline():
     """CPU-only replay of a simulation can take minutes even without a model turn."""
     seconds = int(os.environ.get('ECON_REPLAY_SECONDS', '1200'))
