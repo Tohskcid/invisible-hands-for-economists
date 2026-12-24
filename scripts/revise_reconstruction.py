@@ -228,7 +228,13 @@ def produce(prompt, packet, expected, draft, folder, model, seconds):
                 shutil.copyfile(draft/name, work/name)
             try:
                 run = data_turn(prompt, work, model, seconds, raw)
-            except (KeyError, TypeError, ValueError):
+            except (KeyError, TypeError, ValueError, subprocess.TimeoutExpired) as exc:
+                if isinstance(exc, subprocess.TimeoutExpired):
+                    # Diagnostic files cannot satisfy the completed-response checkpoint.
+                    raw = folder / f'interrupted-{seconds}s'
+                    raw.mkdir(mode=0o700)
+                    events = exc.stdout or b''
+                    (raw/'events.private.jsonl').write_bytes(events.encode() if isinstance(events,str) else events)
                 for name in {PAPER} | ANALYSIS:
                     if raw.exists() and (work/name).is_file() and not (work/name).is_symlink():
                         shutil.copyfile(work/name, raw/name)

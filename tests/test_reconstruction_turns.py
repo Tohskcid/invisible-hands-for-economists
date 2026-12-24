@@ -300,6 +300,20 @@ class ReconstructionTurns(unittest.TestCase):
             self.assertEqual((source/'response/analysis.py').read_text(), 'test')
             self.assertFalse((source/'response/run.json').exists())
 
+    def test_interrupted_revision_is_private_and_cannot_be_promoted(self):
+        from revise_reconstruction import produce
+        with TemporaryDirectory() as tmp, patch('revise_reconstruction.data_turn') as turn:
+            root = Path(tmp)
+            for name in ('public-task.json','observations.csv','analysis.py','results.json','manuscript.tex'):
+                (root/name).write_text('partial')
+            turn.side_effect = subprocess.TimeoutExpired([], 10, output=b'partial stream')
+            with self.assertRaises(subprocess.TimeoutExpired):
+                produce('task', root, ['public-task.json','observations.csv'], root, root, 'model', 10)
+            self.assertEqual((root/'interrupted-10s/analysis.py').read_text(), 'partial')
+            self.assertEqual((root/'interrupted-10s/events.private.jsonl').read_bytes(), b'partial stream')
+            self.assertFalse((root/'response').exists())
+            self.assertFalse((root/'author').exists())
+
     def test_incomplete_data_author_keeps_work_without_a_submission(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
