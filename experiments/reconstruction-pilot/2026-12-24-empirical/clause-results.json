@@ -1,0 +1,30 @@
+{
+  "q10901": {
+    "fields": 6,
+    "previously_marked": 0,
+    "recovered": 0,
+    "additional": 0,
+    "private_sha256": "ad77194eab5c5c5ace4796d0b6cf2e515d128a704bc6a3be362bc762834ca269"
+  },
+  "q10801": {
+    "fields": 15,
+    "previously_marked": 1,
+    "recovered": 0,
+    "additional": 1,
+    "private_sha256": "55fedc974be3e737b8f80078978818015c35f49ed6e4a2302673bfe4f77a394d"
+  },
+  "q10812": {
+    "fields": 7,
+    "previously_marked": 0,
+    "recovered": 0,
+    "additional": 0,
+    "private_sha256": "6917d4deb4a4627b8d49414978305da37e3de97388526e965fd517433430a6e7"
+  },
+  "q10792": {
+    "fields": 6,
+    "previously_marked": 2,
+    "recovered": 2,
+    "additional": 2,
+    "private_sha256": "56d32c4d0ffc63a243686ec68f0b08a5f7a73448af9d4b8854ec22af6224c2a3"
+  }
+}

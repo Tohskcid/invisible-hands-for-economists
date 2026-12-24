@@ -1,11 +1,11 @@
 {
   "queue_size": 50,
   "source_files": 84,
-  "intake_records": 22,
-  "readings": 22,
-  "pages": 1085,
+  "intake_records": 25,
+  "readings": 25,
+  "pages": 1170,
   "unresolved_pages": 5,
-  "wording_clear": 22,
+  "wording_clear": 25,
   "manifest_sha256": "13449dd7ec8da9977b2dd823239883883c8e9c06441a6b1600203291cad029b8",
   "stage": "Private intake only. A wording check does not approve author release. Unresolved pages still count as inspected.",
   "records": [
@@ -118,6 +118,15 @@
       "draft_sha256": "8b9131bedb152e2b729f7786874abc875279d3880a2e250060613ea92d57e1ac"
     },
     {
+      "case": "q1030",
+      "doi": "10.1257/aer.p20161095",
+      "status": "source-read-awaiting-materials",
+      "pages": 8,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "c283b5408b36b881e533c1baa04c0fa0bd57c51b34cc947c653f9c0e2b90bb1b"
+    },
+    {
       "case": "q1040",
       "doi": "10.3982/ecta17482",
       "status": "source-read-awaiting-materials",
@@ -181,6 +190,15 @@
       "draft_sha256": "62c20fa393421dfe0dd63d26f053c6b7f84e92bb0cacaf03a6ed11a3c4de2c59"
     },
     {
+      "case": "q1059",
+      "doi": "10.3982/ecta19153",
+      "status": "source-read-awaiting-materials",
+      "pages": 43,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "b97c2fb7e0ec9179a1401de9cf8c137a41001db657aff844520e6145bcd0e12f"
+    },
+    {
       "case": "q1060",
       "doi": "10.3982/ecta19221",
       "status": "source-read-awaiting-materials",
@@ -197,6 +215,15 @@
       "unresolved_pages": 0,
       "wording_review": "clear",
       "draft_sha256": "4f5c478c25cc2b17edc546bf4953d19b69da91b988d60e6695bb4f03c29bd3b4"
+    },
+    {
+      "case": "q1068",
+      "doi": "10.3982/ecta20134",
+      "status": "source-read-awaiting-materials",
+      "pages": 34,
+      "unresolved_pages": 0,
+      "wording_review": "clear",
+      "draft_sha256": "d9e1379ea0c0a36deccd77e494081e6e60b77fcbde4836b20e28a70659434372"
     },
     {
       "case": "q1090",

@@ -1,0 +1,33 @@
+{
+  "locked_utc": "2026-12-24T10:39:23.713130+00:00",
+  "stop_before": 1798338721,
+  "model": "gpt-6.2-astra",
+  "script": "112984b1c36c38e9359d9f0f424e0b78732e6b726af9f067f025106a528aac2e",
+  "cases": {
+    "q10901": {
+      "marked": [],
+      "review": "e8b206eaef8c1b1c76720adb039fe4a081505aa6d3660fdba1651cf9f87aa37f"
+    },
+    "q10801": {
+      "marked": [
+        "cities"
+      ],
+      "review": "fb6bcf829ff4269c6a56f1484a0b4f61eb6e526f94bf62e203791a95f76fe31f"
+    },
+    "q10812": {
+      "marked": [],
+      "review": "168bf5828d3b8ca58543eb581b385eaba60de543177b55d9ac85a7948ec3b4ee"
+    },
+    "q10792": {
+      "marked": [
+        "mechanism",
+        "timing"
+      ],
+      "review": "9bf9464e9f93fb0e73613100fa5d5916550dba3cb261bfc11f6600dcaa6bf1f3"
+    }
+  },
+  "design": "Same locked cases, procedure, order, labels and model as the preceding diagnostic. Append prompt_appendix to the instructions in audit_conditions.py. Fresh sessions with no earlier judgments or results. Ask for a clause-by-clause deletion test but retain the same field unit. Development after seeing a prior miss. Require all cases. Do not clear or modify any packet.",
+  "parent_sha256": "ce5a182b2938d471d4dcd426f8d2129ec312df41a2f7937934603846a4f656e6",
+  "first_results_sha256": "d16a1d8865193c49ec1a6b86c8bbe17b633b9f8edadab11fb7376edc2143f66f",
+  "prompt_appendix": "Before deciding, split each condition into distinct clauses or instructions. Test the deletion\nof each clause separately, keeping all the others. A necessary definition cannot justify the\nentire field. Decide whether an alternative, scientifically valid approach to the same question\nwould be prevented by an instruction, and check whether the private criteria reward discovering that\nchoice independently. Keep instructions about units, data coding, feasibility and safety distinct\nfrom choices that answer a substantive question. Give one decision per original field.\n"
+}
