@@ -444,6 +444,15 @@ class ReconstructionTurns(unittest.TestCase):
             self.assertIsNone(checks['tex_exit'])
             self.assertFalse((output / 'manuscript.pdf').exists())
 
+    def test_image_turn_pipes_prompt_without_an_extra_image_path(self):
+        with TemporaryDirectory() as tmp, patch('blind_agent_turn.account_environment',return_value={}), \
+                patch('blind_agent_turn.subprocess.run', side_effect=TimeoutError) as run:
+            page = Path(tmp).resolve() / 'page.jpg'
+            with self.assertRaises(TimeoutError):
+                run_turn('task', Path(tmp), images=[page])
+            self.assertEqual(run.call_args.args[0][-2:], ['-i', str(page)])
+            self.assertEqual(run.call_args.kwargs['input'], 'task')
+
     def test_tool_activity_cannot_be_scored_as_blind(self):
         events = [{'type':'thread.started','thread_id':'test'},
                   {'type':'item.started','item':{'type':'command_execution'}}]

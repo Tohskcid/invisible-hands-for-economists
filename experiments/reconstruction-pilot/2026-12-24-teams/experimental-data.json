@@ -1,0 +1,9 @@
+{
+  "candidate": "q10601",
+  "candidate_sha256": "fb91d8479c4c97b9e8ab45d908da86de6c7113d0f3b3305c229dbc7b0a3ac09e",
+  "article": "https://doi.org/10.3982/ECTA19221",
+  "data": "https://www.econometricsociety.org/publications/econometrica/2023/07/01/Testing-Hurwicz-Expected-Utility/supp/19221_Data_and_Programs.zip",
+  "archive_sha256": "b1a8a044a140489036c51062a6f8d92ce283d945e565752dab7ec59e73197a08",
+  "selection": "First author exposure only. Append after existing candidates if fewer than two distinct new studies have qualified. Limited empirical calibration with the same dispute veto, scoring gates, and full historical denominator. No change to the fixed feedback selection.",
+  "input": "Six raw logs for two experiments. Recode anonymous identifiers and categories and preserve all 5042 records including unmatched and repeated entries. No fitted parameters, secondary samples, sample-selection flags, historical scripts, prior evaluations or cleaned export."
+}

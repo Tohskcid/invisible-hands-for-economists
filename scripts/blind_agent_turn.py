@@ -213,7 +213,8 @@ def run_turn(prompt, cwd, *, images=(), model='gpt-6.2-astra', timeout=480, evid
         env = account_environment()
         started = datetime.now(timezone.utc).isoformat()
         initial = time.monotonic()
-        result = subprocess.run([*args, '-'], input=prompt, cwd=cwd, capture_output=True,
+        # stdin is implicit. A trailing '-' after variadic --image becomes another image path.
+        result = subprocess.run(args, input=prompt, cwd=cwd, capture_output=True,
                                 text=True, timeout=timeout, env=env)
     check_completion(result)
     events = json_events(result.stdout)

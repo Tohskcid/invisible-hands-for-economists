@@ -1,0 +1,6 @@
+{
+  "case": "q10686",
+  "candidate_sha256": "c962ce1ff7fea88c21949c9fb672152687cd184ca874070d035fb37504261493",
+  "track": "Supplementary limited calibration only. Use only if earlier versions of this study are withheld and a fresh slot remains.",
+  "reason": "Prior review found the data dictionary carried the panel description. Correct both descriptions, verify random group formation as a design fact, and independently re-read physical pages 8 and 15 before re-curation. Retain all prior holds, the full denominator and dispute review."
+}

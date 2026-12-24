@@ -1,4 +1,5 @@
 import json
+import runpy
 import shlex
 from pathlib import Path
 import sys
@@ -25,6 +26,17 @@ class Comparison(unittest.TestCase):
         self.trial.release = 'release'
         self.trial.sources = ['source']
         self.trial.verified = Mock()
+
+    def test_sensitivity_allows_only_permuting_the_specific_tied_zeros(self):
+        pilot = Path(__file__).resolve().parents[1]/'experiments/reconstruction-pilot/2026-12-24-teams'
+        compare = runpy.run_path(str(pilot/'zero_ties.py'))['compare']
+        a = [('number','0.0')]*19 + [('number','-0.0')]*5 + [('number','1.0')]
+        def data(x, other=1):
+            return dict(ecdf3=x, other=other)
+        self.assertEqual(compare(data(a), data(a[19:24]+a[:19]+a[24:])), 10)
+        for bad in (data(a, 2), data(a[:-1]), data(a[:19]+a[18:]), data(a[1:]+a[:1])):
+            with self.assertRaises(ValueError):
+                compare(data(a), bad)
 
     def test_only_one_hash_bound_literal_template_is_recoverable(self):
         trace = self.root/'events.private.jsonl'
