@@ -1,0 +1,14 @@
+{
+  "executed_on_authors": false,
+  "policy": "revision",
+  "development": [
+    "q0104",
+    "q10910"
+  ],
+  "metrics": {
+    "same_as_teams": 2,
+    "votes": 12,
+    "tied_votes": 9
+  },
+  "receipt_sha256": "f05dcec0d64be13b5a5443c977bb9c8eb29e2de39089638ce5ed2105ed900f69"
+}

@@ -1,0 +1,31 @@
+{
+  "posthoc": true,
+  "used_in_selection": false,
+  "grade_lock": "5166056d1752a083c97f77398b19b2b301e88715dfa0043b06ca91255b833c45",
+  "variants": {
+    "variant1": {
+      "quality": [
+        8,
+        8
+      ],
+      "quality_sha256": "b23b485d2d55d0564a40c8070845291ba824e89cf8930e68ddfa0cdfe0d81db5",
+      "fidelity": [
+        4,
+        24
+      ],
+      "fidelity_sha256": "0529cb2ae59d698aa471f24632c45927de16359fc2059f17fe5986c8cbfebaca"
+    },
+    "variant2": {
+      "quality": [
+        8,
+        8
+      ],
+      "quality_sha256": "c0623788fbef07b495e7e96425ea5a22da7daba117803be88a454f153664739f",
+      "fidelity": [
+        5,
+        24
+      ],
+      "fidelity_sha256": "2cae6c2a5824793aca331fb38c87f2caa5f2efe05a516b5dcca685acc57a64c0"
+    }
+  }
+}

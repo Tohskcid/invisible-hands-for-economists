@@ -348,6 +348,14 @@ the public task, an inaccurate source record or any scoring rule that assumes a 
 For legible conflicting statements, verify both against the assigned pages. An unresolved implementation
 outside the public task is eligible only if explicitly documented in the private record, kept in the full
 denominator and scored without requiring an invented resolution. Report every conflict and its consequence.
+Separate the accuracy of an attribution from the validity of the published argument. Identify the
+specific field, page and scoring or research consequence for each defect. Report scientific criticisms
+of faithfully attributed statements separately from false attributions. Check the full record including
+explicit qualifications. Hold if the rubric would require endorsing an unsupported claim, even if quoted
+accurately. A new scientific objection or further deduction from published numbers is advisory when
+the source is faithfully recorded and the rubric already permits the objection. State what the
+researcher or scorer would otherwise have to do incorrectly. List all material corrections together
+in sufficiency, including issues in private fields.
 All page groups receive separate image reviews. Do not infer content from unassigned images. The final
 reviewer must reconcile all reports. Any leakage or unaddressed material discrepancy requires a hold.""")
 

@@ -1,0 +1,14 @@
+{
+  "protocol": "evolution-v1",
+  "model": "gpt-6.2-astra",
+  "arms": ["original","current","teams","evolution"],
+  "development": ["q0104","q10910"],
+  "development_policy": "Reuse verified three-arm controls and candidate manuscripts without exposing their outcomes to the new authors. Legacy results already exist, so this part is retrospective. Calibrate on other articles only.",
+  "holdout_queue": ["q10793","q10601","q10694"],
+  "holdout_policy": "Use a distinct newly approved release of a previously withheld article. Never send a vetoed packet to authors. No author exposure to these studies before this experiment. Use the first approved primary candidate, in queue order if several are already approved. Require all four submissions before new grading. Other than the authorized shared team prefix, do not share manuscripts between arms.",
+  "selection": "Keep immutable versions. Evaluate candidate paths on blind public obligations, variable definitions, transformations, models and verifiable claims. Evolve from the best available evidence. Retain the incumbent unless independent blind comparison supports the proposed improvement without losing established evidence. Do not choose by historical scores.",
+  "adaptation": "Independent adviser selects a review focus from completed other articles using aggregate measurements. No same-source training, no raw historical feedback, no test-set feedback into authorship.",
+  "evaluation": "Freeze independent public quality assessments before reference-based scoring on holdouts. Use full historical denominators, gap breakdowns and clean replay. Opposite-order manuscript panels are a sensitivity check. Report costs, exclusions, unavailable cells and pilot limitations. No external paid API.",
+  "reserve_percent":50,
+  "in_flight_buffer_percent":5
+}

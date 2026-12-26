@@ -1,6 +1,6 @@
 # Research and verification protocol
 
-Use only the released question, its conditions and the permitted evidence. Do not seek a particular source or infer a result from recognition. Report recognition in a LaTeX comment. Favor economical proofs and compact tables over long exposition.
+Use only the released question, its conditions and the permitted evidence. Do not seek a particular source or infer a result from recognition. The only permitted recognition disclosure is a single LaTeX comment containing `% Recognition: yes` or `% Recognition: no`. Never include identifying details or recalled content. Favor economical proofs and compact tables over long exposition.
 
 1. **Map the problem.** Break each stated aim into the smallest questions needed to answer it. Consider implications for different participants, alternative environments implicit in the primitives and the links between parts of the problem. Derive consequences independently. Separate deductions from added modeling choices.
 2. **Test the argument.** For theoretical claims, work from the weakest defensible assumptions. Check converse, existence, uniqueness, comparative statics and the full set of feasible outcomes where relevant. Distinguish a construction from a characterization and an outcome from the process that produces it. Challenge each added assumption with a small example or a limiting case. Develop the economic applications warranted by the primitives. Show the difficult steps.

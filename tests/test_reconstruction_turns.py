@@ -238,10 +238,10 @@ class ReconstructionTurns(unittest.TestCase):
 
     @patch.dict('os.environ', {'ECON_USE_FULL_PLAN':'0'})
     def test_usage_checks_both_windows_and_requires_a_valid_reading(self):
-        limits = {'primary': {'usedPercent': 54.99}, 'secondary': None}
+        limits = {'primary': {'usedPercent': 44.99}, 'secondary': None}
         report = {'ordinaryUsageAllowed': True, 'rateLimits': limits}
         check_reserve(report)
-        limits['secondary'] = {'usedPercent': 55}
+        limits['secondary'] = {'usedPercent': 45}
         with self.assertRaisesRegex(RuntimeError, RESERVE_LIMIT):
             check_reserve(report)
         limits['primary'], limits['secondary'] = limits['secondary'], None

@@ -9,6 +9,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 import compare_reconstruction as c
+import evolve_reconstruction as e
 from curate_benchmarks import review_case
 from extend_reconstruction import extend
 from read_benchmarks import REVIEW, reconcile_pages, review_instructions, review_packet
@@ -42,6 +43,98 @@ class Comparison(unittest.TestCase):
             extend(task,private,'q3',{'place':item})
 
     def test_joint_panels_reverse_the_labels_without_sharing_scores(self):
+        self.check_panel(c.ARMS)
+
+    def test_four_arm_panel(self):
+        self.check_panel(c.EVOLUTION)
+
+    def test_frontier_and_incumbent_protection(self):
+        design = {k:dict(score=1,at='table') for k in e.DESIGN}
+        claims = [dict(claim='a',at='p1',supported=True,targets=[1,2]),
+                  dict(claim='b',at='p2',supported=False,targets=[3])]
+        self.assertTrue(e.valid_claims(claims))
+        self.assertTrue(e.valid_design(design))
+        for bad in ([0],[True],[1,1],[9]):
+            self.assertFalse(e.valid_claims([dict(claims[0],targets=bad)]))
+        self.assertFalse(e.valid_claims(claims+claims))
+        self.assertFalse(e.valid_design(dict(design,model=dict(at='p2',score=True))))
+        first = e.measure(dict(design=design,claims=claims))
+        self.assertEqual((first['precision'],first['recall']),(.5,.25))
+        self.assertAlmostEqual(first['f1'],1/3)
+        claims[1]['supported'] = True
+        better = e.measure(dict(design=design,claims=claims))
+        lost = dict(better,targets=[2,3,4])
+        metrics = dict(a=first,b=better,c=lost)
+        self.assertEqual(e.frontier(metrics),['b','c'])
+        self.assertFalse(e.preserves(dict(better,design=[2,0,2]),first))
+        self.trial.note = Mock()
+        def compare(other):
+            return e.challenge(self.trial,self.root,dict(a='old',b='new'),metrics,'a',other)
+        self.assertEqual(compare('c'),'a')
+        self.trial.note.assert_not_called()
+        for votes,winner in [('YY','a'),('YX','b')]:
+            self.trial.note.side_effect = [dict(choice=v) for v in votes]
+            self.assertEqual(compare('b'),winner)
+            self.assertEqual(self.trial.note.call_args.args[2],{'X':'new','Y':'old'})
+        feedback = []
+        self.trial.note.side_effect = [dict(choice='tie',reason='gap'),dict(choice='X',reason='gain')]
+        self.assertEqual(e.challenge(self.trial,self.root,dict(a='old',b='new'),metrics,'a','b',feedback),'a')
+        self.assertEqual([v['labels']['X'] for v in feedback],['a','b'])
+        self.assertEqual([v['reason'] for v in feedback],['gap','gain'])
+
+    def test_claim_matches_cannot_reward_duplicates_or_unsupported_results(self):
+        pair = dict(paper=1,reference=1,reason='same estimand')
+        claims = [dict(supported=True),dict(supported=False),dict(supported=True)]
+        def score(matches):
+            return e.claim_scores(matches,claims,['a','b'])
+        self.assertEqual(score([pair]),dict(matches=1,reported=3,reference=2,precision=1/3,recall=.5,f1=.4))
+        self.assertEqual(score([])['f1'],0)
+        for bad in (dict(paper=3),dict(reference=2),dict(paper=2,reference=2),dict(paper=0,reference=2)):
+            with self.assertRaises(ValueError):
+                score([pair,dict(pair,**bad)])
+
+    def test_reuse_checks_the_release_before_copy_and_no_evolution_after_grade(self):
+        old = self.root/'prior'
+        (old/'original').mkdir(parents=True)
+        c.record(old/'grade-lock.json',{a:{} for a in c.ARMS})
+        c.record(old/'original/locked.json',dict(model='model',release='other'))
+        with self.assertRaisesRegex(ValueError,'control mismatch'):
+            e.controls(self.trial,old)
+        self.assertFalse((self.root/'original').exists())
+        (self.root/'scores').mkdir()
+        with self.assertRaisesRegex(ValueError,'after scoring'):
+            e.evolve(self.trial,[],old)
+
+    @patch('compare_reconstruction.audit_sessions',return_value=({'sessions':2},'team-chain'))
+    @patch('compare_reconstruction.score')
+    def test_retained_team_paper_needs_four_locks_and_bound_selection(self,score,audit):
+        for arm in c.ARMS:
+            self.lock(arm)
+        out = self.root/'evolution'
+        out.mkdir()
+        with self.assertRaises((FileNotFoundError,ValueError)):
+            c.grade(self.trial)
+        score.assert_not_called()
+        c.record(out/'adviser.json',{})
+        c.record(out/'variant2-selection.json',dict(history=['final']))
+        lock = c.read_record(self.root/'teams/locked.json')
+        lock.update(origin='teams',verdict='retained',adviser=c.sha(out/'adviser.json'),team_chain='team-chain')
+        c.record(out/'locked.json',lock)
+        def judge(frozen,paper,folder,model,phase='both'):
+            self.assertEqual(set(c.read_record(self.root/'grade-lock.json')),set(c.EVOLUTION))
+            if folder.name=='evolution':
+                self.assertEqual(paper,self.root/'teams/final/author')
+            folder.mkdir(parents=True,exist_ok=True)
+            g = dict(model=model,session_sha256=phase+folder.name,tool_calls=0)
+            c.record(folder/('quality.json' if phase=='quality' else 'fidelity.json'),dict(judge=g,critical_errors=[]))
+            return dict(fidelity=[1,2])
+        score.side_effect = judge
+        self.assertEqual(set(c.grade(self.trial)),set(c.EVOLUTION))
+        (out/'variant2-selection.json').write_text('{"history":["other"]}')
+        with self.assertRaisesRegex(ValueError,'changed evolutionary selection'):
+            c.grade(self.trial)
+
+    def check_panel(self,arms):
         with self.assertRaisesRegex(ValueError,'locked scores'):
             c.grade(self.trial,paired=True)
         self.trial.task = {'question':'What?'}
@@ -49,7 +142,7 @@ class Comparison(unittest.TestCase):
         c.record(self.root/'sealed/curation.json',dict(rubric=['x','y'],gaps=[],withheld='ref'))
         c.record(self.root/'results.json',{})
         papers = {}
-        for i,arm in enumerate(c.ARMS):
+        for i,arm in enumerate(arms):
             papers[arm] = self.root/'scores'/arm
             papers[arm].mkdir(parents=True)
             (papers[arm]/'manuscript.tex').write_text('% name\n'+str(i))
@@ -57,8 +150,9 @@ class Comparison(unittest.TestCase):
         def panel(prompt,criteria,path,model,context):
             i = int(path.stem[-1])
             self.assertEqual(set(context),{'task','manuscripts','reference','unavailable'})
-            self.assertEqual(context['manuscripts'],dict(zip('ABC','210' if i else '012')))
-            self.assertEqual(len(criteria),6)
+            ids = '0123'[:len(arms)]
+            self.assertEqual(context['manuscripts'],dict(zip('ABCD',ids[::-1] if i else ids)))
+            self.assertEqual(len(criteria),2*len(arms))
             result = dict(judge=dict(session_sha256=str(i),tool_calls=0,model=model,start_utc='02'),
                           items={k:dict(score=2*i if k.endswith('1') else 0) for k in criteria})
             c.record(path,result)
@@ -317,3 +411,40 @@ class Comparison(unittest.TestCase):
         self.assertEqual(c.recommend([old],self.root/'decision','m','new',['pdf2'],
                                      before_synthesis=True),'measurement')
         self.assertNotIn('sensitive',report.call_args.args[1])
+
+        locks = c.read_record(old/'grade-lock.json')
+        locks['teams']['receipt'] = 'private-fingerprint'
+        archive = old/'evolution'
+        archive.mkdir()
+        c.record(archive/'variant1-duel0.json',dict(report='{"choice":"tie","reason":"sensitive"}'))
+        locks['evolution'] = dict(locks['teams'],chain=c.audit_sessions(archive,'m',set())[1])
+        (old/'grade-lock.json').write_text(c.encode(locks))
+        (old/'results.json').write_text(c.encode({a:row for a in c.EVOLUTION}))
+        (old/'scores/evolution').mkdir()
+        for phase in ('quality','fidelity'):
+            result = c.read_record(old/'scores/teams'/(phase+'.json'))
+            result['judge']['session_sha256'] = 'evolution'+phase
+            c.record(old/'scores/evolution'/(phase+'.json'),result)
+        (old/'claims').mkdir()
+        raw = old/'claims/reference.json'
+        c.record(raw,dict(report='sensitive'))
+        card = dict(precision=1,recall=.5,f1=2/3,variables=1,transformations=1,model=1)
+        c.record(old/'claims/summary.json',dict(arms={a:card for a in c.EVOLUTION},
+                 evidence={raw.name:c.sha(raw)},results_sha256=c.sha(old/'results.json')))
+        self.assertEqual(c.recommend([old],self.root/'decision','m','new',['pdf2'],evolution=True),'measurement')
+        self.assertIn('"f1": 0.667',report.call_args.args[1])
+        self.assertIn('"same_as_teams": 1',report.call_args.args[1])
+        self.assertIn('"tied_votes": 1',report.call_args.args[1])
+        self.assertIn('"revision"',report.call_args.args[1])
+        self.assertNotIn('private-fingerprint',report.call_args.args[1])
+        self.assertNotIn('sensitive',report.call_args.args[1])
+        report.return_value = ('{"policy":"revision","reason":"brief"}',{})
+        self.assertEqual(c.recommend([old],self.root/'decision','m','new',['pdf2'],evolution=True),'revision')
+        with self.assertRaisesRegex(ValueError,'invalid decision'):
+            c.recommend([old],self.root/'decision','m','new',['pdf2'],before_synthesis=True)
+        raw.write_text('{}')
+        with self.assertRaisesRegex(ValueError,'changed claim evidence'):
+            c.recommend([old],self.root/'decision','m','new',['pdf2'],evolution=True)
+        (archive/'variant1-duel0.json').write_text('{}')
+        with self.assertRaisesRegex(ValueError,'changed vote archive'):
+            c.recommend([old],self.root/'decision','m','new',['pdf2'],evolution=True)

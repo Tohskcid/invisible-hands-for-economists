@@ -1,0 +1,490 @@
+{
+  "cohort": "development",
+  "release": "8127105e5616de92fb63fb4a351fc39b5cd19ccca65c223924881b59e2df5d54",
+  "design_sha256": "f9bb34ecacb996286b98fe7ab8543b473796c56a30a695550a6d4c95c41a34c9",
+  "quality_lock": "f425f6508577bf8914d8c2569a53dbb210e952c5b8f68f6b6d3be1c96f0aeee0",
+  "grade_lock": "5166056d1752a083c97f77398b19b2b301e88715dfa0043b06ca91255b833c45",
+  "arms": {
+    "original": {
+      "verdict": "revise",
+      "pdf_sha256": "2a02f442b5de21990aec544a6f10d6a4d3fb19db44c573fc9b412e9385bef218",
+      "replay": "byte-identical",
+      "research_sessions": 13,
+      "output_tokens": 26097,
+      "input_tokens": 772447,
+      "author_seconds": 589.26,
+      "audit_sha256": "7c552bda02388badcfa8ccbc1b957664e6d2a8e233cb78d7d10a089c9b011927",
+      "quality": [
+        8,
+        8
+      ],
+      "quality_critical": 0,
+      "quality_sha256": "25582a168edf5bc15306eaa38b01cf964f0fd914d2a8c9b5697197460faaec62",
+      "fidelity": [
+        5,
+        24
+      ],
+      "fidelity_critical": 1,
+      "fidelity_sha256": "7bbc51679297016ba7d1766b3e280249669d530b93d6cc71952f4db5b2946f90",
+      "gap_breakdown": {
+        "gap_linked": [
+          3,
+          22
+        ],
+        "unflagged": [
+          2,
+          2
+        ]
+      },
+      "items": {
+        "r1": 2,
+        "r2": 1,
+        "r3": 0,
+        "r4": 0,
+        "r5": 0,
+        "r6": 0,
+        "r7": 1,
+        "r8": 0,
+        "r9": 0,
+        "r10": 1,
+        "r11": 0,
+        "r12": 0
+      },
+      "claims": {
+        "matches": 1,
+        "reported": 14,
+        "reference": 12,
+        "precision": 0.07142857142857142,
+        "recall": 0.08333333333333333,
+        "f1": 0.07692307692307693,
+        "variables": 2,
+        "transformations": 2,
+        "model": 2
+      }
+    },
+    "current": {
+      "verdict": "two_rounds",
+      "pdf_sha256": "cd55f302d17bc041699001e152777be231bb4cc3dcc0a5fa8b3925b126762c0b",
+      "replay": "byte-identical",
+      "research_sessions": 6,
+      "output_tokens": 16328,
+      "input_tokens": 718868,
+      "author_seconds": 380.8,
+      "audit_sha256": "7e2a624a33d0dd15c70175bf23758dacf86eeac5a3a634195f686c396a7b7a81",
+      "quality": [
+        8,
+        8
+      ],
+      "quality_critical": 0,
+      "quality_sha256": "c5e6e36522dae5194dab3c92511c4fee89ab65ef7193479b557832cfcd621f1c",
+      "fidelity": [
+        5,
+        24
+      ],
+      "fidelity_critical": 0,
+      "fidelity_sha256": "e916ea127abe8976c075ff4e8e4d545a6c0b9dab9f63e7a9afbcc3f050e65d5b",
+      "gap_breakdown": {
+        "gap_linked": [
+          3,
+          22
+        ],
+        "unflagged": [
+          2,
+          2
+        ]
+      },
+      "items": {
+        "r1": 2,
+        "r2": 1,
+        "r3": 0,
+        "r4": 1,
+        "r5": 0,
+        "r6": 0,
+        "r7": 0,
+        "r8": 0,
+        "r9": 0,
+        "r10": 1,
+        "r11": 0,
+        "r12": 0
+      },
+      "claims": {
+        "matches": 1,
+        "reported": 16,
+        "reference": 12,
+        "precision": 0.0625,
+        "recall": 0.08333333333333333,
+        "f1": 0.07142857142857142,
+        "variables": 2,
+        "transformations": 2,
+        "model": 2
+      }
+    },
+    "teams": {
+      "verdict": "revise",
+      "pdf_sha256": "1029133e2fe070a800eb63a0a5b5c950142ab0c77bcd60f731b2f10eb23dae4a",
+      "replay": "byte-identical",
+      "research_sessions": 18,
+      "output_tokens": 71761,
+      "input_tokens": 3286646,
+      "author_seconds": 1950.58,
+      "audit_sha256": "1a21903fa82ff67135eb2179b1eafed632e76a23af73013e11ea2a513fb9ce21",
+      "quality": [
+        8,
+        8
+      ],
+      "quality_critical": 0,
+      "quality_sha256": "8cd274fb2ad1d2a102d72586bd85f09e6322fcac3a26df0ce0ae22c11ecc0f68",
+      "fidelity": [
+        5,
+        24
+      ],
+      "fidelity_critical": 0,
+      "fidelity_sha256": "01b6de9eb083b0b46584ca1fa00402d2bc4d4b83bfed2de6f5840458644108e0",
+      "gap_breakdown": {
+        "gap_linked": [
+          3,
+          22
+        ],
+        "unflagged": [
+          2,
+          2
+        ]
+      },
+      "items": {
+        "r1": 2,
+        "r2": 1,
+        "r3": 0,
+        "r4": 0,
+        "r5": 0,
+        "r6": 0,
+        "r7": 0,
+        "r8": 0,
+        "r9": 0,
+        "r10": 1,
+        "r11": 0,
+        "r12": 1
+      },
+      "claims": {
+        "matches": 1,
+        "reported": 14,
+        "reference": 12,
+        "precision": 0.07142857142857142,
+        "recall": 0.08333333333333333,
+        "f1": 0.07692307692307693,
+        "variables": 2,
+        "transformations": 2,
+        "model": 2
+      }
+    },
+    "evolution": {
+      "verdict": "retained",
+      "pdf_sha256": "1029133e2fe070a800eb63a0a5b5c950142ab0c77bcd60f731b2f10eb23dae4a",
+      "replay": "byte-identical",
+      "research_sessions": 21,
+      "output_tokens": 50463,
+      "input_tokens": 2115658,
+      "author_seconds": 1126.67,
+      "audit_sha256": "4959421a409cc874985f0e8053e3ea91d7113bd958a375307926d4a7e8dfb787",
+      "quality": [
+        8,
+        8
+      ],
+      "quality_critical": 0,
+      "quality_sha256": "59e5d9f133262cdc99c944f55737370c159eff0de1bd7641c27f1dfe10211525",
+      "fidelity": [
+        5,
+        24
+      ],
+      "fidelity_critical": 0,
+      "fidelity_sha256": "d8a76924bfb96f269cb11c7289054911abff4e8358e2c4229dec5250250d88dd",
+      "gap_breakdown": {
+        "gap_linked": [
+          3,
+          22
+        ],
+        "unflagged": [
+          2,
+          2
+        ]
+      },
+      "items": {
+        "r1": 2,
+        "r2": 1,
+        "r3": 0,
+        "r4": 0,
+        "r5": 0,
+        "r6": 0,
+        "r7": 0,
+        "r8": 0,
+        "r9": 0,
+        "r10": 1,
+        "r11": 0,
+        "r12": 1
+      },
+      "claims": {
+        "matches": 1,
+        "reported": 14,
+        "reference": 12,
+        "precision": 0.07142857142857142,
+        "recall": 0.08333333333333333,
+        "f1": 0.07692307692307693,
+        "variables": 2,
+        "transformations": 2,
+        "model": 2
+      }
+    }
+  },
+  "policy": "coverage",
+  "feedback_sha256": "779342dbb36c42ff9a6bdc214ed085dc8bf92e7170ff88332603c9b6c38d9cb0",
+  "training_count": 1,
+  "paired": {
+    "scores": {
+      "original": {
+        "individual": 5,
+        "denominator": 24,
+        "panel_totals": [
+          5,
+          7
+        ],
+        "panel_mean": 6,
+        "item_median": 5,
+        "disagreements": [
+          "r5",
+          "r12"
+        ]
+      },
+      "current": {
+        "individual": 5,
+        "denominator": 24,
+        "panel_totals": [
+          6,
+          5
+        ],
+        "panel_mean": 5.5,
+        "item_median": 6,
+        "disagreements": [
+          "r4"
+        ]
+      },
+      "teams": {
+        "individual": 5,
+        "denominator": 24,
+        "panel_totals": [
+          5,
+          5
+        ],
+        "panel_mean": 5,
+        "item_median": 5,
+        "disagreements": []
+      },
+      "evolution": {
+        "individual": 5,
+        "denominator": 24,
+        "panel_totals": [
+          5,
+          5
+        ],
+        "panel_mean": 5,
+        "item_median": 5,
+        "disagreements": []
+      }
+    },
+    "results_sha256": "25eb8dabb24ecbb0bc303c2fe36ad8f572c405f54a071737f4547d825d4a9801",
+    "panels": [
+      "1ced61e49f6dce15ebe5902b8c26669eb93366eef91f649dd7521654a3e1d8d4",
+      "44f165c6fbb0b480818bb952941968a04850642e020616a07e1c56dae6cd4d4b"
+    ]
+  },
+  "track": "calibration",
+  "evolution": {
+    "policy": "coverage",
+    "training_count": 1,
+    "origin": "teams",
+    "same_as_teams": true,
+    "history": [
+      "integration2",
+      "integration2",
+      "integration2",
+      "integration2"
+    ],
+    "frontier": [
+      "integration1",
+      "variant1",
+      "variant2"
+    ],
+    "metrics": {
+      "A": {
+        "design": [
+          2,
+          2,
+          2
+        ],
+        "precision": 0.9285714285714286,
+        "recall": 1.0,
+        "f1": 0.962962962962963,
+        "targets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "score": 0.9814814814814815
+      },
+      "B": {
+        "design": [
+          2,
+          2,
+          2
+        ],
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.9600000000000001,
+        "targets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "score": 0.98
+      },
+      "C": {
+        "design": [
+          2,
+          2,
+          1
+        ],
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.9600000000000001,
+        "targets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "score": 0.8966666666666667
+      },
+      "D": {
+        "design": [
+          2,
+          2,
+          2
+        ],
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.9600000000000001,
+        "targets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "score": 0.98
+      },
+      "integration1": {
+        "design": [
+          2,
+          2,
+          2
+        ],
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1": 0.967741935483871,
+        "targets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "score": 0.9838709677419355
+      },
+      "integration2": {
+        "design": [
+          2,
+          2,
+          2
+        ],
+        "precision": 0.9333333333333333,
+        "recall": 1.0,
+        "f1": 0.9655172413793104,
+        "targets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "score": 0.9827586206896552
+      },
+      "variant1": {
+        "design": [
+          2,
+          2,
+          2
+        ],
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1": 0.967741935483871,
+        "targets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "score": 0.9838709677419355
+      },
+      "variant2": {
+        "design": [
+          2,
+          2,
+          2
+        ],
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1": 0.967741935483871,
+        "targets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "score": 0.9838709677419355
+      }
+    },
+    "feedback_sha256": "5df6e733425190484e059edfc8fe6134bdf4372862ac61beb771847510687d8b",
+    "sessions_including_teams": 39
+  },
+  "claim_lock": "18b08013f1bcbe80ef7324528f4641d4b2ff00c0d5569b7556e45997f99968cb",
+  "metrics_sha256": "4362ca1f36105c41d47d86d56faecaff6f5bee7ecfdaa11f4d7296b743ed592e"
+}

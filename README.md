@@ -65,13 +65,27 @@ flowchart TD
     I --> V[Two fresh committee votes]
     V -->|one revision if requested| I
     V -->|record final verdict| L[Lock every final submission]
+    V -->|optional evolution| D[Audit the verified team archive on public evidence]
+    D --> F[Reflect on complementary approaches and draft a variant]
+    F --> M[Replay and check for lost evidence]
+    M -->|eligible| W[Two blind votes in opposite orders]
+    W -->|unanimous improvement| K[Promote challenger]
+    W -->|otherwise| U[Retain incumbent]
+    M -->|regression| U
+    U --> N[Archive the decision]
+    K --> N
+    N -->|one more generation| F
+    N -->|after two| L
     O --> L
     C --> L
     L --> Q[Lock all independent quality scores]
     Q --> G[Separate reference grading]
     G -->|paired| J[Two joint manuscript reviews in opposite orders]
+    G -->|claims| Z[Match supported claims to sealed reference items]
+    Z -->|other studies only| A
     G -->|numeric aggregates from other studies| A[Independent architecture reviewer]
     A -->|learn-from on a new study| S
+    A -->|focus for a new study| F
     A -->|adapt-from| H[Additional arm with post-integration review]
 ```
 
@@ -92,6 +106,31 @@ python3 scripts/extend_reconstruction.py output/study output/private/extension.j
 python3 scripts/run_research_team.py compare output/study/frozen/q003 output/new-trials --learn-from output/trials/q001
 python3 scripts/run_research_team.py compare output/study/frozen/q003 output/new-trials --stage paired
 ```
+
+## Evolutionary comparison
+
+The [four-arm experiment](experiments/reconstruction-pilot/2026-12-27-evolution/README.md) keeps the three controls fixed. Its fourth workflow shares the team archive. Blind analysts audit variable definitions, transformations, models and supported claims. Two generations use those audits to suggest and test changes. The incumbent survives any loss of measured coverage, precision or design scores and any split vote. Only the separate post-lock evaluation uses reference claims.
+
+Run the stages explicitly in a new private directory. The default three-arm command grades immediately, closing that study to further writing. Use independently approved releases and completed development studies from different articles.
+
+```bash
+set -e
+study=output/study/frozen/q003
+runs=output/evolution
+for stage in original current; do
+    python3 scripts/run_research_team.py compare "$study" "$runs" --stage "$stage"
+done
+for stage in teams evolution; do
+    python3 scripts/run_research_team.py compare "$study" "$runs" --stage "$stage" --learn-from output/trials/q001
+done
+for stage in grade claims paired check-flags; do
+    python3 scripts/run_research_team.py compare "$study" "$runs" --stage "$stage"
+done
+```
+
+For a retrospective run, skip the first three stages and add `--reuse-controls output/trials/q003` to the evolution stage. This verifies the previous release, model, submissions and execution histories before reusing the controls. Charge the team workflow once plus the extra evolution sessions when reporting standalone cost. A retained manuscript can receive different scores from fresh judges. Check its submission receipt before attributing any difference to the workflow.
+
+When the development archive contains unchanged team submissions, the adviser also receives aggregate counts of unchanged papers, votes and ties. It may choose `revision` to pass the current study’s earlier blind vote reasons to its next reflection. The adviser never sees those reasons. The two-vote rule and the evidence checks still apply.
 
 ## Original research flow
 
